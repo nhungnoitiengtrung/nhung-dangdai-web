@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Xưởng Học Viết Chữ Hán Phồn Thể — Nhung nói tiếng Trung</title>
+  <style id="nhungGateLockStyle">html { visibility: hidden !important; }</style>
+  <script>
+    (async function verifyNhungSubpageAccess() {
+      function unlock() {
+        var st = document.getElementById('nhungGateLockStyle');
+        if (st) st.remove();
+      }
+      function kick() {
+        window.location.replace('./index.html');
+      }
+      try {
+        var cfgRes = await fetch('./content/supabase-config.json?v=' + Date.now());
+        if (!cfgRes.ok) { unlock(); return; }
+        var cfg = await cfgRes.json();
+        var url = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+        var key = String(cfg.supabaseAnonKey || cfg.publishableKey || cfg.anonKey || '').trim();
+        if (!url || !key) { unlock(); return; }
+
+        var rawAdm = sessionStorage.getItem('nhung_admin_session_v1') || localStorage.getItem('nhung_admin_supabase_session');
+        if (rawAdm) {
+          try {
+            var adm = JSON.parse(rawAdm);
+            if (adm && adm.access_token && adm.user_id) {
+              var aRes = await fetch(url + '/rest/v1/admin_users?user_id=eq.' + encodeURIComponent(adm.user_id) + '&select=user_id', {
+                headers: { apikey: key, Authorization: 'Bearer ' + adm.access_token }
+              });
+              if (aRes.ok) {
+                var aRows = await aRes.json();
+                if (Array.isArray(aRows) && aRows.length > 0) { unlock(); return; }
+              }
+            }
+          } catch (e) {}
+        }
+
+        var lockRes = await fetch(url + '/rest/v1/lesson_locks?target_type=eq.site&target_id=eq.__email_gate_off__&select=is_locked', {
+          headers: { apikey: key }
+        });
+        if (lockRes.ok) {
+          var lRows = await lockRes.json();
+          if (Array.isArray(lRows) && lRows.length > 0 && lRows[0].is_locked === true) {
+            unlock(); return;
+          }
+        }
+
+        var email = '';
+        try { email = String(localStorage.getItem('nhung_student_email_v1') || '').trim().toLowerCase(); } catch (e) {}
+        if (!email) { kick(); return; }
+
+        var rpcRes = await fetch(url + '/rest/v1/rpc/check_email_access', {
+          method: 'POST',
+          headers: { apikey: key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email })
+        });
+        if (rpcRes.ok) {
+          var stVal = await rpcRes.json();
+          if (stVal === 'approved') { unlock(); return; }
+          kick(); return;
+        }
+        var tRes = await fetch(url + '/rest/v1/email_access_requests?email=eq.' + encodeURIComponent(email) + '&select=status', {
+          headers: { apikey: key }
+        });
+        if (tRes.ok) {
+          var tRows = await tRes.json();
+          if (Array.isArray(tRows) && tRows.length > 0 && tRows[0].status === 'approved') { unlock(); return; }
+        }
+        kick();
+      } catch (e) {
+        kick();
+      }
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --cream: #FFFDF9;
+      --blush: #FFF2F5;
+      --rose: #EE798B;
+      --rose-deep: #D95B72;
+      --amber: #F59E0B;
+      --mint: #10B981;
+      --sky: #0EA5E9;
+      --ink: #3B2830;
+      --ink-soft: #6F5862;
+      --border: #F2DCE2;
+      --shadow-soft: 0 10px 28px rgba(102, 58, 72, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Quicksand", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #FEF3C7 0%, transparent 38%),
+        radial-gradient(circle at 90% 12%, #FFEAF0 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, #ECFDF5 0%, transparent 45%),
+        var(--cream);
+      min-height: 100vh;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .back-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #FFF0F4;
+      border: 1.5px solid #F6C7D4;
+      color: var(--rose-deep);
+      font-weight: 800;
+      font-size: 13.5px;
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+    .back-btn:hover { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand img {
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+      border: 2px solid #F7C8D5; background: #fff;
+    }
+    .brand-title { font-size: 16px; font-weight: 900; line-height: 1.2; }
+    .brand-sub { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 56px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(95deg, rgba(255,253,249,0.94) 0%, rgba(255,248,240,0.84) 55%, rgba(255,248,240,0.32) 100%),
+        url('./assets/writing/img/writing_hero.jpg') center/cover no-repeat;
+      border: 2px solid #F6D8B8;
+      border-radius: 26px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+    .hero-inner { max-width: 680px; position: relative; z-index: 2; }
+    .mastery-bar-wrap {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.9);
+      border: 1.5px solid #F5D5B8;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(6px);
+    }
+    .rank-pill {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .prog-track {
+      flex: 1 1 160px;
+      height: 10px;
+      background: #F4E6DF;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E0B, #EE798B, #10B981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .prog-label { font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+    .trace-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      margin-top: 8px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      color: #92400E;
+      min-height: 32px;
+    }
+    .trace-score-pill.great { background: #DCFCE7; border-color: #86EFAC; color: #166534; }
+    .trace-score-pill.good { background: #E0F2FE; border-color: #7DD3FC; color: #0369A1; }
+    .stroke-pill.mastered { border-color: #10B981; background: linear-gradient(135deg, #F0FDF4, #ECFDF5); }
+    .char-pick-btn.mastered { border-color: #10B981; background: linear-gradient(135deg, #F0FDF4, #DCFCE7); }
+    .confetti-petal {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50% 0 50% 50%;
+      pointer-events: none;
+      z-index: 999;
+      animation: petalFall 0.95s ease-out forwards;
+    }
+    @keyframes petalFall {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(320deg) scale(0.4); }
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 800; color: #B45309;
+      background: #FFFFFF; border: 1.5px solid #FDE68A;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 28px); font-weight: 900; }
+    .hero p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: rgba(255,255,255,0.92);
+      color: var(--ink-soft);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { border-color: var(--rose); color: var(--rose-deep); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      border-color: #B45309;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
+    }
+    .tab-pane { display: none; animation: fadeUp 0.22s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.95);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* TAB 1: STROKES LAB */
+    .stroke-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stroke-pill {
+      border: 2px solid var(--border);
+      background: #FFFDF9;
+      border-radius: 16px;
+      padding: 10px 6px;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .stroke-pill:hover { border-color: var(--amber); transform: translateY(-1px); }
+    .stroke-pill.active {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border-color: #D97706;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+    }
+    .stroke-pill .sym { font-family: "Noto Serif TC", "Kaiti TC", serif; font-size: 26px; font-weight: 800; line-height: 1.1; color: var(--ink); }
+    .stroke-pill .nm { font-size: 12px; font-weight: 900; color: var(--rose-deep); margin-top: 3px; }
+    .stroke-pill .zh { font-size: 11px; color: var(--ink-soft); font-weight: 700; }
+
+    .stroke-boards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .board-card {
+      background: #FFFDF9;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      text-align: center;
+    }
+    .board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .tianzige-wrap {
+      width: 260px;
+      height: 260px;
+      margin: 0 auto 10px;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #E11D48;
+      background: #FFFDF8;
+      box-shadow: inset 0 0 18px rgba(225, 29, 72, 0.05);
+      touch-action: none;
+    }
+    .tianzige-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      z-index: 3;
+    }
+    .tianzige-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .action-btn {
+      border: none;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.14s;
+    }
+    .action-btn:hover { transform: scale(1.03); }
+    .action-btn.sky { background: linear-gradient(135deg, #0EA5E9, #0284C7); }
+    .action-btn.mint { background: linear-gradient(135deg, #10B981, #059669); }
+    .action-btn.ghost {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .action-btn.ghost:hover { border-color: var(--rose); color: var(--rose-deep); }
+
+    .ink-dots { display: inline-flex; gap: 6px; align-items: center; }
+    .ink-dot {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1.5px #CBD5E1; cursor: pointer;
+    }
+    .ink-dot.active { box-shadow: 0 0 0 2.5px var(--amber); transform: scale(1.12); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .info-box {
+      background: #FFFDF9;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .info-box h4 { margin: 0 0 5px; font-size: 13px; font-weight: 900; color: var(--rose-deep); }
+    .ex-char-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ex-char-btn {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-family: "Noto Serif TC", "Kaiti TC", serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ex-char-btn:hover { border-color: var(--amber); background: #FFFBEB; transform: translateY(-1px); }
+
+    /* TAB 2: 7 RULES */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .rule-card {
+      background: #FFFDF9;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rule-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .rule-num {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .rule-zh { font-size: 14px; font-weight: 900; color: var(--rose-deep); }
+    .rule-title { margin: 0; font-size: 17px; font-weight: 900; color: var(--ink); }
+    .rule-mnem {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #92400E;
+    }
+    .rule-demo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rule-writer-box {
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      border: 2px solid #E11D48;
+      background: #FFFDF8;
+      position: relative;
+      overflow: hidden;
+    }
+    .rule-chars-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .rule-char-pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rule-char-pill.active { background: #FFF0F4; border-color: var(--rose-deep); color: var(--rose-deep); }
+
+    /* TAB 3: STRUCTURES */
+    .struct-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .struct-card {
+      background: #FFFDF9;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .struct-blueprint {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      border: 2px solid #E11D48;
+      background: #FFFDF8;
+      padding: 6px;
+      display: grid;
+      gap: 4px;
+    }
+    .bp-box {
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 11px;
+    }
+    .beauty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .beauty-card {
+      background: #FFFDF9;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .beauty-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .b-side {
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .b-side.bad { background: #FFF1F2; border: 1.5px solid #FDA4AF; color: #9F1239; }
+    .b-side.good { background: #F0FDF4; border: 1.5px solid #86EFAC; color: #166534; }
+
+    /* TAB 4: PRACTICE STUDIO */
+    .practice-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .char-picker {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .char-pick-btn {
+      border: 2px solid var(--border);
+      background: #FFFDF9;
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s;
+    }
+    .char-pick-btn:hover { border-color: var(--amber); }
+    .char-pick-btn.active {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border-color: #D97706;
+    }
+    .char-pick-btn .zh { font-family: "Noto Serif TC", serif; font-size: 24px; font-weight: 800; line-height: 1.1; }
+    .char-pick-btn .py { font-size: 11px; font-weight: 800; color: var(--rose-deep); margin-top: 2px; }
+
+    .custom-char-bar {
+      display: flex;
+      gap: 6px;
+    }
+    .custom-char-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+    .custom-char-input:focus { border-color: var(--amber); }
+
+    .writer-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .fanning-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+    .fan-step {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFDF8;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .fan-num {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-size: 9.5px;
+      font-weight: 900;
+      color: var(--rose-deep);
+    }
+
+    /* TAB 5: QUIZ */
+    .quiz-box { max-width: 680px; margin: 0 auto; }
+    .quiz-card {
+      background: #FFFDF9;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .quiz-big-char {
+      font-family: "Noto Serif TC", "Kaiti TC", serif;
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--ink);
+      background: #FFFDF8;
+      border: 3px solid #E11D48;
+      width: 118px;
+      height: 118px;
+      margin: 10px auto 14px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quiz-opts { display: grid; gap: 9px; text-align: left; margin-top: 14px; }
+    .quiz-opt {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .quiz-opt:hover { border-color: var(--amber); background: #FFFBEB; }
+    .quiz-opt.correct { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+    .quiz-opt.wrong { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+    .quiz-fb {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      display: none;
+      text-align: left;
+      line-height: 1.5;
+    }
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: #F0FDF4; border: 1.5px solid #86EFAC; color: #166534; }
+    .quiz-fb.no { background: #FFF1F2; border: 1.5px solid #FDA4AF; color: #9F1239; }
+
+    @media (max-width: 860px) {
+      .stroke-boards, .info-grid, .practice-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .top-nav { padding: 10px 12px; }
+      .brand-sub { display: none; }
+      .wrap { padding: 14px 12px 44px; }
+      .panel { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-left">
+      <a class="back-btn" href="./index.html">← Trang chủ</a>
+      <div class="brand">
+        <img src="./assets/hanzi-story/img/logo.png" alt="Logo Nhung nói tiếng Trung" />
+        <div>
+          <div class="brand-title">Xưởng Học Viết Chữ Hán Phồn Thể</div>
+          <div class="brand-sub">Nhung nói tiếng Trung · 永字八法 · 7 Quy Tắc Bút Thuận · Tô Nét Thông Minh</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">🖌️ Giọng Studio Đài Loan · Bút lông hoạt họa · Chấm điểm nét viết</div>
+        <h1>Xưởng Học Viết Chữ Hán Phồn Thể</h1>
+        <p>Xem <strong>bút lông chạy từng nét</strong> kèm hình ảnh liên tưởng, tự tay <strong>tô nét chấm điểm % trực tiếp</strong> trên ô Điền Tự Cách, nắm trọn <strong>7 quy tắc bút thuận</strong> và chinh phục 24 chữ Đương Đại 1!</p>
+        <div class="mastery-bar-wrap">
+          <span class="rank-pill" id="rankBadge">🌱 Tân Thủ Bút Lông</span>
+          <div class="prog-track"><div class="prog-fill" id="masteryFill"></div></div>
+          <span class="prog-label" id="masteryLabel">0/10 nét · 0/24 chữ</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="strokes" onclick="switchTab('strokes')">🖌️ 10 Nét Cơ Bản &amp; Tập Tô</button>
+      <button type="button" class="tab-btn" data-tab="rules" onclick="switchTab('rules')">📏 7 Quy Tắc Bút Thuận</button>
+      <button type="button" class="tab-btn" data-tab="structures" onclick="switchTab('structures')">🏗️ 6 Kết Cấu &amp; Mẹo Viết Đẹp</button>
+      <button type="button" class="tab-btn" data-tab="practice" onclick="switchTab('practice')">✍️ Xưởng Tô Chữ (24 Chữ + Tự Gõ)</button>
+      <button type="button" class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🎮 Thử Thách Bút Thuận</button>
+    </nav>
+
+    <!-- TAB 1: 10 CORE STROKES -->
+    <section id="tab-strokes" class="tab-pane active">
+      <div class="panel">
+        <div class="stroke-selector" id="strokeSelector"></div>
+
+        <div class="stroke-boards">
+          <!-- LEFT: ANIMATED CALLIGRAPHY BRUSH DEMO -->
+          <div class="board-card">
+            <div class="board-head">
+              <span id="strokeAnimTitle">🖌️ Nét Ngang (橫 · héng)</span>
+              <span style="font-size:12px;color:var(--rose-deep);" id="strokeDirLabel">Trái → Phải</span>
+            </div>
+            <div class="tianzige-wrap">
+              <svg class="tianzige-bg" viewBox="0 0 260 260">
+                <line x1="130" y1="0" x2="130" y2="260" stroke="#F8B4C4" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <line x1="0" y1="130" x2="260" y2="130" stroke="#F8B4C4" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <line x1="0" y1="0" x2="260" y2="260" stroke="#FCE7F3" stroke-width="1.2" stroke-dasharray="4 6"/>
+                <line x1="260" y1="0" x2="0" y2="260" stroke="#FCE7F3" stroke-width="1.2" stroke-dasharray="4 6"/>
+                <!-- Ghost Track -->
+                <path id="stGhostPath" d="" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Animated Ink Stroke -->
+                <path id="stInkPath" d="" fill="none" stroke="#3B2830" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Start & End Dots -->
+                <circle id="stStartDot" cx="42" cy="138" r="8" fill="#10B981" stroke="#fff" stroke-width="2.5"/>
+                <circle id="stEndDot" cx="218" cy="126" r="7" fill="#EF4444" stroke="#fff" stroke-width="2.5"/>
+                <!-- Illustrated Bamboo Calligraphy Brush Cursor -->
+                <g id="stBrushCursor" transform="translate(42 138)">
+                  <circle cx="0" cy="0" r="11" fill="rgba(245,158,11,0.28)"/>
+                  <!-- Brush tip (dark ink hair) -->
+                  <path d="M 0 0 C 3 -8, 10 -14, 15 -16 C 14 -9, 9 -3, 0 0 Z" fill="#2D1E24" stroke="#1F1418" stroke-width="1"/>
+                  <!-- Ferrule (gold ring) -->
+                  <path d="M 13 -15 L 19 -21 L 23 -17 L 17 -11 Z" fill="#F59E0B" stroke="#B45309" stroke-width="1"/>
+                  <!-- Bamboo handle -->
+                  <path d="M 19 -21 L 46 -48 L 51 -43 L 24 -16 Z" fill="#D9A05B" stroke="#92622B" stroke-width="1.2"/>
+                </g>
+              </svg>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="action-btn" onclick="replayStrokeAnim()">▶ Chạy lại nét bút</button>
+              <span style="font-size:12px;font-weight:800;color:var(--ink-soft);align-self:center;">🟢 Đặt bút → 🔴 Thu bút</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: INTERACTIVE TRACING CANVAS -->
+          <div class="board-card">
+            <div class="board-head">
+              <span>✍️ Tự tay tô thử ngay</span>
+              <div class="ink-dots">
+                <button type="button" class="ink-dot active" style="background:#3B2830;" onclick="setInkColor('#3B2830', this)" title="Mực đen"></button>
+                <button type="button" class="ink-dot" style="background:#E11D48;" onclick="setInkColor('#E11D48', this)" title="Chu sa đỏ"></button>
+                <button type="button" class="ink-dot" style="background:#059669;" onclick="setInkColor('#059669', this)" title="Xanh ngọc"></button>
+              </div>
+            </div>
+            <div class="tianzige-wrap">
+              <svg class="tianzige-bg" viewBox="0 0 260 260">
+                <line x1="130" y1="0" x2="130" y2="260" stroke="#F8B4C4" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <line x1="0" y1="130" x2="260" y2="130" stroke="#F8B4C4" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <line x1="0" y1="0" x2="260" y2="260" stroke="#FCE7F3" stroke-width="1.2" stroke-dasharray="4 6"/>
+                <line x1="260" y1="0" x2="0" y2="260" stroke="#FCE7F3" stroke-width="1.2" stroke-dasharray="4 6"/>
+                <path id="traceGuidePath" d="" fill="none" stroke="#F4D3DC" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 0"/>
+                <circle id="traceStartDot" cx="42" cy="138" r="7" fill="#10B981" opacity="0.8"/>
+              </svg>
+              <canvas id="traceCanvas" width="260" height="260"></canvas>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="action-btn ghost" onclick="clearTraceCanvas()">↺ Xóa viết lại</button>
+              <button type="button" class="action-btn ghost" id="guideToggleBtn" onclick="toggleTraceGuide()">👁️ Ẩn nét mờ</button>
+              <span id="traceCountBadge" style="font-size:12px;font-weight:800;color:var(--mint);align-self:center;">Đã tập: 0 lần</span>
+            </div>
+            <div id="traceScorePill" class="trace-score-pill">✨ Kéo bút từ chấm xanh 🟢 theo nét mờ để chấm điểm!</div>
+          </div>
+        </div>
+
+        <div class="info-grid" id="strokeInfoGrid"></div>
+        <div class="ex-char-row" id="strokeExamplesRow"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 7 GOLDEN STROKE-ORDER RULES -->
+    <section id="tab-rules" class="tab-pane">
+      <div class="panel" style="margin-bottom:14px;">
+        <h2 style="margin:0 0 6px;font-size:19px;font-weight:900;">📏 7 Quy Tắc Bút Thuận Vàng — Xem Là Nhớ Ngay!</h2>
+        <p style="margin:0;font-size:14px;color:var(--ink-soft);">Bấm vào từng chữ ví dụ trong thẻ để xem <strong>nét chữ chạy trực tiếp</strong>, hoặc bấm <strong>✍️ Tập tô</strong> để tự viết thử ngay tại chỗ.</p>
+      </div>
+      <div class="rules-grid" id="rulesGrid"></div>
+    </section>
+
+    <!-- TAB 3: 6 STRUCTURES & CALLIGRAPHY SECRETS -->
+    <section id="tab-structures" class="tab-pane">
+      <div class="panel" style="margin-bottom:16px;">
+        <h2 style="margin:0 0 12px;font-size:19px;font-weight:900;">🏗️ 6 Kết Cấu Cân Đối Chữ Hán Trong Ô Vuông (田字格)</h2>
+        <div class="struct-grid" id="structGrid"></div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 12px;font-size:18px;font-weight:900;">✨ 3 Bí Kíp Biến Chữ "Nguệch Ngoạc" Thành Chữ Đẹp Như In</h2>
+        <div class="beauty-grid">
+          <div class="beauty-card">
+            <h4 style="margin:0 0 4px;color:var(--rose-deep);">1. Nét ngang hơi chếch lên 3°</h4>
+            <div class="beauty-compare">
+              <div class="b-side bad">❌ Ngang chúi xuống<div style="font-family:'Noto Serif TC',serif;font-size:34px;transform:rotate(6deg);margin-top:4px;">三</div></div>
+              <div class="b-side good">✅ Hơi chếch lên 3°<div style="font-family:'Noto Serif TC',serif;font-size:34px;transform:rotate(-3deg);margin-top:4px;">三</div></div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-soft);line-height:1.45;">Mắt người có ảo giác hơi nghiêng xuống bên phải — kéo nét ngang hơi vút lên 3° chữ sẽ trông cực kỳ có lực và cân mắt!</p>
+          </div>
+          <div class="beauty-card">
+            <h4 style="margin:0 0 4px;color:var(--rose-deep);">2. Quy tắc "Nhường nét" (穿插避讓)</h4>
+            <div class="beauty-compare">
+              <div class="b-side bad">❌ 2 nửa rời rạc<div style="font-family:'Noto Serif TC',serif;font-size:32px;letter-spacing:6px;margin-top:4px;">女子</div></div>
+              <div class="b-side good">✅ Trái gọn ôm phải<div style="font-family:'Noto Serif TC',serif;font-size:34px;margin-top:4px;">好</div></div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-soft);line-height:1.45;">Khi 2 bộ đứng cạnh nhau, bộ bên trái luôn thu gọn nét ngang thành nét Hất nhẹ để không đâm vào phần bên phải — cả chữ kết khối thành 1 ô vuông duy nhất.</p>
+          </div>
+          <div class="beauty-card">
+            <h4 style="margin:0 0 4px;color:var(--rose-deep);">3. Luôn lấy tâm chữ thập (+) làm trụ</h4>
+            <div class="beauty-compare">
+              <div class="b-side bad">❌ Lệch góc, quá nhỏ<div style="font-family:'Noto Serif TC',serif;font-size:20px;text-align:left;padding-left:6px;margin-top:10px;">木</div></div>
+              <div class="b-side good">✅ Cân 80% ô vuông<div style="font-family:'Noto Serif TC',serif;font-size:34px;margin-top:4px;">木</div></div>
+            </div>
+            <p style="margin:0;font-size:13px;color:var(--ink-soft);line-height:1.45;">Chữ đẹp chiếm khoảng <strong>75%–85%</strong> diện tích ô Điền Tự Cách, chừa viền thở đều 4 phía xung quanh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRACTICE STUDIO (HANZIWRITER) -->
+    <section id="tab-practice" class="tab-pane">
+      <div class="panel">
+        <div class="practice-layout">
+          <div>
+            <div style="font-size:14px;font-weight:900;margin-bottom:8px;">🔎 Gõ chữ Hán Phồn thể bất kỳ (vd: tên bạn!)</div>
+            <div class="custom-char-bar">
+              <input type="text" id="customCharInput" class="custom-char-input" maxlength="2" placeholder="Nhập 1 chữ Hán: 龍, 愛, 灣..." />
+              <button type="button" class="action-btn" onclick="openCustomChar()">Mở chữ</button>
+            </div>
+            <div style="font-size:13px;font-weight:800;color:var(--ink-soft);margin-top:14px;">24 Chữ Hán Nền Tảng (Đương Đại 1):</div>
+            <div class="char-picker" id="practiceCharPicker"></div>
+          </div>
+
+          <div class="writer-stage">
+            <div style="text-align:center;">
+              <h2 id="prCharTitle" style="margin:0;font-size:22px;font-weight:900;">永 (yǒng) — vĩnh viễn</h2>
+              <div id="prCharRule" style="font-size:13.5px;font-weight:800;color:var(--rose-deep);margin-top:4px;">📏 Mẹo: Giữa trước, hai bên sau</div>
+            </div>
+
+            <div class="tianzige-wrap" style="width:260px;height:260px;">
+              <svg class="tianzige-bg" viewBox="0 0 260 260">
+                <line x1="130" y1="0" x2="130" y2="260" stroke="#F8B4C4" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <line x1="0" y1="130" x2="260" y2="130" stroke="#F8B4C4" stroke-width="1.5" stroke-dasharray="6 5"/>
+                <line x1="0" y1="0" x2="260" y2="260" stroke="#FCE7F3" stroke-width="1.2" stroke-dasharray="4 6"/>
+                <line x1="260" y1="0" x2="0" y2="260" stroke="#FCE7F3" stroke-width="1.2" stroke-dasharray="4 6"/>
+              </svg>
+              <div id="mainWriterTarget" style="position:relative;z-index:2;width:260px;height:260px;"></div>
+            </div>
+
+            <div id="prQuizStatus" style="font-size:13.5px;font-weight:800;color:var(--sky);min-height:20px;"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+              <button type="button" class="action-btn" onclick="animateMainChar()">▶ Xem nét động</button>
+              <button type="button" class="action-btn mint" onclick="startMainQuiz()">✍️ Tập tô (Chấm từng nét)</button>
+              <button type="button" class="action-btn sky" onclick="speakZh(activePracticeChar)">🔊 Nghe phát âm</button>
+            </div>
+
+            <div style="width:100%;border-top:1.5px dashed var(--border);padding-top:12px;margin-top:4px;">
+              <div style="font-size:13px;font-weight:900;color:var(--ink-soft);text-align:center;margin-bottom:6px;">Thứ tự từng nét từ 1 → cuối:</div>
+              <div class="fanning-strip" id="fanningStrip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STROKE ORDER QUIZ -->
+    <section id="tab-quiz" class="tab-pane">
+      <div class="quiz-box">
+        <div class="quiz-card">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--ink-soft);margin-bottom:8px;">
+            <span id="wqProgress">Câu 1 / 10</span>
+            <span id="wqScore">Điểm: 0 · Chuỗi đúng: 0 🔥</span>
+          </div>
+          <div class="quiz-big-char" id="wqChar">國</div>
+          <div id="wqQuestion" style="font-size:16px;font-weight:900;color:var(--ink);line-height:1.45;"></div>
+          <div class="quiz-opts" id="wqOpts"></div>
+          <div class="quiz-fb" id="wqFb"></div>
+          <div style="display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;">
+            <button type="button" id="wqWatchBtn" class="action-btn sky" style="display:none;" onclick="jumpToPractice(quizList[wqIdx].char)">▶ Xem nét động chữ này</button>
+            <button type="button" id="wqNextBtn" class="action-btn" style="display:none;" onclick="nextWQuiz()">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/writing/writing-data.js?v=777"></script>
+  <script src="./assets/writing/writing-audio-map.js?v=777"></script>
+  <script>
+    const WDATA = window.NHUNG_WRITING_DATA;
+    let activeStrokeId = 'heng';
+    let strokeRaf = null;
+    let traceInk = '#3B2830';
+    let showGuide = true;
+    let traceCount = 0;
+    let activePracticeChar = '永';
+    let mainWriter = null;
+    const ruleWriters = {};
+
+    const WR_AUDIO_MAP = window.NHUNG_WRITING_AUDIO_MAP || {};
+    const wrAudioPool = {};
+    let activeWrAudio = null;
+    let wrAudioCtx = null;
+
+    const LS_WR_STROKES = 'nhung_wr_strokes_v1';
+    const LS_WR_CHARS = 'nhung_wr_chars_v1';
+    function loadSet(key) {
+      try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (e) { return new Set(); }
+    }
+    function saveSet(key, set) {
+      try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch (e) {}
+    }
+    let masteredStrokes = loadSet(LS_WR_STROKES);
+    let masteredChars = loadSet(LS_WR_CHARS);
+
+    function updateMasteryUI() {
+      const sCount = masteredStrokes.size;
+      const cCount = masteredChars.size;
+      const total = WDATA.strokes.length + WDATA.practiceChars.length;
+      const pct = Math.round(((sCount + cCount) / total) * 100);
+      const fill = document.getElementById('masteryFill');
+      const lbl = document.getElementById('masteryLabel');
+      const rank = document.getElementById('rankBadge');
+      if (fill) fill.style.width = pct + '%';
+      if (lbl) lbl.textContent = `${sCount}/${WDATA.strokes.length} nét · ${cCount}/${WDATA.practiceChars.length} chữ (${pct}%)`;
+      if (rank) {
+        if (pct >= 80) rank.textContent = '🏆 Nghệ Nhân Bút Lông';
+        else if (pct >= 40) rank.textContent = '🖌️ Tiểu Thư Pháp';
+        else if (pct > 0) rank.textContent = '✨ Học Viên Chăm Chỉ';
+        else rank.textContent = '🌱 Tân Thủ Bút Lông';
+      }
+      document.querySelectorAll('.stroke-pill').forEach(b => b.classList.toggle('mastered', masteredStrokes.has(b.dataset.sid)));
+      document.querySelectorAll('.char-pick-btn').forEach(b => b.classList.toggle('mastered', masteredChars.has(b.dataset.ch)));
+    }
+
+    function playSfx(type) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!wrAudioCtx) wrAudioCtx = new Ctx();
+        const now = wrAudioCtx.currentTime;
+        const freqs = type === 'win' ? [523, 659, 784, 1046] : (type === 'ok' ? [587, 880] : [260, 210]);
+        freqs.forEach((f, i) => {
+          const o = wrAudioCtx.createOscillator();
+          const g = wrAudioCtx.createGain();
+          o.type = type === 'err' ? 'triangle' : 'sine';
+          o.frequency.value = f;
+          g.gain.setValueAtTime(0.055, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.18);
+          o.connect(g); g.connect(wrAudioCtx.destination);
+          o.start(now + i * 0.07); o.stop(now + i * 0.07 + 0.19);
+        });
+      } catch (e) {}
+    }
+
+    function burstPetals(cx, cy) {
+      const colors = ['#F472B6', '#FBBF24', '#34D399', '#60A5FA', '#FB7185'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-petal';
+        el.style.left = cx + 'px';
+        el.style.top = cy + 'px';
+        el.style.background = colors[i % colors.length];
+        const ang = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 55 + Math.random() * 80;
+        el.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(0) + 'px');
+        el.style.setProperty('--dy', (Math.sin(ang) * dist - 20).toFixed(0) + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    function speakZhFallback(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const padded = String(text).trim().replace(/[。！？]*$/, '。');
+        setTimeout(() => {
+          const u = new SpeechSynthesisUtterance(padded);
+          u.lang = 'zh-TW';
+          u.rate = 0.85;
+          const voices = window.speechSynthesis.getVoices() || [];
+          const tw =
+            voices.find(v => /zh[-_]TW/i.test(v.lang) && /(Meijia|Mei-Jia|HsiaoChen|Google|Premium|Enhanced)/i.test(v.name)) ||
+            voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+            voices.find(v => /zh/i.test(v.lang));
+          if (tw) u.voice = tw;
+          window.speechSynthesis.speak(u);
+        }, 40);
+      } catch (e) {}
+    }
+
+    function speakZh(text) {
+      const key = String(text || '').trim();
+      if (!key) return;
+      if (activeWrAudio) {
+        try { activeWrAudio.pause(); activeWrAudio.currentTime = 0; } catch (e) {}
+        activeWrAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const file = WR_AUDIO_MAP[key];
+      if (file) {
+        try {
+          let a = wrAudioPool[file];
+          if (!a) {
+            a = new Audio('./assets/writing/audio/' + file + '?v=777');
+            a.preload = 'auto';
+            wrAudioPool[file] = a;
+          }
+          a.currentTime = 0;
+          activeWrAudio = a;
+          const p = a.play();
+          if (p && typeof p.catch === 'function') p.catch(() => speakZhFallback(key));
+          return;
+        } catch (e) {}
+      }
+      speakZhFallback(key);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+      if (tab === 'rules') initRulesWritersOnce();
+      if (tab === 'practice') mountPracticeChar(activePracticeChar);
+    }
+
+    /* ===== TAB 1: 10 CORE STROKES + BRUSH ANIM + TRACING CANVAS ===== */
+    function renderStrokeSelector() {
+      document.getElementById('strokeSelector').innerHTML = WDATA.strokes.map(s => `
+        <button type="button" class="stroke-pill ${s.id === activeStrokeId ? 'active' : ''}" data-sid="${s.id}" onclick="selectStroke('${s.id}')">
+          <div class="sym">${s.symbol}</div>
+          <div class="nm">${s.name}</div>
+          <div class="zh">${s.zh} · ${s.py}</div>
+        </button>
+      `).join('');
+    }
+
+    function selectStroke(id) {
+      activeStrokeId = id;
+      const s = WDATA.strokes.find(x => x.id === id) || WDATA.strokes[0];
+      document.querySelectorAll('.stroke-pill').forEach(b => b.classList.toggle('active', b.dataset.sid === id));
+      document.getElementById('strokeAnimTitle').textContent = `🖌️ ${s.name} (${s.zh} · ${s.py})`;
+      document.getElementById('strokeDirLabel').textContent = s.dir;
+
+      document.getElementById('stGhostPath').setAttribute('d', s.path);
+      document.getElementById('stInkPath').setAttribute('d', s.path);
+      document.getElementById('stStartDot').setAttribute('cx', s.start[0]);
+      document.getElementById('stStartDot').setAttribute('cy', s.start[1]);
+      document.getElementById('stEndDot').setAttribute('cx', s.end[0]);
+      document.getElementById('stEndDot').setAttribute('cy', s.end[1]);
+
+      document.getElementById('traceGuidePath').setAttribute('d', s.path);
+      document.getElementById('traceStartDot').setAttribute('cx', s.start[0]);
+      document.getElementById('traceStartDot').setAttribute('cy', s.start[1]);
+      clearTraceCanvas();
+
+      document.getElementById('strokeInfoGrid').innerHTML = `
+        <div class="info-box"><h4>💡 Hình ảnh liên tưởng</h4>${s.metaphor}</div>
+        <div class="info-box"><h4>✍️ Cách đi bút chuẩn</h4>${s.how}</div>
+        <div class="info-box" style="background:#FFF1F2;border-color:#FDA4AF;"><h4 style="color:#9F1239;">⚠️ Lỗi người mới hay sai</h4>${s.trap}</div>
+      `;
+      document.getElementById('strokeExamplesRow').innerHTML =
+        `<span style="font-size:13px;font-weight:900;color:var(--ink-soft);">Bấm chữ có nét ${s.name} để luyện viết:</span>` +
+        s.examples.map(c => `<button type="button" class="ex-char-btn" onclick="jumpToPractice('${c}')">${c}</button>`).join('');
+
+      replayStrokeAnim();
+    }
+
+    function replayStrokeAnim() {
+      if (strokeRaf) cancelAnimationFrame(strokeRaf);
+      const ink = document.getElementById('stInkPath');
+      const cursor = document.getElementById('stBrushCursor');
+      const len = ink.getTotalLength();
+      ink.style.strokeDasharray = `${len} ${len}`;
+      ink.style.strokeDashoffset = `${len}`;
+
+      const dur = 1250;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        // Smooth ease-in-out
+        const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        ink.style.strokeDashoffset = String((len * (1 - eased)).toFixed(2));
+        const pt = ink.getPointAtLength(eased * len);
+        cursor.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+        if (p < 1) strokeRaf = requestAnimationFrame(step);
+        else strokeRaf = null;
+      }
+      strokeRaf = requestAnimationFrame(step);
+    }
+
+    // Tracing Canvas
+    const canvas = document.getElementById('traceCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let lastPt = null;
+    let drawnPts = [];
+    function getCanvasPt(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      lastPt = getCanvasPt(e);
+      drawnPts = [lastPt];
+      ctx.beginPath();
+      ctx.arc(lastPt.x, lastPt.y, 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = traceInk;
+      ctx.fill();
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pt = getCanvasPt(e);
+      drawnPts.push(pt);
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.strokeStyle = traceInk;
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+      lastPt = pt;
+    }
+    function evaluateTraceScore() {
+      const guide = document.getElementById('traceGuidePath');
+      const pill = document.getElementById('traceScorePill');
+      if (!guide || !pill || drawnPts.length < 3) return;
+      const len = guide.getTotalLength();
+      const refPts = [];
+      for (let i = 0; i <= 24; i++) refPts.push(guide.getPointAtLength((i / 24) * len));
+
+      // Distance of user points to target path
+      let sumDist = 0;
+      drawnPts.forEach(p => {
+        let best = 999;
+        for (const r of refPts) {
+          const d = Math.hypot(p.x - r.x, p.y - r.y);
+          if (d < best) best = d;
+        }
+        sumDist += best;
+      });
+      const avgErr = sumDist / drawnPts.length;
+
+      // Coverage of target path by user points
+      let covered = 0;
+      refPts.forEach(r => {
+        for (const p of drawnPts) {
+          if (Math.hypot(p.x - r.x, p.y - r.y) <= 28) { covered++; break; }
+        }
+      });
+      const covPct = covered / refPts.length;
+
+      // Direction check (start near start)
+      const dStart = Math.hypot(drawnPts[0].x - refPts[0].x, drawnPts[0].y - refPts[0].y);
+      const dirPenalty = dStart > 65 ? 18 : 0;
+
+      const rawScore = Math.max(20, Math.min(100, Math.round((100 - avgErr * 1.4) * 0.55 + (covPct * 100) * 0.45 - dirPenalty)));
+      const rect = canvas.getBoundingClientRect();
+
+      if (rawScore >= 82) {
+        pill.className = 'trace-score-pill great';
+        pill.textContent = `⭐⭐⭐ ${rawScore}% — Xuất sắc chuẩn nét thư pháp!`;
+        masteredStrokes.add(activeStrokeId);
+        saveSet(LS_WR_STROKES, masteredStrokes);
+        updateMasteryUI();
+        playSfx('win');
+        burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      } else if (rawScore >= 62) {
+        pill.className = 'trace-score-pill good';
+        pill.textContent = `⭐⭐ ${rawScore}% — Khá lắm! Thử kéo sát nét mờ hơn chút nữa nhé.`;
+        playSfx('ok');
+      } else {
+        pill.className = 'trace-score-pill';
+        pill.textContent = `💡 ${rawScore}% — Hãy đặt bút đúng chấm xanh 🟢 và kéo hết nét mờ!`;
+        playSfx('err');
+      }
+    }
+    function endDraw() {
+      if (!drawing) return;
+      drawing = false;
+      traceCount++;
+      document.getElementById('traceCountBadge').textContent = `Đã tập: ${traceCount} lần ✨`;
+      evaluateTraceScore();
+    }
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function clearTraceCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    function setInkColor(color, btn) {
+      traceInk = color;
+      document.querySelectorAll('.ink-dot').forEach(b => b.classList.toggle('active', b === btn));
+    }
+    function toggleTraceGuide() {
+      showGuide = !showGuide;
+      document.getElementById('traceGuidePath').setAttribute('opacity', showGuide ? '1' : '0');
+      document.getElementById('traceStartDot').setAttribute('opacity', showGuide ? '0.8' : '0');
+      document.getElementById('guideToggleBtn').textContent = showGuide ? '👁️ Ẩn nét mờ' : '👁️ Hiện nét mờ';
+    }
+
+    /* ===== TAB 2: 7 GOLDEN RULES ===== */
+    let rulesMounted = false;
+    function renderRulesCards() {
+      document.getElementById('rulesGrid').innerHTML = WDATA.rules.map(r => `
+        <article class="rule-card">
+          <div class="rule-top">
+            <span class="rule-num">Quy tắc ${r.no}</span>
+            <span class="rule-zh">${r.zh} · ${r.py}</span>
+          </div>
+          <h3 class="rule-title">${r.title}</h3>
+          <div class="rule-mnem">${r.mnemonic}</div>
+          <div class="rule-demo-row">
+            <div class="rule-writer-box">
+              <svg class="tianzige-bg" viewBox="0 0 118 118">
+                <line x1="59" y1="0" x2="59" y2="118" stroke="#F8B4C4" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="0" y1="59" x2="118" y2="59" stroke="#F8B4C4" stroke-width="1" stroke-dasharray="4 4"/>
+              </svg>
+              <div id="ruleWriter-${r.no}" style="position:relative;z-index:2;width:118px;height:118px;"></div>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div class="rule-chars-bar" id="ruleChars-${r.no}">
+                ${r.chars.map((c, idx) => `<button type="button" class="rule-char-pill ${idx===0?'active':''}" onclick="loadRuleChar(${r.no}, '${c}', this)">${c}</button>`).join('')}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="action-btn" style="padding:6px 11px;font-size:12px;" onclick="animateRuleChar(${r.no})">▶ Nét chạy</button>
+                <button type="button" class="action-btn mint" style="padding:6px 11px;font-size:12px;" onclick="quizRuleChar(${r.no})">✍️ Tập tô</button>
+              </div>
+            </div>
+          </div>
+          <p style="margin:0;font-size:13px;line-height:1.48;color:var(--ink);">${r.desc}</p>
+          <div style="font-size:12px;color:#9F1239;background:#FFF1F2;border-radius:10px;padding:7px 10px;">⚠️ ${r.trap}</div>
+        </article>
+      `).join('');
+    }
+
+    function initRulesWritersOnce() {
+      if (rulesMounted || typeof HanziWriter === 'undefined') return;
+      rulesMounted = true;
+      WDATA.rules.forEach(r => {
+        createRuleWriter(r.no, r.chars[0], false);
+      });
+    }
+
+    function createRuleWriter(ruleNo, ch, autoAnim) {
+      const box = document.getElementById('ruleWriter-' + ruleNo);
+      if (!box || typeof HanziWriter === 'undefined') return;
+      box.innerHTML = '';
+      ruleWriters[ruleNo] = HanziWriter.create(box, ch, {
+        width: 118, height: 118, padding: 8,
+        strokeColor: '#3B2830', radicalColor: '#E11D48',
+        outlineColor: '#E2E8F0', strokeAnimationSpeed: 1.1, delayBetweenStrokes: 260,
+        showOutline: true
+      });
+      if (autoAnim) ruleWriters[ruleNo].animateCharacter();
+    }
+
+    function loadRuleChar(ruleNo, ch, btn) {
+      const bar = document.getElementById('ruleChars-' + ruleNo);
+      if (bar) bar.querySelectorAll('.rule-char-pill').forEach(b => b.classList.toggle('active', b === btn));
+      createRuleWriter(ruleNo, ch, true);
+    }
+    function animateRuleChar(ruleNo) {
+      if (ruleWriters[ruleNo]) ruleWriters[ruleNo].animateCharacter();
+    }
+    function quizRuleChar(ruleNo) {
+      if (ruleWriters[ruleNo]) ruleWriters[ruleNo].quiz();
+    }
+
+    /* ===== TAB 3: 6 STRUCTURES ===== */
+    function renderStructures() {
+      const bpMarkup = {
+        single: `<div class="struct-blueprint" style="grid-template-columns:1fr;"><div class="bp-box" style="background:#FEF3C7;color:#92400E;">Tâm 100%</div></div>`,
+        lr:     `<div class="struct-blueprint" style="grid-template-columns:1fr 2fr;"><div class="bp-box" style="background:#FFE4EC;color:#BE123C;">1</div><div class="bp-box" style="background:#E0F2FE;color:#0369A1;">2</div></div>`,
+        tb:     `<div class="struct-blueprint" style="grid-template-rows:1fr 1.4fr;"><div class="bp-box" style="background:#FFE4EC;color:#BE123C;">Trên</div><div class="bp-box" style="background:#DCFCE7;color:#15803D;">Dưới</div></div>`,
+        full:   `<div class="struct-blueprint" style="background:#FEF3C7;padding:12px;"><div class="bp-box" style="background:#FFFFFF;border:2px dashed #D97706;color:#92400E;">Ruột</div></div>`,
+        semi:   `<div class="struct-blueprint" style="grid-template-columns:1fr 2fr;grid-template-rows:2fr 1fr;"><div class="bp-box" style="grid-row:1/3;background:#F3E8FF;color:#7E22CE;">L</div><div class="bp-box" style="background:#E0F2FE;color:#0369A1;">Trong</div><div class="bp-box" style="background:#F3E8FF;color:#7E22CE;">Đỡ</div></div>`,
+        lcr:    `<div class="struct-blueprint" style="grid-template-columns:1fr 1fr 1fr;"><div class="bp-box" style="background:#FFE4EC;color:#BE123C;">1</div><div class="bp-box" style="background:#FEF3C7;color:#92400E;">2</div><div class="bp-box" style="background:#DCFCE7;color:#15803D;">3</div></div>`
+      };
+      document.getElementById('structGrid').innerHTML = WDATA.structures.map(s => `
+        <article class="struct-card">
+          ${bpMarkup[s.layout]}
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:11.5px;font-weight:900;color:var(--rose-deep);">${s.zh} · ${s.ratio}</div>
+            <h3 style="margin:2px 0 5px;font-size:15.5px;font-weight:900;">${s.name}</h3>
+            <p style="margin:0 0 8px;font-size:12.5px;line-height:1.45;color:var(--ink-soft);">${s.tip}</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${s.chars.map(c => `<button type="button" class="rule-char-pill" onclick="jumpToPractice('${c}')">${c}</button>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ===== TAB 4: PRACTICE STUDIO ===== */
+    function renderPracticePicker() {
+      document.getElementById('practiceCharPicker').innerHTML = WDATA.practiceChars.map(item => `
+        <button type="button" class="char-pick-btn ${item.c === activePracticeChar ? 'active' : ''}" data-ch="${item.c}" onclick="mountPracticeChar('${item.c}')">
+          <div class="zh">${item.c}</div>
+          <div class="py">${item.py}</div>
+        </button>
+      `).join('');
+    }
+
+    function openCustomChar() {
+      const inp = document.getElementById('customCharInput');
+      const val = (inp.value || '').trim();
+      const ch = Array.from(val).find(c => /[\u4e00-\u9fff]/.test(c));
+      if (!ch) {
+        document.getElementById('prQuizStatus').textContent = '⚠️ Hãy nhập 1 chữ Hán (ví dụ: 龍, 愛, 灣)!';
+        return;
+      }
+      mountPracticeChar(ch);
+    }
+
+    function jumpToPractice(ch) {
+      activePracticeChar = ch;
+      switchTab('practice');
+      mountPracticeChar(ch);
+    }
+
+    function mountPracticeChar(ch) {
+      activePracticeChar = ch;
+      document.querySelectorAll('.char-pick-btn').forEach(b => b.classList.toggle('active', b.dataset.ch === ch));
+      const meta = WDATA.practiceChars.find(x => x.c === ch);
+      document.getElementById('prCharTitle').textContent = meta ? `${meta.c} (${meta.py}) — ${meta.vi}` : `Chữ Hán: ${ch}`;
+      document.getElementById('prCharRule').textContent = meta ? `📏 Mẹo bút thuận: ${meta.rule}` : '📏 Bấm "Xem nét động" hoặc "Tập tô" để luyện từng nét!';
+      document.getElementById('prQuizStatus').textContent = '';
+
+      const target = document.getElementById('mainWriterTarget');
+      target.innerHTML = '';
+      const strip = document.getElementById('fanningStrip');
+      strip.innerHTML = '';
+
+      if (typeof HanziWriter === 'undefined') {
+        target.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-family:'Noto Serif TC',serif;font-size:150px;">${ch}</div>`;
+        return;
+      }
+
+      mainWriter = HanziWriter.create(target, ch, {
+        width: 260, height: 260, padding: 14,
+        strokeColor: '#3B2830', radicalColor: '#E11D48',
+        outlineColor: '#E2E8F0', highlightColor: '#F59E0B',
+        drawingColor: '#D95B72', drawingWidth: 22,
+        strokeAnimationSpeed: 1, delayBetweenStrokes: 320,
+        showOutline: true
+      });
+      mainWriter.animateCharacter();
+
+      // Build stroke-by-stroke fanning strip
+      HanziWriter.loadCharacterData(ch).then(charData => {
+        if (!charData || !charData.strokes) return;
+        const n = charData.strokes.length;
+        strip.innerHTML = '';
+        for (let i = 0; i < n; i++) {
+          const box = document.createElement('div');
+          box.className = 'fan-step';
+          box.innerHTML = `<span class="fan-num">${i + 1}</span>`;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 1024 1024');
+          svg.style.width = '48px'; svg.style.height = '48px';
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.setAttribute('transform', 'scale(1, -1) translate(0, -900)');
+          for (let j = 0; j <= i; j++) {
+            const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            p.setAttribute('d', charData.strokes[j]);
+            p.setAttribute('fill', j === i ? '#E11D48' : '#CBD5E1');
+            g.appendChild(p);
+          }
+          svg.appendChild(g);
+          box.appendChild(svg);
+          strip.appendChild(box);
+        }
+      }).catch(() => {});
+    }
+
+    function animateMainChar() {
+      if (mainWriter) {
+        document.getElementById('prQuizStatus').textContent = '▶ Đang chạy thứ tự nét chuẩn...';
+        mainWriter.animateCharacter({
+          onComplete: () => {
+            document.getElementById('prQuizStatus').textContent = '✅ Xong rồi! Bấm "✍️ Tập tô" để tự viết thử nhé.';
+          }
+        });
+      }
+    }
+
+    function startMainQuiz() {
+      if (!mainWriter) return;
+      document.getElementById('prQuizStatus').textContent = '✍️ Hãy dùng chuột/ngón tay tô nét số 1 ngay trên ô vuông!';
+      mainWriter.quiz({
+        onMistake: (strokeData) => {
+          document.getElementById('prQuizStatus').textContent = `💡 Chưa đúng nét số ${strokeData.strokeNum + 1} — viết lại theo gợi ý vàng nhé!`;
+        },
+        onCorrectStroke: (strokeData) => {
+          playSfx('ok');
+          document.getElementById('prQuizStatus').textContent = `✨ Tuyệt vời! Đúng nét ${strokeData.strokeNum + 1} (còn ${strokeData.strokesRemaining} nét)`;
+        },
+        onComplete: (summary) => {
+          playSfx('win');
+          const el = document.getElementById('mainWriterTarget');
+          if (el) {
+            const r = el.getBoundingClientRect();
+            burstPetals(r.left + r.width / 2, r.top + r.height / 2);
+          }
+          masteredChars.add(summary.character);
+          saveSet(LS_WR_CHARS, masteredChars);
+          updateMasteryUI();
+          document.getElementById('prQuizStatus').textContent = `🎉 Xuất sắc! Bạn đã chinh phục chữ「${summary.character}」(nhầm ${summary.totalMistakes} lần)!`;
+          speakZh(summary.character);
+        }
+      });
+    }
+
+    /* ===== TAB 5: STROKE ORDER QUIZ ===== */
+    let quizList = [];
+    let wqIdx = 0;
+    let wqScore = 0;
+    let wqStreak = 0;
+    let wqDone = false;
+
+    function startWQuiz() {
+      quizList = WDATA.quizRules.slice().sort(() => Math.random() - 0.5);
+      wqIdx = 0; wqScore = 0; wqStreak = 0;
+      renderWQuiz();
+    }
+
+    function renderWQuiz() {
+      wqDone = false;
+      const q = quizList[wqIdx];
+      document.getElementById('wqProgress').textContent = `Câu ${wqIdx + 1} / ${quizList.length}`;
+      document.getElementById('wqScore').textContent = `Điểm: ${wqScore} · Chuỗi đúng: ${wqStreak} 🔥`;
+      document.getElementById('wqChar').textContent = q.char;
+      document.getElementById('wqQuestion').textContent = q.q;
+      document.getElementById('wqFb').className = 'quiz-fb';
+      document.getElementById('wqWatchBtn').style.display = 'none';
+      document.getElementById('wqNextBtn').style.display = 'none';
+
+      // Shuffle options while remembering correct text
+      const correctText = q.opts[q.ans];
+      const shuffled = q.opts.slice().sort(() => Math.random() - 0.5);
+      document.getElementById('wqOpts').innerHTML = shuffled.map(opt => {
+        const isRight = opt === correctText;
+        return `<button type="button" class="quiz-opt" data-ok="${isRight ? '1' : '0'}" onclick="answerWQuiz(this)">${opt}</button>`;
+      }).join('');
+    }
+
+    function answerWQuiz(btn) {
+      if (wqDone) return;
+      wqDone = true;
+      const q = quizList[wqIdx];
+      const ok = btn.dataset.ok === '1';
+      document.querySelectorAll('#wqOpts .quiz-opt').forEach(b => {
+        if (b.dataset.ok === '1') b.classList.add('correct');
+        else if (b === btn && !ok) b.classList.add('wrong');
+      });
+      const fb = document.getElementById('wqFb');
+      if (ok) {
+        wqScore++; wqStreak++;
+        fb.className = 'quiz-fb show ok';
+        fb.innerHTML = `✅ <strong>Chuẩn xác!</strong> ${q.exp}`;
+      } else {
+        wqStreak = 0;
+        fb.className = 'quiz-fb show no';
+        fb.innerHTML = `❌ <strong>Chưa đúng!</strong> ${q.exp}`;
+      }
+      document.getElementById('wqScore').textContent = `Điểm: ${wqScore} · Chuỗi đúng: ${wqStreak} 🔥`;
+      document.getElementById('wqWatchBtn').style.display = 'inline-flex';
+      const nextBtn = document.getElementById('wqNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = wqIdx + 1 < quizList.length ? 'Câu tiếp theo →' : '🔄 Làm lại lượt mới';
+    }
+
+    function nextWQuiz() {
+      if (wqIdx + 1 < quizList.length) { wqIdx++; renderWQuiz(); }
+      else startWQuiz();
+    }
+
+    // Init
+    renderStrokeSelector();
+    selectStroke('heng');
+    renderRulesCards();
+    renderStructures();
+    renderPracticePicker();
+    startWQuiz();
+    updateMasteryUI();
+  </script>
+<script src="./protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Chơi Chữ &amp; Tín Ngưỡng Chữ Hán · Nhung nói tiếng Trung</title>
+  <style id="nhungGateLockStyle">html { visibility: hidden !important; }</style>
+  <script>
+    (async function verifyNhungSubpageAccess() {
+      function unlock() {
+        var st = document.getElementById('nhungGateLockStyle');
+        if (st) st.remove();
+      }
+      function kick() {
+        window.location.replace('./index.html');
+      }
+      try {
+        var cfgRes = await fetch('./content/supabase-config.json?v=' + Date.now());
+        if (!cfgRes.ok) { unlock(); return; }
+        var cfg = await cfgRes.json();
+        var url = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+        var key = String(cfg.supabaseAnonKey || cfg.publishableKey || cfg.anonKey || '').trim();
+        if (!url || !key) { unlock(); return; }
+
+        var rawAdm = sessionStorage.getItem('nhung_admin_session_v1') || localStorage.getItem('nhung_admin_supabase_session');
+        if (rawAdm) {
+          try {
+            var adm = JSON.parse(rawAdm);
+            if (adm && adm.access_token && adm.user_id) {
+              var aRes = await fetch(url + '/rest/v1/admin_users?user_id=eq.' + encodeURIComponent(adm.user_id) + '&select=user_id', {
+                headers: { apikey: key, Authorization: 'Bearer ' + adm.access_token }
+              });
+              if (aRes.ok) {
+                var aRows = await aRes.json();
+                if (Array.isArray(aRows) && aRows.length > 0) { unlock(); return; }
+              }
+            }
+          } catch (e) {}
+        }
+
+        var lockRes = await fetch(url + '/rest/v1/lesson_locks?target_type=eq.site&target_id=eq.__email_gate_off__&select=is_locked', {
+          headers: { apikey: key }
+        });
+        if (lockRes.ok) {
+          var lRows = await lockRes.json();
+          if (Array.isArray(lRows) && lRows.length > 0 && lRows[0].is_locked === true) {
+            unlock(); return;
+          }
+        }
+
+        var email = '';
+        try { email = String(localStorage.getItem('nhung_student_email_v1') || '').trim().toLowerCase(); } catch (e) {}
+        if (!email) { kick(); return; }
+
+        var rpcRes = await fetch(url + '/rest/v1/rpc/check_email_access', {
+          method: 'POST',
+          headers: { apikey: key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email })
+        });
+        if (rpcRes.ok) {
+          var stVal = await rpcRes.json();
+          if (stVal === 'approved') { unlock(); return; }
+          kick(); return;
+        }
+        var tRes = await fetch(url + '/rest/v1/email_access_requests?email=eq.' + encodeURIComponent(email) + '&select=status', {
+          headers: { apikey: key }
+        });
+        if (tRes.ok) {
+          var tRows = await tRes.json();
+          if (Array.isArray(tRows) && tRows.length > 0 && tRows[0].status === 'approved') { unlock(); return; }
+        }
+        kick();
+      } catch (e) {
+        kick();
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF9F5;
+      --card-bg: #FFFFFF;
+      --ink: #2B211E;
+      --muted: #76655E;
+      --rose: #D95B72;
+      --gold: #C67D1E;
+      --border: #EFE2D9;
+      --shadow: 0 12px 32px rgba(84, 50, 38, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 10% 8%, #FFF1F3 0%, transparent 40%),
+                  radial-gradient(circle at 90% 10%, #FEF3C7 0%, transparent 40%),
+                  var(--bg-cream);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 249, 245, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #FBCFE8;
+    }
+    .brand-name { font-weight: 800; font-size: 15px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .back-btn:hover { border-color: var(--rose); color: #BE185D; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 22px 16px 0; }
+    .hero-head { text-align: center; margin-bottom: 18px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #B45309;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(22px, 4vw, 31px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+    .cinema-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .video-shell {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #140F0D;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(20, 15, 13, 0.22);
+    }
+    .video-shell video { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .chapter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chap-btn {
+      border: 1.5px solid var(--border);
+      background: #FFFBF8;
+      border-radius: 14px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .chap-btn:hover { border-color: #D97706; background: #FFFBEB; }
+    .chap-btn.active {
+      border-color: #C67D1E;
+      background: linear-gradient(135deg, #FFFBEB, #FFF1F4);
+      box-shadow: 0 4px 12px rgba(198, 125, 30, 0.14);
+    }
+    .chap-time { font-size: 11px; font-weight: 800; color: #C67D1E; display: block; margin-bottom: 2px; }
+    .chap-label { font-size: 12.5px; font-weight: 700; color: var(--ink); display: block; }
+    .story-quote {
+      margin-top: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #FFF8F1, #FFF5F7);
+      border-left: 4px solid var(--rose);
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #4A3731;
+    }
+    .story-quote strong { color: #B45309; }
+
+    .sec-title { font-size: 19px; font-weight: 800; margin: 24px 0 12px; }
+    .wp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .wp-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(84, 50, 38, 0.05);
+    }
+    .wp-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .wp-cat.lucky { background: #FFFBEB; color: #B45309; }
+    .wp-cat.taboo { background: #FFF1F2; color: #BE123C; }
+    .wp-cat.tw { background: #F0FDFA; color: #0F766E; }
+    .wp-cat.code { background: #F5F3FF; color: #6D28D9; }
+    .wp-hanzi {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #2B211E;
+      margin-bottom: 4px;
+    }
+    .wp-py { font-size: 12.5px; font-weight: 700; color: #A17A6B; margin-bottom: 8px; }
+    .wp-desc { font-size: 13.5px; line-height: 1.55; color: #52423C; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.png" alt="Nhung nói tiếng Trung" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-name">Nhung nói tiếng Trung</div>
+          <div class="brand-sub">Chơi Chữ &amp; Tín Ngưỡng Chữ Hán · 漢字諧音與文化</div>
+        </div>
+      </a>
+      <a class="back-btn" href="./index.html">← Trang chủ</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head">
+      <div class="hero-badge">🏮 Video 2D Kể Chuyện · Văn Hóa Chữ Hán &amp; Đài Loan</div>
+      <h1 class="hero-title">Chơi Chữ &amp; Tín Ngưỡng Gắn Liền Mặt Chữ</h1>
+      <p class="hero-desc">Từ chữ Phúc dán ngược, mâm cá giao thừa, chuyện kiêng tặng đồng hồ đến quả dứa và gói bánh Kuai Kuai xanh lá ở Đài Loan — khám phá linh hồn văn hóa ẩn sau từng âm đọc.</p>
+    </section>
+
+    <section class="cinema-card">
+      <div class="video-shell">
+        <video id="wpVideo" controls playsinline preload="metadata" poster="./assets/wordplay/poster.jpg">
+          <source src="./assets/wordplay/choi-chu-va-tin-nguong-chu-han.mp4" type="video/mp4">
+          Trình duyệt của bạn không hỗ trợ phát video MP4.
+        </video>
+      </div>
+
+      <div class="chapter-bar">
+        <button type="button" class="chap-btn active" data-t="0" data-quote="Cảnh 1 · Dán ngược chữ Phúc (福倒 = 福到): Xoay ngược chữ Phúc để cầu mong phúc lành đã gõ cửa.">
+          <span class="chap-time">0:00</span>
+          <span class="chap-label">1. Dán ngược chữ 福</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="18.0" data-quote="Cảnh 2 · Cầu may ngày lễ: Ăn cá chừa lại (魚 = 餘 · dư dả) và tặng táo đêm Giáng sinh (蘋果 → 平安 · bình an).">
+          <span class="chap-time">0:18</span>
+          <span class="chap-label">2. Cá &amp; Táo cầu may</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="38.6" data-quote="Cảnh 3 · Điều kiêng kỵ: Tránh tặng đồng hồ (送鐘 ≈ 送終) và không cắt đôi quả lê ăn chung (分梨 ≈ 分離).">
+          <span class="chap-time">0:39</span>
+          <span class="chap-label">3. Kiêng đồng hồ &amp; lê</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="58.0" data-quote="Cảnh 4 · Đặc sản Đài Loan: Dứa (鳳梨 = 旺來) hút lộc khai trương nhưng bệnh viện kiêng; bánh Kuai Kuai xanh lá (綠色乖乖) cầu máy chủ chạy êm.">
+          <span class="chap-time">0:58</span>
+          <span class="chap-label">4. Dứa &amp; Bánh Đài Loan</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="80.6" data-quote="Cảnh 5 · Mật mã &amp; Chiết tự: 520 = 我愛你, 1314 = 一生一世; tách chữ giới thiệu họ như 木子李, 雙木林.">
+          <span class="chap-time">1:21</span>
+          <span class="chap-label">5. Số 520 &amp; Chiết tự</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="101.3" data-quote="Cảnh 6 · Kết luận: Hiểu câu chuyện văn hóa bên trong, bạn sẽ yêu tiếng Trung theo một cách rất khác.">
+          <span class="chap-time">1:41</span>
+          <span class="chap-label">6. Hồn cốt chữ Hán</span>
+        </button>
+      </div>
+
+      <div class="story-quote" id="wpQuote">
+        <strong>Đang xem:</strong> Cảnh 1 · Dán ngược chữ Phúc (福倒 = 福到): Xoay ngược chữ Phúc để cầu mong phúc lành đã gõ cửa.
+      </div>
+    </section>
+
+    <h2 class="sec-title">📖 Sổ tay nhanh 8 kiểu chơi chữ hay gặp nhất</h2>
+    <section class="wp-grid">
+      <article class="wp-card">
+        <span class="wp-cat lucky">Cầu may</span>
+        <div class="wp-hanzi">福倒 = 福到</div>
+        <div class="wp-py">fú dào · Phúc đảo ngược = Phúc đã tới</div>
+        <div class="wp-desc">Người Hoa dán ngược tờ giấy đỏ chữ 福 trước cửa ngày Tết để đón phúc lành gõ cửa suốt năm mới.</div>
+      </article>
+      <article class="wp-card">
+        <span class="wp-cat lucky">Cầu may</span>
+        <div class="wp-hanzi">年年有餘 (魚)</div>
+        <div class="wp-py">nián nián yǒu yú · Năm nào cũng dư dả</div>
+        <div class="wp-desc">Đêm giao thừa ăn cá luôn chừa lại một phần vì chữ 魚 (cá) đồng âm với 餘 (dư dả).</div>
+      </article>
+      <article class="wp-card">
+        <span class="wp-cat lucky">Cầu may</span>
+        <div class="wp-hanzi">蘋果 → 平安</div>
+        <div class="wp-py">píngguǒ · Bình an đêm Giáng sinh</div>
+        <div class="wp-desc">Đêm 24/12 gọi là 平安夜 nên tặng táo đỏ mang âm 平 (bình) để chúc nhau một năm bình an.</div>
+      </article>
+      <article class="wp-card">
+        <span class="wp-cat taboo">Kiêng kỵ</span>
+        <div class="wp-hanzi">送鐘 ≈ 送終</div>
+        <div class="wp-py">sòng zhōng · Kiêng tặng đồng hồ</div>
+        <div class="wp-desc">Đọc giống hệt "tiễn đưa người lúc lâm chung". Nếu muốn tặng, người nhận thường đưa lại 1 đồng xu coi như mua.</div>
+      </article>
+      <article class="wp-card">
+        <span class="wp-cat taboo">Kiêng kỵ</span>
+        <div class="wp-hanzi">分梨 ≈ 分離</div>
+        <div class="wp-py">fēn lí · Chia lê = Chia ly</div>
+        <div class="wp-desc">Các cặp đôi và vợ chồng rất tránh cắt đôi một quả lê để ăn chung vì gợi cảm giác chia xa.</div>
+      </article>
+      <article class="wp-card">
+        <span class="wp-cat tw">Đài Loan</span>
+        <div class="wp-hanzi">鳳梨 = 旺來</div>
+        <div class="wp-py">ông-lâi · May mắn kéo đến</div>
+        <div class="wp-desc">Khai trương ở Đài Loan rất chuộng dứa, nhưng bệnh viện, cảnh sát và cứu hỏa lại kiêng để tránh quá tải.</div>
+      </article>
+      <article class="wp-card">
+        <span class="wp-cat tw">Đài Loan</span>
+        <div class="wp-hanzi">綠色乖乖</div>
+        <div class="wp-py">lǜsè guāiguāi · Bùa may dân IT</div>
+        <div class="wp-desc">Đặt gói bánh snack xanh lá mang tên "Ngoan Ngoãn" lên máy chủ để cầu hệ thống chạy êm, đèn xanh không lỗi.</div>
+      </article>
+      <article class="wp-card">
+        <span class="wp-cat code">Số &amp; Chiết tự</span>
+        <div class="wp-hanzi">520 · 木子李</div>
+        <div class="wp-py">我愛你 · Mộc + Tử = Lý</div>
+        <div class="wp-desc">520 là "Anh yêu em", 1314 là "Trọn đời trọn kiếp"; còn tên họ được tách trực quan như 木+子=李, 木+木=林.</div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var video = document.getElementById('wpVideo');
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.chap-btn'));
+      var quoteEl = document.getElementById('wpQuote');
+
+      function setActive(idx) {
+        btns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+        if (btns[idx] && quoteEl) {
+          quoteEl.innerHTML = '<strong>Đang xem:</strong> ' + btns[idx].getAttribute('data-quote');
+        }
+      }
+
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          var t = parseFloat(btn.getAttribute('data-t') || '0');
+          setActive(idx);
+          if (video) {
+            video.currentTime = t;
+            video.play().catch(function () {});
+          }
+        });
+      });
+
+      if (video) {
+        video.addEventListener('timeupdate', function () {
+          var cur = video.currentTime || 0;
+          var activeIdx = 0;
+          for (var i = 0; i < btns.length; i++) {
+            if (cur + 0.35 >= parseFloat(btns[i].getAttribute('data-t') || '0')) activeIdx = i;
+          }
+          setActive(activeIdx);
+        });
+      }
+    })();
+  </script>
+<script src="./protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

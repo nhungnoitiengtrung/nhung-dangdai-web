@@ -1,0 +1,3530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Góc Luyện Thi TOCFL · Nhung nói tiếng Trung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Snoopy Pastel Palette */
+    --bg: #fffaf7;
+    --card: rgba(255, 255, 255, 0.94);
+    --card-solid: #ffffff;
+    --ink: #382e36;
+    --ink-strong: #251d24;
+    --muted: #766872;
+    --border: #efe0e4;
+    --border-strong: #e3cbd2;
+
+    --rose: #ee798b;
+    --rose-dark: #d95d72;
+    --rose-soft: #fff1f4;
+    --rose-border: #f9cbd4;
+
+    --lavender: #846ee0;
+    --lavender-dark: #6952c9;
+    --lavender-soft: #f5f2ff;
+    --lavender-border: #ddd4fc;
+
+    --mint: #38a878;
+    --mint-dark: #26895f;
+    --mint-soft: #ecfaf3;
+    --mint-border: #bdebd5;
+
+    --sky: #4a92d6;
+    --sky-dark: #2f74b7;
+    --sky-soft: #eef6ff;
+    --sky-border: #c6e1fc;
+
+    --honey: #df9424;
+    --honey-dark: #b4700d;
+    --honey-soft: #fff8e8;
+    --honey-border: #f8dfa8;
+
+    --ok: #228b5a;
+    --ok-bg: #ecfaf3;
+    --err: #d14350;
+    --err-bg: #fff1f2;
+    --warn: #b46e0b;
+    --warn-bg: #fff8e8;
+
+    --shadow-soft: 0 8px 24px rgba(114, 78, 92, 0.07);
+    --shadow-hover: 0 14px 32px rgba(114, 78, 92, 0.13);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Nunito", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(180deg, rgba(255, 250, 247, 0.86) 0%, rgba(246, 251, 255, 0.88) 52%, rgba(255, 248, 251, 0.90) 100%),
+      url('./assets/snoopy-pastel-bg.jpg');
+    background-size: cover, 460px auto;
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ===== FROSTED SNOOPY PASTEL TOPBAR ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 252, 250, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1.5px solid var(--border);
+    padding: 10px clamp(12px, 2.5vw, 28px);
+    box-shadow: 0 4px 18px rgba(114, 78, 92, 0.06);
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 4px 13px 4px 6px; border-radius: 999px;
+    background: linear-gradient(135deg, #fff2f5, #eef7ff);
+    border: 1.5px solid var(--rose-border);
+    max-width: 100%;
+  }
+  .brand-avatar {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background: #fff; border: 1.5px solid var(--rose-border);
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 6px rgba(238, 121, 139, 0.2);
+  }
+  .brand-title { font-weight: 900; font-size: 14.5px; color: var(--ink-strong); line-height: 1.15; white-space: nowrap; }
+  .brand-sub { font-size: 11px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+
+  .top-btn {
+    background: #fff; color: var(--ink); border: 1.5px solid var(--border-strong);
+    padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    transition: all .15s ease; font-family: inherit; white-space: nowrap;
+    box-shadow: 0 2px 0 var(--border);
+  }
+  .top-btn:hover { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-dark); transform: translateY(-1px); }
+  .top-btn:active { transform: translateY(1px); box-shadow: none; }
+  .top-btn.gold {
+    background: linear-gradient(135deg, #ffe18d, #ffc966);
+    color: #533200; border-color: #f0b649; box-shadow: 0 2px 0 #dda030;
+  }
+  .top-btn.gold:hover { filter: brightness(1.03); color: #3d2400; }
+
+  .container {
+    max-width: 1180px;
+    margin: clamp(14px, 2vw, 22px) auto 72px;
+    padding: 0 clamp(12px, 2.2vw, 22px);
+  }
+  .hidden { display: none !important; }
+
+  /* ===== SNOOPY PASTEL HERO ===== */
+  .cute-hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(130deg, rgba(255, 241, 245, 0.96) 0%, rgba(255, 250, 238, 0.96) 52%, rgba(236, 248, 255, 0.96) 100%);
+    border: 2px solid #f6d5de;
+    border-radius: 26px;
+    padding: clamp(18px, 2.4vw, 24px) clamp(18px, 2.6vw, 26px);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-soft);
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, 0.9fr); gap: 20px; align-items: center;
+  }
+  .hero-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .mascot-wrap {
+    flex-shrink: 0; width: 94px; height: 94px; border-radius: 26px;
+    background: linear-gradient(160deg, #ffffff 0%, #eef7ff 100%);
+    border: 2px solid #f7cdd8;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 22px rgba(238, 121, 139, 0.15);
+    animation: floaty 4.2s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+  .hero-copy { flex: 1; min-width: 0; }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 800; color: var(--rose-dark);
+    background: rgba(255,255,255,.92); border: 1.5px solid var(--rose-border);
+    padding: 3px 11px; border-radius: 999px; margin-bottom: 7px; white-space: nowrap;
+  }
+  .hero-greeting {
+    margin: 0 0 5px;
+    font-size: clamp(18.5px, 2.1vw, 22.5px);
+    font-weight: 900; color: var(--ink-strong); line-height: 1.28;
+    text-wrap: balance;
+  }
+  .hero-greeting .name-hl { color: var(--rose-dark); }
+  .hero-sub {
+    margin: 0 0 11px; font-size: 13.5px; color: var(--muted); font-weight: 600;
+    line-height: 1.48; max-width: 56ch;
+  }
+  .profile-pills { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  .pill-mini {
+    background: #fff; border: 1.5px solid var(--border-strong); color: var(--ink);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: .15s; font-family: inherit; white-space: nowrap;
+  }
+  .pill-mini:hover { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-dark); }
+  .pill-mini.accent { background: var(--rose); color: #fff; border-color: var(--rose-dark); box-shadow: 0 2px 0 #c64b60; }
+  .pill-mini.accent:hover { background: var(--rose-dark); color: #fff; }
+  .pill-mini.resume-pill { background: var(--honey-soft); border-color: var(--honey-border); color: var(--warn); }
+  .pill-mini.resume-pill:hover { background: #ffefc7; }
+
+  .inline-profile-form {
+    margin-top: 10px; padding: 10px 12px; border-radius: 16px;
+    background: rgba(255,255,255,0.94); border: 1.5px dashed var(--rose-border);
+    display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+  }
+  .inline-profile-form input, .inline-profile-form select {
+    padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--border-strong);
+    font-size: 13px; font-weight: 700; font-family: inherit; color: var(--ink); background: #fff;
+  }
+  .inline-profile-form input:focus, .inline-profile-form select:focus { outline: none; border-color: var(--rose); }
+
+  /* Hero Right Progress Card */
+  .hero-progress-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #efdbe2;
+    border-radius: 20px; padding: 15px 16px;
+    box-shadow: 0 6px 16px rgba(114, 78, 92, 0.06);
+  }
+  .hp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .hp-title { font-size: 13.5px; font-weight: 900; color: var(--ink-strong); white-space: nowrap; }
+  .hp-badge {
+    font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    background: var(--mint-soft); color: var(--mint-dark); border: 1px solid var(--mint-border);
+    white-space: nowrap;
+  }
+  .hp-bar-track { height: 9px; border-radius: 999px; background: #f3e4e8; overflow: hidden; margin-bottom: 11px; }
+  .hp-bar-fill {
+    height: 100%; border-radius: 999px; width: 0%;
+    background: linear-gradient(90deg, #f58ba0, #ffd06b, #57c892);
+    transition: width .4s ease;
+  }
+  .hp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hp-stat {
+    background: #fffbf8; border: 1px solid var(--border); border-radius: 13px;
+    padding: 8px 4px; text-align: center;
+  }
+  .hp-stat b { display: block; font-size: 17px; font-weight: 900; color: var(--ink-strong); line-height: 1.2; }
+  .hp-stat span { font-size: 11px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+  /* ===== SLEEK 2-ROW ADAPTIVE CONTROL DOCK ===== */
+  .manage-bar {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 22px; padding: 13px 16px; margin-bottom: 18px;
+    box-shadow: var(--shadow-soft);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .manage-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .manage-row.sub-row { padding-top: 9px; border-top: 1px dashed var(--border); }
+  .pill-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pill-group-lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-right: 2px; white-space: nowrap; }
+
+  .tab-pill {
+    background: #fffcfa; border: 1.5px solid var(--border); color: var(--ink);
+    padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    transition: all .15s ease; font-family: inherit; white-space: nowrap;
+  }
+  .tab-pill:hover { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-dark); }
+  .tab-pill.active {
+    background: var(--rose); border-color: var(--rose-dark); color: #fff;
+    box-shadow: 0 3px 10px rgba(238, 121, 139, 0.28);
+  }
+  .tab-pill .cnt {
+    font-size: 11px; padding: 0 6px; border-radius: 999px; line-height: 1.5;
+    background: rgba(56, 46, 54, 0.08); font-weight: 900;
+  }
+  .tab-pill.active .cnt { background: rgba(255, 255, 255, 0.26); color: #fff; }
+
+  .search-wrap { position: relative; flex: 1 1 230px; max-width: 330px; }
+  .search-wrap input {
+    width: 100%; padding: 7px 32px 7px 32px; border-radius: 999px;
+    border: 1.5px solid var(--border-strong); background: #fffdfb;
+    font-size: 13px; font-weight: 700; color: var(--ink); font-family: inherit; transition: .15s;
+  }
+  .search-wrap input:focus { outline: none; border-color: var(--rose); background: #fff; box-shadow: 0 0 0 3px rgba(238,121,139,.14); }
+  .search-wrap .s-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: .68; pointer-events: none; }
+  .search-wrap .s-clr {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: none; background: #f2e2e6; color: var(--ink); width: 20px; height: 20px;
+    border-radius: 50%; font-size: 11px; font-weight: 900; cursor: pointer; display: none;
+  }
+  .search-wrap.has-val .s-clr { display: inline-flex; align-items: center; justify-content: center; }
+
+  .band-chip {
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    background: var(--mint-soft); color: var(--mint-dark); border: 1px solid var(--mint-border);
+    white-space: nowrap;
+  }
+
+  /* ===== GROUPED EXAM SECTIONS ===== */
+  .exam-section { margin-bottom: 24px; }
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 13px; padding: 10px 16px; border-radius: 16px;
+    cursor: pointer; user-select: none; transition: .15s;
+  }
+  .sec-head.studio { background: linear-gradient(90deg, rgba(245,242,255,.95), rgba(255,241,245,.95)); border: 1.5px solid var(--lavender-border); }
+  .sec-head.sctop  { background: linear-gradient(90deg, rgba(236,250,243,.95), rgba(238,246,255,.95)); border: 1.5px solid var(--mint-border); }
+  .sec-head.warmup { background: linear-gradient(90deg, rgba(255,248,232,.95), rgba(255,242,240,.95)); border: 1.5px solid var(--honey-border); }
+  .sec-head-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; min-width: 0; }
+  .sec-title { margin: 0; font-size: clamp(15px, 1.5vw, 16.5px); font-weight: 900; color: var(--ink-strong); }
+  .sec-badge {
+    font-size: 11.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.88); color: var(--ink); border: 1px solid rgba(56,46,54,.1);
+    white-space: nowrap;
+  }
+  .sec-toggle { font-size: 12.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+  /* Adaptive Grid: 3 cols laptop/desktop, 2 cols Studio showcase & tablet, 1 col mobile */
+  .set-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .set-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* ===== PERFECTLY ALIGNED UNIFIED SET CARD ===== */
+  .set-card {
+    background: var(--card);
+    border: 1.8px solid var(--border);
+    border-radius: 22px;
+    padding: 17px 17px 16px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    box-shadow: var(--shadow-soft);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    min-width: 0;
+  }
+  .set-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .set-card.theme-studio { border-color: var(--lavender-border); background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(250,248,255,.96) 100%); }
+  .set-card.theme-studio:hover { border-color: var(--lavender); }
+  .set-card.theme-sctop  { border-color: #d3eee1; background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(247,254,250,.96) 100%); }
+  .set-card.theme-sctop:hover { border-color: var(--mint); }
+  .set-card.theme-warmup { border-color: var(--honey-border); background: linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(255,252,245,.96) 100%); }
+
+  /* Single-line locked card top bar — NEVER wraps unevenly! */
+  .set-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    min-height: 30px; margin-bottom: 6px;
+  }
+  .set-num-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 900;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .theme-studio .set-num-pill { background: var(--lavender-soft); color: var(--lavender-dark); border: 1px solid var(--lavender-border); }
+  .theme-sctop  .set-num-pill { background: var(--mint-soft); color: var(--mint-dark); border: 1px solid var(--mint-border); }
+  .theme-warmup .set-num-pill { background: var(--honey-soft); color: var(--honey-dark); border: 1px solid var(--honey-border); }
+
+  .set-top-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .status-chip {
+    font-size: 11px; font-weight: 900; padding: 4px 9px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .status-chip.new   { background: #f8f2f4; color: var(--muted); border: 1px solid var(--border); }
+  .status-chip.draft { background: var(--honey-soft); color: var(--warn); border: 1px solid var(--honey-border); }
+  .status-chip.done  { background: var(--mint-soft); color: var(--mint-dark); border: 1px solid var(--mint-border); }
+
+  .icon-btn-mini {
+    width: 29px; height: 29px; border-radius: 50%; border: 1.5px solid var(--border);
+    background: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; transition: .15s; flex-shrink: 0;
+  }
+  .icon-btn-mini:hover { background: var(--honey-soft); border-color: var(--honey); transform: scale(1.06); }
+
+  .set-title-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+  .set-card h3 {
+    margin: 0; font-size: 16.5px; font-weight: 900; color: var(--ink-strong); line-height: 1.3;
+  }
+  .micro-tag {
+    font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    background: var(--rose-soft); color: var(--rose-dark); border: 1px solid var(--rose-border);
+    white-space: nowrap; vertical-align: middle;
+  }
+  .set-card .desc {
+    margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; line-height: 1.48;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    min-height: 38.5px;
+  }
+
+  .set-footer { display: flex; flex-direction: column; gap: 9px; }
+  .set-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    font-size: 11.8px; font-weight: 700; color: #64545c;
+    background: #fffaf7; border: 1px solid #f1e2e4; border-radius: 11px; padding: 6px 10px;
+  }
+  .best-score-line {
+    font-size: 11.8px; font-weight: 800; color: var(--mint-dark);
+    background: var(--mint-soft); border: 1px solid var(--mint-border);
+    border-radius: 10px; padding: 5px 10px;
+  }
+
+  /* 3-Mode Action Grid inside Unified Card */
+  .mode-btn-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mode-btn-row.single { grid-template-columns: 1fr; }
+  .mode-btn {
+    border-radius: 14px; padding: 9px 4px; font-family: inherit;
+    font-size: 12.5px; font-weight: 900; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    transition: all .15s ease; position: relative; border: 1.5px solid transparent;
+    min-height: 50px;
+  }
+  .mode-btn span { white-space: nowrap; }
+  .mode-btn small { font-size: 10.5px; font-weight: 700; opacity: .9; white-space: nowrap; }
+  .mode-btn.m-full {
+    background: linear-gradient(180deg, #f38495, #e3667a); color: #fff;
+    border-color: #d4566a; box-shadow: 0 3px 0 #c04559;
+  }
+  .theme-studio .mode-btn.m-full {
+    background: linear-gradient(180deg, #917be8, #755cd4); color: #fff;
+    border-color: #654bc2; box-shadow: 0 3px 0 #523aa8;
+  }
+  .theme-sctop .mode-btn.m-full {
+    background: linear-gradient(180deg, #43b884, #2d9b6a); color: #fff;
+    border-color: #24865a; box-shadow: 0 3px 0 #1b6f49;
+  }
+  .mode-btn.m-full:hover { filter: brightness(1.04); transform: translateY(-1px); }
+  .mode-btn.m-full:active { transform: translateY(1px); box-shadow: none; }
+
+  .mode-btn.m-ls {
+    background: var(--sky-soft); color: var(--sky-dark); border-color: var(--sky-border);
+    box-shadow: 0 2px 0 #d2e7fc;
+  }
+  .mode-btn.m-ls:hover { background: #dceeff; border-color: var(--sky); transform: translateY(-1px); }
+
+  .mode-btn.m-rd {
+    background: var(--honey-soft); color: var(--honey-dark); border-color: var(--honey-border);
+    box-shadow: 0 2px 0 #f5d897;
+  }
+  .mode-btn.m-rd:hover { background: #ffefc8; border-color: var(--honey); transform: translateY(-1px); }
+
+  .mode-btn.dimmed { opacity: .34; }
+  .mode-btn.highlighted { box-shadow: 0 0 0 3px rgba(238, 121, 139, 0.28); transform: translateY(-1px); }
+  .mode-dot { position: absolute; top: 4px; right: 6px; font-size: 10px; line-height: 1; }
+
+  /* ===== SHARED BUTTONS & CARDS ===== */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .tag {
+    font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+    background: var(--rose-soft); color: var(--rose-dark); border: 1px solid var(--rose-border);
+  }
+  .tag.real { background: var(--mint-soft); color: var(--mint-dark); border-color: var(--mint-border); }
+  .tag.purple { background: var(--lavender-soft); color: var(--lavender-dark); border-color: var(--lavender-border); }
+  .tag.amber { background: var(--honey-soft); color: var(--warn); border-color: var(--honey-border); }
+
+  .btn {
+    border: none; border-radius: 14px; padding: 10px 18px; font-size: 14px; font-weight: 800;
+    cursor: pointer; transition: all .15s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: inherit;
+  }
+  .btn-primary { background: linear-gradient(180deg, #f38495, #e3667a); color: #fff; flex: 1; box-shadow: 0 3px 0 #c04559; }
+  .btn-primary:hover { filter: brightness(1.04); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(1px); box-shadow: none; }
+  .btn-navy { background: linear-gradient(180deg, #917be8, #755cd4); color: #fff; box-shadow: 0 3px 0 #523aa8; }
+  .btn-navy:hover { filter: brightness(1.04); }
+  .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--border-strong); box-shadow: 0 2px 0 var(--border); }
+  .btn-outline:hover { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-dark); }
+  .btn-danger { background: linear-gradient(180deg, #e75b67, #d14350); color: #fff; box-shadow: 0 3px 0 #ab2e39; }
+  .btn-danger:hover { filter: brightness(1.04); }
+  .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 11px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; transform: none !important; }
+
+  .card {
+    background: var(--card-solid); border: 1.5px solid var(--border); border-radius: 22px;
+    padding: clamp(16px, 2.2vw, 24px); box-shadow: var(--shadow-soft);
+  }
+
+  /* ===== LOBBY ===== */
+  .lobby-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+  .meta-strip {
+    display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink);
+    background: #fffaf7; border-radius: 14px; padding: 10px 13px; border: 1.5px solid var(--border);
+  }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 5px; color: var(--ink); }
+  .field input, .field select {
+    width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-strong); border-radius: 13px;
+    font-size: 14px; font-weight: 700; background: #fffdfb; color: var(--ink); font-family: inherit;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--rose); background: #fff; box-shadow: 0 0 0 3px rgba(238,121,139,.14); }
+  .rule-list { margin: 10px 0 0; padding-left: 18px; font-size: 13.5px; color: #54464e; font-weight: 600; }
+  .rule-list li { margin-bottom: 7px; }
+
+  /* ===== EXAM CBT LAYOUT ===== */
+  .cbt-header {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 12px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    box-shadow: var(--shadow-soft);
+  }
+  .timer-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 18px; font-weight: 900; color: var(--lavender-dark);
+    background: var(--lavender-soft); border: 1.5px solid var(--lavender-border);
+    padding: 6px 15px; border-radius: 999px;
+  }
+  .timer-pill.low { background: var(--err-bg); color: var(--err); border-color: #f9bfc4; animation: pulseLow 1s infinite; }
+  @keyframes pulseLow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .cbt-body { display: grid; grid-template-columns: minmax(0, 1fr) 275px; gap: 18px; align-items: start; }
+
+  .part-banner {
+    background: linear-gradient(90deg, var(--lavender-soft), var(--rose-soft));
+    border-left: 4px solid var(--lavender); color: var(--ink-strong);
+    padding: 10px 14px; border-radius: 12px; font-weight: 800; font-size: 14px; margin-bottom: 14px;
+  }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+  .q-num-badge { background: var(--rose); color: #fff; padding: 4px 13px; border-radius: 999px; font-weight: 900; font-size: 13px; }
+  .once-badge { background: var(--err-bg); color: var(--err); border: 1px solid #f9bfc4; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+  .audio-box {
+    background: #fffaf7; border: 1.5px solid var(--border-strong); border-radius: 16px;
+    padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .play-btn {
+    background: linear-gradient(180deg, #917be8, #755cd4); color: #fff; border: none; border-radius: 999px;
+    padding: 9px 18px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 3px 0 #523aa8;
+  }
+  .play-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .audio-progress { flex: 1; min-width: 140px; height: 9px; background: #f2e2e6; border-radius: 99px; overflow: hidden; }
+  .audio-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--rose), var(--lavender)); transition: width .12s linear; }
+  .audio-status { font-size: 12.5px; color: var(--muted); font-weight: 800; }
+
+  .single-img-wrap { text-align: center; background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 16px; }
+  .single-img-wrap img { max-width: 100%; max-height: 360px; width: auto; height: auto; border-radius: 10px; display: inline-block; }
+  .prompt-text { font-size: clamp(17px, 1.8vw, 19px); font-weight: 800; color: var(--ink-strong); margin: 0 0 14px; line-height: 1.65; }
+  .prompt-hint { font-size: 13.5px; color: var(--muted); font-weight: 700; margin: 0 0 12px; }
+  .passage-box {
+    background: #fffdfb; border: 1.5px solid var(--border-strong); border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 16px; font-size: 17px; line-height: 1.9; color: var(--ink-strong);
+  }
+  .blank-chip {
+    display: inline-block; padding: 1px 9px; margin: 0 2px; border-radius: 9px;
+    border: 1.5px solid var(--border-strong); background: #fff; font-weight: 900; font-size: 15px;
+    color: var(--ink-strong); cursor: pointer;
+  }
+  .blank-chip.active-blank { background: var(--honey-soft); border-color: var(--honey); color: var(--warn); box-shadow: 0 0 0 3px rgba(223,148,36,.2); }
+  .blank-chip.filled-blank { background: var(--lavender-soft); border-color: var(--lavender); color: var(--lavender-dark); }
+
+  /* Options */
+  .opts-img-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .opt-card {
+    border: 2px solid var(--border); border-radius: 16px; background: #fff; padding: 12px;
+    cursor: pointer; transition: .15s; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  }
+  .opt-card:hover { border-color: var(--rose); background: var(--rose-soft); }
+  .opt-card.selected { border-color: var(--rose); background: var(--rose-soft); box-shadow: 0 0 0 3px rgba(238,121,139,.18); }
+  .opt-card img { max-width: 100%; max-height: 210px; border-radius: 10px; object-fit: contain; background: #fff; }
+
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opts-radio-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .opt-row {
+    border: 2px solid var(--border); border-radius: 15px; background: #fff; padding: 13px 16px;
+    cursor: pointer; transition: .15s; display: flex; align-items: center; gap: 12px;
+    font-size: 16px; font-weight: 700;
+  }
+  .opt-row:hover { border-color: var(--rose); background: var(--rose-soft); }
+  .opt-row.selected { border-color: var(--rose); background: var(--rose-soft); box-shadow: 0 0 0 3px rgba(238,121,139,.18); }
+  .opt-row.used-other { opacity: .6; border-style: dashed; }
+  .opt-letter {
+    width: 31px; height: 31px; border-radius: 50%; background: var(--rose-soft); color: var(--rose-dark);
+    font-weight: 900; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .opt-row.selected .opt-letter, .opt-card.selected .opt-letter { background: var(--rose); color: #fff; }
+  .used-tag { margin-left: auto; font-size: 11.5px; color: var(--muted); background: #f8eff2; padding: 2px 9px; border-radius: 999px; }
+
+  .cbt-nav-footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px;
+    padding-top: 14px; border-top: 1.5px dashed var(--border); flex-wrap: wrap;
+  }
+
+  /* Sidebar Question Grid */
+  .nav-panel {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 20px; padding: 15px;
+    position: sticky; top: 74px; box-shadow: var(--shadow-soft);
+  }
+  .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; max-height: 430px; overflow-y: auto; }
+  .q-dot {
+    height: 34px; border-radius: 10px; border: 1.5px solid var(--border-strong); background: #fff;
+    font-size: 12px; font-weight: 800; cursor: pointer; color: var(--ink); font-family: inherit;
+  }
+  .q-dot.answered { background: var(--lavender-soft); border-color: var(--lavender); color: var(--lavender-dark); }
+  .q-dot.current { background: var(--rose); border-color: var(--rose-dark); color: #fff; }
+  .q-dot.flagged { box-shadow: inset 0 0 0 2px var(--honey); }
+
+  /* ===== RESULT & REVIEW ===== */
+  .score-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 16px 0 20px; }
+  .stat-box { background: #fffaf7; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; text-align: center; }
+  .stat-val { font-size: 25px; font-weight: 900; color: var(--ink-strong); }
+  .stat-lbl { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-top: 3px; }
+  .cert-banner { padding: 14px 18px; border-radius: 16px; font-weight: 800; font-size: 15px; margin-bottom: 16px; }
+  .cert-banner.pass { background: var(--ok-bg); color: var(--ok); border: 1.5px solid var(--mint-border); }
+  .cert-banner.fail { background: var(--warn-bg); color: var(--warn); border: 1.5px solid var(--honey-border); }
+
+  .review-item { background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+  .review-item.is-ok { border-left: 5px solid var(--mint); }
+  .review-item.is-err { border-left: 5px solid var(--err); }
+  .exp-box { background: #fffaf7; border-radius: 12px; padding: 11px 14px; margin-top: 10px; font-size: 13.5px; color: var(--ink); border: 1px solid var(--border); }
+  .transcript-box { background: var(--honey-soft); border: 1px solid var(--honey-border); border-radius: 12px; padding: 10px 13px; margin-top: 8px; font-size: 14px; white-space: pre-line; }
+
+  /* ===== ADMIN TABLE & MODAL ===== */
+  table.admin-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+  table.admin-tbl th, table.admin-tbl td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  table.admin-tbl th { background: #fff7f4; font-weight: 900; color: var(--ink-strong); }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(37, 29, 36, .5); z-index: 90;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-box {
+    background: #fff; border-radius: 22px; max-width: 780px; width: 100%;
+    max-height: 86vh; overflow-y: auto; padding: 22px 24px; border: 2px solid var(--border);
+  }
+  .empty-state {
+    background: var(--card); border: 1.5px dashed var(--border-strong); border-radius: 22px;
+    padding: 36px 20px; text-align: center; color: var(--muted); font-weight: 700;
+  }
+
+  /* ===== ADAPTIVE RESPONSIVE BREAKPOINTS (LAPTOP / IPAD / MOBILE) ===== */
+  /* Tablet / iPad landscape & small laptop (<= 1080px) */
+  @media (max-width: 1080px) {
+    .set-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cute-hero { grid-template-columns: 1fr; gap: 14px; }
+    .hero-progress-card { max-width: 540px; width: 100%; }
+  }
+  /* Tablet portrait (<= 860px) */
+  @media (max-width: 860px) {
+    .lobby-grid { grid-template-columns: 1fr; }
+    .cbt-body { grid-template-columns: 1fr; }
+    .nav-panel { position: static; }
+    .nav-grid { grid-template-columns: repeat(8, 1fr); max-height: 220px; }
+    .brand-sub { display: none; }
+  }
+  /* Mobile & narrow tablet (<= 660px) */
+  @media (max-width: 660px) {
+    .set-grid, .set-grid.cols-2 { grid-template-columns: 1fr; }
+    .hero-left { flex-direction: column; text-align: center; }
+    .profile-pills { justify-content: center; }
+    .search-wrap { max-width: 100%; flex-basis: 100%; }
+    .pill-group { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+    .pill-group::-webkit-scrollbar { display: none; }
+    .opts-img-grid, .opts-radio-row { grid-template-columns: 1fr; }
+    .nav-grid { grid-template-columns: repeat(5, 1fr); }
+    .topbar-inner { gap: 8px; }
+    .brand-badge { order: -1; flex: 1 1 100%; justify-content: center; }
+    .top-btn { padding: 6px 11px; font-size: 12.5px; }
+  }
+
+  /* ===== v7.49 FULL iOS / ANDROID / IPAD / LAPTOP EXAM ADAPTIVE LAYER ===== */
+  html, body {
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+  button, a, .opt-row, .opt-card, .q-dot, .tab-pill, .mode-btn, .top-btn {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, select, textarea { font-size: 16px !important; }
+
+  /* Mobile Map Drawer Button & Backdrop (hidden on desktop > 860px) */
+  .mobile-map-btn { display: none; }
+  .mobile-exam-back { display: none; }
+  .map-drawer-backdrop {
+    display: none; position: fixed; inset: 0;
+    background: rgba(37, 29, 36, 0.45); backdrop-filter: blur(3px);
+    z-index: 88;
+  }
+  .map-drawer-backdrop.open { display: block; }
+  .nav-panel-close {
+    display: none; width: 32px; height: 32px; border-radius: 50%;
+    border: 1.5px solid var(--border-strong); background: #fff;
+    font-size: 15px; font-weight: 900; color: var(--ink); cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+
+  /* Sticky Bottom Exam Bar (only shown on mobile/tablet <= 860px when in exam) */
+  .mobile-exam-dock { display: none; }
+
+  /* Tablet / iPad (<= 1024px) */
+  @media (max-width: 1024px) {
+    .single-img-wrap img { max-height: 360px; object-fit: contain; }
+    .opt-card img { max-height: 175px; }
+  }
+
+  /* Tablet Portrait & Mobile (<= 860px) */
+  @media (max-width: 860px) {
+    .mobile-map-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 11px; border-radius: 999px;
+      border: 1.5px solid var(--lavender-border, #d8ccf5);
+      background: var(--lavender-soft); color: var(--lavender-dark);
+      font-weight: 800; font-size: 12.5px; cursor: pointer; font-family: inherit;
+      white-space: nowrap;
+    }
+    .nav-panel {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+      z-index: 95;
+      border-radius: 24px 24px 0 0;
+      padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      max-height: 76dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 -10px 34px rgba(37,29,36,0.22);
+    }
+    .nav-panel.drawer-open { display: block; animation: slideUpDrawer 0.2s ease-out; }
+    @keyframes slideUpDrawer {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .nav-panel-close { display: inline-flex; }
+    .nav-grid {
+      grid-template-columns: repeat(8, 1fr);
+      max-height: 46dvh;
+      gap: 7px;
+    }
+    .q-dot { height: 38px; font-size: 13px; }
+
+    /* Sticky bottom thumb dock during exam */
+    body.in-exam .wrap {
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    body.in-exam .cbt-nav-footer { display: none !important; }
+    body.in-exam .mobile-exam-dock {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 75;
+      background: rgba(255, 252, 250, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border);
+      padding: 9px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -6px 20px rgba(74, 54, 66, 0.09);
+    }
+    .mobile-exam-dock .dock-btn {
+      min-height: 44px; padding: 0 14px; border-radius: 14px;
+      border: 1.5px solid var(--border-strong); background: #fff;
+      color: var(--ink-strong); font-weight: 800; font-size: 14px;
+      font-family: inherit; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .mobile-exam-dock .dock-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .mobile-exam-dock .dock-btn.dock-next {
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      border-color: var(--rose-dark); color: #fff;
+      box-shadow: 0 4px 12px rgba(238, 121, 139, 0.3);
+      flex: 1 1 auto; max-width: 170px;
+    }
+    .mobile-exam-dock .dock-btn.dock-submit {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #dc2626; color: #fff;
+      flex: 1 1 auto; max-width: 170px;
+    }
+    .mobile-exam-dock .dock-mid {
+      min-height: 42px; padding: 0 12px; border-radius: 999px;
+      background: var(--lavender-soft); border: 1.5px solid var(--lavender);
+      color: var(--lavender-dark); font-weight: 900; font-size: 13px;
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+  }
+
+  /* Phone (iOS & Android <= 660px) */
+  @media (max-width: 660px) {
+    /* Cleaner 2-row hub topbar (not 3 tall rows!) */
+    .topbar {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .topbar-inner {
+      padding: 8px 12px;
+      gap: 6px;
+      justify-content: space-between;
+    }
+    .topbar-left { width: 100%; justify-content: space-between; gap: 6px; }
+    .brand-badge {
+      order: -1; flex: 1 1 100%;
+      padding: 5px 10px;
+      justify-content: center;
+    }
+    .brand-title { font-size: 13.5px; }
+    .top-btn { padding: 6px 10px; font-size: 12px; min-height: 36px; }
+
+    /* When actively taking an exam on phone, hide bulky global header -> ultra-clean sticky exam bar! */
+    body.in-exam .topbar { display: none !important; }
+    body.in-exam .wrap { padding: 8px 10px calc(86px + env(safe-area-inset-bottom, 0px)) !important; }
+    body.in-exam .mobile-exam-back {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0;
+      border: 1.5px solid var(--border-strong); background: #fff;
+      color: var(--ink-strong); font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    body.in-exam .cbt-header {
+      position: sticky; top: 0; z-index: 70;
+      margin: -8px -10px 10px -10px;
+      border-radius: 0 0 18px 18px;
+      padding: calc(8px + env(safe-area-inset-top, 0px)) 10px 8px;
+      flex-wrap: nowrap;
+      gap: 6px;
+      background: rgba(255, 252, 250, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(74, 54, 66, 0.08);
+    }
+    .cbt-header-info { min-width: 0; flex: 1 1 auto; }
+    #cbtExamName {
+      font-size: 12.5px !important;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    #cbtStudentInfo { display: none; }
+    .cbt-header-actions {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: nowrap !important;
+    }
+    .timer-pill {
+      padding: 5px 9px !important; font-size: 13px !important;
+      min-width: auto !important;
+    }
+    .cbt-header-actions .btn-danger {
+      padding: 6px 10px !important; font-size: 12px !important; min-height: 34px;
+    }
+    .card#questionStage {
+      padding: 14px 12px !important;
+      border-radius: 18px !important;
+    }
+    .part-banner { font-size: 13px !important; padding: 9px 11px !important; }
+    .single-img-wrap { padding: 8px !important; }
+    .single-img-wrap img { max-height: 34dvh; width: auto; max-width: 100%; object-fit: contain; }
+    .audio-bar { padding: 10px 12px !important; gap: 8px !important; }
+    .prompt-text { font-size: 16px !important; line-height: 1.55 !important; }
+    .prompt-hint { font-size: 13.5px !important; }
+    .passage-box { font-size: 15.5px !important; padding: 12px 13px !important; line-height: 1.75 !important; }
+
+    /* Keep Listening Part 1 (A)(B)(C) buttons in 1 clean 3-column row on phone! */
+    .opts-radio-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .opts-radio-row .opt-row {
+      flex-direction: column;
+      padding: 12px 6px !important;
+      gap: 6px;
+      font-size: 13px;
+      min-height: 76px;
+    }
+    .opt-row {
+      padding: 12px 13px;
+      font-size: 15px;
+      min-height: 48px;
+    }
+    .opts-img-grid { grid-template-columns: 1fr; gap: 10px; }
+    .opt-card { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 10px 12px; text-align: left; }
+    .opt-card img { max-height: 130px; max-width: 72%; }
+    .nav-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+
+
+  /* ===== v7.52 MOBILE DOCK TOUCH FIX + ADMIN PASSCODE CONTROLS ===== */
+  .mobile-exam-dock { z-index: 85 !important; touch-action: manipulation; }
+  .mobile-exam-dock .dock-btn, .mobile-exam-dock .dock-mid {
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none;
+  }
+  .admin-card-bar {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+  }
+  .adm-mini-pill {
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    cursor: pointer; border: 1.5px solid var(--border-strong); background: #fff;
+    color: var(--ink-strong); font-family: inherit; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .adm-mini-pill:hover { transform: translateY(-1px); border-color: var(--rose); }
+  .adm-mini-pill.has-pass { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border-color: #d97706; }
+  .adm-mini-pill.is-locked { background: #fee2e2; color: #b91c1c; border-color: #f87171; }
+  .guest-access-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: #fef3c7; color: #b45309; border: 1px solid #fcd34d;
+  }
+  .guest-access-badge.locked { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; }
+  .guest-access-badge.unlocked { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .exam-modal-bg {
+    position: fixed; inset: 0; z-index: 120; background: rgba(45, 32, 41, 0.45);
+    backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .exam-modal-bg.show { display: flex; }
+  .exam-modal-card {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 22px;
+    border: 2px solid var(--border); box-shadow: 0 20px 50px rgba(74, 54, 66, 0.22); overflow: hidden;
+  }
+  .exam-modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; background: linear-gradient(135deg, #fff5f7, #fffbeb);
+    border-bottom: 1.5px solid var(--border);
+  }
+  .exam-modal-head h3 { margin: 0; font-size: 16px; color: var(--ink-strong); }
+  .exam-modal-x {
+    width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border-strong);
+    background: #fff; cursor: pointer; font-weight: 900; color: var(--ink-strong);
+  }
+  .pass-eye-wrap { position: relative; display: flex; align-items: center; }
+  .pass-eye-wrap input { width: 100%; padding-right: 40px; }
+  .pass-eye-btn {
+    position: absolute; right: 8px; background: none; border: none; cursor: pointer;
+    font-size: 16px; padding: 4px; color: var(--muted);
+  }
+  .admin-subtabs {
+    display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 12px;
+  }
+  .admin-subtab {
+    padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+    background: #fff; color: var(--ink-strong); font-weight: 800; font-size: 13px;
+    cursor: pointer; font-family: inherit;
+  }
+  .admin-subtab.active {
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: #fff; border-color: var(--rose-dark);
+  }
+  .exam-toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+    background: #2f2a33; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
+    transition: all 0.22s ease; box-shadow: 0 10px 26px rgba(0,0,0,0.22); max-width: 92vw; text-align: center;
+  }
+  .exam-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+</style>
+  <style id="nhungGateLockStyle">html { visibility: hidden !important; }</style>
+  <script>
+    (async function verifyNhungSubpageAccess() {
+      function unlock() {
+        var st = document.getElementById('nhungGateLockStyle');
+        if (st) st.remove();
+      }
+      function kick() {
+        window.location.replace('./index.html');
+      }
+      try {
+        var cfgRes = await fetch('./content/supabase-config.json?v=' + Date.now());
+        if (!cfgRes.ok) { unlock(); return; }
+        var cfg = await cfgRes.json();
+        var url = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+        var key = String(cfg.supabaseAnonKey || cfg.publishableKey || cfg.anonKey || '').trim();
+        if (!url || !key) { unlock(); return; }
+
+        // 1. Check live Admin JWT against admin_users
+        var rawAdm = sessionStorage.getItem('nhung_admin_session_v1') || localStorage.getItem('nhung_admin_supabase_session');
+        if (rawAdm) {
+          try {
+            var adm = JSON.parse(rawAdm);
+            if (adm && adm.access_token && adm.user_id) {
+              var aRes = await fetch(url + '/rest/v1/admin_users?user_id=eq.' + encodeURIComponent(adm.user_id) + '&select=user_id', {
+                headers: { apikey: key, Authorization: 'Bearer ' + adm.access_token }
+              });
+              if (aRes.ok) {
+                var aRows = await aRes.json();
+                if (Array.isArray(aRows) && aRows.length > 0) { unlock(); return; }
+              }
+            }
+          } catch (e) {}
+        }
+
+        // 2. Check if Email Gate is toggled OFF in lesson_locks
+        var lockRes = await fetch(url + '/rest/v1/lesson_locks?target_type=eq.site&target_id=eq.__email_gate_off__&select=is_locked', {
+          headers: { apikey: key }
+        });
+        if (lockRes.ok) {
+          var lRows = await lockRes.json();
+          if (Array.isArray(lRows) && lRows.length > 0 && lRows[0].is_locked === true) {
+            unlock();
+            return;
+          }
+        }
+
+        // 3. Live verify student email against Supabase RPC (cannot be spoofed via localStorage!)
+        var email = String(localStorage.getItem('nhung_student_email_v1') || '').trim().toLowerCase();
+        if (!email) { kick(); return; }
+
+        var rpcRes = await fetch(url + '/rest/v1/rpc/check_email_access', {
+          method: 'POST',
+          headers: { apikey: key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email })
+        });
+        if (rpcRes.ok) {
+          var stVal = await rpcRes.json();
+          if (stVal === 'approved') { unlock(); return; }
+          kick();
+          return;
+        }
+        // Fallback if RPC not yet installed
+        var tRes = await fetch(url + '/rest/v1/email_access_requests?email=eq.' + encodeURIComponent(email) + '&select=status', {
+          headers: { apikey: key }
+        });
+        if (tRes.ok) {
+          var tRows = await tRes.json();
+          if (Array.isArray(tRows) && tRows.length > 0 && tRows[0].status === 'approved') { unlock(); return; }
+        }
+        kick();
+      } catch (e) {
+        kick();
+      }
+    })();
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a class="top-btn" href="./index.html">🏠 Trang chủ</a>
+      <button type="button" class="top-btn" id="btnBackBank" onclick="showBankView()">🐾 Kho đề</button>
+      <div class="brand-badge">
+        <span class="brand-avatar" aria-hidden="true">
+          <!-- Mini Snoopy Beagle Face Icon -->
+          <svg viewBox="0 0 40 40" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="10" cy="23" rx="5.2" ry="9" transform="rotate(14 10 23)" fill="#2F2A33"/>
+            <ellipse cx="30" cy="23" rx="5.2" ry="9" transform="rotate(-14 30 23)" fill="#2F2A33"/>
+            <path d="M11 19C11 12.5 15 9 20 9C25 9 29 12.5 29 19C29 25.5 25.5 30 20 30C14.5 30 11 25.5 11 19Z" fill="#FFFFFF" stroke="#2F2A33" stroke-width="2"/>
+            <circle cx="16.5" cy="18" r="1.6" fill="#2F2A33"/>
+            <circle cx="23.5" cy="18" r="1.6" fill="#2F2A33"/>
+            <ellipse cx="20" cy="22.5" rx="3.2" ry="2.2" fill="#2F2A33"/>
+            <path d="M17.5 26C19 27.4 21 27.4 22.5 26" stroke="#2F2A33" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M14.5 29.5H25.5" stroke="#EE798B" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-title">Nhung nói tiếng Trung · TOCFL</div>
+          <div class="brand-sub" id="topSubTitle">Góc luyện thi chuẩn SC-TOP Đài Loan</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="top-btn gold" onclick="openAdminView()">🏆 Admin &amp; Ranking</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. EXAM BANK HUB ==================== -->
+  <section id="viewBank">
+
+    <!-- Snoopy Pastel Personalized Hero -->
+    <div class="cute-hero">
+      <div class="hero-left">
+        <div class="mascot-wrap" aria-hidden="true">
+          <!-- Cute Snoopy-Style Pastel Beagle + Tiny Yellow Bird Buddy SVG -->
+          <svg viewBox="0 0 110 110" width="84" height="84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft pastel sky halo -->
+            <circle cx="55" cy="57" r="44" fill="#FFF7EC"/>
+            <!-- Floppy black beagle ears -->
+            <ellipse cx="26" cy="58" rx="11" ry="20" transform="rotate(16 26 58)" fill="#2F2A33"/>
+            <ellipse cx="76" cy="56" rx="10" ry="18" transform="rotate(-14 76 56)" fill="#2F2A33"/>
+            <!-- White head & cute rounded snout -->
+            <ellipse cx="51" cy="52" rx="26" ry="24" fill="#FFFFFF" stroke="#2F2A33" stroke-width="2.6"/>
+            <!-- Soft pastel pink collar -->
+            <path d="M35 73C43 77 59 77 67 73" stroke="#EE798B" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="51" cy="77.5" r="3.4" fill="#FFD166" stroke="#2F2A33" stroke-width="1.6"/>
+            <!-- Happy eyes & blush -->
+            <path d="M40 46C41.2 43.8 44 43.8 45.2 46" stroke="#2F2A33" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M57 46C58.2 43.8 61 43.8 62.2 46" stroke="#2F2A33" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="35" cy="52" rx="4.5" ry="2.7" fill="#FFB3C1" opacity="0.8"/>
+            <ellipse cx="67" cy="52" rx="4.5" ry="2.7" fill="#FFB3C1" opacity="0.8"/>
+            <!-- Classic black beagle nose & smile -->
+            <ellipse cx="51" cy="54" rx="5.5" ry="4" fill="#2F2A33"/>
+            <ellipse cx="49.5" cy="52.8" rx="1.6" ry="1" fill="#FFFFFF" opacity="0.55"/>
+            <path d="M45 61.5C48 64.5 54 64.5 57 61.5" stroke="#2F2A33" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Tiny yellow Woodstock-style bird friend on head -->
+            <ellipse cx="52" cy="24" rx="7.5" ry="6" fill="#FFD966" stroke="#2F2A33" stroke-width="2"/>
+            <path d="M58 23L63 24.5L58 26" fill="#FFB347" stroke="#2F2A33" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="54.5" cy="22.8" r="1.2" fill="#2F2A33"/>
+            <path d="M49 18L47 14M52 18L52 13.5M55 18.5L57 14.5" stroke="#2F2A33" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Little study book & boba sparkle -->
+            <rect x="74" y="70" width="18" height="14" rx="3" fill="#B8E1FF" stroke="#2F2A33" stroke-width="2"/>
+            <line x1="83" y1="70" x2="83" y2="84" stroke="#2F2A33" stroke-width="1.8"/>
+            <path d="M19 28L21 32L25 34L21 36L19 40L17 36L13 34L17 32L19 28Z" fill="#FFD166"/>
+            <circle cx="88" cy="30" r="3" fill="#F9B5C4"/>
+          </svg>
+        </div>
+
+        <div class="hero-copy">
+          <div class="hero-kicker">🐾 Nhung Studio · 10 Bộ Đề · 30 Chế Độ Luyện Thi</div>
+          <h1 class="hero-greeting" id="heroGreeting">Góc Luyện Thi TOCFL của cô Nhung 🐾✨</h1>
+          <p class="hero-sub" id="heroSubline">Chọn bộ đề bên dưới rồi bấm thẳng <strong>Full</strong>, <strong>Nghe</strong> hoặc <strong>Đọc</strong> — giao diện gọn gàng, lưu tiến độ tự động.</p>
+
+          <div class="profile-pills">
+            <button type="button" class="pill-mini accent" id="btnToggleProfile" onclick="toggleProfileEditor()">🌸 Nhập tên của bạn</button>
+            <span class="pill-mini" id="goalBadgePill" onclick="toggleProfileEditor()">🏆 Mục tiêu: Band A2</span>
+            <button type="button" class="pill-mini resume-pill hidden" id="heroResumeBtn" onclick="resumeLatestDraft()">▶ Làm tiếp bài dở</button>
+          </div>
+
+          <div class="inline-profile-form hidden" id="profileEditorBox">
+            <input id="profNameInp" type="text" placeholder="Tên của bạn (vd: Minh Anh)" style="width:165px;">
+            <input id="profClassInp" type="text" placeholder="Lớp học (tuỳ chọn)" style="width:145px;">
+            <select id="profGoalSel">
+              <option value="A1">🎯 Mục tiêu A1</option>
+              <option value="A2" selected>🏆 Mục tiêu A2</option>
+            </select>
+            <button type="button" class="pill-mini accent" onclick="saveStudentProfile()">💾 Lưu</button>
+            <button type="button" class="pill-mini" onclick="toggleProfileEditor(false)">Đóng</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Progress Summary -->
+      <div class="hero-progress-card">
+        <div class="hp-top">
+          <span class="hp-title">📈 Tiến độ luyện đề của bạn</span>
+          <span class="hp-badge" id="hpPctBadge">0% hoàn thành</span>
+        </div>
+        <div class="hp-bar-track"><div class="hp-bar-fill" id="hpBarFill"></div></div>
+        <div class="hp-stats">
+          <div class="hp-stat"><b id="hpDoneSets">0/8</b><span>Bộ đề đã làm</span></div>
+          <div class="hp-stat"><b id="hpPassedCnt">0</b><span>Lượt đạt chuẩn</span></div>
+          <div class="hp-stat"><b id="hpDraftCnt">0</b><span>Đang làm dở</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleek 2-Row Adaptive Management & Filter Dock -->
+    <div class="manage-bar">
+      <div class="manage-row">
+        <div class="pill-group" id="catFilterRow">
+          <button type="button" class="tab-pill active" data-cat="all" onclick="setHubFilter('cat','all')">🌈 Tất cả <span class="cnt" id="cntCatAll">10</span></button>
+          <button type="button" class="tab-pill" data-cat="studio" onclick="setHubFilter('cat','studio')">✨ Tự biên soạn <span class="cnt" id="cntCatStudio">5</span></button>
+          <button type="button" class="tab-pill" data-cat="sctop" onclick="setHubFilter('cat','sctop')">🏆 SC-TOP thật <span class="cnt" id="cntCatSctop">5</span></button>
+        </div>
+
+        <div class="search-wrap" id="hubSearchWrap">
+          <span class="s-ico">🔍</span>
+          <input id="hubSearchInput" type="text" placeholder="Tìm nhanh đề (Tập 5, Tự biên soạn, chợ đêm...)" oninput="onHubSearch(this.value)">
+          <button type="button" class="s-clr" onclick="clearHubSearch()" title="Xoá tìm kiếm">✕</button>
+        </div>
+      </div>
+
+      <div class="manage-row sub-row">
+        <div class="pill-group" id="statusFilterRow">
+          <span class="pill-group-lbl">Trạng thái:</span>
+          <button type="button" class="tab-pill active" data-status="all" onclick="setHubFilter('status','all')">Tất cả</button>
+          <button type="button" class="tab-pill" data-status="todo" onclick="setHubFilter('status','todo')">📌 Chưa làm</button>
+          <button type="button" class="tab-pill" data-status="draft" onclick="setHubFilter('status','draft')">⏳ Làm dở</button>
+          <button type="button" class="tab-pill" data-status="done" onclick="setHubFilter('status','done')">✅ Đã làm</button>
+        </div>
+
+        <div class="pill-group" id="modeHighlightRow">
+          <span class="pill-group-lbl">Kỹ năng:</span>
+          <button type="button" class="tab-pill active" data-mode="all" onclick="setHubFilter('mode','all')">Tất cả</button>
+          <button type="button" class="tab-pill" data-mode="full" onclick="setHubFilter('mode','full')">🎯 Full</button>
+          <button type="button" class="tab-pill" data-mode="listening" onclick="setHubFilter('mode','listening')">🎧 Nghe</button>
+          <button type="button" class="tab-pill" data-mode="reading" onclick="setHubFilter('mode','reading')">📖 Đọc</button>
+          <span class="band-chip" title="Band B & C sắp ra mắt">Band A · 1.000 câu</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grouped Exam Sets Container -->
+    <div id="examCatalogGrid"></div>
+  </section>
+
+  <!-- ==================== 2. EXAM LOBBY ==================== -->
+  <section id="viewLobby" class="hidden">
+    <div class="lobby-grid">
+      <div class="card">
+        <div class="tag-row" id="lobbyTags"></div>
+        <h2 id="lobbyTitle" style="margin:0 0 6px;color:var(--ink-strong);"></h2>
+        <p id="lobbySubtitle" style="margin:0 0 14px;color:var(--muted);font-size:14px;font-weight:600;"></p>
+        <div class="meta-strip" id="lobbyMeta"></div>
+        <h4 style="margin:16px 0 6px;color:var(--ink-strong);">📋 Quy chế phòng thi CBT chuẩn SC-TOP</h4>
+        <ul class="rule-list" id="lobbyRules"></ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 14px;color:var(--ink-strong);">🐾 Thông tin thí sinh</h3>
+        <div class="field">
+          <label for="inpStudentName">Họ và tên học sinh *</label>
+          <input id="inpStudentName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh">
+        </div>
+        <div class="field">
+          <label for="inpStudentClass">Lớp / Nhóm học (không bắt buộc)</label>
+          <input id="inpStudentClass" type="text" placeholder="Ví dụ: Lớp Đương Đại 1 - Tối 246">
+        </div>
+        <div id="resumeBanner" class="hidden" style="background:var(--honey-soft);border:1.5px solid var(--honey-border);border-radius:14px;padding:10px 13px;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--warn);">
+          📌 Phát hiện bài thi đang làm dở. Bạn có thể tiếp tục hoặc làm lại từ đầu nhé!
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="startExam(false)">🚀 Bắt đầu làm bài</button>
+          <button type="button" class="btn btn-outline hidden" id="btnResumeExam" onclick="startExam(true)">▶ Tiếp tục bài cũ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ACTIVE EXAM CBT ==================== -->
+  <section id="viewExam" class="hidden">
+    <div class="cbt-header">
+      <button type="button" class="mobile-exam-back" onclick="showBankView()" title="Quay lại Kho đề" aria-label="Quay lại Kho đề">←</button>
+      <div class="cbt-header-info">
+        <div style="font-weight:900;font-size:15.5px;color:var(--ink-strong);" id="cbtExamName"></div>
+        <div style="font-size:12.5px;color:var(--muted);font-weight:700;" id="cbtStudentInfo"></div>
+      </div>
+      <div class="cbt-header-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="timer-pill" id="cbtTimer">60:00</div>
+        <button type="button" class="mobile-map-btn" onclick="toggleMobileMap(true)">🗺 <span id="mobileMapBtnTxt">0/0</span></button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="confirmSubmitExam()">📤 Nộp bài</button>
+      </div>
+    </div>
+
+    <div class="cbt-body">
+      <div class="card" id="questionStage"></div>
+
+      <div id="mapDrawerBackdrop" class="map-drawer-backdrop" onclick="toggleMobileMap(false)"></div>
+      <aside class="nav-panel" id="navPanelDrawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:14px;color:var(--ink-strong);">🗺 Bản đồ câu hỏi</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12px;color:var(--muted);font-weight:800;" id="navProgressTxt">0/0</span>
+            <button type="button" class="nav-panel-close" onclick="toggleMobileMap(false)" aria-label="Đóng bản đồ">✕</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;" id="sectionJumpBtns"></div>
+        <div class="nav-grid" id="navGrid"></div>
+      </aside>
+    </div>
+
+    <!-- Sticky Mobile/Tablet Bottom Navigation Dock -->
+    <div class="mobile-exam-dock" id="mobileExamDock">
+      <button type="button" class="dock-btn" id="dockPrevBtn" onclick="onDockPrevClick()">‹ Trước</button>
+      <button type="button" class="dock-mid" onclick="toggleMobileMap(true)">🗺 <span id="dockCounterTxt">1 / 100</span></button>
+      <button type="button" class="dock-btn dock-next" id="dockNextBtn" onclick="onDockNextClick()">Tiếp ›</button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. RESULT & REVIEW ==================== -->
+  <section id="viewResult" class="hidden">
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;color:var(--ink-strong);" id="resTitle">Kết quả bài thi</h2>
+          <div style="font-size:13.5px;color:var(--muted);font-weight:700;" id="resStudentLine"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="showBankView()">🐾 Chọn đề khác</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="retakeCurrentExam()">🔄 Làm lại đề này</button>
+        </div>
+      </div>
+
+      <div id="certBanner" class="cert-banner pass" style="margin-top:14px;"></div>
+      <div class="score-hero" id="resScoreCards"></div>
+      <div id="submitSyncStatus" style="font-size:13px;color:var(--muted);font-weight:700;"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h3 style="margin:0;color:var(--ink-strong);">📝 Xem lại đáp án, kịch bản nghe &amp; giải thích chi tiết</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy btn-sm" id="revFiltAll" onclick="renderReviewList('all')">Tất cả</button>
+          <button type="button" class="btn btn-outline btn-sm" id="revFiltWrong" onclick="renderReviewList('wrong')">❌ Chỉ câu sai</button>
+          <button type="button" class="btn btn-outline btn-sm" id="revFiltFlag" onclick="renderReviewList('flag')">🚩 Đã gắn cờ</button>
+        </div>
+      </div>
+      <div id="reviewContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ADMIN DASHBOARD ==================== -->
+  <section id="viewAdmin" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0;color:var(--ink-strong);">🏆 Bảng Xếp Hạng &amp; Quản Lý Bài Thi (Admin)</h2>
+          <div style="font-size:13px;color:var(--muted);font-weight:700;" id="adminAuthStatus">Đang kiểm tra phiên đăng nhập Admin...</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="showBankView()">← Quay lại Kho đề</button>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="btnAdminLogout" onclick="adminLogout()">Đăng xuất</button>
+        </div>
+      </div>
+
+      <!-- Login Box -->
+      <form id="adminLoginBox" class="hidden" onsubmit="event.preventDefault(); adminLogin();" style="max-width:420px;margin:20px auto;background:#fffaf7;border:1.5px solid var(--border);border-radius:18px;padding:20px;">
+        <h3 style="margin:0 0 12px;color:var(--ink-strong);">🔐 Đăng nhập Quản trị viên (Supabase)</h3>
+        <div class="field">
+          <label for="adminEmail">Email Admin</label>
+          <input id="adminEmail" type="email" autocomplete="username" required placeholder="Nhập email tài khoản Admin Supabase">
+        </div>
+        <div class="field">
+          <label for="adminPass">Mật khẩu</label>
+          <div class="pass-eye-wrap">
+            <input id="adminPass" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu tài khoản Admin">
+            <button type="button" class="pass-eye-btn" onclick="toggleExamPassEye('adminPass')" title="Hiện/ẩn mật khẩu">👁</button>
+          </div>
+        </div>
+        <div id="adminLoginErr" style="color:var(--err);font-size:13px;font-weight:700;margin-bottom:10px;"></div>
+        <button type="submit" id="adminLoginBtn" class="btn btn-navy" style="width:100%;">🔓 Đăng nhập Admin</button>
+      </form>
+
+      <!-- Admin Content -->
+      <div id="adminMainBox" class="hidden" style="margin-top:16px;">
+        <div class="admin-subtabs">
+          <button type="button" class="admin-subtab active" id="subtabRankBtn" onclick="switchAdminSubtab('ranking')">🏆 Bảng Xếp Hạng</button>
+          <button type="button" class="admin-subtab" id="subtabPassBtn" onclick="switchAdminSubtab('access')">🔑 Đặt Mật Khẩu &amp; Khóa Đề Cho Khách</button>
+        </div>
+
+        <div id="adminAccessPane" class="hidden" style="margin-bottom:16px;">
+          <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:12px 15px;margin-bottom:12px;font-size:13px;color:#92400e;font-weight:700;">
+            💡 Cô Nhung có thể đặt <strong>mật khẩu riêng cho khách</strong> hoặc <strong>khóa hẳn</strong> toàn bộ Kho đề / từng bộ đề. Mật khẩu được đồng bộ trực tiếp lên Supabase — khi cô đổi mật khẩu, khách sẽ phải nhập mật khẩu mới.
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="rank-table">
+              <thead>
+                <tr>
+                  <th>Phần / Bộ đề</th>
+                  <th>Trạng thái cho khách</th>
+                  <th>Thao tác Admin</th>
+                </tr>
+              </thead>
+              <tbody id="adminAccessTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="adminRankingPane">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:#fff9f6;padding:12px 14px;border-radius:16px;border:1.5px solid var(--border);">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label style="font-weight:800;font-size:13.5px;color:var(--ink-strong);">Chọn bộ đề:</label>
+            <select id="adminExamSelect" onchange="loadAdminSubmissions()" style="padding:8px 12px;border-radius:12px;border:1.5px solid var(--border-strong);font-weight:700;font-family:inherit;background:#fff;color:var(--ink);">
+              <optgroup label="✨ Bộ Đề Tự Biên Soạn · Nhung Studio">
+                <option value="tocfl-banda-custom-05">✨ Tự Biên Soạn 05 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-custom-05-ls">🎧 Tự Biên Soạn 05 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-custom-05-rd">📖 Tự Biên Soạn 05 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-custom-04">✨ Tự Biên Soạn 04 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-custom-04-ls">🎧 Tự Biên Soạn 04 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-custom-04-rd">📖 Tự Biên Soạn 04 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-custom-03">✨ Tự Biên Soạn 03 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-custom-03-ls">🎧 Tự Biên Soạn 03 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-custom-03-rd">📖 Tự Biên Soạn 03 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-custom-02">✨ Tự Biên Soạn 02 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-custom-02-ls">🎧 Tự Biên Soạn 02 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-custom-02-rd">📖 Tự Biên Soạn 02 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-custom-01">✨ Tự Biên Soạn 01 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-custom-01-ls">🎧 Tự Biên Soạn 01 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-custom-01-rd">📖 Tự Biên Soạn 01 — Chỉ Đọc (50 câu)</option>
+              </optgroup>
+              <optgroup label="🏆 Trọn Bộ Đề Thi Thật SC-TOP Đài Loan (Tập 1–5)">
+                <option value="tocfl-banda-real-05">🏆 Đề thật SC-TOP Tập 5 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-real-05-ls">🎧 Đề thật SC-TOP Tập 5 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-real-05-rd">📖 Đề thật SC-TOP Tập 5 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-real-04">🏆 Đề thật SC-TOP Tập 4 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-real-04-ls">🎧 Đề thật SC-TOP Tập 4 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-real-04-rd">📖 Đề thật SC-TOP Tập 4 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-real-03">🏆 Đề thật SC-TOP Tập 3 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-real-03-ls">🎧 Đề thật SC-TOP Tập 3 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-real-03-rd">📖 Đề thật SC-TOP Tập 3 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-real-02">🏆 Đề thật SC-TOP Tập 2 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-real-02-ls">🎧 Đề thật SC-TOP Tập 2 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-real-02-rd">📖 Đề thật SC-TOP Tập 2 — Chỉ Đọc (50 câu)</option>
+                <option value="tocfl-banda-real-01">🏆 Đề thật SC-TOP Tập 1 — Full Test (100 câu)</option>
+                <option value="tocfl-banda-real-01-ls">🎧 Đề thật SC-TOP Tập 1 — Chỉ Nghe (50 câu)</option>
+                <option value="tocfl-banda-real-01-rd">📖 Đề thật SC-TOP Tập 1 — Chỉ Đọc (50 câu)</option>
+              </optgroup>
+            </select>
+            <input id="adminSearchInp" type="text" placeholder="🔍 Lọc tên / lớp..." oninput="renderAdminTable()" style="padding:8px 12px;border-radius:12px;border:1.5px solid var(--border-strong);font-size:13px;font-weight:700;font-family:inherit;width:165px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="loadAdminSubmissions()">🔄 Tải lại</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-navy btn-sm" onclick="exportAdminCSV()">⬇ Xuất CSV</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetAllSubmissions()">🗑 Reset bảng này</button>
+          </div>
+        </div>
+
+        <div class="score-hero" id="adminStatsRow" style="margin-top:14px;"></div>
+        <div style="overflow-x:auto;">
+          <table class="admin-tbl">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Học sinh</th>
+                <th>Lớp</th>
+                <th>Điểm đúng</th>
+                <th>Quy đổi / Đạt</th>
+                <th>Thời gian</th>
+                <th>Nộp lúc</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ADMIN SET PASSCODE MODAL (v7.52) -->
+<div id="examAdminPassModal" class="exam-modal-bg" onclick="if(event.target===this)closeExamAdminPassModal()">
+  <div class="exam-modal-card">
+    <div class="exam-modal-head">
+      <h3>🔑 Đặt mật khẩu cho khách</h3>
+      <button type="button" class="exam-modal-x" onclick="closeExamAdminPassModal()">✕</button>
+    </div>
+    <form onsubmit="submitExamAdminPass(event)" style="padding:16px 18px 18px;">
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink);">
+        Mục: <strong id="examAdminPassTitle" style="color:var(--rose-dark);"></strong><br>
+        <span id="examAdminPassStatus" style="font-size:12px;color:var(--muted);font-weight:700;"></span>
+      </p>
+      <div class="field">
+        <label for="examAdminPassInput">Mật khẩu khách</label>
+        <div class="pass-eye-wrap">
+          <input id="examAdminPassInput" type="password" autocomplete="new-password" placeholder="Ví dụ: nhung2026 hoặc 123456">
+          <button type="button" class="pass-eye-btn" onclick="toggleExamPassEye('examAdminPassInput')">👁</button>
+        </div>
+      </div>
+      <div id="examAdminPassErr" style="color:var(--err);font-size:12.5px;font-weight:700;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="submit" id="examAdminPassSaveBtn" class="btn btn-primary" style="flex:1;">💾 Lưu mật khẩu</button>
+        <button type="button" id="examAdminPassClearBtn" class="btn btn-danger btn-sm" onclick="clearExamAdminPass()">🗑 Xóa pass</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- GUEST PASSCODE PROMPT MODAL (v7.52) -->
+<div id="examGuestPassModal" class="exam-modal-bg" onclick="if(event.target===this)closeExamGuestPassModal()">
+  <div class="exam-modal-card">
+    <div class="exam-modal-head">
+      <h3>🔑 Nhập mật khẩu làm đề</h3>
+      <button type="button" class="exam-modal-x" onclick="closeExamGuestPassModal()">✕</button>
+    </div>
+    <form onsubmit="submitExamGuestPass(event)" style="padding:16px 18px 18px;">
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink);">
+        Phần <strong id="examGuestPassTitle" style="color:var(--rose-dark);"></strong> yêu cầu mật khẩu từ cô Nhung để mở xem.
+      </p>
+      <div class="field">
+        <label for="examGuestPassInput">Mật khẩu truy cập</label>
+        <div class="pass-eye-wrap">
+          <input id="examGuestPassInput" type="password" autocomplete="off" required placeholder="Nhập mật khẩu cô Nhung cung cấp...">
+          <button type="button" class="pass-eye-btn" onclick="toggleExamPassEye('examGuestPassInput')">👁</button>
+        </div>
+      </div>
+      <div id="examGuestPassErr" style="color:var(--err);font-size:12.5px;font-weight:700;margin-bottom:10px;"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">🔓 Mở khóa ngay</button>
+    </form>
+  </div>
+</div>
+
+<div id="examToast" class="exam-toast"></div>
+
+<!-- Detail Modal -->
+<div id="detailModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDetailModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;color:var(--ink-strong);" id="detailModalTitle">Chi tiết bài làm</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeDetailModal()">✕ Đóng</button>
+    </div>
+    <div id="detailModalBody"></div>
+  </div>
+</div>
+
+<script>
+// ==================== 1. CATALOG DEFINITION (ALL 22 EXACT IDs PRESERVED) ====================
+const EXAM_CATALOG = [
+  {
+    id: 'tocfl-banda-custom-05',
+    jsonUrl: './content/exams/tocfl-banda-custom-05.json',
+    mode: 'full',
+    skills: ['full', 'listening', 'reading'],
+    level: 'bandA',
+    featured: true,
+    title: 'Đề Mô Phỏng TOCFL Band A — Đề Tự Biên Soạn 05 (Full Test)',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-custom-05-ls',
+    jsonUrl: './content/exams/tocfl-banda-custom-05.json',
+    mode: 'listening',
+    skills: ['listening'],
+    level: 'bandA',
+    featured: false,
+    title: 'TOCFL Band A Tự Biên Soạn 05 — Chuyên đề Nghe (50 câu)',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-05-rd',
+    jsonUrl: './content/exams/tocfl-banda-custom-05.json',
+    mode: 'reading',
+    skills: ['reading'],
+    level: 'bandA',
+    featured: false,
+    title: 'TOCFL Band A Tự Biên Soạn 05 — Chuyên đề Đọc (50 câu)',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-04',
+    jsonUrl: './content/exams/tocfl-banda-custom-04.json',
+    mode: 'full',
+    skills: ['full', 'listening', 'reading'],
+    level: 'bandA',
+    featured: true,
+    title: 'Đề Mô Phỏng TOCFL Band A — Đề Tự Biên Soạn 04 (Full Test)',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-custom-04-ls',
+    jsonUrl: './content/exams/tocfl-banda-custom-04.json',
+    mode: 'listening',
+    skills: ['listening'],
+    level: 'bandA',
+    featured: false,
+    title: 'TOCFL Band A Tự Biên Soạn 04 — Chuyên đề Nghe (50 câu)',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-04-rd',
+    jsonUrl: './content/exams/tocfl-banda-custom-04.json',
+    mode: 'reading',
+    skills: ['reading'],
+    level: 'bandA',
+    featured: false,
+    title: 'TOCFL Band A Tự Biên Soạn 04 — Chuyên đề Đọc (50 câu)',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-03',
+    jsonUrl: './content/exams/tocfl-banda-custom-03.json',
+    mode: 'full',
+    skills: ['full', 'listening', 'reading'],
+    level: 'bandA',
+    featured: true,
+    title: 'Đề Mô Phỏng TOCFL Band A — Đề Tự Biên Soạn 03 (Full Test)',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-custom-03-ls',
+    jsonUrl: './content/exams/tocfl-banda-custom-03.json',
+    mode: 'listening',
+    skills: ['listening'],
+    level: 'bandA',
+    featured: false,
+    title: 'TOCFL Band A Tự Biên Soạn 03 — Chuyên đề Nghe (50 câu)',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-03-rd',
+    jsonUrl: './content/exams/tocfl-banda-custom-03.json',
+    mode: 'reading',
+    skills: ['reading'],
+    level: 'bandA',
+    featured: false,
+    title: 'TOCFL Band A Tự Biên Soạn 03 — Chuyên đề Đọc (50 câu)',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-02',
+    jsonUrl: './content/exams/tocfl-banda-custom-02.json',
+    mode: 'full', skills: ['full', 'listening', 'reading'], level: 'bandA', featured: true,
+    tags: [{ text: '✨ Tự Biên Soạn · Studio', cls: 'purple' }, { text: 'Band A (A1–A2)', cls: 'real' }, { text: 'Mới nhất · Đề 02', cls: 'amber' }],
+    title: 'Đề Mô Phỏng TOCFL Band A — Đề Tự Biên Soạn 02 (Full Test)',
+    desc: '100% câu hỏi mới không trùng lặp, đúng khung CBT SC-TOP Tập 5: 50 Nghe phòng thu Đài Loan & 50 Đọc kèm 162 tranh màu nước + thẻ thực tế Đài Loan.',
+    meta: '📝 100 câu · ⏱ 120 phút · 📊 Thang 80 điểm chuẩn SC-TOP',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-custom-02-ls',
+    jsonUrl: './content/exams/tocfl-banda-custom-02.json',
+    mode: 'listening', skills: ['listening'], level: 'bandA', featured: false,
+    tags: [{ text: '🎧 聽 Nghe · Tự Biên Soạn 02', cls: 'purple' }, { text: 'Band A · Chuẩn SC-TOP', cls: 'real' }],
+    title: 'TOCFL Band A Tự Biên Soạn 02 — Chuyên đề Nghe (50 câu)',
+    desc: '50 câu Nghe mới hoàn toàn giọng chuẩn Đài Loan (nam/nữ phòng thu), đúng cấu trúc CBT 4 phần.',
+    meta: '🎧 50 câu Nghe · ⏱ 60 phút · 🎯 A1 ≥ 41/80 · A2 ≥ 57/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-02-rd',
+    jsonUrl: './content/exams/tocfl-banda-custom-02.json',
+    mode: 'reading', skills: ['reading'], level: 'bandA', featured: false,
+    tags: [{ text: '📖 讀 Đọc · Tự Biên Soạn 02', cls: 'purple' }, { text: 'Band A · Chuẩn SC-TOP', cls: 'real' }],
+    title: 'TOCFL Band A Tự Biên Soạn 02 — Chuyên đề Đọc (50 câu)',
+    desc: '50 câu Đọc mới hoàn toàn: tranh đời sống, 9 thẻ thực tế Đài Loan (trà sữa, vé tàu tự cường, phòng gym...), chợ đêm, 配合題 & 5 bài đọc hiểu.',
+    meta: '📖 50 câu Đọc · ⏱ 60 phút · 🎯 A1 ≥ 42/80 · A2 ≥ 60/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-01',
+    jsonUrl: './content/exams/tocfl-banda-custom-01.json',
+    mode: 'full', skills: ['full', 'listening', 'reading'], level: 'bandA', featured: true,
+    tags: [{ text: '✨ Tự Biên Soạn · Studio', cls: 'purple' }, { text: 'Band A (A1–A2)', cls: 'real' }, { text: 'Đề 01', cls: 'amber' }],
+    title: 'Đề Mô Phỏng TOCFL Band A — Đề Tự Biên Soạn 01 (Full Test)',
+    desc: '100% câu hỏi mới chuẩn CBT SC-TOP Tập 5: 50 Nghe giọng phòng thu Đài Loan & 50 Đọc kèm 162 tranh vẽ màu nước + thẻ thực tế Đài Loan.',
+    meta: '📝 100 câu · ⏱ 120 phút · 📊 Thang 80 điểm chuẩn SC-TOP',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-custom-01-ls',
+    jsonUrl: './content/exams/tocfl-banda-custom-01.json',
+    mode: 'listening', skills: ['listening'], level: 'bandA', featured: false,
+    tags: [{ text: '🎧 聽 Nghe · Tự Biên Soạn 01', cls: 'purple' }, { text: 'Band A · Chuẩn SC-TOP', cls: 'real' }],
+    title: 'TOCFL Band A Tự Biên Soạn 01 — Chuyên đề Nghe (50 câu)',
+    desc: '50 câu Nghe mới hoàn toàn giọng chuẩn Đài Loan (nam/nữ phòng thu), đúng cấu trúc CBT 4 phần.',
+    meta: '🎧 50 câu Nghe · ⏱ 60 phút · 🎯 A1 ≥ 41/80 · A2 ≥ 57/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-custom-01-rd',
+    jsonUrl: './content/exams/tocfl-banda-custom-01.json',
+    mode: 'reading', skills: ['reading'], level: 'bandA', featured: false,
+    tags: [{ text: '📖 讀 Đọc · Tự Biên Soạn 01', cls: 'purple' }, { text: 'Band A · Chuẩn SC-TOP', cls: 'real' }],
+    title: 'TOCFL Band A Tự Biên Soạn 01 — Chuyên đề Đọc (50 câu)',
+    desc: '50 câu Đọc mới hoàn toàn: 15 tranh, 9 thẻ thực tế Đài Loan (menu, túi thuốc, xe buýt, rạp phim...), tiệm ăn sáng, 配合題 Đạm Thủy & 5 bài đọc hiểu.',
+    meta: '📖 50 câu Đọc · ⏱ 60 phút · 🎯 A1 ≥ 42/80 · A2 ≥ 60/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-05',
+    jsonUrl: './content/exams/tocfl-banda-real-05.json',
+    mode: 'full', skills: ['full', 'listening', 'reading'], level: 'bandA', featured: true,
+    tags: [{ text: '🏆 Đề Thi Thật SC-TOP', cls: 'real' }, { text: 'Band A (A1–A2)', cls: 'purple' }, { text: 'Tập 5 · Gốc', cls: 'amber' }],
+    title: 'Đề Thi Thật TOCFL Band A — Tập 5 (Full Test)',
+    desc: 'Nguyên bản đề thi mẫu chính thức Tập 5 (中越版) của SC-TOP Đài Loan. Đủ 50 Nghe gốc + 50 Đọc gốc.',
+    meta: '📝 100 câu · ⏱ 120 phút · 📊 Thang 80 điểm chuẩn SC-TOP',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-real-05-ls',
+    jsonUrl: './content/exams/tocfl-banda-real-05.json',
+    mode: 'listening', skills: ['listening'], level: 'bandA', featured: false,
+    tags: [{ text: '🎧 聽 Nghe · SC-TOP Tập 5', cls: 'real' }, { text: 'Band A (A1–A2)', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 5 — Chuyên đề Nghe (50 câu)',
+    desc: '50 file MP3 gốc thu phòng thu Đài Loan: Phần 1–3 nghe 2 lần, Phần 4 chỉ phát 1 lần.',
+    meta: '🎧 50 câu Nghe · ⏱ 60 phút · 🎯 A1 ≥ 41/80 · A2 ≥ 57/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-05-rd',
+    jsonUrl: './content/exams/tocfl-banda-real-05.json',
+    mode: 'reading', skills: ['reading'], level: 'bandA', featured: false,
+    tags: [{ text: '📖 讀 Đọc · SC-TOP Tập 5', cls: 'real' }, { text: 'Band A (A1–A2)', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 5 — Chuyên đề Đọc (50 câu)',
+    desc: 'Đủ 5 phần đọc hiểu chuẩn SC-TOP: tranh, biển báo thực tế Đài Loan, điền từ theo tranh, 配合題 A–F & đọc hiểu.',
+    meta: '📖 50 câu Đọc · ⏱ 60 phút · 🎯 A1 ≥ 42/80 · A2 ≥ 60/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-04',
+    jsonUrl: './content/exams/tocfl-banda-real-04.json',
+    mode: 'full', skills: ['full', 'listening', 'reading'], level: 'bandA', featured: true,
+    tags: [{ text: '🏆 Đề Thi Thật SC-TOP', cls: 'real' }, { text: 'Band A (A1–A2)', cls: 'purple' }, { text: 'Tập 4 · Gốc', cls: 'amber' }],
+    title: 'Đề Thi Thật TOCFL Band A — Tập 4 (Full Test)',
+    desc: 'Nguyên bản đề thi mẫu chính thức Tập 4 (中越版) của SC-TOP Đài Loan. Đủ 50 Nghe gốc + 50 Đọc gốc.',
+    meta: '📝 100 câu · ⏱ 120 phút · 📊 Thang 80 điểm chuẩn SC-TOP',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-real-04-ls',
+    jsonUrl: './content/exams/tocfl-banda-real-04.json',
+    mode: 'listening', skills: ['listening'], level: 'bandA', featured: false,
+    tags: [{ text: '🎧 聽 Nghe · SC-TOP Tập 4', cls: 'real' }, { text: 'Band A · Tập 4', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 4 — Chuyên đề Nghe (50 câu)',
+    desc: '50 câu Nghe gốc phòng thu Đài Loan (Tập 4): Phần 1–4 chuẩn SC-TOP.',
+    meta: '🎧 50 câu Nghe · ⏱ 60 phút · 🎯 A1 ≥ 41/80 · A2 ≥ 57/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-04-rd',
+    jsonUrl: './content/exams/tocfl-banda-real-04.json',
+    mode: 'reading', skills: ['reading'], level: 'bandA', featured: false,
+    tags: [{ text: '📖 讀 Đọc · SC-TOP Tập 4', cls: 'real' }, { text: 'Band A · Tập 4', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 4 — Chuyên đề Đọc (50 câu)',
+    desc: '50 câu Đọc gốc Tập 4: biển báo/lịch xe buýt Phấn Khởi Hồ, văn hóa cá chuồn Đài Đông, 2 đoạn 配合題 & 5 bài đọc hiểu.',
+    meta: '📖 50 câu Đọc · ⏱ 60 phút · 🎯 A1 ≥ 42/80 · A2 ≥ 60/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-03',
+    jsonUrl: './content/exams/tocfl-banda-real-03.json',
+    mode: 'full', skills: ['full', 'listening', 'reading'], level: 'bandA', featured: true,
+    tags: [{ text: '🏆 Đề Thi Thật SC-TOP', cls: 'real' }, { text: 'Band A (A1–A2)', cls: 'purple' }, { text: 'Tập 3 · Gốc', cls: 'amber' }],
+    title: 'Đề Thi Thật TOCFL Band A — Tập 3 (Full Test)',
+    desc: 'Nguyên bản đề thi mẫu chính thức Tập 3 (中越版) của SC-TOP Đài Loan. Đủ 50 Nghe gốc + 50 Đọc gốc.',
+    meta: '📝 100 câu · ⏱ 120 phút · 📊 Thang 80 điểm chuẩn SC-TOP',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-real-03-ls',
+    jsonUrl: './content/exams/tocfl-banda-real-03.json',
+    mode: 'listening', skills: ['listening'], level: 'bandA', featured: false,
+    tags: [{ text: '🎧 聽 Nghe · SC-TOP Tập 3', cls: 'real' }, { text: 'Band A · Tập 3', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 3 — Chuyên đề Nghe (50 câu)',
+    desc: '50 câu Nghe gốc phòng thu Đài Loan (Tập 3): Phần 1–4 chuẩn SC-TOP.',
+    meta: '🎧 50 câu Nghe · ⏱ 60 phút · 🎯 A1 ≥ 41/80 · A2 ≥ 57/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-03-rd',
+    jsonUrl: './content/exams/tocfl-banda-real-03.json',
+    mode: 'reading', skills: ['reading'], level: 'bandA', featured: false,
+    tags: [{ text: '📖 讀 Đọc · SC-TOP Tập 3', cls: 'real' }, { text: 'Band A · Tập 3', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 3 — Chuyên đề Đọc (50 câu)',
+    desc: '50 câu Đọc gốc Tập 3: biển hiệu, thời khóa biểu, vé xem phim, phòng khách, 2 đoạn 配合題 & 5 bài đọc hiểu.',
+    meta: '📖 50 câu Đọc · ⏱ 60 phút · 🎯 A1 ≥ 42/80 · A2 ≥ 60/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-02',
+    jsonUrl: './content/exams/tocfl-banda-real-02.json',
+    mode: 'full', skills: ['full', 'listening', 'reading'], level: 'bandA', featured: true,
+    tags: [{ text: '🏆 Đề Thi Thật SC-TOP', cls: 'real' }, { text: 'Band A (A1–A2)', cls: 'purple' }, { text: 'Tập 2 · Gốc', cls: 'amber' }],
+    title: 'Đề Thi Thật TOCFL Band A — Tập 2 (Full Test)',
+    desc: 'Nguyên bản đề thi mẫu chính thức Tập 2 (中越版) của SC-TOP Đài Loan. Đủ 50 Nghe gốc + 50 Đọc gốc.',
+    meta: '📝 100 câu · ⏱ 120 phút · 📊 Thang 80 điểm chuẩn SC-TOP',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-real-02-ls',
+    jsonUrl: './content/exams/tocfl-banda-real-02.json',
+    mode: 'listening', skills: ['listening'], level: 'bandA', featured: false,
+    tags: [{ text: '🎧 聽 Nghe · SC-TOP Tập 2', cls: 'real' }, { text: 'Band A · Tập 2', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 2 — Chuyên đề Nghe (50 câu)',
+    desc: '50 câu Nghe gốc phòng thu Đài Loan (Tập 2): 25 câu Phần 1 nhìn 1 tranh rất phù hợp luyện nền A1.',
+    meta: '🎧 50 câu Nghe · ⏱ 60 phút · 🎯 A1 ≥ 41/80 · A2 ≥ 57/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-02-rd',
+    jsonUrl: './content/exams/tocfl-banda-real-02.json',
+    mode: 'reading', skills: ['reading'], level: 'bandA', featured: false,
+    tags: [{ text: '📖 讀 Đọc · SC-TOP Tập 2', cls: 'real' }, { text: 'Band A · Tập 2', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 2 — Chuyên đề Đọc (50 câu)',
+    desc: '50 câu Đọc gốc Tập 2: tranh, thông báo/biển hiệu, Du lịch & Siêu thị, 配合題 A–F & 5 bài đọc hiểu.',
+    meta: '📖 50 câu Đọc · ⏱ 60 phút · 🎯 A1 ≥ 42/80 · A2 ≥ 60/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-01',
+    jsonUrl: './content/exams/tocfl-banda-real-01.json',
+    mode: 'full', skills: ['full', 'listening', 'reading'], level: 'bandA', featured: true,
+    tags: [{ text: '🏆 Đề Thi Thật SC-TOP', cls: 'real' }, { text: 'Band A (A1–A2)', cls: 'purple' }, { text: 'Tập 1 · Gốc', cls: 'amber' }],
+    title: 'Đề Thi Thật TOCFL Band A — Tập 1 (Full Test)',
+    desc: 'Nguyên bản đề thi mẫu chính thức Tập 1 (中越版) của SC-TOP Đài Loan. Đủ 50 Nghe gốc + 50 Đọc gốc.',
+    meta: '📝 100 câu · ⏱ 120 phút · 📊 Thang 80 điểm chuẩn SC-TOP',
+    durationMin: 120
+  },
+  {
+    id: 'tocfl-banda-real-01-ls',
+    jsonUrl: './content/exams/tocfl-banda-real-01.json',
+    mode: 'listening', skills: ['listening'], level: 'bandA', featured: false,
+    tags: [{ text: '🎧 聽 Nghe · SC-TOP Tập 1', cls: 'real' }, { text: 'Band A · Tập 1', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 1 — Chuyên đề Nghe (50 câu)',
+    desc: '50 câu Nghe gốc phòng thu Đài Loan (Tập 1): 25 câu Phần 1 nhìn 1 tranh rất phù hợp luyện nền A1.',
+    meta: '🎧 50 câu Nghe · ⏱ 60 phút · 🎯 A1 ≥ 41/80 · A2 ≥ 57/80',
+    durationMin: 60
+  },
+  {
+    id: 'tocfl-banda-real-01-rd',
+    jsonUrl: './content/exams/tocfl-banda-real-01.json',
+    mode: 'reading', skills: ['reading'], level: 'bandA', featured: false,
+    tags: [{ text: '📖 讀 Đọc · SC-TOP Tập 1', cls: 'real' }, { text: 'Band A · Tập 1', cls: 'purple' }],
+    title: 'TOCFL Band A Tập 1 — Chuyên đề Đọc (50 câu)',
+    desc: '50 câu Đọc gốc Tập 1: tranh, thông báo/biển hiệu, Đọc sách & Sinh nhật, 配合題 A–F & 5 bài đọc hiểu.',
+    meta: '📖 50 câu Đọc · ⏱ 60 phút · 🎯 A1 ≥ 42/80 · A2 ≥ 60/80',
+    durationMin: 60
+  }
+];
+
+// ==================== UNIFIED HUB GROUPS (8 CLEAN SETS — CRISP 1-LINE BADGES) ====================
+const EXAM_GROUPS = [
+  {
+    key: 'studio',
+    title: '✨ Bộ Đề Tự Biên Soạn · Nhung Studio',
+    theme: 'studio',
+    gridCols: 3,
+    sets: [
+      {
+        setKey: 'custom-05', badge: '✨ Tự Biên Soạn 05', microTag: 'Mới nhất',
+        title: 'TOCFL Band A — Đề Tự Biên Soạn 05',
+        desc: 'Hoàng hôn Đạm Thủy, ăn sáng Đài Loan, phố cổ Lộc Cảng, Sở thú, Miêu Không, Hồ Nhật Nguyệt & Văn hóa Đài · 162 tranh + 50 MP3.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Chuẩn CBT Tập 5',
+        fullId: 'tocfl-banda-custom-05', lsId: 'tocfl-banda-custom-05-ls', rdId: 'tocfl-banda-custom-05-rd',
+        keywords: 'tu bien soan 05 moi nhat dam thuy loc cang so thu mieu khong nhat nguyet cao hung studio band a'
+      },
+      {
+        setKey: 'custom-04', badge: '✨ Tự Biên Soạn 04', microTag: 'Đề 04',
+        title: 'TOCFL Band A — Đề Tự Biên Soạn 04',
+        desc: 'Chợ nông sản, trà chiều Cửu Phần, YouBike 2.0, Bắc Đầu, Cố Cung, Taipei 101 & MRT Sân bay · 162 tranh + 50 MP3.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Chuẩn CBT Tập 5',
+        fullId: 'tocfl-banda-custom-04', lsId: 'tocfl-banda-custom-04-ls', rdId: 'tocfl-banda-custom-04-rd',
+        keywords: 'tu bien soan 04 moi nhat cuu phan youbike bac dau co cung taipei 101 san bay dao vien studio band a'
+      },
+      {
+        setKey: 'custom-03', badge: '✨ Tự Biên Soạn 03', microTag: 'Đề 03',
+        title: 'TOCFL Band A — Đề Tự Biên Soạn 03',
+        desc: 'Sở thú Đài Bắc, tàu cao tốc Đài Nam, vé sớm, thẻ MRT, lịch xe rác & A Lý Sơn · 162 tranh + 50 MP3.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Chuẩn CBT Tập 5',
+        fullId: 'tocfl-banda-custom-03', lsId: 'tocfl-banda-custom-03-ls', rdId: 'tocfl-banda-custom-03-rd',
+        keywords: 'tu bien soan 03 moi nhat so thu dai bac cao toc dai nam a ly son mrt studio band a'
+      },
+      {
+        setKey: 'custom-02', badge: '✨ Tự Biên Soạn 02', microTag: 'Đề 02',
+        title: 'TOCFL Band A — Đề Tự Biên Soạn 02',
+        desc: 'Chợ đêm, trà sữa, vé tàu tự cường, phòng gym & 配合題 nấu ăn · 162 tranh vẽ + 50 MP3 phòng thu.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Chuẩn CBT Tập 5',
+        fullId: 'tocfl-banda-custom-02', lsId: 'tocfl-banda-custom-02-ls', rdId: 'tocfl-banda-custom-02-rd',
+        keywords: 'tu bien soan 02 moi nhat cho dem tra sua ve tau gym studio band a'
+      },
+      {
+        setKey: 'custom-01', badge: '✨ Tự Biên Soạn 01', microTag: 'Độc quyền',
+        title: 'TOCFL Band A — Đề Tự Biên Soạn 01',
+        desc: 'Tiệm ăn sáng, dã ngoại, túi thuốc, xe buýt, rạp phim & 配合題 Đạm Thủy · 162 tranh + 50 MP3.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Chuẩn CBT Tập 5',
+        fullId: 'tocfl-banda-custom-01', lsId: 'tocfl-banda-custom-01-ls', rdId: 'tocfl-banda-custom-01-rd',
+        keywords: 'tu bien soan 01 dam thuy tiem an sang tui thuoc xe buyt studio band a'
+      }
+    ]
+  },
+  {
+    key: 'sctop',
+    title: '🏆 Trọn Bộ Đề Thi Thật SC-TOP Đài Loan (Tập 1–5)',
+    theme: 'sctop',
+    gridCols: 3,
+    sets: [
+      {
+        setKey: 'real-05', badge: '🏆 SC-TOP Tập 5', microTag: 'Chuẩn mới',
+        title: 'Đề Thi Thật TOCFL Band A — Tập 5',
+        desc: 'Đề mẫu chính thức mới nhất SC-TOP: 50 Nghe gốc (P4 nghe 1 lần) + 50 Đọc tranh & 配合題 A–F.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Thang 80 điểm',
+        fullId: 'tocfl-banda-real-05', lsId: 'tocfl-banda-real-05-ls', rdId: 'tocfl-banda-real-05-rd',
+        keywords: 'de thi that sc-top tap 5 moi nhat cbt band a'
+      },
+      {
+        setKey: 'real-04', badge: '🏆 SC-TOP Tập 4', microTag: '',
+        title: 'Đề Thi Thật TOCFL Band A — Tập 4',
+        desc: 'Lịch xe buýt Phấn Khởi Hồ, văn hóa cá chuồn Đài Đông, 2 đoạn 配合題 A–F & 50 MP3 gốc.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Thang 80 điểm',
+        fullId: 'tocfl-banda-real-04', lsId: 'tocfl-banda-real-04-ls', rdId: 'tocfl-banda-real-04-rd',
+        keywords: 'de thi that sc-top tap 4 phan khoi ho ca chuon dai dong band a'
+      },
+      {
+        setKey: 'real-03', badge: '🏆 SC-TOP Tập 3', microTag: '',
+        title: 'Đề Thi Thật TOCFL Band A — Tập 3',
+        desc: 'Thời khóa biểu, vé xem phim, phòng khách, 2 đoạn 配合題 A–F & truyện ngắn cực hay.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Thang 80 điểm',
+        fullId: 'tocfl-banda-real-03', lsId: 'tocfl-banda-real-03-ls', rdId: 'tocfl-banda-real-03-rd',
+        keywords: 'de thi that sc-top tap 3 thoi khoa bieu ve xem phim band a'
+      },
+      {
+        setKey: 'real-02', badge: '🏆 SC-TOP Tập 2', microTag: 'Nền A1',
+        title: 'Đề Thi Thật TOCFL Band A — Tập 2',
+        desc: '25 câu Nghe nhìn tranh dễ nắm nền A1 + Đọc chủ đề Du lịch, Siêu thị & 配合題 A–F.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Thang 80 điểm',
+        fullId: 'tocfl-banda-real-02', lsId: 'tocfl-banda-real-02-ls', rdId: 'tocfl-banda-real-02-rd',
+        keywords: 'de thi that sc-top tap 2 du lich sieu thi nen a1 band a'
+      },
+      {
+        setKey: 'real-01', badge: '🏆 SC-TOP Tập 1', microTag: 'Nền A1',
+        title: 'Đề Thi Thật TOCFL Band A — Tập 1',
+        desc: '25 câu Nghe nhìn tranh chuẩn nền A1 + Đọc chủ đề Đọc sách, Sinh nhật & 配合題 A–F.',
+        metaLeft: '📌 100 câu · 120 phút', metaRight: 'Thang 80 điểm',
+        fullId: 'tocfl-banda-real-01', lsId: 'tocfl-banda-real-01-ls', rdId: 'tocfl-banda-real-01-rd',
+        keywords: 'de thi that sc-top tap 1 doc sach sinh nhat nen a1 band a'
+      }
+    ]
+  }
+];
+
+// ==================== GLOBAL STATE ====================
+let hubFilter = { cat: 'all', status: 'all', mode: 'all', q: '' };
+let collapsedSections = {};
+let activeCatalogItem = null;
+let rawExamData = null;
+let questions = [];
+let currentIdx = 0;
+let answers = {};
+let flags = {};
+let playCounts = {};
+let studentName = '';
+let studentClass = '';
+let timeLeftSec = 0;
+let totalDurationSec = 0;
+let timerHandle = null;
+let currentAudio = null;
+let lastResult = null;
+let reviewAudio = null;
+
+// Supabase state
+let SUPABASE_CFG = null;
+let adminSession = null;
+let adminRows = [];
+let EXAM_LOCKS = new Set(); // target_id in lesson_locks (e.g. 'exam-tocfl-a1-01', 'examset-custom-05')
+let PASS_STATE = new Map(); // "scope:id" -> hash16
+const GUEST_UNLOCK_KEY = 'nhung_guest_unlocks_v1';
+const INDEX_ADMIN_KEY = 'nhung_admin_session_v1';
+const SHARED_ADMIN_KEY = 'nhung_admin_supabase_session';
+
+function _sha256Hex16(msg) {
+  function rr(n, x) { return (x >>> n) | (x << (32 - n)); }
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  const bytes = new TextEncoder().encode(String(msg));
+  const bitLen = bytes.length * 8;
+  const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+  const buf = new Uint8Array(paddedLen);
+  buf.set(bytes);
+  buf[bytes.length] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+  dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+  let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const W = new Uint32Array(64);
+  for (let i = 0; i < paddedLen; i += 64) {
+    for (let t = 0; t < 16; t++) W[t] = dv.getUint32(i + t * 4, false);
+    for (let t = 16; t < 64; t++) {
+      const s0 = rr(7, W[t-15]) ^ rr(18, W[t-15]) ^ (W[t-15] >>> 3);
+      const s1 = rr(17, W[t-2]) ^ rr(19, W[t-2]) ^ (W[t-2] >>> 10);
+      W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+    }
+    let [a,b,c,d,e,f,g,h] = H;
+    for (let t = 0; t < 64; t++) {
+      const S1 = rr(6,e) ^ rr(11,e) ^ rr(25,e);
+      const ch = (e & f) ^ ((~e) & g);
+      const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+      const S0 = rr(2,a) ^ rr(13,a) ^ rr(22,a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+  }
+  return H.slice(0, 2).map(x => x.toString(16).padStart(8, '0')).join('');
+}
+function hashGuestPass(scope, id, rawPass) {
+  return _sha256Hex16(`nhung_pass_v1|${scope}|${id}|${String(rawPass || '').trim()}`);
+}
+
+function getSbKey() {
+  return (SUPABASE_CFG && (SUPABASE_CFG.supabaseAnonKey || getSbKey() || SUPABASE_CFG.anonKey) || '').trim();
+}
+function getSbUrl() {
+  return (SUPABASE_CFG && SUPABASE_CFG.supabaseUrl || '').trim().replace(/\/+$/, '');
+}
+function isAdminLoggedIn() {
+  return !!(adminSession && adminSession.access_token);
+}
+function getGuestUnlocks() {
+  try { return JSON.parse(localStorage.getItem(GUEST_UNLOCK_KEY) || '{}') || {}; }
+  catch { return {}; }
+}
+function saveGuestUnlock(scope, id, hash16) {
+  const u = getGuestUnlocks();
+  u[`${scope}:${id}`] = hash16;
+  try { localStorage.setItem(GUEST_UNLOCK_KEY, JSON.stringify(u)); } catch {}
+}
+function hasGuestPass(scope, id) { return PASS_STATE.has(`${scope}:${id}`); }
+function isGuestUnlocked(scope, id) {
+  const exp = PASS_STATE.get(`${scope}:${id}`);
+  if (!exp) return true;
+  return getGuestUnlocks()[`${scope}:${id}`] === exp;
+}
+function showExamToast(msg) {
+  const el = document.getElementById('examToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showExamToast._t);
+  showExamToast._t = setTimeout(() => el.classList.remove('show'), 3200);
+}
+function toggleExamPassEye(id) {
+  const inp = document.getElementById(id);
+  if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+
+// ==================== PERSONAL PROFILE & HISTORY (LOCALSTORAGE) ====================
+const PROFILE_KEY = 'nhung_tocfl_student_profile_v1';
+const HISTORY_KEY = 'nhung_tocfl_history_v1';
+
+function loadStudentProfile() {
+  try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null') || { name: '', cls: '', goal: 'A2' }; }
+  catch { return { name: '', cls: '', goal: 'A2' }; }
+}
+function persistStudentProfile(p) {
+  try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch {}
+}
+function loadExamHistory() {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}') || {}; }
+  catch { return {}; }
+}
+function recordExamResult(r) {
+  const hist = loadExamHistory();
+  const prev = hist[r.examId];
+  const pct = Math.round((r.totalCorrect / Math.max(1, r.totalQ)) * 100);
+  const passed = r.certLabel.includes('ĐẠT');
+  const bestCorrect = prev ? Math.max(prev.bestCorrect || 0, r.totalCorrect) : r.totalCorrect;
+  const bestPct = prev ? Math.max(prev.bestPct || 0, pct) : pct;
+  const bestScaled = (() => {
+    const cur = (r.lsScaled != null && r.rdScaled != null) ? `${r.lsScaled}/${r.rdScaled}` : (r.lsScaled != null ? `${r.lsScaled}/80` : (r.rdScaled != null ? `${r.rdScaled}/80` : `${pct}%`));
+    if (!prev || pct >= (prev.bestPct || 0)) return cur;
+    return prev.bestScaled || cur;
+  })();
+  hist[r.examId] = {
+    attempts: (prev ? (prev.attempts || 0) : 0) + 1,
+    bestCorrect, totalQ: r.totalQ, bestPct, bestScaled,
+    passed: (prev && prev.passed) || passed,
+    lastAt: new Date().toISOString()
+  };
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); } catch {}
+}
+
+function toggleProfileEditor(force) {
+  const box = document.getElementById('profileEditorBox');
+  const open = typeof force === 'boolean' ? force : box.classList.contains('hidden');
+  box.classList.toggle('hidden', !open);
+  if (open) {
+    const p = loadStudentProfile();
+    document.getElementById('profNameInp').value = p.name || '';
+    document.getElementById('profClassInp').value = p.cls || '';
+    document.getElementById('profGoalSel').value = p.goal || 'A2';
+    document.getElementById('profNameInp').focus();
+  }
+}
+
+function saveStudentProfile() {
+  const p = {
+    name: document.getElementById('profNameInp').value.trim(),
+    cls: document.getElementById('profClassInp').value.trim(),
+    goal: document.getElementById('profGoalSel').value || 'A2'
+  };
+  persistStudentProfile(p);
+  toggleProfileEditor(false);
+  renderHeroPersonalization();
+}
+
+function findLatestDraft() {
+  for (const item of EXAM_CATALOG) {
+    const d = loadLocalProgress(item.id);
+    if (d && Object.keys(d.answers || {}).length > 0) {
+      return { item, answered: Object.keys(d.answers).length };
+    }
+  }
+  return null;
+}
+
+function resumeLatestDraft() {
+  const d = findLatestDraft();
+  if (d) openExamLobby(d.item.id);
+}
+
+function renderHeroPersonalization() {
+  const p = loadStudentProfile();
+  const greetEl = document.getElementById('heroGreeting');
+  const btnProf = document.getElementById('btnToggleProfile');
+  const goalEl = document.getElementById('goalBadgePill');
+
+  if (p.name) {
+    greetEl.innerHTML = `Chào <span class="name-hl">${escHtml(p.name)}</span>! Hôm nay luyện đề nào nhỉ? 🐾✨`;
+    btnProf.textContent = `✏️ ${p.name}${p.cls ? ' · ' + p.cls : ''}`;
+  } else {
+    greetEl.innerHTML = `Góc Luyện Thi TOCFL của cô Nhung 🐾✨`;
+    btnProf.textContent = '🌸 Nhập tên của bạn';
+  }
+  goalEl.textContent = p.goal === 'A1' ? '🎯 Mục tiêu: Band A1 (≥41/42)' : '🏆 Mục tiêu: Band A2 (≥57/60)';
+
+  const draft = findLatestDraft();
+  const resBtn = document.getElementById('heroResumeBtn');
+  if (draft) {
+    resBtn.classList.remove('hidden');
+    resBtn.textContent = `▶ Làm tiếp (${draft.answered} câu)`;
+    resBtn.title = draft.item.title;
+  } else {
+    resBtn.classList.add('hidden');
+  }
+
+  const hist = loadExamHistory();
+  let doneSets = 0, passedCount = 0, draftCount = 0;
+  const allSets = EXAM_GROUPS.flatMap(g => g.sets);
+  allSets.forEach(s => {
+    const ids = [s.fullId, s.lsId, s.rdId].filter(Boolean);
+    if (ids.some(id => hist[id])) doneSets++;
+    ids.forEach(id => {
+      if (hist[id] && hist[id].passed) passedCount++;
+      const d = loadLocalProgress(id);
+      if (d && Object.keys(d.answers || {}).length > 0) draftCount++;
+    });
+  });
+
+  const pct = Math.round((doneSets / allSets.length) * 100);
+  document.getElementById('hpPctBadge').textContent = `${pct}% hoàn thành`;
+  document.getElementById('hpBarFill').style.width = `${pct}%`;
+  document.getElementById('hpDoneSets').textContent = `${doneSets}/${allSets.length}`;
+  document.getElementById('hpPassedCnt').textContent = String(passedCount);
+  document.getElementById('hpDraftCnt').textContent = String(draftCount);
+}
+
+// ==================== INIT ====================
+async function init() {
+  await loadSupabaseConfig();
+  await restoreAdminSession();
+  await fetchAccessRules();
+  renderHeroPersonalization();
+  renderBankCatalog();
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'admin') {
+    openAdminView();
+    return;
+  }
+  const reqExam = params.get('exam');
+  if (reqExam) {
+    const found = EXAM_CATALOG.find(e => e.id === reqExam);
+    if (found) {
+      await openExamLobby(found.id);
+      return;
+    }
+  }
+  showBankView();
+}
+
+async function loadSupabaseConfig() {
+  try {
+    const res = await fetch('./content/supabase-config.json?v=' + Date.now());
+    if (res.ok) SUPABASE_CFG = await res.json();
+  } catch (e) { console.warn('No supabase-config.json', e); }
+}
+
+async function fetchAccessRules() {
+  const url = getSbUrl(), key = getSbKey();
+  if (!url || !key) return;
+  try {
+    const res = await fetch(`${url}/rest/v1/lesson_locks?select=target_type,target_id,is_locked`, {
+      headers: { 'apikey': key }
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const locks = new Set();
+    const passes = new Map();
+    (rows || []).forEach(r => {
+      if (!r.is_locked || !r.target_id) return;
+      if (r.target_id.startsWith('__pass__:')) {
+        const parts = r.target_id.split(':');
+        if (parts.length >= 4) {
+          const scope = parts[1];
+          const hash16 = parts[parts.length - 1];
+          const tid = parts.slice(2, -1).join(':');
+          passes.set(`${scope}:${tid}`, hash16);
+        }
+      } else if (r.target_type === 'lesson') {
+        locks.add(r.target_id);
+      }
+    });
+    EXAM_LOCKS = locks;
+    PASS_STATE = passes;
+  } catch (e) { console.warn('fetchAccessRules failed', e); }
+}
+
+function hideAllViews() {
+  stopActiveAudio();
+  ['viewBank', 'viewLobby', 'viewExam', 'viewResult', 'viewAdmin'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+  document.body.classList.remove('in-exam');
+  if (typeof toggleMobileMap === 'function') toggleMobileMap(false);
+}
+
+// ==================== 1. BANK HUB ====================
+function showBankView() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  hideAllViews();
+  document.getElementById('viewBank').classList.remove('hidden');
+  document.getElementById('topSubTitle').textContent = 'Góc luyện thi chuẩn SC-TOP Đài Loan';
+  renderHeroPersonalization();
+  renderBankCatalog();
+}
+
+function setHubFilter(type, val) {
+  hubFilter[type] = val;
+  const rowId = type === 'cat' ? 'catFilterRow' : (type === 'status' ? 'statusFilterRow' : 'modeHighlightRow');
+  document.querySelectorAll(`#${rowId} .tab-pill`).forEach(btn => {
+    btn.classList.toggle('active', btn.dataset[type] === val);
+  });
+  renderBankCatalog();
+}
+
+function onHubSearch(val) {
+  hubFilter.q = (val || '').trim().toLowerCase();
+  document.getElementById('hubSearchWrap').classList.toggle('has-val', hubFilter.q.length > 0);
+  renderBankCatalog();
+}
+
+function clearHubSearch() {
+  document.getElementById('hubSearchInput').value = '';
+  onHubSearch('');
+}
+
+function toggleSectionCollapse(key) {
+  collapsedSections[key] = !collapsedSections[key];
+  renderBankCatalog();
+}
+
+function getSetProgressState(setObj, hist) {
+  const ids = [setObj.fullId, setObj.lsId, setObj.rdId].filter(Boolean);
+  let hasDraft = false, hasDone = false, bestLabel = '';
+  let bestPct = -1;
+  ids.forEach(id => {
+    const d = loadLocalProgress(id);
+    if (d && Object.keys(d.answers || {}).length > 0) hasDraft = true;
+    if (hist[id]) {
+      hasDone = true;
+      if ((hist[id].bestPct || 0) > bestPct) {
+        bestPct = hist[id].bestPct || 0;
+        const modeTag = id.endsWith('-ls') ? 'Nghe' : (id.endsWith('-rd') ? 'Đọc' : 'Full');
+        bestLabel = `🏅 Cao nhất (${modeTag}): ${hist[id].bestCorrect}/${hist[id].totalQ} câu (${hist[id].bestScaled})`;
+      }
+    }
+  });
+  const status = hasDraft ? 'draft' : (hasDone ? 'done' : 'todo');
+  return { status, hasDraft, hasDone, bestLabel };
+}
+
+function modeBadgeDot(examId, hist) {
+  const d = loadLocalProgress(examId);
+  if (d && Object.keys(d.answers || {}).length > 0) return '<span class="mode-dot" title="Đang làm dở">⏳</span>';
+  if (hist[examId]) return `<span class="mode-dot" title="Đã hoàn thành">${hist[examId].passed ? '✅' : '📝'}</span>`;
+  return '';
+}
+
+function renderBankCatalog() {
+  const wrap = document.getElementById('examCatalogGrid');
+  const hist = loadExamHistory();
+  const q = hubFilter.q;
+  let totalVisible = 0;
+
+  const sectionsHtml = EXAM_GROUPS.map(group => {
+    if (hubFilter.cat !== 'all' && hubFilter.cat !== group.key) return '';
+
+    const matchedSets = group.sets.filter(s => {
+      const st = getSetProgressState(s, hist);
+      if (hubFilter.status !== 'all' && st.status !== hubFilter.status) return false;
+      if (q) {
+        const hay = `${s.title} ${s.desc} ${s.badge} ${s.microTag} ${s.keywords}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (!matchedSets.length) return '';
+    totalVisible += matchedSets.length;
+    const isCollapsed = !!collapsedSections[group.key];
+    const gridCls = group.gridCols === 2 ? 'set-grid cols-2' : 'set-grid';
+
+    const cardsHtml = matchedSets.map(s => {
+      const st = getSetProgressState(s, hist);
+      const stPill = st.status === 'draft'
+        ? '<span class="status-chip draft">⏳ Làm dở</span>'
+        : (st.status === 'done'
+          ? '<span class="status-chip done">✅ Đã làm</span>'
+          : '<span class="status-chip new">🌸 Chưa làm</span>');
+
+      const hl = hubFilter.mode;
+      const clsFor = (m) => hl === 'all' ? '' : (hl === m ? 'highlighted' : 'dimmed');
+
+      const actionsHtml = s.isSingle ? `
+        <div class="mode-btn-row single">
+          <button type="button" class="mode-btn m-full ${clsFor('full')}" onclick="openExamLobby('${s.fullId}')">
+            ${modeBadgeDot(s.fullId, hist)}
+            <span>🚀 Vào làm Đề Khởi Động</span>
+            <small>40 câu · 45 phút (20 Nghe + 20 Đọc)</small>
+          </button>
+        </div>
+      ` : `
+        <div class="mode-btn-row">
+          <button type="button" class="mode-btn m-full ${clsFor('full')}" onclick="openExamLobby('${s.fullId}')">
+            ${modeBadgeDot(s.fullId, hist)}
+            <span>🎯 Full</span>
+            <small>100c · 120p</small>
+          </button>
+          <button type="button" class="mode-btn m-ls ${clsFor('listening')}" onclick="openExamLobby('${s.lsId}')">
+            ${modeBadgeDot(s.lsId, hist)}
+            <span>🎧 Nghe</span>
+            <small>50c · 60p</small>
+          </button>
+          <button type="button" class="mode-btn m-rd ${clsFor('reading')}" onclick="openExamLobby('${s.rdId}')">
+            ${modeBadgeDot(s.rdId, hist)}
+            <span>📖 Đọc</span>
+            <small>50c · 60p</small>
+          </button>
+        </div>
+      `;
+
+      const adm = isAdminLoggedIn();
+      const setLocked = EXAM_LOCKS.has('examset-' + s.setKey);
+      const setHasPass = hasGuestPass('exam', s.setKey);
+      const setUnlocked = isGuestUnlocked('exam', s.setKey);
+      const safeSetTitle = String(s.title || '').replace(/'/g, "\\'");
+      const accessBadge = !adm
+        ? (setLocked ? '<span class="guest-access-badge locked">🔒 Đang khóa</span>'
+           : (setHasPass ? `<span class="guest-access-badge ${setUnlocked ? 'unlocked' : ''}">${setUnlocked ? '🔓 Đã mở pass' : '🔑 Cần mật khẩu'}</span>` : ''))
+        : '';
+      const adminBarHtml = adm ? `
+        <div class="admin-card-bar">
+          <button type="button" class="adm-mini-pill ${setHasPass ? 'has-pass' : ''}" onclick="openExamAdminPassModal('exam', '${s.setKey}', '${safeSetTitle}')">${setHasPass ? '🔑 Đổi pass' : '🔑 Đặt pass'}</button>
+          <button type="button" class="adm-mini-pill ${setLocked ? 'is-locked' : ''}" onclick="toggleExamSetLock('examset-${s.setKey}')">${setLocked ? '🔒 Đang khóa' : '🔓 Đang mở'}</button>
+        </div>` : '';
+
+      return `
+        <article class="set-card theme-${group.theme}">
+          <div>
+            <div class="set-top">
+              <span class="set-num-pill">${s.badge}</span>
+              <div class="set-top-right">
+                ${accessBadge}
+                ${stPill}
+                <button type="button" class="icon-btn-mini" onclick="openAdminForExam('${s.fullId}')" title="Xem bảng xếp hạng bộ đề này">🏆</button>
+              </div>
+            </div>
+            <div class="set-title-row">
+              <h3>${s.title}</h3>
+              ${s.microTag ? `<span class="micro-tag">${s.microTag}</span>` : ''}
+            </div>
+            <p class="desc">${s.desc}</p>
+          </div>
+          <div class="set-footer">
+            <div class="set-meta">
+              <span>${s.metaLeft}</span>
+              <span>${s.metaRight}</span>
+            </div>
+            ${st.bestLabel ? `<div class="best-score-line">${st.bestLabel}</div>` : ''}
+            ${actionsHtml}
+            ${adminBarHtml}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return `
+      <div class="exam-section">
+        <div class="sec-head ${group.theme}" onclick="toggleSectionCollapse('${group.key}')">
+          <div class="sec-head-left">
+            <h2 class="sec-title">${group.title}</h2>
+            <span class="sec-badge">${matchedSets.length} bộ đề</span>
+          </div>
+          <span class="sec-toggle">${isCollapsed ? 'Mở ra ▾' : 'Thu gọn ▴'}</span>
+        </div>
+        <div class="${gridCls} ${isCollapsed ? 'hidden' : ''}">${cardsHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  if (!totalVisible) {
+    wrap.innerHTML = `<div class="empty-state">
+      <div style="font-size:32px;margin-bottom:6px;">🐾</div>
+      Không tìm thấy bộ đề nào khớp với bộ lọc hiện tại.<br>
+      <button type="button" class="pill-mini accent" style="margin-top:12px;" onclick="resetHubFilters()">🌈 Hiện tất cả 10 bộ đề</button>
+    </div>`;
+    return;
+  }
+  wrap.innerHTML = sectionsHtml;
+}
+
+function resetHubFilters() {
+  hubFilter = { cat: 'all', status: 'all', mode: 'all', q: '' };
+  document.getElementById('hubSearchInput').value = '';
+  document.getElementById('hubSearchWrap').classList.remove('has-val');
+  ['catFilterRow', 'statusFilterRow', 'modeHighlightRow'].forEach(id => {
+    document.querySelectorAll(`#${id} .tab-pill`).forEach((b, i) => b.classList.toggle('active', i === 0));
+  });
+  renderBankCatalog();
+}
+
+// ==================== 2. LOAD EXAM & LOBBY ====================
+function normalizeLegacyExam(data) {
+  const out = [];
+  let idx = 1;
+  (data.sections || []).forEach(sec => {
+    const isLs = sec.id === 'listening';
+    (sec.questions || []).forEach(q => {
+      const opts = (q.options || []).map((o, i) => {
+        const lbl = ['A', 'B', 'C', 'D'][i] || String(i + 1);
+        if (typeof o === 'string') return { label: lbl, text: o };
+        return {
+          label: lbl,
+          text: o.text || o.label || '',
+          image: o.image ? (o.image.startsWith('..') ? o.image : `./content/exams/${o.image.replace(/^assets\//, 'assets/')}`) : null,
+          emoji: o.emoji || ''
+        };
+      });
+      const hasImgOpts = opts.some(o => o.image);
+      out.push({
+        id: q.id || idx,
+        num: q.number || idx,
+        section: isLs ? 'listening' : 'reading',
+        part: q.part || 1,
+        partTitle: q.partTitle || sec.title || (isLs ? 'Nghe hiểu' : 'Đọc hiểu'),
+        type: isLs ? (hasImgOpts ? 'triple_image' : 'text_options') : (hasImgOpts ? 'sentence_triple_image' : 'passage_mcq'),
+        audio: q.audioFile ? `./content/exams/${q.audioFile}` : null,
+        maxPlays: 2,
+        passage: q.passage || q.context || '',
+        prompt: q.question || q.prompt || q.stem || '',
+        options: opts,
+        answer: typeof q.answer === 'number' ? q.answer : ['A','B','C','D'].indexOf(String(q.answer).toUpperCase()),
+        transcript: q.transcript || (q.audioLines ? q.audioLines.map(l => `${l.speaker ? l.speaker + '：' : ''}${l.text}`).join('\n') : ''),
+        explanation: q.explanation || ''
+      });
+      idx++;
+    });
+  });
+  return out;
+}
+
+function findSetForExamId(examId) {
+  for (const g of EXAM_GROUPS) {
+    for (const s of g.sets) {
+      if (s.fullId === examId || s.lsId === examId || s.rdId === examId) return s;
+    }
+  }
+  return null;
+}
+
+async function openExamLobby(examId) {
+  activeCatalogItem = EXAM_CATALOG.find(e => e.id === examId);
+  if (!activeCatalogItem) return;
+  if (!isAdminLoggedIn()) {
+    if (EXAM_LOCKS.has('exam-tocfl-a1-01')) {
+      showExamToast('🔒 Kho đề TOCFL hiện đang tạm khóa. Vui lòng chờ cô Nhung mở nhé!');
+      return;
+    }
+    if (hasGuestPass('lesson', 'exam-tocfl-a1-01') && !isGuestUnlocked('lesson', 'exam-tocfl-a1-01')) {
+      openExamGuestPassModal('lesson', 'exam-tocfl-a1-01', 'Kho Đề Thi Thử TOCFL', () => openExamLobby(examId));
+      return;
+    }
+    const s = findSetForExamId(examId);
+    if (s) {
+      if (EXAM_LOCKS.has('examset-' + s.setKey)) {
+        showExamToast(`🔒 "${s.title}" hiện đang tạm khóa. Vui lòng chờ cô Nhung mở nhé!`);
+        return;
+      }
+      if (hasGuestPass('exam', s.setKey) && !isGuestUnlocked('exam', s.setKey)) {
+        openExamGuestPassModal('exam', s.setKey, s.title, () => openExamLobby(examId));
+        return;
+      }
+    }
+  }
+
+  hideAllViews();
+  document.getElementById('viewLobby').classList.remove('hidden');
+  document.getElementById('lobbyTitle').textContent = 'Đang tải bộ đề...';
+
+  try {
+    const res = await fetch(activeCatalogItem.jsonUrl + '?v=754');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    rawExamData = await res.json();
+  } catch (err) {
+    questions = [];
+    document.getElementById('lobbyTitle').textContent = '⚠️ Không tải được dữ liệu đề thi';
+    document.getElementById('lobbySubtitle').textContent = 'Lỗi: ' + err.message + ' (' + activeCatalogItem.jsonUrl + '). Hãy nhấn Cmd+Shift+R để làm mới cache.';
+    return;
+  }
+
+  if (activeCatalogItem.mode === 'legacy') {
+    questions = normalizeLegacyExam(rawExamData);
+  } else {
+    const allQ = rawExamData.questions || [];
+    if (activeCatalogItem.mode === 'listening') {
+      questions = allQ.filter(q => q.section === 'listening');
+    } else if (activeCatalogItem.mode === 'reading') {
+      questions = allQ.filter(q => q.section === 'reading');
+    } else {
+      questions = allQ;
+    }
+  }
+
+  document.getElementById('topSubTitle').textContent = activeCatalogItem.title;
+  document.getElementById('lobbyTags').innerHTML = activeCatalogItem.tags.map(t => `<span class="tag ${t.cls}">${t.text}</span>`).join('');
+  document.getElementById('lobbyTitle').textContent = activeCatalogItem.title;
+  document.getElementById('lobbySubtitle').textContent = rawExamData.subtitle || activeCatalogItem.desc;
+  document.getElementById('lobbyMeta').innerHTML = activeCatalogItem.meta;
+
+  const isLegacy = activeCatalogItem.mode === 'legacy';
+  const isCustom = activeCatalogItem.id.includes('custom');
+  const rules = isLegacy ? [
+    'Đề khởi động 40 câu (20 Nghe + 20 Đọc), bám sát từ vựng Đương Đại 1.',
+    'Không hiện Pinyin trong lúc làm bài; nộp bài xong sẽ xem được toàn bộ đáp án, lỗi sai và giải thích chi tiết.'
+  ] : [
+    isCustom
+      ? 'Đề tự biên soạn độc quyền tại <strong>Nhung Studio</strong> (100% câu hỏi mới, tranh vẽ màu nước & giọng đọc phòng thu Đài Loan chuẩn CBT SC-TOP).'
+      : 'Đề thi sử dụng <strong>100% hình ảnh và file âm thanh phòng thu gốc</strong> từ SC-TOP Đài Loan.',
+    'Phần Nghe 1–3 cho phép nghe tối đa <strong>2 lần</strong>; riêng <strong>Phần 4 chỉ phát đúng 1 lần duy nhất</strong> như thi thật.',
+    'Phần Đọc <strong>配合題</strong>: chọn từ bảng 6 đáp án (A)–(F), mỗi đáp án chỉ dùng 1 lần.',
+    'Sau khi nộp bài, hệ thống tự quy đổi sang <strong>thang 80 điểm chuẩn SC-TOP</strong> (A1: Nghe ≥ 41 / Đọc ≥ 42; A2: Nghe ≥ 57 / Đọc ≥ 60) và mở toàn bộ kịch bản nghe + giải thích tiếng Việt.'
+  ];
+  document.getElementById('lobbyRules').innerHTML = rules.map(r => `<li>${r}</li>`).join('');
+
+  const saved = loadLocalProgress(activeCatalogItem.id);
+  const prof = loadStudentProfile();
+  const hasSaved = saved && Object.keys(saved.answers || {}).length > 0;
+  document.getElementById('resumeBanner').classList.toggle('hidden', !hasSaved);
+  document.getElementById('btnResumeExam').classList.toggle('hidden', !hasSaved);
+  document.getElementById('inpStudentName').value = (saved && saved.studentName) || prof.name || '';
+  document.getElementById('inpStudentClass').value = (saved && saved.studentClass) || prof.cls || '';
+}
+
+function storageKey(examId) { return 'nhung_tocfl_prog_' + examId; }
+function loadLocalProgress(examId) {
+  try { return JSON.parse(localStorage.getItem(storageKey(examId)) || 'null'); } catch { return null; }
+}
+function saveLocalProgress() {
+  if (!activeCatalogItem) return;
+  try {
+    localStorage.setItem(storageKey(activeCatalogItem.id), JSON.stringify({
+      examId: activeCatalogItem.id, studentName, studentClass, answers, flags, playCounts, timeLeftSec, currentIdx
+    }));
+  } catch {}
+}
+function clearLocalProgress(examId) {
+  try { localStorage.removeItem(storageKey(examId)); } catch {}
+}
+
+// ==================== 3. EXAM RUNNER ====================
+function startExam(resume) {
+  if (!questions || !questions.length) {
+    alert('Đề thi chưa tải xong hoặc không tìm thấy file dữ liệu. Hãy nhấn Cmd+Shift+R để tải lại trang!');
+    return;
+  }
+  const nameVal = document.getElementById('inpStudentName').value.trim();
+  if (!nameVal) {
+    alert('Vui lòng nhập họ và tên học sinh trước khi vào thi!');
+    document.getElementById('inpStudentName').focus();
+    return;
+  }
+  studentName = nameVal;
+  studentClass = document.getElementById('inpStudentClass').value.trim();
+
+  const curProf = loadStudentProfile();
+  persistStudentProfile({ name: studentName, cls: studentClass || curProf.cls || '', goal: curProf.goal || 'A2' });
+
+  totalDurationSec = activeCatalogItem.durationMin * 60;
+
+  if (resume) {
+    const saved = loadLocalProgress(activeCatalogItem.id);
+    answers = (saved && saved.answers) || {};
+    flags = (saved && saved.flags) || {};
+    playCounts = (saved && saved.playCounts) || {};
+    timeLeftSec = (saved && saved.timeLeftSec > 10) ? saved.timeLeftSec : totalDurationSec;
+    currentIdx = (saved && saved.currentIdx < questions.length) ? saved.currentIdx : 0;
+  } else {
+    answers = {}; flags = {}; playCounts = {};
+    timeLeftSec = totalDurationSec;
+    currentIdx = 0;
+    clearLocalProgress(activeCatalogItem.id);
+  }
+
+  hideAllViews();
+  document.getElementById('viewExam').classList.remove('hidden');
+  document.body.classList.add('in-exam');
+  document.getElementById('cbtExamName').textContent = activeCatalogItem.title;
+  document.getElementById('cbtStudentInfo').textContent = `Thí sinh: ${studentName}${studentClass ? ' · ' + studentClass : ''}`;
+
+  buildSectionJumpButtons();
+  renderQuestion();
+  renderNavGrid();
+  startTimer();
+}
+
+function startTimer() {
+  if (timerHandle) clearInterval(timerHandle);
+  updateTimerUI();
+  timerHandle = setInterval(() => {
+    timeLeftSec--;
+    if (timeLeftSec <= 0) {
+      timeLeftSec = 0;
+      updateTimerUI();
+      clearInterval(timerHandle);
+      alert('⏰ Đã hết giờ làm bài! Hệ thống tự động nộp bài.');
+      submitExam();
+      return;
+    }
+    updateTimerUI();
+    if (timeLeftSec % 10 === 0) saveLocalProgress();
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const m = Math.floor(timeLeftSec / 60);
+  const s = timeLeftSec % 60;
+  const el = document.getElementById('cbtTimer');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.classList.toggle('low', timeLeftSec <= 300);
+}
+
+function buildSectionJumpButtons() {
+  const wrap = document.getElementById('sectionJumpBtns');
+  const lsIdx = questions.findIndex(q => q.section === 'listening');
+  const rdIdx = questions.findIndex(q => q.section === 'reading');
+  let html = '';
+  if (lsIdx >= 0) html += `<button type="button" class="btn btn-outline btn-sm" onclick="goToQ(${lsIdx})">🎧 Nghe</button>`;
+  if (rdIdx >= 0) html += `<button type="button" class="btn btn-outline btn-sm" onclick="goToQ(${rdIdx})">📖 Đọc</button>`;
+  wrap.innerHTML = html;
+}
+
+function stopActiveAudio() {
+  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+  if (reviewAudio) { reviewAudio.pause(); reviewAudio = null; }
+}
+
+function goToQ(idx) {
+  if (typeof toggleMobileMap === 'function') toggleMobileMap(false);
+  if (idx < 0 || idx >= questions.length) return;
+  stopActiveAudio();
+  currentIdx = idx;
+  saveLocalProgress();
+  renderQuestion();
+  renderNavGrid();
+}
+
+function renderQuestion() {
+  const q = questions[currentIdx];
+  const stage = document.getElementById('questionStage');
+  const chosen = answers[q.id];
+  const isFlagged = !!flags[q.id];
+  const maxP = q.maxPlays || 2;
+  const usedP = playCounts[q.id] || 0;
+
+  let html = `<div class="part-banner">${q.partTitle}</div>`;
+  html += `<div class="q-meta">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="q-num-badge">${q.section === 'listening' ? '🎧 Nghe' : '📖 Đọc'} · Câu ${q.num}</span>
+      <span style="font-size:12.5px;color:var(--muted);font-weight:700;">(${currentIdx + 1} / ${questions.length})</span>
+      ${maxP === 1 ? '<span class="once-badge">⚠️ Phần 4 thi thật: chỉ nghe 1 lần</span>' : ''}
+    </div>
+    <button type="button" class="btn btn-outline btn-sm" onclick="toggleFlag(${q.id})">${isFlagged ? '🚩 Đã gắn cờ' : '🏳 Gắn cờ xem lại'}</button>
+  </div>`;
+
+  if (q.audio) {
+    const left = Math.max(0, maxP - usedP);
+    html += `<div class="audio-box">
+      <button type="button" class="play-btn" id="btnPlayAudio" onclick="playCurrentAudio()" ${left === 0 ? 'disabled' : ''}>
+        🔊 ${left === 0 ? 'Đã hết lượt nghe' : 'Phát âm thanh'}
+      </button>
+      <div class="audio-progress"><div class="audio-progress-fill" id="audioFill"></div></div>
+      <span class="audio-status" id="audioStatus">Còn ${left}/${maxP} lượt</span>
+    </div>`;
+  }
+
+  if (q.groupNote) {
+    html += `<div style="font-size:13px;font-weight:800;color:var(--lavender-dark);margin-bottom:8px;">🖼 ${q.groupNote}</div>`;
+  }
+
+  if (q.image) {
+    html += `<div class="single-img-wrap"><img src="${q.image}" alt="Hình câu ${q.num}"></div>`;
+  }
+
+  if (q.type === 'paragraph_matching') {
+    const renderedPassage = q.passage.replace(/（(\d+)）/g, (m, numStr) => {
+      const bnum = Number(numStr);
+      const targetQ = questions.find(x => x.section === 'reading' && x.num === bnum);
+      const ansIdx = targetQ ? answers[targetQ.id] : undefined;
+      const letter = ansIdx !== undefined ? ['A','B','C','D','E','F'][ansIdx] : '';
+      const isCur = bnum === q.blankNum;
+      const cls = isCur ? 'active-blank' : (letter ? 'filled-blank' : '');
+      const tIdx = targetQ ? questions.indexOf(targetQ) : currentIdx;
+      return `<span class="blank-chip ${cls}" onclick="goToQ(${tIdx})">(${bnum})${letter ? ' ' + letter : ''}</span>`;
+    });
+    html += `<div class="passage-box">${renderedPassage}</div>`;
+  } else if (q.passage) {
+    html += `<div class="passage-box">${q.passageTitle ? `<div style="font-weight:900;color:var(--ink-strong);margin-bottom:6px;">${q.passageTitle}</div>` : ''}${q.passage}</div>`;
+  }
+
+  if (q.prompt) {
+    const isHintOnly = (q.type === 'single_image_audio' || q.type === 'triple_image' || q.type === 'text_options_once' || q.type === 'single_image_text' || q.type === 'paragraph_matching');
+    html += isHintOnly
+      ? `<p class="prompt-hint">${q.prompt}</p>`
+      : `<p class="prompt-text">${q.num}. ${q.prompt}</p>`;
+  }
+
+  if (q.type === 'single_image_audio') {
+    html += `<div class="opts-radio-row">` + q.options.map((opt, i) => `
+      <div class="opt-row ${chosen === i ? 'selected' : ''}" style="justify-content:center;padding:18px;" onclick="selectOption(${q.id}, ${i})">
+        <span class="opt-letter">${opt.label}</span>
+        <span>Đáp án (${opt.label})</span>
+      </div>
+    `).join('') + `</div>`;
+  } else if (q.type === 'triple_image' || q.type === 'sentence_triple_image') {
+    html += `<div class="opts-img-grid">` + q.options.map((opt, i) => `
+      <div class="opt-card ${chosen === i ? 'selected' : ''}" onclick="selectOption(${q.id}, ${i})">
+        <span class="opt-letter">${opt.label}</span>
+        ${opt.image ? `<img src="${opt.image}" alt="Đáp án ${opt.label}">` : `<div style="font-size:40px;">${opt.emoji || ''}</div>`}
+      </div>
+    `).join('') + `</div>`;
+  } else if (q.type === 'paragraph_matching') {
+    const usedMap = {};
+    questions.filter(x => x.matchGroup === q.matchGroup && x.id !== q.id).forEach(sib => {
+      if (answers[sib.id] !== undefined) usedMap[answers[sib.id]] = sib.num;
+    });
+    html += `<div class="opts-list">` + q.options.map((opt, i) => {
+      const usedBy = usedMap[i];
+      return `<div class="opt-row ${chosen === i ? 'selected' : ''} ${usedBy ? 'used-other' : ''}" onclick="selectOption(${q.id}, ${i})">
+        <span class="opt-letter">${opt.label}</span>
+        <span>${opt.text}</span>
+        ${usedBy ? `<span class="used-tag">Đã chọn ở câu ${usedBy}</span>` : ''}
+      </div>`;
+    }).join('') + `</div>`;
+  } else {
+    html += `<div class="opts-list">` + q.options.map((opt, i) => `
+      <div class="opt-row ${chosen === i ? 'selected' : ''}" onclick="selectOption(${q.id}, ${i})">
+        <span class="opt-letter">${opt.label}</span>
+        <span>${opt.text}</span>
+      </div>
+    `).join('') + `</div>`;
+  }
+
+  html += `<div class="cbt-nav-footer">
+    <button type="button" class="btn btn-outline" onclick="goToQ(${currentIdx - 1})" ${currentIdx === 0 ? 'disabled' : ''}>← Câu trước</button>
+    <div style="font-size:13px;color:var(--muted);font-weight:700;">Đã chọn: <strong>${Object.keys(answers).length}/${questions.length}</strong> câu</div>
+    ${currentIdx < questions.length - 1
+      ? `<button type="button" class="btn btn-primary" style="flex:0 0 auto;" onclick="goToQ(${currentIdx + 1})">Câu tiếp theo →</button>`
+      : `<button type="button" class="btn btn-danger" onclick="confirmSubmitExam()">📤 Hoàn tất &amp; Nộp bài</button>`
+    }
+  </div>`;
+
+  stage.innerHTML = html;
+  if (typeof syncMobileExamDock === 'function') syncMobileExamDock();
+}
+
+function selectOption(qId, optIdx) {
+  answers[qId] = optIdx;
+  saveLocalProgress();
+  renderQuestion();
+  renderNavGrid();
+}
+
+function toggleFlag(qId) {
+  flags[qId] = !flags[qId];
+  saveLocalProgress();
+  renderQuestion();
+  renderNavGrid();
+}
+
+function playCurrentAudio() {
+  const q = questions[currentIdx];
+  if (!q || !q.audio) return;
+  const maxP = q.maxPlays || 2;
+  const usedP = playCounts[q.id] || 0;
+  if (usedP >= maxP) return;
+
+  stopActiveAudio();
+  playCounts[q.id] = usedP + 1;
+  saveLocalProgress();
+
+  const btn = document.getElementById('btnPlayAudio');
+  const fill = document.getElementById('audioFill');
+  const status = document.getElementById('audioStatus');
+  if (btn) { btn.disabled = true; btn.textContent = '🔊 Đang phát...'; }
+
+  currentAudio = new Audio(q.audio);
+  currentAudio.ontimeupdate = () => {
+    if (currentAudio && currentAudio.duration && fill) {
+      fill.style.width = ((currentAudio.currentTime / currentAudio.duration) * 100) + '%';
+    }
+  };
+  currentAudio.onended = () => {
+    const left = Math.max(0, maxP - (playCounts[q.id] || 0));
+    if (fill) fill.style.width = '100%';
+    if (status) status.textContent = `Còn ${left}/${maxP} lượt`;
+    if (btn) {
+      btn.disabled = left === 0;
+      btn.textContent = left === 0 ? '🔊 Đã hết lượt nghe' : '🔊 Nghe lại';
+    }
+  };
+  currentAudio.onerror = () => {
+    if (status) status.textContent = 'Không tải được file âm thanh';
+    if (btn) { btn.disabled = false; btn.textContent = '🔊 Thử phát lại'; }
+  };
+  currentAudio.play().catch(() => {
+    if (btn) { btn.disabled = false; btn.textContent = '🔊 Bấm để phát'; }
+  });
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById('navGrid');
+  document.getElementById('navProgressTxt').textContent = `${Object.keys(answers).length}/${questions.length} câu`;
+  grid.innerHTML = questions.map((q, i) => {
+    const cls = [
+      'q-dot',
+      answers[q.id] !== undefined ? 'answered' : '',
+      i === currentIdx ? 'current' : '',
+      flags[q.id] ? 'flagged' : ''
+    ].join(' ');
+    const prefix = activeCatalogItem.mode === 'full' ? (q.section === 'listening' ? 'N' : 'Đ') : '';
+    return `<button type="button" class="${cls}" onclick="goToQ(${i})" title="Câu ${q.num}">${prefix}${q.num}</button>`;
+  }).join('');
+}
+
+// ==================== 4. SUBMIT, SCORE & REVIEW ====================
+function confirmSubmitExam() {
+  const unanswered = questions.length - Object.keys(answers).length;
+  const msg = unanswered > 0
+    ? `Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài ngay bây giờ không?`
+    : 'Bạn đã trả lời đủ tất cả các câu hỏi. Xác nhận nộp bài?';
+  if (confirm(msg)) submitExam();
+}
+
+async function submitExam() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  stopActiveAudio();
+
+  const durationUsedSec = Math.max(1, totalDurationSec - timeLeftSec);
+  let lsCorrect = 0, lsTotal = 0, rdCorrect = 0, rdTotal = 0;
+  const wrongList = [];
+
+  questions.forEach(q => {
+    const isOk = answers[q.id] === q.answer;
+    if (q.section === 'listening') { lsTotal++; if (isOk) lsCorrect++; }
+    else { rdTotal++; if (isOk) rdCorrect++; }
+    if (!isOk) {
+      wrongList.push({
+        qId: q.id, num: q.num, section: q.section,
+        chosen: answers[q.id] !== undefined ? ['A','B','C','D','E','F'][answers[q.id]] : '—',
+        correct: ['A','B','C','D','E','F'][q.answer]
+      });
+    }
+  });
+
+  const totalCorrect = lsCorrect + rdCorrect;
+  const totalQ = questions.length;
+  const scale = rawExamData.officialScale || null;
+  let lsScaled = null, rdScaled = null, certLabel = '';
+
+  if (scale) {
+    if (lsTotal === 50) lsScaled = scale.listeningTable[String(lsCorrect)] ?? scale.listeningTable[lsCorrect] ?? 0;
+    if (rdTotal === 50) rdScaled = scale.readingTable[String(rdCorrect)] ?? scale.readingTable[rdCorrect] ?? 0;
+
+    if (lsScaled !== null && rdScaled !== null) {
+      if (lsScaled >= 57 && rdScaled >= 60) certLabel = '🏆 ĐẠT CHỨNG CHỈ BAND A2 (基礎級)';
+      else if (lsScaled >= 41 && rdScaled >= 42) certLabel = '✅ ĐẠT CHỨNG CHỈ BAND A1 (入門級)';
+      else certLabel = '📌 Chưa đạt chuẩn A1 (Cần Nghe ≥ 41/80 và Đọc ≥ 42/80)';
+    } else if (lsScaled !== null) {
+      if (lsScaled >= 57) certLabel = '🏆 KỸ NĂNG NGHE ĐẠT CHUẨN A2 (基礎級 · ≥57/80)';
+      else if (lsScaled >= 41) certLabel = '✅ KỸ NĂNG NGHE ĐẠT CHUẨN A1 (入門級 · ≥41/80)';
+      else certLabel = '📌 Kỹ năng Nghe chưa đạt A1 (Cần ≥ 41/80)';
+    } else if (rdScaled !== null) {
+      if (rdScaled >= 60) certLabel = '🏆 KỸ NĂNG ĐỌC ĐẠT CHUẨN A2 (基礎級 · ≥60/80)';
+      else if (rdScaled >= 42) certLabel = '✅ KỸ NĂNG ĐỌC ĐẠT CHUẨN A1 (入門級 · ≥42/80)';
+      else certLabel = '📌 Kỹ năng Đọc chưa đạt A1 (Cần ≥ 42/80)';
+    }
+  } else {
+    const pct = Math.round((totalCorrect / totalQ) * 100);
+    certLabel = pct >= 60 ? `✅ ĐẠT YÊU CẦU KHỞI ĐỘNG A1 (${pct}%)` : `📌 Cần ôn luyện thêm (${pct}% — mục tiêu ≥ 60%)`;
+  }
+
+  lastResult = {
+    examId: activeCatalogItem.id,
+    examTitle: activeCatalogItem.title,
+    studentName, studentClass,
+    totalCorrect, totalQ, lsCorrect, lsTotal, rdCorrect, rdTotal,
+    lsScaled, rdScaled, certLabel, durationUsedSec, wrongList
+  };
+
+  recordExamResult(lastResult);
+  clearLocalProgress(activeCatalogItem.id);
+  renderResultView();
+  await pushSubmissionToSupabase(lastResult);
+}
+
+function renderResultView() {
+  hideAllViews();
+  document.getElementById('viewResult').classList.remove('hidden');
+  const r = lastResult;
+  document.getElementById('resTitle').textContent = `Kết quả: ${r.examTitle}`;
+  document.getElementById('resStudentLine').textContent = `Thí sinh: ${r.studentName}${r.studentClass ? ' · ' + r.studentClass : ''} · Thời gian làm bài: ${fmtSec(r.durationUsedSec)}`;
+
+  const certEl = document.getElementById('certBanner');
+  certEl.textContent = r.certLabel;
+  certEl.className = 'cert-banner ' + (r.certLabel.includes('ĐẠT') ? 'pass' : 'fail');
+
+  let cards = `<div class="stat-box"><div class="stat-val">${r.totalCorrect}/${r.totalQ}</div><div class="stat-lbl">Số câu đúng (${Math.round(r.totalCorrect/r.totalQ*100)}%)</div></div>`;
+  if (r.lsTotal > 0) {
+    cards += `<div class="stat-box"><div class="stat-val">${r.lsScaled !== null ? r.lsScaled + '/80' : r.lsCorrect + '/' + r.lsTotal}</div><div class="stat-lbl">🎧 Nghe hiểu (${r.lsCorrect}/${r.lsTotal} câu)</div></div>`;
+  }
+  if (r.rdTotal > 0) {
+    cards += `<div class="stat-box"><div class="stat-val">${r.rdScaled !== null ? r.rdScaled + '/80' : r.rdCorrect + '/' + r.rdTotal}</div><div class="stat-lbl">📖 Đọc hiểu (${r.rdCorrect}/${r.rdTotal} câu)</div></div>`;
+  }
+  cards += `<div class="stat-box"><div class="stat-val">${r.wrongList.length}</div><div class="stat-lbl">❌ Câu cần xem lại</div></div>`;
+  document.getElementById('resScoreCards').innerHTML = cards;
+
+  renderReviewList('all');
+}
+
+function renderReviewList(mode) {
+  ['revFiltAll', 'revFiltWrong', 'revFiltFlag'].forEach(id => {
+    document.getElementById(id).className = 'btn btn-outline btn-sm';
+  });
+  const activeBtn = mode === 'wrong' ? 'revFiltWrong' : (mode === 'flag' ? 'revFiltFlag' : 'revFiltAll');
+  document.getElementById(activeBtn).className = 'btn btn-navy btn-sm';
+
+  const list = questions.filter(q => {
+    const isOk = answers[q.id] === q.answer;
+    if (mode === 'wrong') return !isOk;
+    if (mode === 'flag') return !!flags[q.id];
+    return true;
+  });
+
+  const wrap = document.getElementById('reviewContainer');
+  if (!list.length) {
+    wrap.innerHTML = `<div style="text-align:center;padding:24px;color:var(--ok);font-weight:800;">🎉 Không có câu nào trong mục lọc này!</div>`;
+    return;
+  }
+
+  wrap.innerHTML = list.map(q => {
+    const chosen = answers[q.id];
+    const isOk = chosen === q.answer;
+    const L = ['A','B','C','D','E','F'];
+    const chosenLbl = chosen !== undefined ? L[chosen] : 'Chưa chọn';
+    const ansLbl = L[q.answer];
+
+    let optsSummary = '';
+    if (q.type === 'single_image_audio') {
+      optsSummary = `<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0;">
+        <img src="${q.image}" style="max-height:110px;border-radius:10px;border:1px solid var(--border);">
+        <div style="font-size:13.5px;">${q.options.map((o, i) => `<div><strong>(${o.label})</strong> ${o.reviewText || ''} ${i === q.answer ? '✅' : ''}</div>`).join('')}</div>
+      </div>`;
+    } else if (q.image) {
+      optsSummary = `<div style="margin:8px 0;"><img src="${q.image}" style="max-height:140px;border-radius:10px;border:1px solid var(--border);"></div>`;
+    }
+
+    return `<div class="review-item ${isOk ? 'is-ok' : 'is-err'}">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <strong>${q.section === 'listening' ? '🎧 Nghe' : '📖 Đọc'} Câu ${q.num} · ${isOk ? '✅ Đúng' : '❌ Sai'}</strong>
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${q.audio ? `<button type="button" class="btn btn-outline btn-sm" onclick="playReviewAudio('${q.audio}')">🔊 Nghe lại băng gốc</button>` : ''}
+          <span style="font-size:13px;">Bạn chọn: <strong>${chosenLbl}</strong> · Đáp án đúng: <strong style="color:var(--ok);">${ansLbl}</strong></span>
+        </div>
+      </div>
+      ${q.prompt && q.type !== 'single_image_audio' && q.type !== 'triple_image' && q.type !== 'text_options_once' ? `<div style="font-weight:800;margin-bottom:4px;">${q.prompt}</div>` : ''}
+      ${optsSummary}
+      ${q.options && q.options[q.answer] && q.options[q.answer].text ? `<div style="font-size:13.5px;color:var(--ok);">Đáp án đúng (${ansLbl}): <strong>${q.options[q.answer].text}</strong></div>` : ''}
+      ${q.transcript ? `<div class="transcript-box"><strong>📜 Kịch bản nghe gốc:</strong>\n${q.transcript}</div>` : ''}
+      ${q.explanation ? `<div class="exp-box">💡 <strong>Giải thích:</strong> ${q.explanation}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function playReviewAudio(url) {
+  stopActiveAudio();
+  reviewAudio = new Audio(url);
+  reviewAudio.play().catch(() => {});
+}
+
+function retakeCurrentExam() {
+  if (activeCatalogItem) openExamLobby(activeCatalogItem.id);
+}
+
+// ==================== 5. SUPABASE SUBMISSION & ADMIN ====================
+async function pushSubmissionToSupabase(r) {
+  const statusEl = document.getElementById('submitSyncStatus');
+  const sbUrl = getSbUrl(), sbKey = getSbKey();
+  if (!sbUrl || !sbKey) {
+    statusEl.textContent = '⚠️ Chưa cấu hình Supabase — điểm chỉ hiển thị trên máy này.';
+    return;
+  }
+  statusEl.textContent = '⏳ Đang lưu kết quả lên bảng xếp hạng Supabase...';
+  try {
+    const payload = {
+      lesson_id: r.examId,
+      student_name: r.studentName,
+      student_class: r.studentClass || '',
+      score: r.totalCorrect,
+      total: r.totalQ,
+      duration_sec: r.durationUsedSec,
+      details: {
+        examTitle: r.examTitle,
+        lsCorrect: r.lsCorrect, lsTotal: r.lsTotal,
+        rdCorrect: r.rdCorrect, rdTotal: r.rdTotal,
+        lsScaled: r.lsScaled, rdScaled: r.rdScaled,
+        certLabel: r.certLabel,
+        wrongList: r.wrongList
+      }
+    };
+    const resp = await fetch(`${sbUrl}/rest/v1/student_submissions`, {
+      method: 'POST',
+      headers: {
+        'apikey': sbKey,
+        'Authorization': `Bearer ${sbKey}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (resp.ok) statusEl.innerHTML = '✅ <strong>Đã lưu kết quả lên bảng xếp hạng của cô Nhung!</strong>';
+    else statusEl.textContent = '⚠️ Không thể đồng bộ bảng điểm (HTTP ' + resp.status + ').';
+  } catch (e) {
+    statusEl.textContent = '⚠️ Lỗi kết nối khi lưu bảng điểm: ' + e.message;
+  }
+}
+
+async function restoreAdminSession() {
+  const sbUrl = getSbUrl(), sbKey = getSbKey();
+  try {
+    const raw = sessionStorage.getItem(INDEX_ADMIN_KEY) || localStorage.getItem(SHARED_ADMIN_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s && s.access_token) {
+        if (sbUrl && sbKey && s.user_id) {
+          const chk = await fetch(`${sbUrl}/rest/v1/admin_users?user_id=eq.${encodeURIComponent(s.user_id)}&select=user_id`, {
+            headers: { 'apikey': sbKey, 'Authorization': `Bearer ${s.access_token}` }
+          });
+          if (chk.ok) {
+            const rows = await chk.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              adminSession = s;
+              try { sessionStorage.setItem(INDEX_ADMIN_KEY, JSON.stringify(s)); } catch {}
+              return;
+            }
+          }
+          sessionStorage.removeItem(INDEX_ADMIN_KEY);
+          localStorage.removeItem(SHARED_ADMIN_KEY);
+          adminSession = null;
+          return;
+        }
+        adminSession = s;
+      }
+    }
+  } catch {}
+}
+
+function openAdminForExam(examId) {
+  document.getElementById('adminExamSelect').value = examId;
+  openAdminView();
+}
+
+function openAdminView() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  hideAllViews();
+  document.getElementById('viewAdmin').classList.remove('hidden');
+  document.getElementById('topSubTitle').textContent = 'Bảng Quản trị, Xếp hạng & Mật khẩu khách';
+
+  if (adminSession && adminSession.access_token) {
+    document.getElementById('adminLoginBox').classList.add('hidden');
+    document.getElementById('adminMainBox').classList.remove('hidden');
+    document.getElementById('btnAdminLogout').classList.remove('hidden');
+    document.getElementById('adminAuthStatus').textContent = `👑 Đã đăng nhập Admin: ${adminSession.email || 'Admin'}`;
+    renderAdminAccessTable();
+    loadAdminSubmissions();
+  } else {
+    document.getElementById('adminLoginBox').classList.remove('hidden');
+    document.getElementById('adminMainBox').classList.add('hidden');
+    document.getElementById('btnAdminLogout').classList.add('hidden');
+    document.getElementById('adminAuthStatus').textContent = 'Vui lòng đăng nhập tài khoản Admin để xem Ranking, đặt mật khẩu khách hoặc khóa đề.';
+    const em = document.getElementById('adminEmail');
+    if (em && !em.value) {
+      const lastEm = localStorage.getItem('nhung_admin_last_email_v1') || '';
+      if (lastEm) em.value = lastEm;
+    }
+    const pw = document.getElementById('adminPass');
+    if (pw) pw.value = '';
+  }
+}
+
+async function adminLogin() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPass').value;
+  const errEl = document.getElementById('adminLoginErr');
+  const btn = document.getElementById('adminLoginBtn');
+  errEl.textContent = '';
+  const sbUrl = getSbUrl(), sbKey = getSbKey();
+  if (!sbUrl || !sbKey) {
+    errEl.textContent = 'Thiếu cấu hình supabaseUrl / supabaseAnonKey trong content/supabase-config.json.';
+    return;
+  }
+  if (!email || !password) {
+    errEl.textContent = 'Vui lòng nhập đầy đủ Email và Mật khẩu Admin.';
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang xác thực...'; }
+  try {
+    const resp = await fetch(`${sbUrl}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: { 'apikey': sbKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.access_token) {
+      errEl.textContent = data.error_description || data.msg || 'Sai email hoặc mật khẩu Admin.';
+      return;
+    }
+    const uid = data.user && data.user.id ? data.user.id : '';
+    if (uid) {
+      const admRes = await fetch(`${sbUrl}/rest/v1/admin_users?user_id=eq.${encodeURIComponent(uid)}&select=user_id`, {
+        headers: { 'apikey': sbKey, 'Authorization': `Bearer ${data.access_token}` }
+      });
+      if (admRes.ok) {
+        const rows = await admRes.json();
+        if (!Array.isArray(rows) || rows.length === 0) {
+          errEl.textContent = 'Tài khoản này chưa được cấp quyền trong bảng public.admin_users.';
+          return;
+        }
+      }
+    }
+    adminSession = { access_token: data.access_token, email: (data.user && data.user.email) || email, user_id: uid };
+    try {
+      sessionStorage.setItem(INDEX_ADMIN_KEY, JSON.stringify(adminSession));
+      localStorage.setItem(SHARED_ADMIN_KEY, JSON.stringify(adminSession));
+      localStorage.setItem('nhung_admin_last_email_v1', adminSession.email);
+    } catch {}
+    await fetchAccessRules();
+    renderBankCatalog();
+    openAdminView();
+    showExamToast('👑 Đăng nhập Admin thành công!');
+  } catch (e) {
+    errEl.textContent = 'Lỗi kết nối khi đăng nhập: ' + e.message;
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔓 Đăng nhập Admin'; }
+  }
+}
+
+function adminLogout() {
+  adminSession = null;
+  try {
+    sessionStorage.removeItem(INDEX_ADMIN_KEY);
+    localStorage.removeItem(SHARED_ADMIN_KEY);
+  } catch {}
+  renderBankCatalog();
+  openAdminView();
+}
+
+function switchAdminSubtab(tab) {
+  const isRank = tab === 'ranking';
+  document.getElementById('adminRankingPane')?.classList.toggle('hidden', !isRank);
+  document.getElementById('adminAccessPane')?.classList.toggle('hidden', isRank);
+  document.getElementById('subtabRankBtn')?.classList.toggle('active', isRank);
+  document.getElementById('subtabPassBtn')?.classList.toggle('active', !isRank);
+  if (!isRank) renderAdminAccessTable();
+}
+
+function renderAdminAccessTable() {
+  const tbody = document.getElementById('adminAccessTableBody');
+  if (!tbody) return;
+  const rows = [
+    { scope: 'lesson', id: 'exam-tocfl-a1-01', lockId: 'exam-tocfl-a1-01', title: '📚 Toàn bộ Kho Đề Thi Thử TOCFL' }
+  ];
+  EXAM_GROUPS.forEach(g => {
+    g.sets.forEach(s => {
+      rows.push({ scope: 'exam', id: s.setKey, lockId: 'examset-' + s.setKey, title: `${s.badge} — ${s.title}` });
+    });
+  });
+  tbody.innerHTML = rows.map(r => {
+    const locked = EXAM_LOCKS.has(r.lockId);
+    const hasP = hasGuestPass(r.scope, r.id);
+    const safeT = r.title.replace(/'/g, "\\'");
+    const st = locked
+      ? '<span class="guest-access-badge locked">🔒 Khóa hẳn khách</span>'
+      : (hasP ? '<span class="guest-access-badge">🔑 Mở bằng mật khẩu</span>' : '<span class="guest-access-badge unlocked">🔓 Công khai</span>');
+    return `<tr>
+      <td style="font-weight:800;">${escHtml(r.title)}</td>
+      <td>${st}</td>
+      <td style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="adm-mini-pill ${hasP ? 'has-pass' : ''}" onclick="openExamAdminPassModal('${r.scope}', '${r.id}', '${safeT}')">${hasP ? '🔑 Đổi/Xóa pass' : '🔑 Đặt pass'}</button>
+        <button type="button" class="adm-mini-pill ${locked ? 'is-locked' : ''}" onclick="toggleExamSetLock('${r.lockId}')">${locked ? '🔓 Mở khóa' : '🔒 Khóa hẳn'}</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+let _examPassTarget = null;
+let _examGuestPending = null;
+
+function openExamAdminPassModal(scope, id, title) {
+  if (!isAdminLoggedIn()) { showExamToast('Vui lòng đăng nhập Admin.'); return; }
+  _examPassTarget = { scope, id, title };
+  document.getElementById('examAdminPassTitle').textContent = title || id;
+  const hasP = hasGuestPass(scope, id);
+  document.getElementById('examAdminPassStatus').textContent = hasP
+    ? 'Đang bật mật khẩu khách (nhập pass mới để đổi hoặc bấm Xóa pass).'
+    : 'Chưa đặt mật khẩu khách.';
+  document.getElementById('examAdminPassClearBtn').style.display = hasP ? 'inline-flex' : 'none';
+  document.getElementById('examAdminPassErr').textContent = '';
+  const inp = document.getElementById('examAdminPassInput');
+  inp.value = ''; inp.type = 'password';
+  document.getElementById('examAdminPassModal').classList.add('show');
+  setTimeout(() => inp.focus(), 80);
+}
+function closeExamAdminPassModal() {
+  document.getElementById('examAdminPassModal')?.classList.remove('show');
+  _examPassTarget = null;
+}
+
+async function _saveExamPassSupabase(scope, id, rawPass) {
+  const sbUrl = getSbUrl(), sbKey = getSbKey();
+  const prefix = `__pass__:${scope}:${id}:`;
+  const delRes = await fetch(`${sbUrl}/rest/v1/lesson_locks?target_type=eq.lesson&target_id=like.${encodeURIComponent(prefix)}*`, {
+    method: 'DELETE',
+    headers: { 'apikey': sbKey, 'Authorization': `Bearer ${adminSession.access_token}` }
+  });
+  if (delRes.status === 401 || delRes.status === 403) { adminLogout(); throw new Error('Phiên Admin hết hạn.'); }
+  if (!rawPass) { PASS_STATE.delete(`${scope}:${id}`); return; }
+  const hash16 = hashGuestPass(scope, id, rawPass);
+  const res = await fetch(`${sbUrl}/rest/v1/lesson_locks?on_conflict=target_type,target_id`, {
+    method: 'POST',
+    headers: {
+      'apikey': sbKey,
+      'Authorization': `Bearer ${adminSession.access_token}`,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates,return=minimal'
+    },
+    body: JSON.stringify({
+      target_type: 'lesson',
+      target_id: `${prefix}${hash16}`,
+      is_locked: true,
+      updated_at: new Date().toISOString(),
+      updated_by: adminSession.user_id || null
+    })
+  });
+  if (!res.ok) throw new Error('Lưu mật khẩu thất bại (HTTP ' + res.status + ').');
+  PASS_STATE.set(`${scope}:${id}`, hash16);
+  const lockKey = scope === 'exam' ? 'examset-' + id : id;
+  if (EXAM_LOCKS.has(lockKey)) await toggleExamSetLock(lockKey, true);
+}
+
+async function submitExamAdminPass(e) {
+  e.preventDefault();
+  if (!_examPassTarget) return;
+  const raw = (document.getElementById('examAdminPassInput').value || '').trim();
+  const errEl = document.getElementById('examAdminPassErr');
+  errEl.textContent = '';
+  if (raw.length < 2) { errEl.textContent = 'Vui lòng nhập mật khẩu từ 2 ký tự trở lên.'; return; }
+  const btn = document.getElementById('examAdminPassSaveBtn');
+  btn.disabled = true; btn.textContent = '⏳ Đang lưu...';
+  try {
+    await _saveExamPassSupabase(_examPassTarget.scope, _examPassTarget.id, raw);
+    renderBankCatalog();
+    renderAdminAccessTable();
+    closeExamAdminPassModal();
+    showExamToast('🔑 Đã lưu mật khẩu khách lên Supabase!');
+  } catch (err) {
+    errEl.textContent = err.message || 'Lỗi mạng khi lưu mật khẩu.';
+  } finally {
+    btn.disabled = false; btn.textContent = '💾 Lưu mật khẩu';
+  }
+}
+
+async function clearExamAdminPass() {
+  if (!_examPassTarget) return;
+  try {
+    await _saveExamPassSupabase(_examPassTarget.scope, _examPassTarget.id, '');
+    renderBankCatalog();
+    renderAdminAccessTable();
+    closeExamAdminPassModal();
+    showExamToast('🔓 Đã xóa mật khẩu khách!');
+  } catch (err) {
+    document.getElementById('examAdminPassErr').textContent = err.message || 'Lỗi khi xóa pass.';
+  }
+}
+
+async function toggleExamSetLock(lockId, silent) {
+  if (!isAdminLoggedIn()) return;
+  const sbUrl = getSbUrl(), sbKey = getSbKey();
+  const nextLocked = !EXAM_LOCKS.has(lockId);
+  try {
+    const res = await fetch(`${sbUrl}/rest/v1/lesson_locks?on_conflict=target_type,target_id`, {
+      method: 'POST',
+      headers: {
+        'apikey': sbKey,
+        'Authorization': `Bearer ${adminSession.access_token}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify({
+        target_type: 'lesson',
+        target_id: lockId,
+        is_locked: nextLocked,
+        updated_at: new Date().toISOString(),
+        updated_by: adminSession.user_id || null
+      })
+    });
+    if (!res.ok) { if (!silent) showExamToast('⚠️ Không lưu được trạng thái khóa.'); return; }
+    if (nextLocked) EXAM_LOCKS.add(lockId); else EXAM_LOCKS.delete(lockId);
+    renderBankCatalog();
+    renderAdminAccessTable();
+    if (!silent) showExamToast(nextLocked ? '🔒 Đã khóa hẳn đối với khách.' : '🔓 Đã mở khóa.');
+  } catch { if (!silent) showExamToast('⚠️ Lỗi mạng khi lưu khóa.'); }
+}
+
+function openExamGuestPassModal(scope, id, title, onSuccess) {
+  _examGuestPending = { scope, id, title, onSuccess };
+  document.getElementById('examGuestPassTitle').textContent = title || 'Bộ đề này';
+  document.getElementById('examGuestPassErr').textContent = '';
+  const inp = document.getElementById('examGuestPassInput');
+  inp.value = ''; inp.type = 'password';
+  document.getElementById('examGuestPassModal').classList.add('show');
+  setTimeout(() => inp.focus(), 80);
+}
+function closeExamGuestPassModal() {
+  document.getElementById('examGuestPassModal')?.classList.remove('show');
+  _examGuestPending = null;
+}
+function submitExamGuestPass(e) {
+  e.preventDefault();
+  if (!_examGuestPending) return;
+  const raw = (document.getElementById('examGuestPassInput').value || '').trim();
+  const exp = PASS_STATE.get(`${_examGuestPending.scope}:${_examGuestPending.id}`);
+  if (exp && hashGuestPass(_examGuestPending.scope, _examGuestPending.id, raw) === exp) {
+    const cb = _examGuestPending.onSuccess;
+    saveGuestUnlock(_examGuestPending.scope, _examGuestPending.id, exp);
+    closeExamGuestPassModal();
+    renderBankCatalog();
+    showExamToast('🔓 Mở khóa thành công! Chúc bạn làm bài thật tốt!');
+    if (typeof cb === 'function') cb();
+  } else {
+    document.getElementById('examGuestPassErr').textContent = '❌ Mật khẩu chưa đúng. Vui lòng kiểm tra lại nhé!';
+  }
+}
+
+async function loadAdminSubmissions() {
+  const examId = document.getElementById('adminExamSelect').value;
+  const tbody = document.getElementById('adminTableBody');
+  const sbUrl = getSbUrl(), sbKey = getSbKey();
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);">Đang tải dữ liệu...</td></tr>';
+  try {
+    const resp = await fetch(
+      `${sbUrl}/rest/v1/student_submissions?lesson_id=eq.${encodeURIComponent(examId)}&select=*&order=submitted_at.desc&limit=500`,
+      {
+        headers: {
+          'apikey': sbKey,
+          'Authorization': `Bearer ${adminSession.access_token}`
+        }
+      }
+    );
+    if (resp.status === 401) { adminLogout(); return; }
+    adminRows = await resp.json();
+    adminRows.sort((a, b) => {
+      if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+      return (a.duration_sec || 99999) - (b.duration_sec || 99999);
+    });
+    renderAdminTable();
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="8" style="color:var(--err);">Lỗi tải dữ liệu: ${e.message}</td></tr>`;
+  }
+}
+
+function renderAdminTable() {
+  const stats = document.getElementById('adminStatsRow');
+  const tbody = document.getElementById('adminTableBody');
+  const filterQ = (document.getElementById('adminSearchInp')?.value || '').trim().toLowerCase();
+
+  if (!adminRows.length) {
+    stats.innerHTML = `<div class="stat-box"><div class="stat-val">0</div><div class="stat-lbl">Chưa có học sinh nộp bài đề này</div></div>`;
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">Chưa có lượt nộp bài nào.</td></tr>';
+    return;
+  }
+  const avg = (adminRows.reduce((s, r) => s + (r.score || 0), 0) / adminRows.length).toFixed(1);
+  const top = adminRows[0];
+  stats.innerHTML = `
+    <div class="stat-box"><div class="stat-val">${adminRows.length}</div><div class="stat-lbl">Tổng lượt nộp bài</div></div>
+    <div class="stat-box"><div class="stat-val">${avg}/${top.total || ''}</div><div class="stat-lbl">Điểm trung bình</div></div>
+    <div class="stat-box"><div class="stat-val">${top.score}/${top.total}</div><div class="stat-lbl">Cao nhất (${escHtml(top.student_name)})</div></div>
+  `;
+
+  const rowsWithIdx = adminRows.map((r, origIdx) => ({ r, origIdx })).filter(({ r }) => {
+    if (!filterQ) return true;
+    return `${r.student_name || ''} ${r.student_class || ''}`.toLowerCase().includes(filterQ);
+  });
+
+  if (!rowsWithIdx.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">Không có học sinh nào khớp từ khoá tìm kiếm.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rowsWithIdx.map(({ r, origIdx }) => {
+    const d = r.details || {};
+    const scaled = (d.lsScaled != null || d.rdScaled != null)
+      ? `${d.lsScaled != null ? 'Nghe ' + d.lsScaled + '/80' : ''}${d.lsScaled != null && d.rdScaled != null ? ' · ' : ''}${d.rdScaled != null ? 'Đọc ' + d.rdScaled + '/80' : ''}`
+      : (d.certLabel || `${Math.round((r.score / (r.total || 1)) * 100)}%`);
+    const dt = r.submitted_at ? new Date(r.submitted_at).toLocaleString('vi-VN') : '';
+    return `<tr>
+      <td><strong>${origIdx === 0 ? '🥇' : origIdx === 1 ? '🥈' : origIdx === 2 ? '🥉' : '#' + (origIdx + 1)}</strong></td>
+      <td><strong>${escHtml(r.student_name)}</strong></td>
+      <td>${escHtml(r.student_class || '—')}</td>
+      <td><strong>${r.score}/${r.total}</strong></td>
+      <td style="font-size:12.5px;">${escHtml(scaled)}</td>
+      <td>${fmtSec(r.duration_sec || 0)}</td>
+      <td style="font-size:12px;color:var(--muted);">${dt}</td>
+      <td style="white-space:nowrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="inspectSubmission(${origIdx})">👁 Chi tiết</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="deleteSubmission('${r.id}')">🗑</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function inspectSubmission(idx) {
+  const r = adminRows[idx];
+  if (!r) return;
+  const d = r.details || {};
+  document.getElementById('detailModalTitle').textContent = `Chi tiết: ${r.student_name} — ${r.score}/${r.total} câu`;
+  const wrongs = d.wrongList || [];
+  let html = `<div style="margin-bottom:12px;font-size:14px;">
+    <div><strong>Lớp:</strong> ${escHtml(r.student_class || '—')} · <strong>Thời gian:</strong> ${fmtSec(r.duration_sec || 0)}</div>
+    ${d.certLabel ? `<div style="margin-top:4px;font-weight:800;color:var(--ink-strong);">${escHtml(d.certLabel)}</div>` : ''}
+  </div>`;
+  if (!wrongs.length) {
+    html += `<div style="color:var(--ok);font-weight:800;">🎉 Học sinh trả lời đúng 100% không sai câu nào!</div>`;
+  } else {
+    html += `<h4 style="margin:8px 0;">Danh sách ${wrongs.length} câu làm sai:</h4><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;">` +
+      wrongs.map(w => `<div style="background:var(--err-bg);border:1px solid #f9bfc4;border-radius:10px;padding:7px 10px;font-size:13px;">
+        <strong>${w.section === 'listening' ? '🎧 Nghe' : '📖 Đọc'} Câu ${w.num}</strong><br>
+        Chọn: <span style="color:var(--err);font-weight:800;">${w.chosen}</span> · Đúng: <span style="color:var(--ok);font-weight:800;">${w.correct}</span>
+      </div>`).join('') + `</div>`;
+  }
+  document.getElementById('detailModalBody').innerHTML = html;
+  document.getElementById('detailModal').classList.remove('hidden');
+}
+function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); }
+
+async function deleteSubmission(id) {
+  if (!confirm('Xóa lượt nộp bài này khỏi bảng xếp hạng?')) return;
+  const resp = await fetch(`${getSbUrl()}/rest/v1/student_submissions?id=eq.${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { 'apikey': getSbKey(), 'Authorization': `Bearer ${adminSession.access_token}` }
+  });
+  if (resp.ok) loadAdminSubmissions();
+  else alert('Không thể xóa (HTTP ' + resp.status + ')');
+}
+
+async function resetAllSubmissions() {
+  const examId = document.getElementById('adminExamSelect').value;
+  if (!confirm(`⚠️ XÓA TOÀN BỘ bảng xếp hạng của đề "${examId}"? Thao tác này không thể hoàn tác!`)) return;
+  const resp = await fetch(`${getSbUrl()}/rest/v1/student_submissions?lesson_id=eq.${encodeURIComponent(examId)}`, {
+    method: 'DELETE',
+    headers: { 'apikey': getSbKey(), 'Authorization': `Bearer ${adminSession.access_token}` }
+  });
+  if (resp.ok) loadAdminSubmissions();
+  else alert('Không thể reset (HTTP ' + resp.status + ')');
+}
+
+function exportAdminCSV() {
+  if (!adminRows.length) return;
+  const examId = document.getElementById('adminExamSelect').value;
+  const header = ['Rank', 'Student', 'Class', 'Correct', 'Total', 'DurationSec', 'SubmittedAt'];
+  const lines = [header.join(',')].concat(adminRows.map((r, i) => [
+    i + 1, `"${(r.student_name||'').replace(/"/g,'""')}"`, `"${(r.student_class||'').replace(/"/g,'""')}"`,
+    r.score ?? '', r.total ?? '', r.duration_sec ?? '', `"${r.submitted_at || ''}"`
+  ].join(',')));
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${examId}-ranking.csv`;
+  a.click();
+}
+
+function fmtSec(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${m}p ${String(s).padStart(2,'0')}s`;
+}
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+init();
+
+/* ===== v7.49 MOBILE / TABLET EXAM DRAWER, DOCK & SWIPE ===== */
+function toggleMobileMap(open) {
+  const drawer = document.getElementById('navPanelDrawer');
+  const bg = document.getElementById('mapDrawerBackdrop');
+  if (!drawer || !bg) return;
+  drawer.classList.toggle('drawer-open', !!open);
+  bg.classList.toggle('open', !!open);
+}
+
+function syncMobileExamDock() {
+  if (!questions || !questions.length) return;
+  const total = questions.length;
+  const answered = Object.keys(answers || {}).length;
+  const mapTxt = document.getElementById('mobileMapBtnTxt');
+  if (mapTxt) mapTxt.textContent = `${answered}/${total}`;
+  const ctr = document.getElementById('dockCounterTxt');
+  if (ctr) ctr.textContent = `Câu ${currentIdx + 1}/${total}`;
+  const prevBtn = document.getElementById('dockPrevBtn');
+  if (prevBtn) prevBtn.disabled = currentIdx <= 0;
+  const nextBtn = document.getElementById('dockNextBtn');
+  if (nextBtn) {
+    if (currentIdx >= total - 1) {
+      nextBtn.textContent = '📤 Nộp bài';
+      nextBtn.classList.remove('dock-next');
+      nextBtn.classList.add('dock-submit');
+    } else {
+      nextBtn.textContent = 'Tiếp ›';
+      nextBtn.classList.remove('dock-submit');
+      nextBtn.classList.add('dock-next');
+    }
+  }
+}
+
+function onDockPrevClick() {
+  if (!questions || !questions.length) return;
+  if (currentIdx > 0) {
+    goToQ(currentIdx - 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function onDockNextClick() {
+  if (!questions || !questions.length) return;
+  if (currentIdx >= questions.length - 1) {
+    confirmSubmitExam();
+  } else {
+    goToQ(currentIdx + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+(function initExamTouchSwipe(){
+  let sx = 0, sy = 0, active = false;
+  document.addEventListener('touchstart', function(e){
+    if (!document.body.classList.contains('in-exam')) return;
+    if (!e.touches || e.touches.length !== 1) return;
+    const t = e.target;
+    if (t && t.closest && t.closest('.nav-panel, .modal-backdrop, .exam-modal-bg, input, select, textarea, audio')) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    active = true;
+  }, { passive: true });
+  document.addEventListener('touchend', function(e){
+    if (!active || !e.changedTouches || !e.changedTouches.length) return;
+    active = false;
+    if (!questions || !questions.length) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.65) {
+      if (dx < 0 && currentIdx < questions.length - 1) {
+        goToQ(currentIdx + 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (dx > 0 && currentIdx > 0) {
+        goToQ(currentIdx - 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  }, { passive: true });
+})();
+
+</script>
+<script src="./protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nhung nói tiếng trung · Đương Đại 2 — Bài 7: 垃圾車來了！</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --pink: #E11D48;
+      --pink-btn: #F43F5E;
+      --pink-soft: #FFF1F5;
+      --pink-border: #FBCFE8;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --mint: #0D9488;
+      --mint-soft: #E6FBF6;
+      --mint-border: #99F6E4;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --sky-border: #7DD3FC;
+      --ink: #3B272B;
+      --muted: #7B6368;
+      --paper: #FFFBFD;
+      --shadow: 0 18px 46px rgba(225, 29, 72, 0.11), 0 4px 14px rgba(59, 39, 43, 0.05);
+      --shadow-sm: 0 5px 14px rgba(225, 29, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 212, 224, 0.72) 0, transparent 36%),
+        radial-gradient(circle at 92% 16%, rgba(204, 244, 238, 0.65) 0, transparent 32%),
+        radial-gradient(circle at 85% 88%, rgba(254, 240, 199, 0.72) 0, transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(253, 226, 236, 0.7) 0, transparent 35%),
+        #FFF7FA;
+    }
+
+    .zh { font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif; }
+
+    /* === FULL-VIEWPORT WIDE SHELL === */
+    .deck-shell {
+      height: 100dvh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 8px 14px 8px;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* === BOOK 1 STYLE CUTE TOOLBAR === */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 12px 5px 8px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-name { font-size: 12.5px; font-weight: 800; color: var(--pink); white-space: nowrap; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .tools-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Cute Book 1 jelly pill buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 2px 0 rgba(244, 63, 94, 0.12);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .pill-btn:hover { transform: translateY(-1px); background: var(--pink-soft); }
+    .pill-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .pill-btn.soft-amber { background: #FFFBEB; border-color: var(--amber-border); color: #92400E; }
+    .pill-btn.soft-amber.active { background: #F59E0B; color: #fff; border-color: #D97706; }
+    .pill-btn.soft-mint { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .pill-btn.soft-mint.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .pill-btn.soft-sky { background: var(--sky-soft); border-color: var(--sky-border); color: #0369A1; }
+    .pill-btn.clock-pill {
+      background: var(--pink-soft);
+      border-color: var(--pink-border);
+      color: var(--pink);
+      font-variant-numeric: tabular-nums;
+      cursor: default;
+    }
+
+    .swatch-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 999px;
+      padding: 3px 6px;
+      background: #fff;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    .swatch.active { box-shadow: 0 0 0 2px #3B272B; transform: scale(1.1); }
+
+    /* === WIDE SLIDE STAGE (fills almost entire viewport!) === */
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1680px;
+      height: 100%;
+      /* Signature Book 1 cute pink graph-paper grid! */
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(244, 114, 152, 0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 152, 0.085) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px 26px 22px;
+      display: none;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      animation: slideFade 0.24s ease;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-watermark {
+      position: absolute;
+      right: 18px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.6;
+      pointer-events: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .slide-watermark img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-border);
+      object-fit: cover;
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .slide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      white-space: nowrap;
+    }
+    .badge.mint { background: var(--mint-soft); color: #0F766E; border-color: var(--mint-border); }
+    .badge.amber { background: var(--amber-soft); color: #92400E; border-color: var(--amber-border); }
+    .slide-title {
+      font-size: clamp(17px, 1.55vw, 23px);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* === BOOK 1 AUDIO BAR (Seek + Time + Speed!) === */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF6F9;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .audio-bar .ab-play {
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-play:hover { background: #BE123C; }
+    .audio-bar .ab-sec {
+      border: 1.5px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-sec:hover { background: var(--pink-soft); }
+    .audio-seek-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 130px;
+    }
+    .audio-seek {
+      width: 110px;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+    .audio-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* === BOTTOM NAV BAR === */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .nav-btn.secondary {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      box-shadow: none;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-area { flex: 1; display: flex; align-items: center; gap: 12px; max-width: 680px; }
+    .progress-track { flex: 1; height: 9px; background: #FCE7F3; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #F43F5E, #FBBF24, #2DD4BF); border-radius: 999px; transition: width .22s ease; }
+    .slide-counter { font-size: 12.5px; font-weight: 800; color: var(--pink); min-width: 62px; text-align: center; }
+
+    /* === COVER SLIDE (WIDE, CUTE, BOOK 1 VIBES) === */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      height: 100%;
+      align-items: center;
+      padding: 0 12px;
+    }
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .cover-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 16px 5px 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cover-brand-badge img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--amber-border); object-fit: cover; }
+    .cover-brand-badge span { font-size: 15px; font-weight: 800; color: var(--pink); }
+    .cover-zh { font-size: clamp(38px, 4.4vw, 60px); font-weight: 900; line-height: 1.15; color: var(--ink); }
+    .cover-zh span { color: var(--pink); }
+    .cover-py { font-size: clamp(16px, 1.4vw, 21px); font-weight: 700; color: var(--pink); }
+    .cover-vi { font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: var(--muted); }
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .goal-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      color: var(--ink);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+    .cover-art-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: 0 18px 40px rgba(225, 29, 72, 0.16);
+      width: 100%;
+      aspect-ratio: 16/10;
+    }
+    .cover-art-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art-sticker {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255,255,255,0.93);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    /* === ROADMAP === */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-content: center;
+    }
+    .rm-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .rm-card:hover { transform: translateY(-3px); border-color: var(--pink); background: var(--pink-soft); }
+    .rm-top { display: flex; align-items: center; justify-content: space-between; }
+    .rm-icon { font-size: 32px; }
+    .rm-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+    .rm-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* === SPLIT 2 COLUMNS === */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .split-2.art-left { grid-template-columns: 0.92fr 1.08fr; }
+
+    .dlg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      justify-content: center;
+      min-height: 0;
+    }
+    .dlg-row {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .dlg-row:hover { background: var(--pink-soft); border-color: var(--pink); transform: translateX(3px); }
+    .sp-badge { font-size: 11.5px; font-weight: 800; text-align: center; padding: 5px 6px; border-radius: 11px; }
+    .sp-luren { background: var(--mint-soft); color: #0F766E; border: 1.5px solid var(--mint-border); }
+    .sp-antong { background: var(--amber-soft); color: #92400E; border: 1.5px solid var(--amber-border); }
+    .dlg-zh { font-size: clamp(15px, 1.3vw, 19px); font-weight: 800; color: var(--ink); }
+    .dlg-py { font-size: 12px; color: var(--pink); font-weight: 700; }
+    .dlg-vi { font-size: 12px; color: var(--muted); }
+    .mini-play { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--pink-border); background: var(--pink-soft); color: var(--pink); font-size: 12px; cursor: pointer; }
+
+    .map-card, .art-frame {
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-card { border-color: var(--mint-border); }
+    .art-frame img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; border-radius: 16px; display: block; }
+    .art-caption { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--pink-soft); border-radius: 13px; padding: 8px 12px; line-height: 1.4; }
+
+    /* === BOOK 1 STYLE VOCAB CARDS (🔊 Nghe + ✍️ Nét động!) === */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .v-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 5px 14px rgba(244, 114, 152, 0.08);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .v-card:hover { transform: translateY(-2px); border-color: var(--pink); }
+    .v-card.special { background: #FFFDF2; border-color: var(--amber-border); }
+    .v-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .v-zh { font-size: clamp(28px, 2.5vw, 38px); font-weight: 900; color: var(--ink); line-height: 1.15; }
+    .v-pos {
+      background: var(--amber-soft);
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v-py { font-size: 14px; font-weight: 800; color: var(--pink); }
+    .v-meaning { font-size: 13.5px; font-weight: 600; color: #544045; line-height: 1.35; }
+    .v-btns { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .v-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--pink-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .v-action:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .v-action.stroke { background: #FFF8E1; border-color: var(--amber-border); color: #92400E; }
+    .v-action.stroke:hover { background: #F59E0B; color: #fff; border-color: #D97706; }
+
+    /* === READING === */
+    .read-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 20px 24px;
+    }
+    .read-zh { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.85; font-weight: 700; color: var(--ink); }
+    .read-zh kw { background: var(--amber-soft); border-bottom: 3px solid #F59E0B; border-radius: 7px; padding: 0 4px; cursor: pointer; }
+    .read-zh kw:hover { background: var(--pink-soft); border-bottom-color: var(--pink); }
+    .read-vi { font-size: 14.5px; line-height: 1.55; color: #544045; background: var(--pink-soft); border-radius: 15px; padding: 12px 16px; }
+
+    /* === GRAMMAR & TRANSLATION DRILLS === */
+    .g-formula {
+      background: linear-gradient(90deg, var(--pink-soft), var(--amber-soft));
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 18px;
+      font-size: clamp(15px, 1.35vw, 19px);
+      font-weight: 800;
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .g-tip {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint-border);
+      border-radius: 15px;
+      padding: 10px 15px;
+      font-size: 13px;
+      color: #0F766E;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .g-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; flex: 1; align-content: center; }
+    .g-ex-card {
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .g-ex-card:hover { border-color: var(--mint); background: var(--mint-soft); }
+    .g-ex-zh { font-size: clamp(17px, 1.5vw, 22px); font-weight: 800; color: var(--ink); }
+    .g-ex-py { font-size: 12.5px; color: var(--pink); font-weight: 700; }
+    .g-ex-vi { font-size: 13px; color: var(--muted); }
+
+    .drill-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+    .drill-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+    .drill-card.done { border-color: var(--mint); background: var(--mint-soft); }
+    .drill-q { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .drill-input {
+      width: 100%;
+      border: 2px solid #F5D0DF;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Noto Serif TC', 'Be Vietnam Pro', serif;
+      font-size: 16px;
+      outline: none;
+    }
+    .drill-input:focus { border-color: var(--pink); }
+    .drill-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .d-btn { border: 1.5px solid var(--pink-border); background: #fff; color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .d-btn.ans { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .d-btn.hint { background: var(--amber-soft); border-color: var(--amber-border); color: #92400E; }
+    .d-box { font-size: 12px; border-radius: 10px; padding: 6px 10px; background: #fff; border: 1.5px dashed var(--mint-border); display: none; }
+    .d-box.show { display: block; }
+    .d-box .zh { font-size: 15.5px; font-weight: 800; color: var(--mint); }
+
+    /* === ACTIVITIES, QUIZ, CULTURE === */
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; }
+    .act-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    .act-card h4 { font-size: 16px; font-weight: 800; color: var(--pink); }
+    .act-card p { font-size: 13.5px; color: #544045; line-height: 1.5; }
+
+    .quiz-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 11px; flex: 1; min-height: 0; }
+    .q-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 18px; padding: 11px 16px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .q-text { font-size: 14.5px; font-weight: 800; }
+    .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .q-opt { text-align: left; border: 1.5px solid #F3CFD9; background: #FFFBFD; border-radius: 11px; padding: 7px 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .q-opt.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .q-opt.wrong { background: #FFE4E6; border-color: var(--pink); color: #9F1239; }
+    .q-exp { font-size: 11.5px; color: #0F766E; font-weight: 700; display: none; }
+    .q-exp.show { display: block; }
+
+    .addr-stack { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .addr-step { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--mint-border); border-radius: 16px; padding: 10px 14px; }
+    .addr-chip { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 900; background: var(--mint); color: #fff; border-radius: 11px; padding: 5px 12px; min-width: 90px; text-align: center; }
+    .addr-info { font-size: 13.5px; color: var(--ink); }
+
+    .end-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+    .end-logo { width: 124px; height: 124px; border-radius: 50%; border: 4px solid var(--pink-border); box-shadow: var(--shadow); object-fit: cover; background: #fff; }
+    .stat-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .stat-pill { background: var(--amber-soft); border: 2px solid var(--amber-border); border-radius: 16px; padding: 10px 20px; font-size: 14.5px; font-weight: 800; color: #92400E; }
+
+    /* === VISIBILITY TOGGLES === */
+    body.hide-py .py-txt { display: none !important; }
+    body.hide-vi .vi-txt { display: none !important; }
+    body:not(.show-simp) .simp-txt { display: none !important; }
+
+    /* === DRAWING CANVAS OVERLAY (✏️ Bút vẽ) === */
+    #drawCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #drawCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* === FLOATING TIMER (⏱️) === */
+    #timerWidget {
+      position: fixed;
+      right: 22px;
+      top: 72px;
+      z-index: 55;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 215px;
+    }
+    #timerWidget.show { display: flex; }
+    #timerDisp { font-size: 32px; font-weight: 900; color: var(--pink); font-variant-numeric: tabular-nums; }
+
+    /* === MODALS (Quick Stroke, Overview, Board, Picker) === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 39, 43, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 85vh;
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      overflow: hidden;
+    }
+    .modal-card.compact { max-width: 460px; align-items: center; text-align: center; }
+
+    .tianzige {
+      width: 236px;
+      height: 236px;
+      border: 3px solid var(--pink-border);
+      border-radius: 18px;
+      background:
+        linear-gradient(to right, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        #FFFBFD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .char-tab {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .char-tab.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+    .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; overflow-y: auto; }
+    .ov-item { border: 1.5px solid var(--pink-border); background: #fff; border-radius: 13px; padding: 9px 11px; cursor: pointer; text-align: left; font-family: inherit; }
+    .ov-item:hover, .ov-item.current { background: var(--pink-soft); border-color: var(--pink); }
+    .ov-num { font-size: 10.5px; font-weight: 800; color: var(--pink); }
+    .ov-title { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+
+    #kw-pop {
+      position: fixed;
+      z-index: 90;
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 14px;
+      padding: 9px 13px;
+      box-shadow: 0 12px 26px rgba(225,29,72,.2);
+      display: none;
+      max-width: 240px;
+    }
+    #kw-pop .kw-t { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; }
+    #kw-pop .kw-p { color: var(--pink); font-weight: 800; font-size: 12.5px; }
+    #kw-pop .kw-m { color: var(--muted); font-size: 12px; }
+
+    #nhung-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%);
+      background: #3B272B;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    #nhung-toast.show { opacity: 1; }
+
+
+    .read-py {
+      font-size: clamp(13.5px, 1.15vw, 16px);
+      line-height: 1.65;
+      color: var(--pink);
+      font-weight: 600;
+      background: #FFF6F9;
+      border-left: 4px solid var(--pink);
+      border-radius: 0 12px 12px 0;
+      padding: 9px 14px;
+    }
+    .v-en {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 1px;
+    }
+    .v-ex-box {
+      margin-top: 8px;
+      background: #FFF6F9;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 13px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .v-ex-box:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+    }
+    .v-ex-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .v-ex-zh {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .v-note-pill {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F766E;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      line-height: 1.35;
+    }
+    /* === RESPONSIVE ADAPTIVE (TABLET & PHONE!) === */
+    @media (max-width: 1024px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; overflow-y: auto; padding-right: 2px; }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); overflow-y: auto; }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .deck-shell { padding: 6px; gap: 6px; }
+      .slide { padding: 14px 14px 20px; border-radius: 20px; overflow-y: auto; }
+      .cover-grid, .split-2, .split-2.art-left, .g-ex-grid, .drill-grid, .act-grid, .roadmap-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .audio-bar { width: 100%; flex-wrap: wrap; border-radius: 16px; justify-content: space-between; }
+      .audio-seek-wrap { flex: 1; min-width: 110px; }
+      .audio-seek { width: 100%; }
+      .cover-zh { font-size: 32px; }
+      .pill-btn { font-size: 11px; padding: 4px 9px; }
+      .brand-sub { display: none; }
+      .q-opts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="drawCanvas"></canvas>
+
+  <div class="deck-shell">
+    <!-- TOP BAR (Book 1 Cute Toolbar!) -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="pill-btn" href="../index.html" title="Về trang chủ">← Trang chủ</a>
+        <div class="brand-pill" onclick="goSlide(0)">
+          <img class="brand-logo" src="./assets_b7/logo.png" alt="Nhung nói tiếng trung" />
+          <div class="brand-text">
+            <span class="brand-name">Nhung nói tiếng trung</span>
+            <span class="brand-sub">當代中文課程 2 · 第七課</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <button class="pill-btn active" id="btn-py" onclick="toggleOpt('py')" title="Phím tắt: P">🔤 Pinyin: Hiện</button>
+        <button class="pill-btn active" id="btn-vi" onclick="toggleOpt('vi')" title="Phím tắt: V">🇻🇳 Việt: Hiện</button>
+        <button class="pill-btn" id="btn-simp" onclick="toggleOpt('simp')" title="Phím tắt: S">簡 Giản thể</button>
+        <button class="pill-btn" id="btn-pen" onclick="togglePen()" title="Phím tắt: D">✏️ Bút vẽ</button>
+        <div class="swatch-box" id="swatchBox" style="display:none;">
+          <button class="swatch active" style="background:#E11D48" onclick="setPenColor('#E11D48', this)" title="Đỏ hồng"></button>
+          <button class="swatch" style="background:#0284C7" onclick="setPenColor('#0284C7', this)" title="Xanh dương"></button>
+          <button class="swatch" style="background:#D97706" onclick="setPenColor('#D97706', this)" title="Cam vàng"></button>
+          <button class="swatch" style="background:#059669" onclick="setPenColor('#059669', this)" title="Xanh lá"></button>
+          <button class="pill-btn" id="btn-eraser" style="padding:2px 8px;font-size:10.5px;" onclick="toggleEraser()" title="Tẩy nét (phím E)">🧽 Tẩy</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;" onclick="undoStroke()" title="Hoàn tác (phím Z)">↩</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;background:#FFE4E6;color:#9F1239;border-color:#FDA4AF;" onclick="clearCanvas()" title="Xóa toàn bộ (phím C)">🗑️ Xóa hết</button>
+        </div>
+        <button class="pill-btn soft-amber" id="btn-timer" onclick="toggleTimer()" title="Phím tắt: T">⏱️ Timer</button>
+        <button class="pill-btn soft-mint" onclick="toggleBoard()" title="Phím tắt: B">📝 Bảng nháp GV</button>
+        <button class="pill-btn soft-sky" onclick="openModal('pickerModal')">🐬 Gọi tên</button>
+        <button class="pill-btn soft-amber" id="btn-gv" onclick="toggleGV()" title="Phím tắt: G">👑 GV</button>
+        <span class="pill-btn clock-pill" id="liveClock">00:00:00</span>
+        <button class="pill-btn" onclick="openModal('ovModal')" title="Mục lục 28 slide">☰</button>
+      </div>
+    </header>
+
+    <!-- WIDE SLIDE STAGE -->
+    <main class="stage-wrap" id="stage"></main>
+
+    <!-- BOTTOM NAV -->
+    <footer class="navbar">
+      <button class="nav-btn secondary" id="btn-prev" onclick="prevSlide()">← Trước</button>
+      <div class="progress-area">
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="slide-counter" id="slide-counter">01 / 29</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="nav-btn secondary" onclick="toggleFull()" title="Toàn màn hình">⛶</button>
+        <button class="nav-btn" id="btn-next" onclick="nextSlide()">Sau →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING TIMER -->
+  <div id="timerWidget">
+    <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:12px;color:#92400E;">⏱️ Đồng hồ lớp học</b>
+      <button class="pill-btn" style="padding:2px 7px;font-size:10px;" onclick="toggleTimer()">✕</button>
+    </div>
+    <div id="timerDisp">02:00</div>
+    <div style="display:flex;gap:5px;">
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(30)">30s</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(60)">1p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(120)">2p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(300)">5p</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="pill-btn active" id="timerStartBtn" onclick="toggleTimerRun()">▶ Chạy</button>
+      <button class="pill-btn" onclick="resetTimer()">↺ Đặt lại</button>
+    </div>
+  </div>
+
+  <!-- QUICK STROKE MODAL (✍️ Nét động Hanzi Writer!) -->
+  <div class="modal-backdrop" id="quickStrokeModal" onclick="if(event.target===this) closeModal('quickStrokeModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:var(--pink);">✍️ Nét động chữ Hán Phồn thể</b>
+        <button class="pill-btn" onclick="closeModal('quickStrokeModal')">✕</button>
+      </div>
+      <div class="char-tabs" id="quickStrokeTabs"></div>
+      <div class="tianzige" id="quickTianzige"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button class="pill-btn active" onclick="quickReplay()">▶ Viết mẫu</button>
+        <button class="pill-btn soft-mint" onclick="quickQuiz()">✍️ Tập tô</button>
+        <button class="pill-btn soft-amber" onclick="speakZh(quickCurrentChar)">🔊 Nghe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER SCRATCHPAD MODAL (📝 Bảng nháp GV) -->
+  <div class="modal-backdrop" id="boardModal" onclick="if(event.target===this) closeModal('boardModal')">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:#0F766E;">📝 Bảng nháp Giáo viên (tự lưu trên máy)</b>
+        <button class="pill-btn" onclick="closeModal('boardModal')">✕ Đóng</button>
+      </div>
+      <textarea id="boardText" style="width:100%;height:260px;border:2px solid var(--mint-border);border-radius:16px;padding:12px;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;outline:none;" placeholder="Ghi nhanh từ vựng, lỗi sai học viên, bài tập về nhà..."></textarea>
+    </div>
+  </div>
+
+  <!-- RANDOM STUDENT PICKER MODAL (🐬 Gọi tên) -->
+  <div class="modal-backdrop" id="pickerModal" onclick="if(event.target===this) closeModal('pickerModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:#0369A1;">🐬 Gọi tên học viên ngẫu nhiên</b>
+        <button class="pill-btn" onclick="closeModal('pickerModal')">✕</button>
+      </div>
+      <div id="pickedName" style="font-size:34px;font-weight:900;color:var(--pink);padding:14px 20px;background:var(--pink-soft);border-radius:20px;width:100%;">Sẵn sàng!</div>
+      <textarea id="studentListInput" style="width:100%;height:70px;border:1.5px solid var(--sky-border);border-radius:12px;padding:8px;font-family:inherit;font-size:13px;" placeholder="Nhập tên cách nhau bởi dấu phẩy...">Chi, Trân, Thảo, Linh, Phương, Minh, An</textarea>
+      <button class="pill-btn active" onclick="spinStudent()">🎲 Quay tên ngay!</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW MODAL (☰) -->
+  <div class="modal-backdrop" id="ovModal" onclick="if(event.target===this) closeModal('ovModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:var(--pink);">☰ Mục lục Slide — Bài 7 (當代中文課程 2)</b>
+        <button class="pill-btn" onclick="closeModal('ovModal')">✕ Đóng</button>
+      </div>
+      <div class="overview-grid" id="ov-grid"></div>
+    </div>
+  </div>
+
+  <!-- KEYWORD POPOVER -->
+  <div id="kw-pop">
+    <div class="kw-t" id="kwp-zh"></div>
+    <div class="kw-p" id="kwp-py"></div>
+    <div class="kw-m" id="kwp-vi"></div>
+  </div>
+
+  <div id="nhung-toast"></div>
+  <audio id="globalAudio" preload="metadata"></audio>
+
+  <script>
+    const ASSETS = {"logo": "./assets_b7/logo.png", "cover": "./assets_b7/cover.jpg", "window": "./assets_b7/window.jpg", "truck": "./assets_b7/truck.jpg", "recycle": "./assets_b7/recycle.jpg", "culture": "./assets_b7/culture.jpg"};
+    const AUDIO_PREFIX = '../audio/b2/';
+
+    const DIALOGUE = [
+      { sp: '陳太太', cls: 'sp-antong', zh: '東健，要出去啊？', simp: '东健，要出去啊？', py: 'Dōngjiàn, yào chūqù a?', vi: 'Đông Kiện, cháu định đi ra ngoài à?', step: 0 },
+      { sp: '東健', cls: 'sp-luren', zh: '是啊！垃圾車快來了，我得趕快下樓去倒垃圾。', simp: '是啊！垃圾车快来了，我得赶快下楼去倒垃圾。', py: 'Shì a! Lèsèchē kuài lái le, wǒ děi gǎnkuài xià lóu qù dào lèsè.', vi: 'Dạ vâng! Xe rác sắp tới rồi, cháu phải mau xuống lầu đổ rác ạ.', step: 0 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '丟垃圾？今天是星期三，不收垃圾啊！', simp: '丢垃圾？今天是星期三，不收垃圾啊！', py: 'Diū lèsè? Jīntiān shì xīngqīsān, bù shōu lèsè a!', vi: 'Đổ rác á? Hôm nay là thứ Tư, không thu rác đâu cháu ơi!', step: 0 },
+      { sp: '東健', cls: 'sp-luren', zh: '真的嗎？我以為天天都收。', simp: '真的吗？我以为天天都收。', py: 'Zhēn de ma? Wǒ yǐwéi tiāntiān dōu shōu.', vi: 'Thật ạ? Cháu cứ tưởng ngày nào cũng thu.', step: 1 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '不是，每個星期三和星期天是不收的。', simp: '不是，每个星期三和星期天是不收的。', py: 'Bú shì, měi ge xīngqīsān hé xīngqītiān shì bù shōu de.', vi: 'Không phải đâu, mỗi thứ Tư và Chủ nhật đều nghỉ thu rác đấy.', step: 1 },
+      { sp: '東健', cls: 'sp-luren', zh: '那麼，我這些汽水罐和紙杯也不能拿出去回收了嗎？', simp: '那么，我这些汽水罐和纸杯也不能拿出去回收了吗？', py: 'Nàme, wǒ zhèxiē qìshuǐ guàn hé zhǐbēi yě bù néng ná chūqù huíshōu le ma?', vi: 'Thế thì mấy lon nước ngọt với ly giấy này của cháu cũng không mang ra tái chế được luôn ạ?', step: 1 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '是啊！', simp: '是啊！', py: 'Shì a!', vi: 'Đúng rồi cháu!', step: 1 },
+      { sp: '東健', cls: 'sp-luren', zh: '為什麼在台北倒垃圾這麼麻煩？', simp: '为什么在台北倒垃圾这么麻烦？', py: 'Wèishénme zài Táiběi dào lèsè zhème máfan?', vi: 'Sao ở Đài Bắc đổ rác lại phiền phức thế nhỉ?', step: 2 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '剛開始的時候，台北人也覺得這個規定很麻煩，現在大家都習慣了。', simp: '刚开始的时候，台北人也觉得这个规定很麻烦，现在大家都习惯了。', py: 'Gāng kāishǐ de shíhou, Táiběirén yě juéde zhège guīdìng hěn máfan, xiànzài dàjiā dōu xíguàn le.', vi: 'Lúc mới bắt đầu, người Đài Bắc cũng thấy quy định này phiền lắm, giờ ai cũng quen hết rồi.', step: 2 },
+      { sp: '東健', cls: 'sp-luren', zh: '更麻煩的是，我一定要在晚上九點把垃圾拿出去，要不然就不能倒了。', simp: '更麻烦的是，我一定要在晚上九点把垃圾拿出去，要不然就不能倒了。', py: 'Gèng máfan de shì, wǒ yídìng yào zài wǎnshang jiǔ diǎn bǎ lèsè ná chūqù, yàobùrán jiù bù néng dào le.', vi: 'Phiền hơn nữa là cháu nhất định phải mang rác ra lúc 9 giờ tối, nếu không thì chẳng đổ được nữa.', step: 3 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '你說的對，有一次，我一回來，垃圾車就來了。我馬上放下皮包，跑出去倒垃圾。', simp: '你说的对，有一次，我一回来，垃圾车就来了。我马上放下皮包，跑出去倒垃圾。', py: 'Nǐ shuō de duì, yǒu yí cì, wǒ yì huílái, lèsèchē jiù lái le. Wǒ mǎshàng fàngxià píbāo, pǎo chūqù dào lèsè.', vi: 'Cháu nói đúng đấy, có một lần cô vừa về tới nhà là xe rác đến ngay. Cô vội đặt túi xách xuống, chạy vù ra đổ rác.', step: 3 },
+      { sp: '東健', cls: 'sp-luren', zh: '對啊！我常常看到有人追垃圾車。', simp: '对啊！我常常看到有人追垃圾车。', py: 'Duì a! Wǒ chángcháng kàndào yǒu rén zhuī lèsèchē.', vi: 'Đúng rồi ạ! Cháu hay thấy có người chạy đuổi theo xe rác lắm.', step: 3 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '晚上，這麼多人從家裡拿著垃圾走出來，一起站著等垃圾車，你不覺得很有趣嗎？', simp: '晚上，这么多人从家里拿着垃圾走出来，一起站着等垃圾车，你不觉得很有趣吗？', py: 'Wǎnshang, zhème duō rén cóng jiālǐ názhe lèsè zǒu chūlái, yìqǐ zhànzhe děng lèsèchē, nǐ bù juéde hěn yǒuqù ma?', vi: 'Buổi tối bao nhiêu người cầm rác từ nhà bước ra, cùng đứng đợi xe rác, cháu không thấy rất thú vị sao?', step: 4 },
+      { sp: '東健', cls: 'sp-luren', zh: '大家常一邊聊天，一邊等，看起來真的很有意思。', simp: '大家常一边聊天，一边等，看起来真的很有意思。', py: 'Dàjiā cháng yìbiān liáotiān, yìbiān děng, kàn qǐlái zhēn de hěn yǒuyìsi.', vi: 'Mọi người hay vừa trò chuyện vừa chờ, trông thực sự rất vui ạ.', step: 4 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '雖然倒垃圾有點麻煩，但是好像也不壞。', simp: '虽然倒垃圾有点麻烦，但是好像也不坏。', py: 'Suīrán dào lèsè yǒudiǎn máfan, dànshì hǎoxiàng yě bú huài.', vi: 'Tuy đổ rác hơi phiền chút, nhưng hình như cũng chẳng tệ đâu nhỉ.', step: 4 },
+      { sp: '東健', cls: 'sp-luren', zh: '那麼，我這包垃圾怎麼辦？', simp: '那么，我这包垃圾怎么办？', py: 'Nàme, wǒ zhè bāo lèsè zěnmebàn?', vi: 'Vậy bịch rác này của cháu giờ làm sao ạ?', step: 4 },
+      { sp: '陳太太', cls: 'sp-antong', zh: '你拿回家去，明天再倒吧！', simp: '你拿回家去，明天再倒吧！', py: 'Nǐ ná huí jiā qù, míngtiān zài dào ba!', vi: 'Cháu xách về nhà đi, ngày mai hãy đổ nhé!', step: 4 }
+    ];
+
+    const VOCAB1 = [
+      { n: 1, zh: '垃圾', py: 'lèsè', pos: 'N', vi: 'rác (phát âm Đài Loan: lèsè)', en: 'garbage', ex: '垃圾車快來了，趕快去倒垃圾！' },
+      { n: 2, zh: '倒', py: 'dào', pos: 'V', vi: 'đổ (rác / nước)', en: 'to throw out (garbage)', ex: '我每天晚上九點去倒垃圾。' },
+      { n: 3, zh: '丟', py: 'diū', pos: 'V', vi: 'vứt, ném, bỏ đi', en: 'to throw away', ex: '別把垃圾丟在路上。' },
+      { n: 4, zh: '收', py: 'shōu', pos: 'V', vi: 'thu, gom, nhận', en: 'to collect', ex: '星期三和星期天不收垃圾。' },
+      { n: 5, zh: '以為', py: 'yǐwéi', pos: 'Vst', vi: 'cứ tưởng (lầm tưởng)', en: 'to assume wrongly', ex: '我以為台北天天都收垃圾。' },
+      { n: 6, zh: '回收', py: 'huíshōu', pos: 'V', vi: 'tái chế, thu hồi', en: 'to recycle', ex: '汽水罐和紙杯要拿出去回收。' },
+      { n: 7, zh: '規定', py: 'guīdìng', pos: 'N', vi: 'quy định, nội quy', en: 'rules, regulation', ex: '現在大家都習慣這個規定了。' },
+      { n: 8, zh: '要不然', py: 'yàobùrán', pos: 'Conj', vi: 'nếu không thì, kẻo không', en: 'otherwise', ex: '快出門吧，要不然就來不及了。' },
+      { n: 9, zh: '皮包', py: 'píbāo', pos: 'N', vi: 'túi xách, ví da', en: 'purse, handbag', ex: '她馬上放下皮包跑出去。' },
+      { n: 10, zh: '跑', py: 'pǎo', pos: 'Vi', vi: 'chạy', en: 'to run', ex: '弟弟從樓下跑上來。' },
+      { n: 11, zh: '追', py: 'zhuī', pos: 'V', vi: 'đuổi theo, chạy theo', en: 'to run after, chase', ex: '我常常看到有人追垃圾車。' },
+      { n: 12, zh: '有趣', py: 'yǒuqù', pos: 'Vs', vi: 'thú vị, hay ho', en: 'interesting', ex: '一起等垃圾車，你不覺得很有趣嗎？' },
+      { n: 13, zh: '不壞', py: 'bú huài', pos: 'Vs', vi: 'không tệ, cũng ổn đấy', en: 'not too bad', ex: '這個辦法好像也不壞。' },
+      { n: 14, zh: '天天', py: 'tiāntiān', pos: 'Phrase', vi: 'ngày nào cũng, hằng ngày', en: 'every day', ex: '我以為這裡天天都收垃圾。' },
+      { n: 15, zh: '汽水罐', py: 'qìshuǐ guàn', pos: 'Phrase', vi: 'lon nước ngọt có ga', en: 'soda can', ex: '汽水罐喝完要洗乾淨再回收。' },
+      { n: 16, zh: '紙杯', py: 'zhǐbēi', pos: 'Phrase', vi: 'ly giấy, cốc giấy', en: 'paper cup', ex: '紙杯和塑膠杯都要分類。' },
+      { n: 17, zh: '放下', py: 'fàngxià', pos: 'Phrase', vi: 'đặt xuống, bỏ xuống', en: 'to put down', ex: '請先把東西放在這裡，放下皮包休息吧。' },
+      { n: 18, zh: '走出來', py: 'zǒu chūlái', pos: 'Phrase', vi: 'bước ra (về phía người nói)', en: 'to walk out of', ex: '大家拿著垃圾從家裡走出來。' },
+      { n: 19, zh: '怎麼辦', py: 'zěnmebàn', pos: 'Phrase', vi: 'làm sao bây giờ?', en: 'What now?', ex: '今天不收垃圾，這包垃圾怎麼辦？' }
+    ];
+
+    const VOCAB2 = [
+      { n: 1, zh: '聊', py: 'liáo', pos: 'V', vi: 'trò chuyện, tám chuyện', en: 'to chat (about)', ex: '他晚上上網跟父母聊台灣的情形。' },
+      { n: 2, zh: '忽然', py: 'hūrán', pos: 'Adv', vi: 'bỗng nhiên, đột nhiên', en: 'suddenly', ex: '他忽然聽見外面有音樂的聲音。' },
+      { n: 3, zh: '聲音', py: 'shēngyīn', pos: 'N', vi: 'âm thanh, tiếng động', en: 'sound, voice', ex: '外面傳來一陣熟悉的音樂聲音。' },
+      { n: 4, zh: '奇怪', py: 'qíguài', pos: 'Vs', vi: 'kỳ lạ, lạ lùng', en: 'strange, odd', ex: '他覺得有一點奇怪，就往外看。' },
+      { n: 5, zh: '袋子', py: 'dàizi', pos: 'N', vi: 'cái túi, cái bọc', en: 'bag', ex: '很多人拿著袋子往路口走。' },
+      { n: 6, zh: '輛', py: 'liàng', pos: 'M', vi: 'chiếc (lượng từ cho xe)', en: 'MW for vehicles', ex: '那輛黃色的垃圾車開過來了。' },
+      { n: 7, zh: '一定', py: 'yídìng', pos: 'Vs-attr', vi: 'cố định, nhất định', en: 'fixed, set, certain', ex: '垃圾車只在一定的時間和地點收垃圾。' },
+      { n: 8, zh: '地點', py: 'dìdiǎn', pos: 'N', vi: 'địa điểm, nơi chốn', en: 'location', ex: '請記住集合的時間和地點。' },
+      { n: 9, zh: '為了', py: 'wèile', pos: 'Prep', vi: 'vì, để (chỉ mục đích)', en: 'for the sake of, in order to', ex: '為了保護環境，大家應該做垃圾分類。' },
+      { n: 10, zh: '保護', py: 'bǎohù', pos: 'V', vi: 'bảo vệ', en: 'to protect', ex: '每個人都有責任保護環境。' },
+      { n: 11, zh: '分類', py: 'fēnlèi', pos: 'N', vi: 'phân loại', en: 'classification, sorting', ex: '在台灣丟垃圾前一定要做好分類。' },
+      { n: 12, zh: '利用', py: 'lìyòng', pos: 'V', vi: 'tận dụng, tái sử dụng', en: 'to make use of', ex: '可以再利用的資源都要回收。' },
+      { n: 13, zh: '紙', py: 'zhǐ', pos: 'N', vi: 'giấy', en: 'paper', ex: '舊報紙和紙箱都屬於紙類回收。' },
+      { n: 14, zh: '瓶子', py: 'píngzi', pos: 'N', vi: 'chai, lọ', en: 'bottle', ex: '喝完的塑膠瓶子請丟回收桶。' },
+      { n: 15, zh: '塑膠', py: 'sùjiāo', pos: 'N', vi: 'nhựa, chất dẻo', en: 'plastic', ex: '減少使用塑膠袋對地球很好。' },
+      { n: 16, zh: '資源', py: 'zīyuán', pos: 'N', vi: 'tài nguyên', en: 'resource', ex: '資源回收車跟在垃圾車後面。' },
+      { n: 17, zh: '回收桶', py: 'huíshōutǒng', pos: 'N', vi: 'thùng rác tái chế', en: 'recycling bin', ex: '把瓶子丟進資源回收桶裡吧。' },
+      { n: 18, zh: '城市', py: 'chéngshì', pos: 'N', vi: 'thành phố, đô thị', en: 'city', ex: '乾淨的城市就是進步的城市。' },
+      { n: 19, zh: '聽見', py: 'tīngjiàn', pos: 'Phrase', vi: 'nghe thấy', en: 'to hear', ex: '你聽見垃圾車的音樂了嗎？' },
+      { n: 20, zh: '開過來', py: 'kāi guòlái', pos: 'Phrase', vi: 'lái qua đây, chạy tới đây', en: 'to drive over', ex: '那輛垃圾車一開過來，大家就準備丟垃圾。' },
+      { n: 21, zh: '走過去', py: 'zǒu guòqù', pos: 'Phrase', vi: 'đi qua đó, bước tới đó', en: 'to walk over', ex: '大家走過去把手裡的垃圾丟進去。' },
+      { n: 22, zh: '丟進去', py: 'diū jìnqù', pos: 'Phrase', vi: 'ném vào trong, bỏ vào', en: 'to throw into', ex: '請把垃圾包丟進去。' },
+      { n: 23, zh: '路上', py: 'lùshang', pos: 'Phrase', vi: 'trên đường', en: 'on the street', ex: '台北的路上乾乾淨淨，沒有垃圾。' }
+    ];
+
+    const GRAMMAR = [
+      {
+        id: 'g1', audio: '07-05', tab: 'I. V1V2 / V1V2V3',
+        title: 'I. Bổ ngữ xu hướng: V1V2 & V1V2V3 (進/出/上/下/回/過 + 來/去)',
+        formula: 'V1 (đi/chạy/cầm/lái…) + V2 (上/下/進/出/回/過) + (Địa điểm) + V3 (來 tiến gần / 去 rời xa)',
+        tip: 'QUY TẮC VỊ TRÍ: (1) Nếu có địa điểm đích, CHÈN địa điểm vào TRƯỚC 來/去 (拿上樓去, 拿回家去, 放進皮包裡去); (2) Tiểu từ 了 đặt ngay sau V1 (走了出來, 開了過去).',
+        examples: [
+          { type: 'V1V2 đơn giản', zh: '爸爸出去了。我的房東還沒回來。', py: 'Bàba chūqù le. Wǒ de fángdōng hái méi huílái.', vi: 'Bố ra ngoài rồi. Chủ nhà của tôi vẫn chưa quay về.' },
+          { type: 'V1V2V3', zh: '弟弟從樓下跑上來。公車可以開進去。', py: 'Dìdi cóng lóuxià pǎo shànglái. Gōngchē kěyǐ kāi jìnqù.', vi: 'Em trai từ dưới lầu chạy lên đây. Xe buýt có thể lái vào trong.' },
+          { type: 'Chèn địa điểm', zh: '垃圾呢？拿回家去了嗎？這些書請幫我拿上樓去。', py: 'Lèsè ne? Ná huí jiā qù le ma? Zhèxiē shū qǐng bāng wǒ ná shàng lóu qù.', vi: 'Rác đâu? Mang về nhà rồi à? Mấy quyển sách này nhờ bạn mang lên lầu giúp.' },
+          { type: 'Thêm 了 sau V1', zh: '他從家裡走了出來，公車剛好開了過去。', py: 'Tā cóng jiālǐ zǒu le chūlái, gōngchē gānghǎo kāi le guòqù.', vi: 'Cậu ấy từ nhà bước ra, xe buýt vừa hay chạy ngang qua.' }
+        ],
+        drills: [
+          { vi: '1. Xe rác ở ngay phía trước kìa, sao cậu không chạy đuổi theo?', hint: '垃圾車就在前面 · 為什麼不追過去', ans: '垃圾車就在前面，你為什麼不追過去？', py: 'Lèsèchē jiù zài qiánmiàn, nǐ wèishénme bù zhuī guòqù?' },
+          { vi: '2. Mình mệt quá rồi, không đi bộ lên trên nữa đâu.', hint: '太累了 · 不走上去了', ans: '我太累了，不走上去了。', py: 'Wǒ tài lèi le, bù zǒu shàngqù le.' },
+          { vi: '3. Mẹ dặn cậu ấy nhớ bỏ tiền vào trong túi xách.', hint: '記得放進皮包裡去', ans: '媽媽告訴他錢要記得放進皮包裡去。', py: 'Māma gàosu tā qián yào jìde fàng jìn píbāo lǐ qù.' },
+          { vi: '4. Chiếc ghế này có cần khuân xuống lầu không?', hint: '這個椅子 · 要搬下樓去嗎', ans: '這個椅子要搬下樓去嗎？', py: 'Zhège yǐzi yào bān xià lóu qù ma?' }
+        ]
+      },
+      {
+        id: 'g2', audio: '07-06', tab: 'II. 把 + V1V2V3',
+        title: 'II. Câu chữ 把 kết hợp bổ ngữ xu hướng: S + 把 + O + V1V2V3',
+        formula: 'S + (沒/別/要) + 把 + Tân ngữ xác định (O) + V1 + V2 + (Địa điểm) + 來/去',
+        tip: 'LƯU Ý BẮT BUỘC: Tân ngữ O sau 把 luôn phải xác định (這/那/我的/đã biết — nói 「把那本英文書帶回來了」, KHÔNG nói 「把一本英文書帶回來了」). Phủ định 沒/別 đặt TRƯỚC 把.',
+        examples: [
+          { type: 'Khẳng định', zh: '我把垃圾拿出去了。李東健把書帶回去了。', py: 'Wǒ bǎ lèsè ná chūqù le. Lǐ Dōngjiàn bǎ shū dài huíqù le.', vi: 'Tôi đã mang rác ra ngoài rồi. Lý Đông Kiện đã đem sách về rồi.' },
+          { type: 'Từ trong lấy ra', zh: '高美玲從皮包裡把錢拿出來。', py: 'Gāo Měilíng cóng píbāo lǐ bǎ qián ná chūlái.', vi: 'Cao Mỹ Linh lấy tiền từ trong túi xách ra.' },
+          { type: 'Phủ định (trước 把)', zh: '我沒把書帶回來。你別把蛋糕放進背包裡去。', py: 'Wǒ méi bǎ shū dài huílái. Nǐ bié bǎ dàngāo fàng jìn bēibāo lǐ qù.', vi: 'Mình chưa mang sách về. Cậu đừng bỏ bánh ngọt vào trong ba lô.' },
+          { type: 'Câu hỏi', zh: '你把咖啡買回來了嗎？', py: 'Nǐ bǎ kāfēi mǎi huílái le ma?', vi: 'Cậu đã mua cà phê mang về chưa?' }
+        ],
+        drills: [
+          { vi: '1. Chủ nhiệm nhờ trợ giảng mang sơ yếu lý lịch của cô Lý vào đây.', hint: '請助教把李小姐的履歷表 · 拿進來', ans: '主任請助教把李小姐的履歷表拿進來。', py: 'Zhǔrèn qǐng zhùjiào bǎ Lǐ xiǎojiě de lǚlìbiǎo ná jìnlái.' },
+          { vi: '2. Có phải anh Trương đã lái xe của công ty về rồi không?', hint: '是不是把公司的車 · 開回去了', ans: '張先生是不是把公司的車開回去了？', py: 'Zhāng xiānsheng shì bú shì bǎ gōngsī de chē kāi huíqù le?' },
+          { vi: '3. Khi chuyển nhà, cậu có định khuân hết bàn ghế này sang đó không?', hint: '搬家的時候 · 把這些桌子、椅子都搬過去嗎', ans: '搬家的時候，你要把這些桌子、椅子都搬過去嗎？', py: 'Bānjiā de shíhou, nǐ yào bǎ zhèxiē zhuōzi, yǐzi dōu bān guòqù ma?' },
+          { vi: '4. Cô ấy chưa lấy quần áo mới mua về ra cho bạn xem.', hint: '沒把買回來的衣服 · 拿出來給朋友看', ans: '她沒把買回來的衣服拿出來給朋友看。', py: 'Tā méi bǎ mǎi huílái de yīfu ná chūlái gěi péngyou kàn.' }
+        ]
+      },
+      {
+        id: 'g3', audio: '07-07', tab: 'III. 不/沒…嗎？',
+        title: 'III. Câu hỏi phản vấn / chất vấn phủ định: S + 不 / 沒 + VP + 嗎？',
+        formula: 'S + 不 / 沒 + Động từ / Tính từ + 嗎？ (Chẳng lẽ không… sao?)',
+        tip: 'Khác với câu hỏi 嗎 bình thường, khi thêm 不 hoặc 沒 trước 嗎, câu mang sắc thái ngạc nhiên, nhắc khéo hoặc hơi khó chịu về điều lẽ ra người nghe phải biết hoặc thấy rõ.',
+        examples: [
+          { type: 'Ngạc nhiên', zh: '你不覺得這個漢字很難寫嗎？', py: 'Nǐ bù juéde zhège Hànzì hěn nán xiě ma?', vi: 'Cậu không thấy chữ Hán này khó viết lắm sao?' },
+          { type: 'Nhắc nhở', zh: '她不知道今天要考試嗎？', py: 'Tā bù zhīdào jīntiān yào kǎoshì ma?', vi: 'Cô ấy không biết hôm nay có bài kiểm tra à?' },
+          { type: 'Hơi khó chịu', zh: '你沒看見我正在忙嗎？', py: 'Nǐ méi kànjiàn wǒ zhèngzài máng ma?', vi: 'Cậu không thấy tôi đang bận lắm sao?' },
+          { type: 'Chắc chắn đã nói', zh: '他結婚的事，我沒告訴過你嗎？', py: 'Tā jiéhūn de shì, wǒ méi gàosu guo nǐ ma?', vi: 'Chuyện anh ấy kết hôn, mình chưa từng kể với cậu sao?' }
+        ],
+        drills: [
+          { vi: '1. Cậu không biết người nước ngoài không được làm thêm chui sao?', hint: '不知道外國人不可以打工嗎', ans: '你不知道外國人不可以打工嗎？', py: 'Nǐ bù zhīdào wàiguórén bù kěyǐ dǎgōng ma?' },
+          { vi: '2. Anh Mã ở đây hai tháng rồi, vẫn chưa biết giờ đổ rác sao?', hint: '住了兩個月 · 還不知道丟垃圾的時間嗎', ans: '馬先生已經在這裡住了兩個月，還不知道丟垃圾的時間嗎？', py: 'Mǎ xiānsheng yǐjīng zài zhèlǐ zhù le liǎng ge yuè, hái bù zhīdào diū lèsè de shíjiān ma?' },
+          { vi: '3. Mọi người cùng đứng đợi xe rác, cậu không thấy thú vị sao?', hint: '一起站著等垃圾車 · 你不覺得很有趣嗎', ans: '大家一起站著等垃圾車，你不覺得很有趣嗎？', py: 'Dàjiā yìqǐ zhànzhe děng lèsèchē, nǐ bù juéde hěn yǒuqù ma?' },
+          { vi: '4. Quyển sách ở ngay trên bàn kìa, cậu không nhìn thấy à?', hint: '書就在桌子上 · 你沒看見嗎', ans: '書就在桌子上，你沒看見嗎？', py: 'Shū jiù zài zhuōzi shàng, nǐ méi kànjiàn ma?' }
+        ]
+      },
+      {
+        id: 'g4', audio: '07-08', tab: 'IV. Câu tồn hiện',
+        title: 'IV. Câu tồn hiện với động từ tư thế: Địa điểm + V + 了 / 著 + N',
+        formula: 'Địa điểm + 站 / 坐 / 放 / 住 / 掛 + 了 / 著 + Danh từ không xác định (很多/一個…)',
+        tip: 'Dùng miêu tả tại một nơi đang có ai/vật gì ở tư thế nào. Lưu ý: (1) Đưa Địa điểm lên đầu câu (không cần 在); (2) Danh từ phía sau thường là số lượng không xác định (很多人, 一張桌子).',
+        examples: [
+          { type: 'Đứng (了)', zh: '路口已經站了很多人。', py: 'Lùkǒu yǐjīng zhàn le hěn duō rén.', vi: 'Ở ngã tư đã có rất nhiều người đang đứng rồi.' },
+          { type: 'Đứng (著)', zh: '活動中心前面站著很多外國學生。', py: 'Huódòng zhōngxīn qiánmiàn zhànzhe hěn duō wàiguó xuéshēng.', vi: 'Trước trung tâm hoạt động đang đứng rất nhiều sinh viên nước ngoài.' },
+          { type: 'Ngồi (著)', zh: '咖啡店裡坐著很多來做功課的高中學生。', py: 'Kāfēidiàn lǐ zuòzhe hěn duō lái zuò gōngkè de gāozhōng xuéshēng.', vi: 'Trong quán cà phê đang ngồi rất nhiều học sinh cấp 3 tới làm bài.' },
+          { type: 'Câu hỏi', zh: '餐廳裡是不是已經坐著很多客人？', py: 'Cāntīng lǐ shì bú shì yǐjīng zuòzhe hěn duō kèrén?', vi: 'Trong nhà hàng có phải đã ngồi rất đông khách rồi không?' }
+        ],
+        drills: [
+          { vi: '1. Trước nhà triển lãm kia có phải đang đứng rất nhiều sinh viên không?', hint: '那個展覽館前面 · 是不是站著很多學生', ans: '那個展覽館前面是不是站著很多學生？', py: 'Nàge zhǎnlǎnguǎn qiánmiàn shì bú shì zhànzhe hěn duō xuéshēng?' },
+          { vi: '2. Trên bàn đang đặt một cái túi xách và mấy cái cốc giấy.', hint: '桌子上放著 · 一個皮包和幾個紙杯', ans: '桌子上放著一個皮包和幾個紙杯。', py: 'Zhuōzi shàng fàngzhe yí ge píbāo hé jǐ ge zhǐbēi.' },
+          { vi: '3. Trong công viên ven sông đang có mấy bạn trẻ ngồi trò chuyện.', hint: '河邊的公園裡 · 坐著幾個年輕人在聊天', ans: '河邊的公園裡坐著幾個年輕人在聊天。', py: 'Hébiān de gōngyuán lǐ zuòzhe jǐ ge niánqīngrén zài liáotiān.' },
+          { vi: '4. Chú rể hôm nay có phải là người đang đứng ở cửa kia không?', hint: '今天的新郎 · 是不是門口站著的那個人', ans: '今天的新郎，是不是門口站著的那個人？', py: 'Jīntiān de xīnláng, shì bú shì ménkǒu zhànzhe de nàge rén?' }
+        ]
+      },
+      {
+        id: 'g5', audio: '07-09', tab: 'V. 為了 (để / vì)',
+        title: 'V. Giới từ chỉ mục đích: 為了 (wèile) + N / VP，S + VP',
+        formula: '(S) + 為了 + Mục đích (N / VP)，…   |   Phủ định: 別為了… / 不是為了…',
+        tip: '為了 đặt đầu câu hoặc ngay sau chủ ngữ để nhấn mạnh mục đích hành động. Khi phủ định, dùng 「別只為了…」 (đừng chỉ vì…) hoặc 「不是為了 A，是為了 B」 (không phải vì A, mà là vì B).',
+        examples: [
+          { type: 'Bảo vệ môi trường', zh: '為了保護環境，大家都應該做垃圾分類。', py: 'Wèile bǎohù huánjìng, dàjiā dōu yīnggāi zuò lèsè fēnlèi.', vi: 'Để bảo vệ môi trường, mọi người đều nên phân loại rác.' },
+          { type: 'Đi ăn cưới', zh: '為了去吃喜酒，高美玲買了一件新衣服。', py: 'Wèile qù chī xǐjiǔ, Gāo Měilíng mǎi le yí jiàn xīn yīfu.', vi: 'Để đi dự tiệc cưới, Cao Mỹ Linh đã mua một bộ đồ mới.' },
+          { type: 'Phủ định 不是為了', zh: '他不是為了錢回收汽水罐，是為了保護環境。', py: 'Tā bú shì wèile qián huíshōu qìshuǐ guàn, shì wèile bǎohù huánjìng.', vi: 'Anh ấy không phải vì tiền mà thu gom lon nước ngọt, mà là để bảo vệ môi trường.' },
+          { type: 'Khuyên 別為了', zh: '別只為了錢去打工。你們別為了去旅行就不工作了。', py: 'Bié zhǐ wèile qián qù dǎgōng. Nǐmen bié wèile qù lǚxíng jiù bù gōngzuò le.', vi: 'Đừng chỉ vì tiền mà đi làm thêm. Đừng vì đi du lịch mà bỏ việc.' }
+        ],
+        drills: [
+          { vi: '1. Để về nhà sớm hơn một chút, vẫn nên đi tàu điện MRT thôi!', hint: '為了早一點回到家 · 還是坐捷運吧', ans: '為了早一點回到家，還是坐捷運吧！', py: 'Wèile zǎo yìdiǎn huídào jiā, háishi zuò jiéyùn ba!' },
+          { vi: '2. Vì bố mẹ, anh ấy đã mua vé máy bay về thăm họ.', hint: '為了父母 · 買了飛機票回去看他們', ans: '他為了父母，買了飛機票回去看他們。', py: 'Tā wèile fùmǔ, mǎi le fēijīpiào huíqù kàn tāmen.' },
+          { vi: '3. Bạch Như Ngọc đến Đài Loan vì điều gì thế?', hint: '白如玉為了什麼 · 到台灣來', ans: '白如玉為了什麼到台灣來？', py: 'Bái Rúyù wèile shénme dào Táiwān lái?' },
+          { vi: '4. Có phải cậu mua máy ảnh mới để chụp hình giúp bạn gái không?', hint: '是不是為了幫女朋友照相 · 買了新的照相機', ans: '你是不是為了幫女朋友照相，所以買了新的照相機？', py: 'Nǐ shì bú shì wèile bāng nǚpéngyou zhàoxiàng, suǒyǐ mǎi le xīn de zhàoxiàngjī?' }
+        ]
+      }
+    ];
+
+    const QUIZ = [
+      { q: '1. Ở Đài Bắc, xe rác KHÔNG thu rác vào những ngày nào trong tuần?', opts: ['Thứ Hai và Thứ Sáu', 'Thứ Tư và Chủ nhật', 'Thứ Bảy và Chủ nhật', 'Thu gom tất cả các ngày trong tuần'], ans: 1, exp: '每個星期三和星期天是不收的 (Thứ Tư và Chủ nhật nghỉ thu rác & tái chế).' },
+      { q: '2. Cách chèn địa điểm ĐÚNG vào cấu trúc bổ ngữ xu hướng 「拿 + 回 + 去」 với 「家」 là:', opts: ['拿回去家', '拿家回去', '拿回家去', '回家拿去'], ans: 2, exp: 'Địa điểm đích luôn đứng TRƯỚC 來/去: 拿回家去, 拿上樓去, 放進皮包裡去!' },
+      { q: '3. Câu chữ 把 nào dưới đây ĐÚNG ngữ pháp?', opts: ['我把一本英文書帶回來了。', '我把那本英文書帶回來了。', '我把帶回來了那本英文書。', '我帶把那本英文書回來了。'], ans: 1, exp: 'Tân ngữ sau 把 phải xác định (那本英文書), không dùng danh từ bất định như 一本書.' },
+      { q: '4. Phát âm chuẩn tại Đài Loan của từ 「垃圾」 (rác) là:', opts: ['lājī', 'lèsè', 'lāsè', 'lèjī'], ans: 1, exp: 'Tại Đài Loan, 垃圾 đọc là lèsè (khác với lājī ở Trung Quốc đại lục) — chú ý khi nghe file 07-01 và 07-02!' },
+      { q: '5. Câu 「路口已經站了很多人」 thuộc mẫu ngữ pháp nào?', opts: ['Câu chữ 把', 'Câu so sánh 比', 'Câu tồn hiện với động từ tư thế', 'Câu điều kiện 如果…就…'], ans: 2, exp: 'Địa điểm (路口) + Động từ tư thế (站) + 了/著 + Danh từ không xác định (很多人).' },
+      { q: '6. Hai bản nhạc cổ điển nổi tiếng mà xe rác Đài Loan thường phát là:', opts: ['Canon in D & Swan Lake', 'Für Elise & A Maiden\'s Prayer (少女的祈禱)', 'Moonlight Sonata & Four Seasons', 'Jingle Bells & Happy Birthday'], ans: 1, exp: 'Xe rác Đài Loan phát "La prière d\'une vierge" (少女的祈禱) và "Für Elise" (給愛麗絲) suốt hơn 60 năm!' }
+    ];
+
+    const READING_SCENES = [
+      {
+        id: 'r1',
+        badge: 'Đoạn 1 / 3 · Tiếng nhạc lạ ngoài cửa sổ',
+        imgKey: 'window',
+        trad: `馬安同到台灣的第二天，晚上在房間上網，跟父母<kw data-py="liáo" data-vi="trò chuyện">聊</kw>台灣的情形，他<kw data-py="hūrán" data-vi="bỗng nhiên">忽然</kw><kw data-py="tīngjiàn" data-vi="nghe thấy">聽見</kw>外面有音樂的<kw data-py="shēngyīn" data-vi="âm thanh">聲音</kw>，可是不知道音樂是從哪裡來的，覺得有一點<kw data-py="qíguài" data-vi="kỳ lạ">奇怪</kw>，所以從窗戶往外看。他看見很多人拿著<kw data-py="dàizi" data-vi="túi, bọc">袋子</kw>往路口走，路口已經站了很多人，才知道是垃圾車的音樂。那<kw data-py="liàng" data-vi="chiếc (xe)">輛</kw>垃圾車一<kw data-py="kāi guòlái" data-vi="chạy tới đây">開過來</kw>，大家就<kw data-py="zǒu guòqù" data-vi="bước qua đó">走過去</kw>把手裡的垃圾<kw data-py="diū jìnqù" data-vi="ném vào trong">丟進去</kw>。`,
+        simp: `马安同到台湾的第二天，晚上在房间上网，跟父母聊台湾的情形，他忽然听见外面有音乐的声音，可是不知道音乐是从哪里来的，觉得有一点奇怪，所以从窗户往外看。他看见很多人拿着袋子往路口走，路口已经站了很多人，才知道是垃圾车的音乐。那辆垃圾车一开过来，大家就走过去把手里的垃圾丢进去。`,
+        py: `Mǎ Āntóng dào Táiwān de dì èr tiān, wǎnshang zài fángjiān shàngwǎng, gēn fùmǔ liáo Táiwān de qíngxing, tā hūrán tīngjiàn wàimiàn yǒu yīnyuè de shēngyīn, kěshì bù zhīdào yīnyuè shì cóng nǎlǐ lái de, juéde yǒu yìdiǎn qíguài, suǒyǐ cóng chuānghù wǎng wài kàn. Tā kànjiàn hěn duō rén názhe dàizi wǎng lùkǒu zǒu, lùkǒu yǐjīng zhàn le hěn duō rén, cái zhīdào shì lèsèchē de yīnyuè. Nà liàng lèsèchē yì kāi guòlái, dàjiā jiù zǒu guòqù bǎ shǒulǐ de lèsè diū jìnqù.`,
+        vi: `Tối ngày thứ hai ở Đài Loan, Mã An Đồng đang lên mạng trò chuyện với bố mẹ thì bỗng nghe bên ngoài vang lên tiếng nhạc. Thấy hơi lạ, cậu ngó ra cửa sổ thì thấy dòng người xách túi rác đi về phía ngã tư nơi nhiều người đã đứng sẵn — lúc ấy mới vỡ lẽ đó là nhạc xe rác. Xe vừa trờ tới, mọi người liền bước qua ném rác trên tay vào trong.`
+      },
+      {
+        id: 'r2',
+        badge: 'Đoạn 2 / 3 · Giờ cố định, điểm cố định & Đường phố sạch bong',
+        imgKey: 'truck',
+        trad: `外國人剛到台北，不知道哪裡可以丟垃圾，也不知道什麼時候可以丟垃圾，馬安同問了台灣人才知道，台北的垃圾車只在<kw data-py="yídìng" data-vi="cố định, nhất định">一定</kw>的時間、一定的<kw data-py="dìdiǎn" data-vi="địa điểm">地點</kw>收垃圾。雖然有點麻煩，但是<kw data-py="lùshang" data-vi="trên đường">路上</kw>沒有垃圾，對台北的環境比較好。`,
+        simp: `外国人刚到台北，不知道哪里可以丢垃圾，也不知道什么时候可以丢垃圾，马安同问了台湾人才知道，台北的垃圾车只在一定的时间、一定的地点收垃圾。虽然有点麻烦，但是路上没有垃圾，对台北的环境比较好。`,
+        py: `Wàiguórén gāng dào Táiběi, bù zhīdào nǎlǐ kěyǐ diū lèsè, yě bù zhīdào shénme shíhou kěyǐ diū lèsè, Mǎ Āntóng wèn le Táiwānrén cái zhīdào, Táiběi de lèsèchē zhǐ zài yídìng de shíjiān, yídìng de dìdiǎn shōu lèsè. Suīrán yǒudiǎn máfan, dànshì lùshang méiyǒu lèsè, duì Táiběi de huánjìng bǐjiào hǎo.`,
+        vi: `Người nước ngoài mới tới Đài Bắc thường không rõ vứt rác ở đâu và khi nào. Hỏi người Đài Loan rồi An Đồng mới biết xe rác chỉ thu gom vào khung giờ cố định và tại điểm cố định. Tuy hơi bất tiện một chút, nhưng đổi lại đường phố không hề có rác, rất tốt cho môi trường Đài Bắc.`
+      },
+      {
+        id: 'r3',
+        badge: 'Đoạn 3 / 3 · Phân loại tái chế & Thành phố văn minh',
+        imgKey: 'recycle',
+        trad: `<kw data-py="wèile" data-vi="để, vì">為了</kw><kw data-py="bǎohù" data-vi="bảo vệ">保護</kw>環境，大家都應該做垃圾<kw data-py="fēnlèi" data-vi="phân loại">分類</kw>，那些可以再<kw data-py="lìyòng" data-vi="tận dụng, tái sử dụng">利用</kw>的<kw data-py="zhǐ" data-vi="giấy">紙</kw>、<kw data-py="píngzi" data-vi="chai lọ">瓶子</kw>、<kw data-py="sùjiāo" data-vi="nhựa">塑膠</kw>杯都要回收，丟進<kw data-py="zīyuán" data-vi="tài nguyên">資源</kw><kw data-py="huíshōutǒng" data-vi="thùng tái chế">回收桶</kw>裡。現在大家都知道，一個乾乾淨淨的<kw data-py="chéngshì" data-vi="thành phố">城市</kw>也是一個進步的城市。`,
+        simp: `为了保护环境，大家都应该做垃圾分类，那些可以再利用的纸、瓶子、塑胶杯都要回收，丢进资源回收桶里。现在大家都知道，一个干干净净的城市也是一个进步的城市。`,
+        py: `Wèile bǎohù huánjìng, dàjiā dōu yīnggāi zuò lèsè fēnlèi, nàxiē kěyǐ zài lìyòng de zhǐ, píngzi, sùjiāo bēi dōu yào huíshōu, diū jìn zīyuán huíshōutǒng lǐ. Xiànzài dàjiā dōu zhīdào, yí ge gāngānjìngjìng de chéngshì yě shì yí ge jìnbù de chéngshì.`,
+        vi: `Để bảo vệ môi trường, ai cũng nên phân loại rác; các loại giấy, chai lọ, ly nhựa có thể tái sử dụng đều phải thu gom bỏ vào thùng tái chế tài nguyên. Giờ đây mọi người đều hiểu rằng một thành phố sạch đẹp cũng chính là một thành phố tiến bộ.`
+      }
+    ];
+
+
+    const ACTIVITIES = [
+      { icon: '♻️', title: '1. Phân loại rác chuẩn Đài Loan (垃圾分類)', desc: 'Phân loại 9 món: 鋁製可樂罐, 報紙, 書本, 紙便當盒, 果汁塑膠杯, 塑膠寶特瓶, 塑膠袋, 咖啡紙杯, 玻璃啤酒瓶 vào đúng nhóm (紙張 / 玻璃瓶 / 塑膠 / 鐵鋁罐 / 一般垃圾).' },
+      { icon: '🔄', title: '2. Xử lý đồ cũ thông minh (Reuse & Recycle)', desc: 'Thảo luận cách xử lý 塑膠袋, 手機, 籃球, 衣服, 桌子, 中文書, 電腦: ví dụ 可以拿去便利商店回收 hoặc 送給需要的學弟妹!' },
+      { icon: '⚠️', title: '3. Khuyên nhủ & Cảnh báo (一定要…，要不然…)', desc: 'Bắt cặp luyện mẫu 「你一定要…，要不然…」 và 「我覺得你應該…，要不然…」 cho các tình huống đời sống (đổ rác đúng giờ, ôn thi, mang ô).' },
+      { icon: '🌏', title: '4. So sánh đổ rác & Kể chuyện theo tranh', desc: 'So sánh văn hóa đổ rác Đài Loan (xe vàng phát nhạc, túi rác riêng, biểu tượng tái chế hình chữ 「回」) với Việt Nam & kể chuyện về 資源回收車.' }
+    ];
+
+    // === STATE ===
+    let curSlide = 0, totalSlides = 0;
+    let showPy = true, showVi = true, showSimp = false, showGV = false;
+    let quizAnswers = {};
+    let revealedDrills = new Set();
+    let activeMapStep = 0, walkTimer = null;
+
+    // === AUDIO BAR (Seek + Time + Speed!) ===
+    const SPEEDS = [0.75, 1, 1.25, 1.5];
+    let audioSpeed = 1;
+    let activeTrackCode = '';
+    const gAudio = document.getElementById('globalAudio');
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}`;
+    }
+
+    function audioBarHtml(code) {
+      const isCur = activeTrackCode === code;
+      const playing = isCur && !gAudio.paused;
+      const dur = isCur && isFinite(gAudio.duration) ? gAudio.duration : 0;
+      const cur = isCur ? gAudio.currentTime : 0;
+      const pct = dur > 0 ? Math.min(100, (cur/dur)*100) : 0;
+      return `
+        <div class="audio-bar" data-track="${code}">
+          <span>🎧 ${code}.mp3</span>
+          <button class="ab-play" onclick="playTrack('${code}')">${playing ? '⏸ Dừng' : '▶ Phát'}</button>
+          <button class="ab-sec" onclick="skipAudio(-5)">-5s</button>
+          <div class="audio-seek-wrap">
+            <input class="audio-seek" type="range" min="0" max="100" step="0.2" value="${pct.toFixed(1)}" oninput="seekAudio(this.value)" />
+            <span class="audio-time">${fmtTime(cur)} / ${fmtTime(dur)}</span>
+          </div>
+          <button class="ab-sec" onclick="skipAudio(5)">+5s</button>
+          <button class="ab-sec" onclick="cycleSpeed()">${audioSpeed}x</button>
+        </div>`;
+    }
+
+    function syncAudioUI() {
+      document.querySelectorAll('.audio-bar').forEach(bar => {
+        const code = bar.dataset.track;
+        const isCur = activeTrackCode === code;
+        const playing = isCur && !gAudio.paused;
+        const dur = isCur && isFinite(gAudio.duration) ? gAudio.duration : 0;
+        const cur = isCur ? gAudio.currentTime : 0;
+        const pct = dur > 0 ? Math.min(100, (cur/dur)*100) : 0;
+        bar.querySelector('.ab-play').textContent = playing ? '⏸ Dừng' : '▶ Phát';
+        bar.querySelector('.audio-seek').value = pct.toFixed(1);
+        bar.querySelector('.audio-time').textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+        bar.querySelectorAll('.ab-sec')[2].textContent = `${audioSpeed}x`;
+      });
+    }
+
+    function playTrack(code) {
+      if (activeTrackCode === code && !gAudio.paused) { gAudio.pause(); syncAudioUI(); return; }
+      if (activeTrackCode !== code) {
+        activeTrackCode = code;
+        gAudio.src = `${AUDIO_PREFIX}${code}.mp3`;
+      }
+      gAudio.playbackRate = audioSpeed;
+      gAudio.play().then(syncAudioUI).catch(() => {
+        showToast(`⚠️ Chưa có file ${code}.mp3 trong audio/b2/`);
+        syncAudioUI();
+      });
+    }
+    function seekAudio(val) {
+      if (!isFinite(gAudio.duration) || gAudio.duration <= 0) return;
+      gAudio.currentTime = (parseFloat(val) / 100) * gAudio.duration;
+      syncAudioUI();
+    }
+    function skipAudio(delta) {
+      if (!isFinite(gAudio.duration) || gAudio.duration <= 0) return;
+      gAudio.currentTime = Math.max(0, Math.min(gAudio.duration, gAudio.currentTime + delta));
+      syncAudioUI();
+    }
+    function cycleSpeed() {
+      const i = SPEEDS.indexOf(audioSpeed);
+      audioSpeed = SPEEDS[(i + 1) % SPEEDS.length];
+      gAudio.playbackRate = audioSpeed;
+      syncAudioUI();
+      showToast(`⏩ Tốc độ phát: ${audioSpeed}x`);
+    }
+    gAudio.addEventListener('timeupdate', syncAudioUI);
+    gAudio.addEventListener('loadedmetadata', syncAudioUI);
+    gAudio.addEventListener('ended', syncAudioUI);
+    gAudio.addEventListener('pause', syncAudioUI);
+
+    // === NATURAL TAIWAN TTS ===
+    let bestZhVoice = null;
+    function pickBestZhVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return voices.find(v => /zh[-_]TW/i.test(v.lang) && /HsiaoChen|HsiaoYu|YunJhe|Natural|Neural|Google/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang) && /Mei/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+             voices.find(v => /zh/i.test(v.lang)) || null;
+    }
+    if ('speechSynthesis' in window) {
+      bestZhVoice = pickBestZhVoice();
+      window.speechSynthesis.onvoiceschanged = () => { bestZhVoice = pickBestZhVoice(); };
+    }
+    function speakZh(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = Math.min(1.25, Math.max(0.7, 0.88 * audioSpeed));
+      const v = bestZhVoice || pickBestZhVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('nhung-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // === QUICK HANZI WRITER STROKE MODAL ===
+    let quickWriter = null, quickCurrentChar = '';
+    function openQuickStroke(word) {
+      const chars = Array.from(word || '').filter(c => /[\u4e00-\u9fff]/.test(c));
+      if (!chars.length) { showToast('Không tìm thấy chữ Hán'); return; }
+      openModal('quickStrokeModal');
+      document.getElementById('quickStrokeTabs').innerHTML = chars.map((c,i) =>
+        `<button class="char-tab ${i===0?'active':''}" onclick="loadQuickChar('${c}', this)">${c}</button>`
+      ).join('');
+      loadQuickChar(chars[0]);
+    }
+    function loadQuickChar(ch, btn) {
+      quickCurrentChar = ch;
+      if (btn) {
+        document.querySelectorAll('#quickStrokeTabs .char-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const box = document.getElementById('quickTianzige');
+      box.innerHTML = '';
+      if (typeof HanziWriter !== 'undefined') {
+        quickWriter = HanziWriter.create('quickTianzige', ch, {
+          width: 224, height: 224, padding: 12,
+          strokeColor: '#E11D48', outlineColor: '#E2E8F0', drawingColor: '#0284C7',
+          strokeAnimationSpeed: 1.0, delayBetweenStrokes: 220
+        });
+        quickWriter.animateCharacter();
+      } else {
+        box.innerHTML = `<span class="zh" style="font-size:110px;color:#E11D48;">${ch}</span>`;
+      }
+    }
+    function quickReplay() { quickWriter?.animateCharacter(); }
+    function quickQuiz() { quickWriter?.quiz(); showToast('✍️ Kéo tay tô theo nét chữ nhé!'); }
+
+    // === SVG MAP ===
+    function buildMapSVG() {
+      return `
+        <svg viewBox="0 0 380 250" style="width:100%;height:auto;border-radius:16px;background:#FFF9FB;border:2px solid #F9A8D4;">
+          <!-- Truck Path -->
+          <path d="M 48 184 L 136 184 L 136 118 L 248 118 L 328 66" fill="none" stroke="#F59E0B" stroke-width="6" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <!-- Apartment -->
+          <rect x="14" y="156" width="76" height="48" rx="10" fill="#FFF1F5" stroke="#E11D48" stroke-width="2"/>
+          <text x="52" y="176" text-anchor="middle" font-size="11" font-weight="900" fill="#E11D48">東健家門口</text>
+          <text x="52" y="192" text-anchor="middle" font-size="9" font-weight="700" fill="#7B6368">準備下樓倒垃圾</text>
+          <!-- Wednesday Rule -->
+          <circle cx="136" cy="118" r="12" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+          <text x="136" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#92400E">星期三 &amp; 星期天</text>
+          <text x="136" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#7B6368">不收垃圾也不回收!</text>
+          <!-- 9 PM Chase -->
+          <circle cx="222" cy="118" r="12" fill="#EFF6FF" stroke="#0284C7" stroke-width="3"/>
+          <text x="222" y="95" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0369A1">晚上九點準時</text>
+          <text x="222" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#7B6368">放下皮包·追垃圾車</text>
+          <!-- Music Truck -->
+          <rect x="282" y="34" width="84" height="54" rx="12" fill="#ECFDF5" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="324" y="57" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0F766E">🎵 垃圾車來了</text>
+          <text x="324" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D9488">一邊聊天一邊等</text>
+          <!-- Moving Dot -->
+          <circle id="walker-dot" cx="52" cy="180" r="9.5" fill="#E11D48" stroke="#fff" stroke-width="3">
+            <animate attributeName="r" values="8.5;11;8.5" dur="1.3s" repeatCount="indefinite"/>
+          </circle>
+          <text x="18" y="232" font-size="10.5" font-weight="700" fill="#D97706">🎵 Quy tắc đổ rác &amp; nét văn hóa "đuổi xe rác" độc đáo ở Đài Bắc</text>
+        </svg>`;
+    }
+    const ROUTE_COORDS = [
+      { cx: 52, cy: 180, label: 'Đông Kiện xách rác định xuống lầu → gặp bà Trần nhắc hôm nay là thứ Tư!' },
+      { cx: 136, cy: 118, label: 'Quy tắc Đài Bắc: Thứ Tư & Chủ nhật KHÔNG thu rác và KHÔNG thu tái chế!' },
+      { cx: 180, cy: 118, label: 'Lúc đầu người Đài Bắc cũng thấy phiền, nhưng giờ ai cũng quen hết rồi.' },
+      { cx: 222, cy: 118, label: 'Đúng 9 giờ tối phải mang rác ra, nếu không sẽ lỡ — nhiều người hay chạy đuổi xe rác!' },
+      { cx: 324, cy: 61, label: 'Hàng xóm vừa đứng đợi xe rác vừa trò chuyện rất vui! Thôi mang rác về mai đổ nhé!' }
+    ];
+    function setMapStep(idx) {
+      activeMapStep = Math.max(0, Math.min(ROUTE_COORDS.length - 1, idx));
+      const dot = document.getElementById('walker-dot');
+      const st = document.getElementById('map-status');
+      const c = ROUTE_COORDS[activeMapStep];
+      if (dot) { dot.setAttribute('cx', c.cx); dot.setAttribute('cy', c.cy); }
+      if (st) st.textContent = c.label;
+    }
+    function animateRoute() {
+      if (walkTimer) clearInterval(walkTimer);
+      let s = 0; setMapStep(0);
+      walkTimer = setInterval(() => {
+        s++; if (s >= ROUTE_COORDS.length) { clearInterval(walkTimer); walkTimer = null; return; }
+        setMapStep(s);
+      }, 900);
+    }
+
+
+    const VOCAB_NOTES = {
+      '垃圾': 'Đài Loan đọc chuẩn là lèsè (khác với lājī). Ghép: 垃圾車 (xe rác), 垃圾分類 (phân loại rác).',
+      '倒': '倒垃圾 (đổ rác), 倒茶 (rót trà), 倒水 (đổ/rót nước).',
+      '丟': '丟垃圾 (vứt rác) dùng thay thế 倒垃圾 rất phổ biến; 丟進去 (ném vào trong).',
+      '收': '收垃圾 (thu gom rác), 收房租 (thu tiền nhà), 收到信 (nhận được thư).',
+      '以為': 'Diễn tả điều từng tưởng lầm (thực tế ngược lại): 我以為天天都收.',
+      '回收': '資源回收 (tái chế tài nguyên), 回收車 (xe tái chế màu trắng đi sau xe rác).',
+      '規定': 'Vừa là danh từ (這個規定) vừa là động từ (學校規定…).',
+      '要不然': 'Khẩu ngữ cực thông dụng: 「一定要…，要不然…」 (nhất định phải…, nếu không thì…).',
+      '皮包': 'Túi xách tay / ví da nói chung (放下皮包 đặt túi xuống).',
+      '跑': '跑出去 (chạy ra ngoài), 跑上來 (chạy lên đây).',
+      '追': '追垃圾車 (chạy đuổi theo xe rác — "đặc sản" cực vui của Đài Loan!).',
+      '有趣': 'Đồng nghĩa với 有意思 (thú vị, hay ho), hay dùng trong đánh giá sự việc.',
+      '不壞': 'Cách khen khiêm tốn: 好像也不壞 (hình như cũng không tệ đâu).',
+      '天天': 'Lặp danh từ lượng từ = 每天 (mỗi ngày): 天天都收, 天天運動.',
+      '汽水罐': 'Lon nước ngọt bằng nhôm/sắt (鐵鋁罐) thuộc nhóm tái chế.',
+      '紙杯': 'Ly giấy đựng trà sữa/cà phê: ở Đài Loan tách riêng lớp tráng nhựa nên phải tái chế.',
+      '放下': 'Động từ + bổ ngữ xu hướng 下: đặt xuống, gác lại (放下皮包, 放下手機).',
+      '走出來': 'V1(走) + V2(出) + V3(來): bước từ trong ra ngoài hướng về phía người nói.',
+      '怎麼辦': 'Câu hỏi tìm cách giải quyết: 這包垃圾怎麼辦？ (Bịch rác này tính sao giờ?).',
+      '聊': 'Động từ đơn gọn hơn 聊天 khi có tân ngữ: 聊台灣的情形, 聊功課.',
+      '忽然': 'Đột ngột xảy ra ngoài dự đoán: 忽然下雨了, 忽然聽見音樂.',
+      '聲音': 'Âm thanh (音樂的聲音) hoặc giọng nói (他的聲音很好聽).',
+      '奇怪': 'Cảm thấy kỳ lạ/khó hiểu: 覺得有點奇怪, 真奇怪!',
+      '袋子': 'Ở Đài Bắc phải mua túi rác chuyên dụng (專用垃圾袋 màu hồng/xanh) để bỏ rác thường.',
+      '輛': 'Lượng từ cho xe có bánh: 一輛垃圾車, 一輛腳踏車, 一輛公車.',
+      '一定': 'Trước danh từ mang nghĩa "cố định, quy định sẵn": 一定的時間、一定的地點.',
+      '地點': 'Địa điểm tập kết / hẹn gặp (時間和地點).',
+      '為了': 'Chỉ mục đích rõ ràng ở đầu câu: 為了保護環境, 為了學好中文.',
+      '保護': '保護環境 (bảo vệ môi trường), 保護地球 (bảo vệ Trái Đất).',
+      '分類': '垃圾分類 (phân loại rác): thường chia Rác thường, Tái chế (資源回收), Đồ ăn thừa (廚餘).',
+      '利用': '再利用 (tái sử dụng), 利用時間 (tận dụng thời gian).',
+      '紙': 'Lượng từ là 張 (一張紙); đồ giấy tái chế gọi là 紙類.',
+      '瓶子': 'Chai nhựa (塑膠瓶 / 寶特瓶) hoặc chai thủy tinh (玻璃瓶).',
+      '塑膠': 'Đài Loan dùng 塑膠 (sùjiāo) — nhựa (Trung Quốc đại lục dùng 塑料 sùliào).',
+      '資源': 'Tài nguyên thiên nhiên hoặc vật liệu tái chế được (資源回收).',
+      '回收桶': 'Thùng phân loại rác tái chế đặt ở trường học, ga MRT và khu dân cư.',
+      '城市': '一個乾乾淨淨的城市 (một thành phố sạch sẽ tinh tươm).',
+      '聽見': 'Bổ ngữ kết quả 見: nghe thấy (khác 聽 là lắng nghe).',
+      '開過來': 'Xe chạy tiến lại gần phía người nói (那輛垃圾車一開過來…).',
+      '走過去': 'Bước tiến về phía đối tượng xa người nói (大家走過去丟垃圾).',
+      '丟進去': 'Ném/bỏ vật vào bên trong thùng xe hoặc thùng rác.',
+      '路上': 'Trên đường phố (路上沒有垃圾) hoặc trên đường đi (回家的路上).'
+    };
+
+    // === VOCAB CARDS (Book 1 style + Example + Usage Note!) ===
+    function vocabCardsHTML(list) {
+      return list.map(v => {
+        const w = v.zh || v.word || '';
+        const safeW = w.replace(/'/g, "\\'");
+        const ex = v.ex || '';
+        const safeEx = ex.replace(/'/g, "\\'");
+        const note = VOCAB_NOTES[w] || '';
+        const isSpec = ['垃圾','回收','規定','要不然','追','保護','分類','資源'].includes(w);
+        return `
+          <div class="v-card ${isSpec ? 'special' : ''}">
+            <div>
+              <div class="v-head">
+                <div class="v-zh zh">${w}</div>
+                <span class="v-pos">${v.pos || ''}</span>
+              </div>
+              <div class="v-py py-txt">${v.py}</div>
+              <div class="v-meaning vi-txt">${v.vi || ''}</div>
+              ${v.en ? `<div class="v-en vi-txt">${v.en}</div>` : ''}
+              ${note ? `<div class="v-note-pill vi-txt">💡 ${note}</div>` : ''}
+              ${ex ? `<div class="v-ex-box" onclick="speakZh('${safeEx}')" title="Bấm để nghe câu ví dụ">
+                <div class="v-ex-label"><span>Ví dụ</span><span>🔊</span></div>
+                <div class="v-ex-zh zh">${ex}</div>
+              </div>` : ''}
+            </div>
+            <div class="v-btns">
+              <button class="v-action" onclick="speakZh('${safeW}')">🔊 Nghe</button>
+              <button class="v-action stroke" onclick="openQuickStroke('${safeW}')">✍️ Nét động</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // === BUILD 28 SLIDES ===
+    const SLIDE_META = [];
+    function wm() { return `<div class="slide-watermark"><img src="${ASSETS.logo}" alt=""/>Nhung nói tiếng trung</div>`; }
+
+    function buildSlides() {
+      const slides = [];
+      const add = (meta, html) => {
+        SLIDE_META.push(meta);
+        slides.push(`<section class="slide">${html}${meta.includes('Trang bìa') || meta.includes('Tổng kết') ? '' : wm()}</section>`);
+      };
+
+      // 1. COVER
+      add('🌸 Trang bìa · 垃圾車來了！', `
+        <div class="cover-grid">
+          <div class="cover-left">
+            <div class="cover-brand-badge">
+              <img src="${ASSETS.logo}" alt="Nhung nói tiếng trung" />
+              <span>Nhung nói tiếng trung</span>
+            </div>
+            <span class="badge mint">當代中文課程 2 · 第七課 · 居家環境</span>
+            <h1 class="cover-zh zh"><span>垃圾車</span><br/>來了！</h1>
+            <div class="cover-py py-txt">Lèsèchē lái le!</div>
+            <div class="cover-vi vi-txt">Xe rác tới rồi!</div>
+            <div class="goal-pills">
+              <span class="goal-pill">42 Từ mới + Nét động</span>
+              <span class="goal-pill">Bổ ngữ xu hướng &amp; 資源回收</span>
+              <span class="goal-pill">5 Ngữ pháp + 20 câu dịch</span>
+              <span class="goal-pill">9 file nghe gốc</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+              <button class="nav-btn" onclick="goSlide(1)">Bắt đầu bài học ▶</button>
+              <button class="pill-btn soft-amber" onclick="openQuickStroke('垃圾')">✍️ Luyện nét động</button>
+              <button class="pill-btn soft-mint" onclick="playTrack('07-01')">🎧 Nghe 07-01</button>
+            </div>
+          </div>
+          <div class="cover-art-card">
+            <img src="${ASSETS.cover}" alt="Đài Bắc" />
+            <div class="art-sticker">🌸 Đài Bắc</div>
+          </div>
+        </div>
+      `);
+
+      // 2. ROADMAP
+      add('🗺️ Lộ trình Bài 7', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">Lộ trình</span><h2 class="slide-title">6 trạm học tập Bài 7 — 當代中文課程 2</h2></div>
+          <span class="badge amber">29 slide trình chiếu</span>
+        </div>
+        <div class="roadmap-grid">
+          <div class="rm-card" onclick="goSlide(2)"><div class="rm-top"><span class="rm-icon">💬</span><span class="badge mint">07-01</span></div><div class="rm-title">Hội thoại &amp; Quy tắc đổ rác</div><div class="rm-desc">17 câu thoại chia 2 trang + sơ đồ lịch thu rác &amp; văn hóa "đuổi xe rác" Đài Bắc.</div></div>
+          <div class="rm-card" onclick="goSlide(4)"><div class="rm-top"><span class="rm-icon">🧁</span><span class="badge mint">07-02</span></div><div class="rm-title">Từ vựng I (19 từ)</div><div class="rm-desc">Mỗi thẻ đều có nút Nghe &amp; Nét động Hanzi Writer như Quyển 1.</div></div>
+          <div class="rm-card" onclick="goSlide(7)"><div class="rm-top"><span class="rm-icon">🍜</span><span class="badge mint">07-03</span></div><div class="rm-title">Đoạn văn (3 cảnh)</div><div class="rm-desc">An Đồng nghe nhạc xe rác từ cửa sổ, quy định đổ rác &amp; phân loại tái chế + Pinyin.</div></div>
+          <div class="rm-card" onclick="goSlide(10)"><div class="rm-top"><span class="rm-icon">🎒</span><span class="badge mint">07-04</span></div><div class="rm-title">Từ vựng II (23 từ)</div><div class="rm-desc">Mỗi thẻ có nút Nghe &amp; Nét động, từ vựng môi trường 保護環境, phân loại 分類, 資源回收桶 &amp; bổ ngữ xu hướng.</div></div>
+          <div class="rm-card" onclick="goSlide(13)"><div class="rm-top"><span class="rm-icon">✍️</span><span class="badge mint">07-05→09</span></div><div class="rm-title">5 Ngữ pháp + 20 câu dịch</div><div class="rm-desc">Mỗi điểm có 1 slide giảng &amp; 1 slide luyện dịch Việt → Phồn thể.</div></div>
+          <div class="rm-card" onclick="goSlide(23)"><div class="rm-top"><span class="rm-icon">🏮</span><span class="badge amber">Quiz &amp; Văn hóa</span></div><div class="rm-title">Hoạt động, Quiz &amp; Nhạc xe rác</div><div class="rm-desc">4 hoạt động lớp, 6 câu trắc nghiệm &amp; văn hóa xe rác phát nhạc cổ điển (Für Elise &amp; 少女的祈禱) suốt 60 năm tại Đài Loan.</div></div>
+        </div>
+      `);
+
+      // 3. DIALOGUE 1
+      const d1 = DIALOGUE.slice(0,9).map(d => `
+        <div class="dlg-row" onclick="speakZh('${d.zh.replace(/'/g,"\\'")}'); setMapStep(${Math.min(4, d.step || 0)})">
+          <div class="sp-badge ${d.cls}">${d.sp}</div>
+          <div>
+            <div class="dlg-zh zh">${d.zh}</div>
+            <div class="dlg-zh zh simp-txt" style="color:var(--mint);font-size:14px;">簡: ${d.simp}</div>
+            <div class="dlg-py py-txt">${d.py}</div>
+            <div class="dlg-vi vi-txt">${d.vi}</div>
+          </div>
+          <button class="mini-play">▶</button>
+        </div>`).join('');
+      add('💬 Hội thoại (1/2)', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">對話 1/2</span><h2 class="slide-title">Thứ Tư nghỉ thu rác &amp; Quy định Đài Bắc (Câu 1–9)</h2></div>
+          ${audioBarHtml('07-01')}
+        </div>
+        <div class="split-2">
+          <div class="dlg-list">${d1}</div>
+          <div class="map-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:13px;color:#0F766E;">🎵 Quy tắc đổ rác Đài Bắc</b>
+              <button class="pill-btn soft-mint active" onclick="animateRoute()">🚶 Mô phỏng đi</button>
+            </div>
+            ${buildMapSVG()}
+            <div id="map-status" style="font-size:12.5px;font-weight:700;color:var(--pink);background:var(--pink-soft);padding:8px 12px;border-radius:12px;text-align:center;">Bấm câu thoại hoặc nút "Mô phỏng đi" để xem đường!</div>
+          </div>
+        </div>
+      `);
+
+      // 4. DIALOGUE 2
+      const d2 = DIALOGUE.slice(9).map(d => `
+        <div class="dlg-row" onclick="speakZh('${d.zh.replace(/'/g,"\\'")}')">
+          <div class="sp-badge ${d.cls}">${d.sp}</div>
+          <div>
+            <div class="dlg-zh zh">${d.zh}</div>
+            <div class="dlg-zh zh simp-txt" style="color:var(--mint);font-size:14px;">簡: ${d.simp}</div>
+            <div class="dlg-py py-txt">${d.py}</div>
+            <div class="dlg-vi vi-txt">${d.vi}</div>
+          </div>
+          <button class="mini-play">▶</button>
+        </div>`).join('');
+      add('💬 Hội thoại (2/2)', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">對話 2/2</span><h2 class="slide-title">Đuổi xe rác lúc 9 giờ tối &amp; Vừa chờ vừa tám (Câu 10–17)</h2></div>
+          ${audioBarHtml('07-01')}
+        </div>
+        <div class="split-2">
+          <div class="dlg-list">${d2}</div>
+          <div class="art-frame">
+            <img src="${ASSETS.truck}" alt="Đài Bắc" />
+            <div class="art-caption">💡 Phát âm chuẩn Đài Loan: <b>垃圾</b> đọc là <b>lèsè</b>! Nhớ lịch nghỉ thu rác <b>Thứ Tư &amp; Chủ nhật</b> để khỏi xách rác đi về như Đông Kiện nhé!</div>
+          </div>
+        </div>
+      `);
+
+      // 5-7. VOCAB 1 (Audio bar 07-02 + 🔊 Nghe + ✍️ Nét động!)
+      [[0,7,'1/3'],[7,13,'2/3'],[13,19,'3/3']].forEach(([s,e,lbl]) => {
+        add(`🧁 Từ vựng I (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge mint">生詞一 · ${lbl}</span><h2 class="slide-title">Từ vựng I (#${s+1}–#${e})</h2></div>
+            ${audioBarHtml('07-02')}
+          </div>
+          <div class="vocab-grid">${vocabCardsHTML(VOCAB1.slice(s,e))}</div>
+        `);
+      });
+
+      // 8-10. READING (3 scenes + Audio bar 07-03)
+      READING_SCENES.forEach((sc, idx) => {
+        add(`📖 Đoạn văn (${idx+1}/3)`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge amber">短文 · ${idx+1}/3</span><h2 class="slide-title">${sc.badge}</h2></div>
+            ${audioBarHtml('07-03')}
+          </div>
+          <div class="split-2 art-left">
+            <div class="art-frame">
+              <img src="${ASSETS[sc.imgKey]}" alt="Đài Bắc" />
+              <div class="art-caption">✨ Chạm vào các <b>từ tô vàng</b> để xem Pinyin &amp; nghĩa tiếng Việt.</div>
+            </div>
+            <div class="read-box">
+              <div class="read-zh zh">${sc.trad}</div>
+              <div class="read-py py-txt">${sc.py}</div>
+              <div class="read-zh zh simp-txt" style="font-size:18px;color:var(--mint);border-top:2px dashed var(--mint-border);padding-top:10px;">簡體: ${sc.simp}</div>
+              <div class="read-vi vi-txt"><b>Dịch nghĩa:</b> ${sc.vi}</div>
+            </div>
+          </div>
+        `);
+      });
+
+      // 11-13. VOCAB 2 (Audio bar 07-04 + 🔊 Nghe + ✍️ Nét động!)
+      [[0,8,'1/3'],[8,16,'2/3'],[16,23,'3/3']].forEach(([s,e,lbl]) => {
+        add(`🎒 Từ vựng II (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge mint">生詞二 · ${lbl}</span><h2 class="slide-title">Từ vựng II (#${s+1}–#${e})</h2></div>
+            ${audioBarHtml('07-04')}
+          </div>
+          <div class="vocab-grid">${vocabCardsHTML(VOCAB2.slice(s,e))}</div>
+        `);
+      });
+
+      // 14-23. 5 GRAMMAR POINTS + DRILLS
+      GRAMMAR.forEach((g, gIdx) => {
+        const exHTML = g.examples.map(ex => `
+          <div class="g-ex-card" onclick="speakZh('${ex.zh.replace(/'/g,"\\'")}')">
+            <span class="badge mint" style="width:fit-content;font-size:10.5px;padding:2px 8px;">${ex.type || 'Ví dụ'}</span>
+            <div class="g-ex-zh zh">${ex.zh}</div>
+            <div class="g-ex-py py-txt">${ex.py}</div>
+            <div class="g-ex-vi vi-txt">${ex.vi}</div>
+          </div>`).join('');
+        add(`📘 Ngữ pháp ${g.tab}`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge">語法 ${gIdx+1}/5</span><h2 class="slide-title">${g.title}</h2></div>
+            ${audioBarHtml(g.audio)}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;">
+            <div class="g-formula"><span>${g.formula}</span><button class="pill-btn active" onclick="goSlide(${slides.length+1})">Luyện dịch ngay →</button></div>
+            <div class="g-tip">💡 ${g.tip}</div>
+            <div class="g-ex-grid">${exHTML}</div>
+          </div>
+        `);
+
+        const drillHTML = g.drills.map((dr, dIdx) => {
+          const key = `${g.id}_${dIdx}`;
+          const ansText = dr.ans || '';
+          return `
+            <div class="drill-card" id="dc-${key}">
+              <div class="drill-q">${dr.vi}</div>
+              <input class="drill-input" type="text" placeholder="Gõ câu Phồn thể của bạn..." />
+              <div class="drill-actions">
+                <button class="d-btn hint" onclick="toggleBox('ht-${key}')">💡 Gợi ý</button>
+                <button class="d-btn ans" onclick="revealDrill('${key}')">✅ Đáp án</button>
+                <button class="d-btn" onclick="speakZh('${ansText.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+              </div>
+              <div class="d-box" id="ht-${key}">Gợi ý: <b>${dr.hint}</b></div>
+              <div class="d-box gv-ans" id="an-${key}"><div class="zh">${ansText}</div><div class="py-txt" style="color:var(--pink);font-weight:700;">${dr.py}</div></div>
+            </div>`;
+        }).join('');
+        add(`✍️ Luyện dịch ${g.tab}`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge amber">Luyện dịch Việt → Trung</span><h2 class="slide-title">${g.tab} (4 câu thực hành)</h2></div>
+            <span class="badge mint" id="prog-${g.id}">Đã mở: 0/4</span>
+          </div>
+          <div class="drill-grid">${drillHTML}</div>
+        `);
+      });
+
+      // 24. ACTIVITIES
+      add('🎯 Hoạt động lớp', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge amber">課堂活動</span><h2 class="slide-title">4 Hoạt động thực hành giao tiếp</h2></div>
+          <button class="pill-btn soft-amber" onclick="setTimerSec(120); if(!document.getElementById('timerWidget').classList.contains('show')) toggleTimer(); toggleTimerRun();">⏱️ Đếm ngược 2 phút</button>
+        </div>
+        <div class="act-grid">
+          ${ACTIVITIES.map(a => `<div class="act-card"><div style="font-size:30px;">${a.icon}</div><h4>${a.title}</h4><p>${a.desc}</p></div>`).join('')}
+        </div>
+      `);
+
+      // 25-26. QUIZ
+      [[0,3,'1/2'],[3,6,'2/2']].forEach(([s,e,lbl]) => {
+        const qHTML = QUIZ.slice(s,e).map((q,i) => {
+          const gi = s + i;
+          return `<div class="q-card">
+            <div class="q-text">${q.q}</div>
+            <div class="q-opts">${q.opts.map((o,oi)=>`<button class="q-opt" id="qo-${gi}-${oi}" onclick="pickQuiz(${gi},${oi},${q.ans})">${o}</button>`).join('')}</div>
+            <div class="q-exp" id="qe-${gi}">✨ ${q.exp}</div>
+          </div>`;
+        }).join('');
+        add(`🧩 Mini Quiz (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge">Mini Quiz · ${lbl}</span><h2 class="slide-title">Kiểm tra nhanh Bài 7</h2></div>
+            <span class="badge mint" id="quiz-score-${lbl}">Điểm: 0 / ${QUIZ.length}</span>
+          </div>
+          <div class="quiz-stack">${qHTML}</div>
+        `);
+      });
+
+      // 27. CULTURE
+      add('🏮 Văn hóa · Xe rác phát nhạc cổ điển Đài Loan', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge amber">文化小百科</span><h2 class="slide-title">Xe rác phát nhạc cổ điển (垃圾車音樂) suốt 60 năm tại Đài Loan</h2></div>
+        </div>
+        <div class="split-2 art-left">
+          <div class="art-frame">
+            <img src="${ASSETS.culture}" alt="Đài Bắc" />
+            <div class="art-caption">🎹 Giai điệu piano cổ điển vang lên mỗi chiều tối là tín hiệu quen thuộc để cả khu phố xách rác ra gặp gỡ nhau!</div>
+          </div>
+          <div class="addr-stack">
+            <div class="addr-step"><div class="addr-chip">2 bản nhạc</div><div class="addr-info">Xe rác Đài Loan phát <b>"La prière d'une vierge"</b> (少女的祈禱 — Lời cầu nguyện của thiếu nữ) và <b>"Für Elise"</b> (給愛麗絲) của Beethoven.</div></div>
+            <div class="addr-step"><div class="addr-chip">Nguồn gốc</div><div class="addr-info">Tương truyền cựu lãnh đạo Cơ quan Bảo vệ Môi trường (EPA) nghe con gái tập piano bản <b>少女的祈禱</b> thấy vui tươi, dễ nhớ nên chọn làm nhạc báo hiệu.</div></div>
+            <div class="addr-step"><div class="addr-chip">Sốc văn hóa</div><div class="addr-info">Nhiều sinh viên Mỹ mới sang nghe nhạc cứ tưởng <b>xe bán kem</b> đang tới, chạy ra ngó mới bật cười vì đó là xe rác màu vàng!</div></div>
+            <div class="addr-step"><div class="addr-chip">Gắn kết</div><div class="addr-info">Nhờ quy định đổ rác đúng giờ, mỗi tối 9 giờ lại trở thành dịp hàng xóm <b>一邊等、一邊聊天</b> giúp khu phố vừa sạch vừa thân tình!</div></div>
+          </div>
+        </div>
+      `);
+
+      // 28. ENDING
+      add('🎉 Tổng kết Bài 7', `
+        <div class="end-wrap">
+          <img class="end-logo" src="${ASSETS.logo}" alt="Nhung nói tiếng trung" />
+          <span class="badge" style="font-size:13.5px;padding:6px 16px;">Nhung nói tiếng trung</span>
+          <h2 class="zh" style="font-size:clamp(30px,3.2vw,46px);font-weight:900;">太棒了！你完成第七課了 🎉</h2>
+          <p style="font-size:15.5px;color:var(--muted);max-width:560px;line-height:1.5;">Chúc mừng bạn đã hoàn thành trọn vẹn Bài 7 — 當代中文課程 2 với hội thoại xe rác Đài Bắc, 42 từ vựng có nét động, đoạn văn 3 cảnh, 5 ngữ pháp (V1V2V3 / 把 / 不…嗎 / Câu tồn hiện / 為了) + 20 câu luyện dịch.</p>
+          <div class="stat-row">
+            <div class="stat-pill" id="end-drill-stat">✍️ Luyện dịch đã mở: 0 / 20</div>
+            <div class="stat-pill" id="end-quiz-stat">🧩 Mini Quiz đúng: 0 / 6</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button class="nav-btn secondary" onclick="goSlide(0)">↺ Về trang bìa</button>
+            <button class="nav-btn" onclick="openModal('ovModal')">☰ Chọn slide bất kỳ</button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('stage').innerHTML = slides.join('');
+      totalSlides = slides.length;
+      document.getElementById('ov-grid').innerHTML = SLIDE_META.map((t,i) => `
+        <button class="ov-item" onclick="goSlide(${i}); closeModal('ovModal');">
+          <div class="ov-num">Slide ${String(i+1).padStart(2,'0')}</div>
+          <div class="ov-title">${t}</div>
+        </button>`).join('');
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= totalSlides) return;
+      const all = document.querySelectorAll('.slide');
+      all[curSlide]?.classList.remove('active');
+      curSlide = idx;
+      all[curSlide]?.classList.add('active');
+      document.getElementById('slide-counter').textContent = `${String(curSlide+1).padStart(2,'0')} / ${totalSlides}`;
+      document.getElementById('prog-fill').style.width = `${((curSlide+1)/totalSlides)*100}%`;
+      document.getElementById('btn-prev').disabled = (curSlide === 0);
+      document.getElementById('btn-next').disabled = (curSlide === totalSlides - 1);
+      document.getElementById('kw-pop').style.display = 'none';
+      document.querySelectorAll('.ov-item').forEach((el,i) => el.classList.toggle('current', i===curSlide));
+      updateEndStats();
+      syncAudioUI();
+    }
+    function nextSlide() { goSlide(curSlide + 1); }
+    function prevSlide() { goSlide(curSlide - 1); }
+
+    function toggleOpt(type) {
+      if (type === 'py') {
+        showPy = !showPy;
+        document.body.classList.toggle('hide-py', !showPy);
+        const b = document.getElementById('btn-py');
+        b.classList.toggle('active', showPy);
+        b.textContent = `🔤 Pinyin: ${showPy ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'vi') {
+        showVi = !showVi;
+        document.body.classList.toggle('hide-vi', !showVi);
+        const b = document.getElementById('btn-vi');
+        b.classList.toggle('active', showVi);
+        b.textContent = `🇻🇳 Việt: ${showVi ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'simp') {
+        showSimp = !showSimp;
+        document.body.classList.toggle('show-simp', showSimp);
+        document.getElementById('btn-simp').classList.toggle('active', showSimp);
+      }
+    }
+
+    function toggleGV() {
+      showGV = !showGV;
+      document.getElementById('btn-gv').classList.toggle('active', showGV);
+      document.querySelectorAll('.gv-ans').forEach(el => {
+        el.classList.toggle('show', showGV);
+        if (showGV) {
+          const key = el.id.replace('an-','');
+          revealedDrills.add(key);
+          document.getElementById(`dc-${key}`)?.classList.add('done');
+        }
+      });
+      updateDrillCounts();
+    }
+
+    function toggleBox(id) { document.getElementById(id)?.classList.toggle('show'); }
+    function revealDrill(key) {
+      const box = document.getElementById(`an-${key}`);
+      if (!box) return;
+      box.classList.toggle('show');
+      if (box.classList.contains('show')) {
+        revealedDrills.add(key);
+        document.getElementById(`dc-${key}`)?.classList.add('done');
+      }
+      updateDrillCounts();
+    }
+    function updateDrillCounts() {
+      GRAMMAR.forEach(g => {
+        let c = 0; for (let i=0;i<g.drills.length;i++) if (revealedDrills.has(`${g.id}_${i}`)) c++;
+        const el = document.getElementById(`prog-${g.id}`);
+        if (el) el.textContent = `Đã mở: ${c}/${g.drills.length}`;
+      });
+      updateEndStats();
+    }
+    function pickQuiz(gi, oi, ans) {
+      quizAnswers[gi] = (oi === ans);
+      QUIZ[gi].opts.forEach((_, idx) => {
+        const b = document.getElementById(`qo-${gi}-${idx}`);
+        b.classList.remove('correct','wrong');
+        if (idx === ans) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('wrong');
+      });
+      document.getElementById(`qe-${gi}`)?.classList.add('show');
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      ['1/2','2/2'].forEach(lbl => {
+        const el = document.getElementById(`quiz-score-${lbl}`);
+        if (el) el.textContent = `Điểm: ${right} / ${QUIZ.length}`;
+      });
+      updateEndStats();
+    }
+    function updateEndStats() {
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      const d = document.getElementById('end-drill-stat');
+      const q = document.getElementById('end-quiz-stat');
+      if (d) d.textContent = `✍️ Luyện dịch đã mở: ${revealedDrills.size} / 20`;
+      if (q) q.textContent = `🧩 Mini Quiz đúng: ${right} / ${QUIZ.length}`;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    // === DRAWING PEN (DPR-sharp + Eraser + Undo + Clear All!) ===
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, eraserOn = false, penColor = '#E11D48';
+    let strokes = [], currentStroke = null;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAll();
+    }
+    function redrawAll() {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      strokes.forEach(s => {
+        if (!s.pts.length) return;
+        ctx.save();
+        ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function togglePen() {
+      penOn = !penOn;
+      canvas.classList.toggle('drawing', penOn);
+      document.getElementById('btn-pen').classList.toggle('active', penOn);
+      document.getElementById('swatchBox').style.display = penOn ? 'inline-flex' : 'none';
+      if (penOn) {
+        eraserOn = false;
+        document.getElementById('btn-eraser')?.classList.remove('active');
+        canvas.style.cursor = 'crosshair';
+        showToast('✏️ Đã bật bút vẽ (E: Tẩy · Z: Hoàn tác · C: Xóa hết)');
+      } else {
+        showToast('Đã tắt bút vẽ');
+      }
+    }
+    function setPenColor(c, btn) {
+      penColor = c;
+      eraserOn = false;
+      document.getElementById('btn-eraser')?.classList.remove('active');
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn?.classList.add('active');
+      canvas.style.cursor = 'crosshair';
+    }
+    function toggleEraser() {
+      eraserOn = !eraserOn;
+      document.getElementById('btn-eraser')?.classList.toggle('active', eraserOn);
+      canvas.style.cursor = eraserOn ? 'cell' : 'crosshair';
+      showToast(eraserOn ? '🧽 Chế độ Tẩy (kéo qua nét để xóa)' : '✏️ Chế độ Bút vẽ');
+    }
+    function undoStroke() {
+      if (!strokes.length) { showToast('Không còn nét nào để hoàn tác'); return; }
+      strokes.pop();
+      redrawAll();
+    }
+    function clearCanvas() {
+      strokes = [];
+      redrawAll();
+      showToast('🗑️ Đã xóa sạch nét vẽ');
+    }
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!penOn) return;
+      e.preventDefault();
+      drawing = true;
+      canvas.setPointerCapture?.(e.pointerId);
+      const p = getPt(e);
+      currentStroke = { color: penColor, erase: eraserOn, width: eraserOn ? 24 : 4, pts: [p] };
+      strokes.push(currentStroke);
+      redrawAll();
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!penOn || !drawing || !currentStroke) return;
+      e.preventDefault();
+      const p = getPt(e);
+      currentStroke.pts.push(p);
+      ctx.save();
+      ctx.globalCompositeOperation = currentStroke.erase ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const n = currentStroke.pts.length;
+      ctx.beginPath();
+      ctx.moveTo(currentStroke.pts[n - 2].x, currentStroke.pts[n - 2].y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+    const endDraw = () => { drawing = false; currentStroke = null; };
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+
+    // === CLASSROOM TIMER ===
+    let timerTotal = 120, timerLeft = 120, timerIv = null;
+    function toggleTimer() {
+      const w = document.getElementById('timerWidget');
+      w.classList.toggle('show');
+      document.getElementById('btn-timer').classList.toggle('active', w.classList.contains('show'));
+    }
+    function updateTimerDisp() {
+      document.getElementById('timerDisp').textContent = fmtTime(timerLeft);
+    }
+    function setTimerSec(sec) {
+      timerTotal = sec; timerLeft = sec;
+      clearInterval(timerIv); timerIv = null;
+      document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      updateTimerDisp();
+    }
+    function resetTimer() { setTimerSec(timerTotal); }
+    function toggleTimerRun() {
+      if (timerIv) {
+        clearInterval(timerIv); timerIv = null;
+        document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      } else {
+        document.getElementById('timerStartBtn').textContent = '⏸ Dừng';
+        timerIv = setInterval(() => {
+          if (timerLeft > 0) { timerLeft--; updateTimerDisp(); }
+          else { clearInterval(timerIv); timerIv = null; document.getElementById('timerStartBtn').textContent = '▶ Chạy'; showToast('⏰ Hết giờ rồi!'); }
+        }, 1000);
+      }
+    }
+
+    // === LIVE CLOCK ===
+    function tickClock() {
+      const d = new Date();
+      document.getElementById('liveClock').textContent =
+        `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    }
+    tickClock(); setInterval(tickClock, 1000);
+
+    // === SCRATCHPAD & RANDOM PICKER ===
+    const boardEl = document.getElementById('boardText');
+    try { boardEl.value = localStorage.getItem('nhung_b2u7_board') || ''; } catch(e) {}
+    boardEl.addEventListener('input', () => { try { localStorage.setItem('nhung_b2u7_board', boardEl.value); } catch(e) {} });
+
+    function spinStudent() {
+      const names = document.getElementById('studentListInput').value.split(',').map(s=>s.trim()).filter(Boolean);
+      if (!names.length) return;
+      const box = document.getElementById('pickedName');
+      let ticks = 0;
+      const iv = setInterval(() => {
+        box.textContent = names[Math.floor(Math.random()*names.length)];
+        ticks++;
+        if (ticks > 12) { clearInterval(iv); box.textContent = '🎉 ' + names[Math.floor(Math.random()*names.length)]; }
+      }, 70);
+    }
+
+    // === KEYWORD POPOVER ===
+    document.addEventListener('click', (e) => {
+      const kw = e.target.closest('kw');
+      const pop = document.getElementById('kw-pop');
+      if (kw) {
+        document.getElementById('kwp-zh').textContent = kw.textContent;
+        document.getElementById('kwp-py').textContent = kw.dataset.py || '';
+        document.getElementById('kwp-vi').textContent = kw.dataset.vi || '';
+        pop.style.display = 'block';
+        const r = kw.getBoundingClientRect();
+        pop.style.left = Math.min(window.innerWidth - 250, Math.max(10, r.left)) + 'px';
+        pop.style.top = Math.min(window.innerHeight - 110, r.bottom + 8) + 'px';
+        speakZh(kw.textContent);
+        e.stopPropagation();
+      } else if (!e.target.closest('#kw-pop')) {
+        pop.style.display = 'none';
+      }
+    });
+
+    function toggleBoard() {
+      const m = document.getElementById('boardModal');
+      if (m.classList.contains('open')) closeModal('boardModal');
+      else openModal('boardModal');
+    }
+
+    // === KEYBOARD SHORTCUTS (Matching Book 1: P / V / D / B / T / S / G / ← / → / Esc) ===
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (k === 'p') { toggleOpt('py'); showToast(showPy ? '🔤 Đã hiện Pinyin (phím P)' : '🙈 Đã ẩn Pinyin (phím P)'); }
+      else if (k === 'v') { toggleOpt('vi'); showToast(showVi ? '🇻🇳 Đã hiện tiếng Việt (phím V)' : '🙈 Đã ẩn tiếng Việt (phím V)'); }
+      else if (k === 's') { toggleOpt('simp'); showToast(showSimp ? '簡 Đã hiện Giản thể (phím S)' : 'Đã ẩn Giản thể (phím S)'); }
+      else if (k === 'd') togglePen();
+      else if (k === 'e' && penOn) toggleEraser();
+      else if (k === 'c' && penOn) clearCanvas();
+      else if (k === 'z' && penOn) undoStroke();
+      else if (k === 't') toggleTimer();
+      else if (k === 'b') toggleBoard();
+      else if (k === 'g') { toggleGV(); showToast(showGV ? '👑 Đã mở đáp án GV (phím G)' : 'Đã ẩn đáp án GV (phím G)'); }
+      else if (e.key === 'Escape') ['ovModal','quickStrokeModal','boardModal','pickerModal'].forEach(closeModal);
+    });
+
+    let tx = 0;
+    document.addEventListener('touchstart', e => { if (!penOn) tx = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (penOn) return;
+      const dx = e.changedTouches[0].screenX - tx;
+      if (Math.abs(dx) > 70) { dx < 0 ? nextSlide() : prevSlide(); }
+    }, { passive: true });
+
+    buildSlides();
+    goSlide(0);
+  </script>
+<script src="../protect-l1.js?v=8.17" defer></script>
+</body>
+</html>
