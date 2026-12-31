@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nhung nói tiếng Trung · Phản Xạ Tiền Việt Nam &amp; Đổi Tiền HDV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff9fb;
+    --grid: rgba(219, 39, 119, 0.055);
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --pink: #db2777;
+    --pink-soft: #fce7f3;
+    --mint: #0d9488;
+    --mint-soft: #ccfbf1;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --indigo: #4f46e5;
+    --indigo-soft: #e0e7ff;
+    --border: #f1dce6;
+    --shadow: 0 10px 28px rgba(190, 24, 93, 0.07);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Be Vietnam Pro', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 26px 26px;
+    min-height: 100vh;
+    padding-bottom: 56px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 1180px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .brand-left { display: flex; align-items: center; gap: 10px; }
+  .btn-home {
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; border: 1.5px solid var(--border); color: var(--pink);
+    font-weight: 700; font-size: 13px; padding: 7px 12px; border-radius: 999px;
+    transition: all .15s;
+  }
+  .btn-home:hover { background: var(--pink-soft); }
+  .brand-logo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fbcfe8; }
+  .brand-txt { line-height: 1.2; }
+  .brand-txt b { font-size: 14px; color: #9d174d; display: block; }
+  .brand-txt span { font-size: 11.5px; color: var(--muted); }
+  .top-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .pill-btn {
+    border: 1.5px solid var(--border); background: #fff; color: var(--ink);
+    font-family: inherit; font-weight: 700; font-size: 12.5px;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    transition: all .15s;
+  }
+  .pill-btn.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+  .pill-btn:hover { transform: translateY(-1px); }
+  .score-pill {
+    background: linear-gradient(135deg, #fef3c7, #fce7f3);
+    border: 1.5px solid #fbcfe8; color: #9d174d;
+    font-weight: 800; font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+  }
+
+  .container { max-width: 1180px; margin: 18px auto 0; padding: 0 14px; }
+
+  /* Hero compact */
+  .hero {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 24px;
+    box-shadow: var(--shadow); overflow: hidden;
+    display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 16px;
+    padding: 20px 24px; margin-bottom: 16px; align-items: center;
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 16px; } }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--pink-soft); color: #be185d;
+    font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 24px; color: #831843; line-height: 1.25; }
+  .hero p { margin: 0 0 12px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .rule-strip {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    background: #fffbeb; border: 1.5px dashed #fcd34d; border-radius: 14px;
+    padding: 10px 12px; font-size: 13px; color: #78350f; align-items: center;
+  }
+  .rule-strip code {
+    font-family: 'JetBrains Mono', monospace; background: #fff;
+    border: 1px solid #fde68a; border-radius: 8px; padding: 2px 7px;
+    font-weight: 800; color: #b45309;
+  }
+  .hero-art {
+    border-radius: 16px; overflow: hidden; border: 1.5px solid #fbcfe8;
+    aspect-ratio: 16/9; background: #fff1f2;
+  }
+  .hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px;
+    margin-bottom: 10px; scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto; border: 1.5px solid var(--border); background: #fff;
+    color: var(--ink); font-family: inherit; font-weight: 700; font-size: 13.5px;
+    padding: 10px 16px; border-radius: 14px; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, .03); transition: all .15s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #db2777, #ec4899);
+    color: #fff; border-color: #db2777;
+    box-shadow: 0 8px 18px rgba(219, 39, 119, 0.22);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Cards & controls */
+  .card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .card-title { margin: 0 0 12px; font-size: 17px; color: #831843; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .control-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    justify-content: space-between; margin-bottom: 14px;
+    padding-bottom: 12px; border-bottom: 1.5px dashed #f3e8ff;
+  }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+  .chip {
+    border: 1.5px solid #e2e8f0; background: #f8fafc; color: var(--ink);
+    font-family: inherit; font-weight: 700; font-size: 12.5px;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .chip.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+
+  /* Big Flash / Reflex Stage */
+  .reflex-stage {
+    text-align: center; padding: 24px 18px;
+    background: linear-gradient(180deg, #fff5f8 0%, #ffffff 100%);
+    border: 2px solid #fbcfe8; border-radius: 20px; margin-bottom: 14px;
+    position: relative;
+  }
+  .ctx-badge {
+    display: inline-block; background: var(--indigo-soft); color: #3730a3;
+    font-weight: 700; font-size: 13px; padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .big-vnd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(34px, 6.5vw, 56px); font-weight: 800;
+    color: #0f172a; letter-spacing: -1px; margin: 4px 0;
+  }
+  .split-4 {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 800;
+    background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px;
+    padding: 5px 14px; margin-top: 6px; color: #b45309;
+  }
+  .split-4 .wan-part { color: #db2777; }
+  .split-4 .sep { color: #0d9488; padding: 0 4px; }
+  .timer-track {
+    height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden;
+    max-width: 460px; margin: 14px auto 6px;
+  }
+  .timer-fill {
+    height: 100%; width: 100%; background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+    transition: width .1s linear;
+  }
+  .timer-txt { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+  .answer-box {
+    margin-top: 16px; padding: 16px 18px; border-radius: 16px;
+    background: #f0fdfa; border: 1.5px solid #99f6e4; text-align: left;
+    max-width: 680px; margin-left: auto; margin-right: auto;
+    display: none;
+  }
+  .answer-box.show { display: block; animation: fadeIn .18s ease; }
+  .zh-main { font-family: 'Noto Sans TC', sans-serif; font-size: 28px; font-weight: 900; color: #0f766e; line-height: 1.3; }
+  .zh-short { display: inline-block; margin-top: 4px; background: #fef3c7; color: #92400e; font-weight: 800; font-size: 14px; padding: 3px 10px; border-radius: 8px; }
+  .py-line { font-size: 15px; color: #475569; font-weight: 600; margin: 6px 0 8px; }
+  .fx-mini { font-size: 13px; color: #334155; background: #fff; padding: 8px 12px; border-radius: 10px; border: 1px solid #ccfbf1; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+  .btn {
+    border: none; border-radius: 14px; padding: 11px 18px;
+    font-family: inherit; font-weight: 800; font-size: 14px;
+    cursor: pointer; transition: transform .12s, box-shadow .12s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-pink { background: #db2777; color: #fff; box-shadow: 0 6px 14px rgba(219,39,119,.24); }
+  .btn-mint { background: #0d9488; color: #fff; box-shadow: 0 6px 14px rgba(13,148,136,.22); }
+  .btn-amber { background: #f59e0b; color: #fff; }
+  .btn-soft { background: #f1f5f9; color: #334155; }
+  .btn-outline { background: #fff; color: #db2777; border: 1.5px solid #fbcfe8; }
+
+  /* Options Grid */
+  .opt-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px; max-width: 640px; margin: 14px auto 0;
+  }
+  @media (max-width: 560px) { .opt-grid { grid-template-columns: 1fr; } }
+  .opt-btn {
+    border: 2px solid #e2e8f0; background: #fff; border-radius: 15px;
+    padding: 14px 14px; font-family: 'JetBrains Mono', 'Be Vietnam Pro', sans-serif;
+    font-size: 18px; font-weight: 800; color: #0f172a; cursor: pointer;
+    transition: all .15s; text-align: center;
+  }
+  .opt-btn:hover { border-color: #f472b6; background: #fff5f8; }
+  .opt-btn.correct { border-color: #10b981; background: #dcfce7; color: #065f46; }
+  .opt-btn.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+
+  /* Rates Grid */
+  .rate-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .rate-item {
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px;
+  }
+  .rate-item label { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 5px; }
+  .rate-item input {
+    width: 100%; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 7px 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800; color: #0f172a;
+    background: #fff;
+  }
+  .tricks-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px; margin-bottom: 16px;
+  }
+  .trick-card {
+    background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 14px; padding: 12px 14px;
+    font-size: 13.5px; line-height: 1.55;
+  }
+  .trick-card b { color: #b45309; display: block; margin-bottom: 3px; }
+
+  /* Scenarios Grid */
+  .scene-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .scene-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(15,23,42,.03);
+  }
+  .scene-tag {
+    display: inline-block; font-size: 11.5px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; background: var(--pink-soft); color: #be185d;
+    margin-bottom: 8px;
+  }
+  .scene-q { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 10px; line-height: 1.5; }
+  .scene-ans {
+    display: none; background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 12px;
+    padding: 11px 12px; margin-top: 10px;
+  }
+  .scene-ans.show { display: block; }
+  .scene-zh { font-family: 'Noto Sans TC', sans-serif; font-size: 17px; font-weight: 800; color: #0f766e; line-height: 1.45; }
+  .scene-py { font-size: 12.5px; color: #475569; margin: 4px 0 6px; }
+  .scene-tip { font-size: 12.5px; color: #92400e; background: #fef3c7; padding: 6px 9px; border-radius: 8px; }
+
+  /* Banknotes */
+  .notes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .note-card {
+    border-radius: 16px; padding: 14px; border: 1.5px solid #e2e8f0; background: #fff;
+    position: relative; overflow: hidden;
+  }
+  .note-swatch {
+    height: 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .note-val { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: #0f172a; }
+  .note-zh { font-family: 'Noto Sans TC', sans-serif; font-size: 18px; font-weight: 900; color: #be185d; margin: 3px 0; }
+  .note-py { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .note-warn { margin-top: 8px; font-size: 12px; font-weight: 700; color: #991b1b; background: #fee2e2; padding: 5px 8px; border-radius: 8px; }
+  .note-ok { margin-top: 8px; font-size: 12px; color: #334155; background: #f1f5f9; padding: 5px 8px; border-radius: 8px; }
+
+  /* Calculator */
+  .calc-input-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .calc-input {
+    flex: 1; min-width: 220px; border: 2px solid #f472b6; border-radius: 16px;
+    padding: 14px 16px; font-family: 'JetBrains Mono', monospace;
+    font-size: 26px; font-weight: 800; color: #0f172a; background: #fff;
+  }
+  .fx-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 10px; margin-top: 14px;
+  }
+  .fx-card {
+    background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px;
+  }
+  .fx-card span { font-size: 12px; font-weight: 700; color: var(--muted); display: block; }
+  .fx-card strong { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #0f766e; }
+
+  .type-row { display: flex; gap: 8px; justify-content: center; max-width: 440px; margin: 14px auto 0; }
+  .type-row input {
+    flex: 1; border: 2px solid #cbd5e1; border-radius: 14px; padding: 11px 14px;
+    font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 800;
+  }
+
+  .speak-pill {
+    position: fixed; right: 16px; bottom: 16px; z-index: 9999;
+    background: linear-gradient(135deg, #be185d, #db2777); color: #fff;
+    padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 10px 24px rgba(190,24,93,.28); display: none; align-items: center; gap: 7px;
+    max-width: min(90vw, 360px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .speak-pill.show { display: inline-flex; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-left">
+      <a class="btn-home" href="./index.html">← Trang chủ</a>
+      <img class="brand-logo" src="./assets/logo.png" alt="Nhung nói tiếng Trung">
+      <div class="brand-txt">
+        <b>Nhung nói tiếng Trung</b>
+        <span>Phản xạ Tiền Việt Nam &amp; Đổi tiền HDV</span>
+      </div>
+    </div>
+    <div class="top-controls">
+      <button class="pill-btn active" id="btnScript" onclick="toggleScript()">繁 Phồn thể</button>
+      <button class="pill-btn active" id="btnPy" onclick="togglePy()">Pinyin: Hiện</button>
+      <button class="pill-btn" id="btnRate" onclick="cycleRate()">🔊 Tốc độ: 1.0x</button>
+      <button class="pill-btn" id="btnVoiceSrc" onclick="cycleVoiceSrc()">🎙️ Giọng: Tự động</button>
+      <span class="score-pill" id="scoreBadge">🔥 0 · ⭐ 0</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="hero-badge">🧳 Chuyên đề Hướng dẫn viên Du lịch · 越南盾口說反射</span>
+      <h1>Luyện Phản Xạ Tiền Việt Nam &amp; Đổi Tiền</h1>
+      <p>Xóa triệt để tình trạng "khựng số 0" khi báo giá, đổi ngoại tệ (Đài tệ, Nhân dân tệ, USD) và thối tiền cho khách nói tiếng Trung. Luyện trực tiếp trên điện thoại hoặc máy tính trước mỗi tour!</p>
+      <div class="rule-strip">
+        <span>💡 <b>Mẹo Vàng Cắt 4 Số 0:</b></span>
+        <code>50.000₫ → 5 | 0000 = 五萬</code>
+        <code>1.250.000₫ → 125 | 0000 = 一百二十五萬</code>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="./assets/home/card_vnd_reflex.jpg" alt="Hướng dẫn viên du lịch Việt Nam luyện phản xạ tiền Việt">
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('speed', this)">⚡ 1. Phản xạ Đọc nhanh</button>
+    <button class="tab-btn" onclick="switchTab('listen', this)">🎧 2. Nghe → Chọn / Gõ số</button>
+    <button class="tab-btn" onclick="switchTab('exchange', this)">💱 3. Đổi tiền &amp; Tính nhẩm</button>
+    <button class="tab-btn" onclick="switchTab('roleplay', this)">🧳 4. Tình huống HDV &amp; Thối tiền</button>
+    <button class="tab-btn" onclick="switchTab('calc', this)">🧮 5. Máy Đọc Tiền &amp; 9 Tờ Tiền VN</button>
+  </nav>
+
+  <!-- TAB 1: SPEED READ REFLEX -->
+  <section class="panel active" id="panel-speed">
+    <div class="card">
+      <div class="control-bar">
+        <div class="chip-group">
+          <span class="chip-label">Cấp độ:</span>
+          <button class="chip active" onclick="setSpeedLevel('basic', this)">Cơ bản (10k–500k)</button>
+          <button class="chip" onclick="setSpeedLevel('real', this)">Thực chiến (15k–9.850k)</button>
+          <button class="chip" onclick="setSpeedLevel('pro', this)">Bill lớn / Tour (1tr–85tr)</button>
+        </div>
+        <div class="chip-group">
+          <span class="chip-label">Đếm ngược:</span>
+          <button class="chip" onclick="setTimerSec(3, this)">3s</button>
+          <button class="chip active" onclick="setTimerSec(5, this)">5s</button>
+          <button class="chip" onclick="setTimerSec(8, this)">8s</button>
+          <button class="chip" onclick="setTimerSec(0, this)">Tự do</button>
+          <button class="chip active" id="btnSplitToggle" onclick="toggleSplitGuide()">✂️ Vạch 4 số 0</button>
+        </div>
+      </div>
+
+      <div class="reflex-stage">
+        <div class="ctx-badge" id="spCtx">☕ Cà phê sữa đá phố cổ</div>
+        <div class="big-vnd" id="spVnd">35.000 ₫</div>
+        <div class="split-4" id="spSplit"><span class="wan-part">3</span><span class="sep">|</span><span>5000</span></div>
+        <div class="timer-track"><div class="timer-fill" id="spTimerFill"></div></div>
+        <div class="timer-txt" id="spTimerTxt">Còn 5.0 giây — Hãy đọc to bằng tiếng Trung!</div>
+
+        <div class="answer-box" id="spAnswer">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+            <div>
+              <div class="zh-main" id="spZh">三萬五千越盾</div>
+              <div class="zh-short" id="spShort">🗣️ HDV nói nhanh: 三萬五</div>
+            </div>
+            <button class="btn btn-pink" onclick="speakCurrentSpeed()">🔊 Nghe mẫu</button>
+          </div>
+          <div class="py-line" id="spPy">Sān wàn wǔqiān Yuèdùn</div>
+          <div class="fx-mini" id="spFx">💱 Quy đổi nhanh: ≈ 44 TWD · ≈ 10 CNY · ≈ 1.4 USD</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-mint" id="btnRevealSpeed" onclick="revealSpeed()">👁️ Mở đáp án &amp; Nghe (Space)</button>
+          <button class="btn btn-pink" id="btnSpeedOk" style="display:none" onclick="markSpeed(true)">✅ Đọc trôi chảy (+10)</button>
+          <button class="btn btn-amber" id="btnSpeedRetry" style="display:none" onclick="markSpeed(false)">🔄 Hơi khựng (Câu tiếp)</button>
+          <button class="btn btn-soft" onclick="nextSpeed()">⏭️ Đổi số khác</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: LISTENING REFLEX -->
+  <section class="panel" id="panel-listen">
+    <div class="card">
+      <div class="control-bar">
+        <div class="chip-group">
+          <span class="chip-label">Kiểu luyện:</span>
+          <button class="chip active" onclick="setListenMode('mcq', this)">🎯 4 đáp án (Bẫy số 0)</button>
+          <button class="chip" onclick="setListenMode('type', this)">⌨️ Tự gõ số VND</button>
+        </div>
+        <div class="chip-group">
+          <span class="chip-label">Mức độ:</span>
+          <button class="chip active" onclick="setListenLevel('normal', this)">Thường gặp (10k–5tr)</button>
+          <button class="chip" onclick="setListenLevel('hard', this)">Số lẻ &amp; Bill lớn (15k–45tr)</button>
+        </div>
+      </div>
+
+      <div class="reflex-stage">
+        <div class="ctx-badge">🎧 Nghe khách / thu ngân đọc giá → Phản xạ ra đúng số VND</div>
+        <div class="btn-row" style="margin-top:8px">
+          <button class="btn btn-pink" style="font-size:16px;padding:14px 26px" onclick="playListenAudio()">🔊 Nghe giá tiền</button>
+          <button class="btn btn-outline" onclick="playListenAudio(0.75)">🐢 Nghe chậm</button>
+        </div>
+        <div id="lsPromptHint" style="margin-top:10px;font-size:13px;color:var(--muted);font-weight:600">Bấm "Nghe giá tiền" rồi chọn đúng số VND (cẩn thận lệch 1 số 0!)</div>
+
+        <div class="opt-grid" id="lsOptGrid"></div>
+
+        <div class="type-row" id="lsTypeRow" style="display:none">
+          <input type="text" id="lsTypeInput" inputmode="numeric" placeholder="VD: 350000" onkeydown="if(event.key==='Enter') checkListenType()">
+          <button class="btn btn-mint" onclick="checkListenType()">Kiểm tra</button>
+        </div>
+
+        <div class="answer-box" id="lsFeedback"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-soft" onclick="nextListen()">⏭️ Câu nghe tiếp theo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXCHANGE & MENTAL MATH -->
+  <section class="panel" id="panel-exchange">
+    <div class="card">
+      <h3 class="card-title">📊 Tỷ giá tham khảo hôm nay <span style="font-size:12.5px;font-weight:600;color:var(--muted)">(Bạn có thể sửa trực tiếp theo giá tiệm vàng / sân bay)</span></h3>
+      <div class="rate-grid">
+        <div class="rate-item"><label>🇹🇼 1 Đài tệ (TWD) = ? VND</label><input type="number" id="rateTWD" value="800" onchange="saveRates()"></div>
+        <div class="rate-item"><label>🇨🇳 1 Nhân dân tệ (CNY) = ? VND</label><input type="number" id="rateCNY" value="3550" onchange="saveRates()"></div>
+        <div class="rate-item"><label>🇺🇸 1 Đô la Mỹ (USD) = ? VND</label><input type="number" id="rateUSD" value="25500" onchange="saveRates()"></div>
+        <div class="rate-item"><label>🇭🇰 1 Đô Hồng Kông (HKD) = ? VND</label><input type="number" id="rateHKD" value="3250" onchange="saveRates()"></div>
+        <div class="rate-item"><label>🇸🇬 1 Đô Singapore (SGD) = ? VND</label><input type="number" id="rateSGD" value="19000" onchange="saveRates()"></div>
+      </div>
+      <div class="tricks-grid">
+        <div class="trick-card"><b>🇹🇼 Mẹo nhẩm VND ↔ Đài tệ (TWD)</b>Bỏ 3 số 0 rồi <b>chia 0.8</b> (hoặc nhân 1.25).<br>VD: <code>400.000₫</code> → <code>400 ÷ 0.8 = 500 TWD</code>.</div>
+        <div class="trick-card"><b>🇨🇳 Mẹo nhẩm VND ↔ Nhân dân tệ (CNY)</b>Bỏ 3 số 0 rồi <b>chia 3.5</b> (nhanh gọn).<br>VD: <code>350.000₫</code> → <code>350 ÷ 3.5 ≈ 100 CNY</code>.</div>
+        <div class="trick-card"><b>🇺🇸 Mẹo nhẩm VND ↔ USD</b>100 USD ≈ <b>2,55 triệu</b> (<code>兩百五十五萬</code>).<br>VD: <code>500.000₫ ≈ 20 USD</code> · <code>1.000.000₫ ≈ 39 USD</code>.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="control-bar">
+        <div class="chip-group">
+          <span class="chip-label">Chiều đổi:</span>
+          <button class="chip active" onclick="setExDir('toVND', this)">Ngoại tệ → VND</button>
+          <button class="chip" onclick="setExDir('fromVND', this)">VND → Ngoại tệ</button>
+          <button class="chip" onclick="setExDir('mix', this)">Trộn 2 chiều</button>
+        </div>
+        <div class="chip-group">
+          <span class="chip-label">Loại tiền:</span>
+          <button class="chip active" onclick="setExCurr('ALL', this)">Tất cả</button>
+          <button class="chip" onclick="setExCurr('TWD', this)">TWD</button>
+          <button class="chip" onclick="setExCurr('CNY', this)">CNY</button>
+          <button class="chip" onclick="setExCurr('USD', this)">USD</button>
+        </div>
+      </div>
+      <div class="reflex-stage">
+        <div class="ctx-badge" id="exBadge">💱 Tình huống đổi tiền trên xe / sân bay</div>
+        <div style="font-size:clamp(20px,3.2vw,26px);font-weight:800;color:#0f172a;margin:8px auto;max-width:720px;line-height:1.4" id="exQuestion"></div>
+        <div class="opt-grid" id="exOptGrid"></div>
+        <div class="answer-box" id="exFeedback"></div>
+        <div class="btn-row">
+          <button class="btn btn-soft" onclick="nextExchange()">⏭️ Bài tập đổi tiền tiếp theo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ROLEPLAY & CHANGE-MAKING -->
+  <section class="panel" id="panel-roleplay">
+    <div class="card">
+      <h3 class="card-title">🪙 Luyện phản xạ Thối tiền siêu tốc (找零反應)</h3>
+      <div class="reflex-stage" style="padding:18px">
+        <div style="font-size:19px;font-weight:800;color:#0f172a;margin-bottom:10px" id="chPrompt"></div>
+        <div class="opt-grid" id="chOptGrid"></div>
+        <div class="answer-box" id="chFeedback"></div>
+        <div class="btn-row">
+          <button class="btn btn-soft" onclick="nextChange()">⏭️ Bài thối tiền tiếp theo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="control-bar">
+        <h3 class="card-title" style="margin:0">🧳 12 Tình huống HDV thực chiến</h3>
+        <div class="chip-group">
+          <button class="chip active" onclick="filterScenes('all', this)">Tất cả (12)</button>
+          <button class="chip" onclick="filterScenes('exchange', this)">Đổi tiền &amp; Mệnh giá</button>
+          <button class="chip" onclick="filterScenes('shopping', this)">Mua sắm &amp; Mặc cả</button>
+          <button class="chip" onclick="filterScenes('tour', this)">Tip, Vé &amp; Hải sản</button>
+        </div>
+      </div>
+      <div class="scene-grid" id="sceneGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: INSTANT CALCULATOR & 9 BANKNOTES -->
+  <section class="panel" id="panel-calc">
+    <div class="card">
+      <h3 class="card-title">🧮 Máy Đọc Tiền Việt &amp; Đổi Tiền Tức Thì</h3>
+      <div class="calc-input-row">
+        <input class="calc-input" type="text" id="calcInput" inputmode="numeric" value="1250000" placeholder="Nhập số tiền VND..." oninput="updateCalc()">
+        <button class="btn btn-pink" onclick="speakCalc()">🔊 Đọc tiếng Trung</button>
+        <button class="btn btn-mint" onclick="speakCalcQuote()">🗣️ Đọc cả câu báo giá</button>
+      </div>
+      <div class="chip-group" style="margin-bottom:14px">
+        <span class="chip-label">Chọn nhanh:</span>
+        <button class="chip" onclick="setCalcVal(20000)">20k</button>
+        <button class="chip" onclick="setCalcVal(50000)">50k</button>
+        <button class="chip" onclick="setCalcVal(125000)">125k</button>
+        <button class="chip" onclick="setCalcVal(350000)">350k</button>
+        <button class="chip" onclick="setCalcVal(500000)">500k</button>
+        <button class="chip" onclick="setCalcVal(1250000)">1,25tr</button>
+        <button class="chip" onclick="setCalcVal(3850000)">3,85tr</button>
+        <button class="chip" onclick="setCalcVal(12500000)">12,5tr</button>
+      </div>
+      <div class="answer-box show" style="max-width:100%;margin-top:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <div class="zh-main" id="calcZh">一百二十五萬越盾</div>
+            <div class="zh-short" id="calcShort">🗣️ HDV nói tắt: 一百二十五萬</div>
+          </div>
+          <div class="split-4" id="calcSplit"><span class="wan-part">125</span><span class="sep">|</span><span>0000</span></div>
+        </div>
+        <div class="py-line" id="calcPy">Yìbǎi èrshíwǔ wàn Yuèdùn</div>
+        <div class="fx-mini" id="calcSentence" style="font-weight:700;color:#0f766e"></div>
+        <div class="fx-cards" id="calcFxCards"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">💵 Nhận diện 9 tờ tiền Việt Nam &amp; Cảnh báo dễ nhầm cho khách</h3>
+      <div class="notes-grid" id="notesGrid"></div>
+    </div>
+  </section>
+</main>
+<div class="speak-pill" id="speakPill" aria-live="polite"></div>
+
+<script>
+// ================= STATE =================
+var IS_SIMP = false;
+var SHOW_PY = true;
+var SHOW_SPLIT = true;
+var SPEECH_RATE = 1.0;
+var STREAK = 0;
+var SCORE = 0;
+
+var RATES = { TWD: 800, CNY: 3550, USD: 25500, HKD: 3250, SGD: 19000 };
+try {
+  var savedRates = JSON.parse(localStorage.getItem('nhung_vnd_rates_v1') || 'null');
+  if (savedRates && savedRates.TWD) RATES = Object.assign(RATES, savedRates);
+} catch (e) {}
+
+// Traditional -> Simplified character map for currency & tour guide phrases
+var T2S_MAP = {
+  '萬':'万','億':'亿','兩':'两','塊':'块','圓':'圆','幣':'币','匯':'汇','換':'换','臺':'台',
+  '灣':'湾','國':'国','邊':'边','點':'点','錢':'钱','銀':'银','館':'馆','飯':'饭','麵':'面',
+  '魚':'鱼','蝦':'虾','鮮':'鲜','買':'买','賣':'卖','貴':'贵','這':'这','個':'个','們':'们',
+  '來':'来','會':'会','說':'说','請':'请','謝':'谢','對':'对','給':'给','張':'张','藍':'蓝',
+  '綠':'绿','紅':'红','顏':'颜','錯':'错','別':'别','總':'总','計':'计','約':'约','實':'实',
+  '際':'际','現':'现','場':'场','機':'机','網':'网','號':'号','碼':'码','車':'车','導':'导',
+  '遊':'游','團':'团','費':'费','護':'护','時':'时','間':'间','嗎':'吗','還':'还','進':'进',
+  '點':'点','幫':'帮','嗎':'吗','沒':'没','關':'关','係':'系','問':'问','題':'题','樣':'样',
+  '經':'经','濟':'济','單':'单','雙':'双','條':'条','區':'区','裡':'里','頭':'头','開':'开',
+  '關':'关','門':'门','廳':'厅','價':'价','格':'格','殺':'杀','讓':'让','體':'体','驗':'验',
+  '較':'较','為':'为','應':'应','該':'该','準':'准','備':'备','預':'预','訂':'订','記':'记',
+  '得':'得','聽':'听','看':'看','讀':'读','寫':'写','練':'练','習':'习','數':'数','發':'发',
+  '票':'票','稅':'税','歐':'欧','韓':'韩','港':'港','新':'新','坡':'坡','澳':'澳','門':'门',
+  '當':'当','熱':'热','帶':'带','氣':'气','溫':'温','乾':'干','淨':'净','舊':'旧','破':'破',
+  '損':'损','補':'补','夠':'够','減':'减','滿':'满','送':'送','贈':'赠','品':'品','質':'质',
+  '量':'量','重':'重','輕':'轻','長':'长','短':'短','寬':'宽','窄':'窄','遠':'远','近':'近'
+};
+function t2s(str) {
+  if (!IS_SIMP || !str) return str;
+  return str.replace(/./g, function(ch){ return T2S_MAP[ch] || ch; });
+}
+
+// ================= VIETNAMESE NUMBER -> CHINESE CONVERTER =================
+var DIG_ZH = ['零','一','二','三','四','五','六','七','八','九'];
+var DIG_PY = ['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ'];
+
+function sectionToZh(n, isTopSection) {
+  var q = Math.floor(n / 1000);
+  var b = Math.floor((n % 1000) / 100);
+  var s = Math.floor((n % 100) / 10);
+  var g = n % 10;
+  var zh = '', py = [];
+  var needZero = false;
+
+  if (q > 0) {
+    zh += (q === 2 ? '兩' : DIG_ZH[q]) + '千';
+    py.push((q === 2 ? 'liǎng' : DIG_PY[q]) + 'qiān');
+  } else if (!isTopSection && (b > 0 || s > 0 || g > 0)) {
+    needZero = true;
+  }
+
+  if (b > 0) {
+    if (needZero) { zh += '零'; py.push('líng'); needZero = false; }
+    zh += (b === 2 ? '兩' : DIG_ZH[b]) + '百';
+    py.push((b === 2 ? 'liǎng' : DIG_PY[b]) + 'bǎi');
+  } else if (q > 0 && (s > 0 || g > 0)) {
+    needZero = true;
+  }
+
+  if (s > 0) {
+    if (needZero) { zh += '零'; py.push('líng'); needZero = false; }
+    if (s === 1 && q === 0 && b === 0 && isTopSection) {
+      zh += '十'; py.push('shí');
+    } else {
+      zh += DIG_ZH[s] + '十'; py.push(DIG_PY[s] + 'shí');
+    }
+  } else if ((q > 0 || b > 0) && g > 0) {
+    needZero = true;
+  }
+
+  if (g > 0) {
+    if (needZero) { zh += '零'; py.push('líng'); }
+    zh += (g === 2 && q === 0 && b === 0 && s === 0 && isTopSection) ? '兩' : DIG_ZH[g];
+    py.push((g === 2 && q === 0 && b === 0 && s === 0 && isTopSection) ? 'liǎng' : DIG_PY[g]);
+  }
+  return { zh: zh, py: py.join(' ') };
+}
+
+function vndToChinese(num) {
+  num = Math.max(0, Math.floor(Number(num) || 0));
+  if (num === 0) return { full: '零越盾', short: '零', py: 'líng Yuèdùn', plainZh: '零' };
+  var yi = Math.floor(num / 100000000);
+  var wan = Math.floor((num % 100000000) / 10000);
+  var rem = num % 10000;
+
+  var zhParts = [], pyParts = [];
+  if (yi > 0) {
+    var rYi = sectionToZh(yi, true);
+    zhParts.push(rYi.zh + '億');
+    pyParts.push(rYi.py + ' yì');
+  }
+  if (wan > 0) {
+    var rWan = sectionToZh(wan, yi === 0);
+    if (yi > 0 && wan < 1000 && rWan.zh.indexOf('零') !== 0) {
+      zhParts.push('零' + rWan.zh + '萬');
+      pyParts.push('líng ' + rWan.py + ' wàn');
+    } else {
+      zhParts.push(rWan.zh + '萬');
+      pyParts.push(rWan.py + ' wàn');
+    }
+  }
+  if (rem > 0) {
+    var rRem = sectionToZh(rem, yi === 0 && wan === 0);
+    if ((yi > 0 || wan > 0) && rem < 1000 && rRem.zh.indexOf('零') !== 0) {
+      zhParts.push('零' + rRem.zh);
+      pyParts.push('líng ' + rRem.py);
+    } else {
+      zhParts.push(rRem.zh);
+      pyParts.push(rRem.py);
+    }
+  }
+
+  var plainZh = zhParts.join('');
+  var plainPy = pyParts.join(' ');
+
+  // Natural colloquial tour-guide shorthand (strictly unambiguous: 兩萬五千 -> 兩萬五, 三十七萬五千 -> 三十七萬五)
+  var shortZh = plainZh;
+  if (yi === 0 && wan > 0 && wan < 100 && rem > 0 && rem % 1000 === 0) {
+    shortZh = zhParts[0] + (rem === 2000 ? '二' : DIG_ZH[rem / 1000]);
+  }
+
+  return {
+    full: plainZh + '越盾',
+    short: shortZh,
+    py: plainPy + ' Yuèdùn',
+    plainZh: plainZh
+  };
+}
+
+function fmtVnd(n) {
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫';
+}
+function fmtNum(n) {
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function renderSplit4(n) {
+  var s = String(Math.floor(n));
+  if (s.length <= 4) return '<span>' + s + '</span>';
+  var head = s.slice(0, -4);
+  var tail = s.slice(-4);
+  return '<span class="wan-part">' + head + ' 萬</span><span class="sep">|</span><span>' + tail + '</span>';
+}
+
+// ================= STUDIO MP3 SPEECH ENGINE v8.21 (100% Self-Hosted · Offline · Google Meet Safe) =================
+var STUDIO_BASE = './audio/vnd-reflex/';
+var INLINE_AUDIO = {};
+
+var STUDIO_ATOMS = [
+  ['這個總共是', 'w_this_total'],
+  ['大約合', 'w_approx'],
+  ['總共是', 'w_total'],
+  ['人民幣', 'w_cny'],
+  ['越盾', 'w_vnd'],
+  ['台幣', 'w_twd'],
+  ['美金', 'w_usd'],
+  ['港幣', 'w_hkd'],
+  ['新幣', 'w_sgd'],
+  ['找您', 'w_change'],
+  ['收您', 'w_recv'],
+  ['塊', 'w_kuai'],
+  ['億', 'u_100m'],
+  ['萬', 'u_10k'],
+  ['千', 'u_1k'],
+  ['百', 'u_100'],
+  ['十', 'u_10'],
+  ['點', 'u_dot'],
+  ['零', 'd_0'],
+  ['一', 'd_1'],
+  ['二', 'd_2'],
+  ['兩', 'd_2b'],
+  ['三', 'd_3'],
+  ['四', 'd_4'],
+  ['五', 'd_5'],
+  ['六', 'd_6'],
+  ['七', 'd_7'],
+  ['八', 'd_8'],
+  ['九', 'd_9']
+];
+
+var S2T_MAP = {
+  '两':'兩','万':'萬','亿':'億','块':'塊','点':'點','币':'幣','这':'這','个':'個',
+  '总':'總','约':'約','银':'銀','钱':'錢','张':'張','换':'換','请':'請','们':'們',
+  '来':'來','为':'為','对':'對','说':'說','买':'買','卖':'賣','贵':'貴','还':'還',
+  '给':'給','进':'進','过':'過','里':'裡','后':'後','长':'長','开':'開','关':'關'
+};
+function normTrad(str) {
+  return String(str || '').split('').map(function(ch){ return S2T_MAP[ch] || ch; }).join('');
+}
+
+var _audioPool = {};
+var _curAudio = null;
+var _playToken = 0;
+var _pillTimer = null;
+
+function _getAudioSrc(key) {
+  if (INLINE_AUDIO && INLINE_AUDIO[key]) return INLINE_AUDIO[key];
+  return STUDIO_BASE + key + '.mp3';
+}
+
+function _preloadKey(key) {
+  if (!_audioPool[key]) {
+    var a = new Audio();
+    a.preload = 'auto';
+    a.setAttribute('controlsList', 'nodownload');
+    a.src = _getAudioSrc(key);
+    _audioPool[key] = a;
+  }
+  return _audioPool[key];
+}
+
+function _showSpeakPill(msg, ms) {
+  var p = document.getElementById('speakPill');
+  if (!p) return;
+  p.textContent = msg;
+  p.classList.add('show');
+  if (_pillTimer) clearTimeout(_pillTimer);
+  _pillTimer = setTimeout(function(){ p.classList.remove('show'); }, ms || 3000);
+}
+function _hideSpeakPill() {
+  var p = document.getElementById('speakPill');
+  if (p) p.classList.remove('show');
+}
+
+function _stopAllSpeech() {
+  _playToken++;
+  if (_curAudio) {
+    try {
+      _curAudio.onended = null;
+      _curAudio.onerror = null;
+      _curAudio.pause();
+      _curAudio.currentTime = 0;
+    } catch (e) {}
+    _curAudio = null;
+  }
+}
+
+function _matchRoleplayKey(tradText) {
+  if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) return null;
+  for (var i = 0; i < SCENARIOS.length; i++) {
+    if (normTrad(SCENARIOS[i].zh) === tradText || SCENARIOS[i].zh === tradText) {
+      return 'rp_' + (i < 9 ? '0' + (i + 1) : '' + (i + 1));
+    }
+  }
+  return null;
+}
+
+function _tokenizeStudio(tradText) {
+  var keys = [];
+  var i = 0;
+  while (i < tradText.length) {
+    var matched = false;
+    for (var j = 0; j < STUDIO_ATOMS.length; j++) {
+      var tok = STUDIO_ATOMS[j][0];
+      if (tradText.indexOf(tok, i) === i) {
+        keys.push(STUDIO_ATOMS[j][1]);
+        i += tok.length;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) i++;
+  }
+  return keys;
+}
+
+function _playKeyQueue(keys, rate, displayLabel, isSentence) {
+  _stopAllSpeech();
+  if (!keys.length) return;
+  var tok = _playToken;
+  // Preload first 3 clips right away for zero-gap playback
+  for (var k = 0; k < Math.min(keys.length, 3); k++) _preloadKey(keys[k]);
+
+  var idx = 0;
+  var effectiveRate = isSentence
+    ? Math.min(1.4, Math.max(0.7, rate))
+    : Math.min(1.5, Math.max(0.8, rate * 1.12));
+
+  _showSpeakPill('🔊 Studio Đài Loan: ' + displayLabel, isSentence ? 12000 : 5000);
+
+  function step() {
+    if (tok !== _playToken) return;
+    if (idx >= keys.length) {
+      _curAudio = null;
+      _hideSpeakPill();
+      return;
+    }
+    var key = keys[idx++];
+    if (idx < keys.length) _preloadKey(keys[idx]);
+
+    var a = new Audio(_getAudioSrc(key));
+    a.setAttribute('controlsList', 'nodownload');
+    try { a.playbackRate = effectiveRate; } catch (e) {}
+    _curAudio = a;
+    a.onended = function () {
+      if (tok === _playToken) step();
+    };
+    a.onerror = function () {
+      if (tok === _playToken) step();
+    };
+    var p = a.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () {
+        if (tok === _playToken) {
+          _showSpeakPill('🔇 Hãy chạm nút 🔊 để bật âm thanh', 2600);
+        }
+      });
+    }
+  }
+  step();
+}
+
+function _updateVoiceSrcBtn() {
+  var btn = document.getElementById('btnVoiceSrc');
+  if (!btn) return;
+  btn.textContent = '🎙️ Giọng Studio (Offline)';
+  btn.classList.add('active');
+}
+
+function cycleVoiceSrc() {
+  speakZh('五萬越盾');
+}
+
+function speakZh(text, customRate) {
+  var raw = String(text || '').trim();
+  if (!raw) return;
+  var trad = normTrad(raw);
+  var rate = customRate || SPEECH_RATE || 1.0;
+
+  // 1. Exact full-sentence Roleplay Studio MP3
+  var rpKey = _matchRoleplayKey(trad);
+  if (rpKey) {
+    _playKeyQueue([rpKey], rate, t2s(trad).slice(0, 26) + '…', true);
+    return;
+  }
+
+  // 2. Seamless atomic Studio MP3 stitcher (any number, currency, exchange, or change phrase)
+  var keys = _tokenizeStudio(trad);
+  if (keys.length) {
+    _playKeyQueue(keys, rate, t2s(trad), false);
+    return;
+  }
+}
+
+// ================= GLOBAL CONTROLS =================
+function updateScoreBadge() {
+  document.getElementById('scoreBadge').textContent = '🔥 ' + STREAK + ' · ⭐ ' + SCORE;
+}
+function addScore(ok) {
+  if (ok) { STREAK++; SCORE += 10; }
+  else { STREAK = 0; }
+  _updateVoiceSrcBtn();
+  updateScoreBadge();
+}
+function toggleScript() {
+  IS_SIMP = !IS_SIMP;
+  var btn = document.getElementById('btnScript');
+  btn.textContent = IS_SIMP ? '简 Giản thể' : '繁 Phồn thể';
+  btn.classList.toggle('active', !IS_SIMP);
+  refreshAllText();
+}
+function togglePy() {
+  SHOW_PY = !SHOW_PY;
+  var btn = document.getElementById('btnPy');
+  btn.textContent = SHOW_PY ? 'Pinyin: Hiện' : 'Pinyin: Ẩn';
+  btn.classList.toggle('active', SHOW_PY);
+  document.querySelectorAll('.py-line, .scene-py, .note-py').forEach(function(el){
+    el.style.display = SHOW_PY ? '' : 'none';
+  });
+}
+function cycleRate() {
+  var list = [0.8, 1.0, 1.15];
+  var idx = (list.indexOf(SPEECH_RATE) + 1) % list.length;
+  SPEECH_RATE = list[idx];
+  document.getElementById('btnRate').textContent = '🔊 Tốc độ: ' + SPEECH_RATE.toFixed(1) + 'x';
+}
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+  if (id !== 'speed') stopSpeedTimer();
+}
+
+// ================= TAB 1: SPEED READ REFLEX =================
+var SPEED_LEVEL = 'basic';
+var TIMER_SEC = 5;
+var SPEED_CUR = { vnd: 35000, ctx: '☕ Cà phê sữa đá' };
+var SPEED_TIMER_ID = null;
+var SPEED_REVEALED = false;
+
+var SPEED_POOLS = {
+  basic: [
+    [10000,'💧 Chai nước suối'], [15000,'🥖 Bánh mì thịt'], [20000,'🥥 Dừa tươi ven biển'],
+    [25000,'☕ Cà phê sữa đá'], [30000,'🍜 Bát phở sáng'], [35000,'🧋 Trà sữa trân châu'],
+    [45000,'🍲 Bún chả Hà Nội'], [50000,'🚕 Cước taxi gần'], [65000,'🥭 1kg xoài cát'],
+    [75000,'🎟️ Vé bảo tàng'], [80000,'💆 Tip massage chân'], [95000,'🍧 Chè thập cẩm 2 ly'],
+    [100000,'👒 Nón lá vẽ tay'], [120000,'🍽️ Cơm niêu 1 người'], [150000,'☕ 1 gói cà phê rang'],
+    [180000,'📱 SIM 4G du lịch 7 ngày'], [200000,'🛍️ Quà lưu niệm chợ Đầm'], [250000,'💆 Massage toàn thân 60p'],
+    [300000,'🚐 Xe đón sân bay'], [350000,'🦞 1 đĩa tôm nướng'], [450000,'🎟️ Vé tắm bùn khoáng'],
+    [500000,'🏨 Tiền đặt cọc phòng']
+  ],
+  real: [
+    [125000,'🍜 Phở + chả giò 2 người'], [165000,'☕ Cà phê + bánh ngọt'], [225000,'🚕 Taxi ra sân bay Cam Ranh'],
+    [275000,'🛍️ Hạt điều rang muối'], [320000,'🎟️ Vé du thuyền sông Hàn'], [375000,'🦀 1kg ghẹ hấp'],
+    [480000,'💆 Combo spa 90 phút'], [550000,'🎟️ Tour 3 đảo cơ bản'], [640000,'🦐 Bữa hải sản 2 người'],
+    [780000,'🛍️ 2 hộp yến sào quà tặng'], [850000,'🎢 Vé cáp treo Bà Nà'], [950000,'🎟️ Vé VinWonders người lớn'],
+    [1050000,'🍽️ Bữa tối gia đình 4 người'], [1250000,'🚐 Thuê xe riêng nửa ngày'], [1480000,'🦞 Tôm hùm bông nướng phô mai'],
+    [1850000,'🏨 1 đêm khách sạn 4 sao'], [2350000,'🛍️ Mua sắm đặc sản đoàn nhỏ'], [3600000,'🚤 Thuê cano riêng đi đảo'],
+    [4750000,'🍽️ Tiệc hải sản 10 khách'], [6800000,'🏨 2 phòng resort ven biển'], [9850000,'💼 Chi phí option tour cả đoàn']
+  ],
+  pro: [
+    [1200000,'🚐 Xe 16 chỗ đón tiễn'], [2450000,'🎟️ Vé tham quan nhóm 4 khách'], [3500000,'🏨 2 đêm resort 5 sao'],
+    [5250000,'🦞 Tiệc tôm hùm đoàn 8 người'], [7800000,'🛍️ Hóa đơn cửa hàng ngọc trai'], [10500000,'✈️ Đổi 3 vé máy bay nội địa'],
+    [12500000,'💼 Tiền thanh toán land tour'], [15800000,'🏨 Đặt phòng đoàn 10 khách'], [22000000,'🚤 Charter du thuyền riêng'],
+    [35500000,'💼 Tổng quyết toán đoàn 15 khách'], [48000000,'🏨 Hợp đồng khách sạn 3 đêm'], [85000000,'✈️ Gói tour VIP 5 ngày 4 đêm']
+  ]
+};
+
+function setSpeedLevel(lv, el) {
+  SPEED_LEVEL = lv;
+  el.parentElement.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+  nextSpeed();
+}
+function setTimerSec(sec, el) {
+  TIMER_SEC = sec;
+  el.parentElement.querySelectorAll('.chip').forEach(function(c){
+    if (c.id !== 'btnSplitToggle') c.classList.remove('active');
+  });
+  el.classList.add('active');
+  nextSpeed();
+}
+function toggleSplitGuide() {
+  SHOW_SPLIT = !SHOW_SPLIT;
+  document.getElementById('btnSplitToggle').classList.toggle('active', SHOW_SPLIT);
+  document.getElementById('spSplit').style.display = SHOW_SPLIT ? 'inline-flex' : 'none';
+}
+function stopSpeedTimer() {
+  if (SPEED_TIMER_ID) { clearInterval(SPEED_TIMER_ID); SPEED_TIMER_ID = null; }
+}
+function nextSpeed() {
+  stopSpeedTimer();
+  SPEED_REVEALED = false;
+  var pool = SPEED_POOLS[SPEED_LEVEL];
+  var pick = pool[Math.floor(Math.random() * pool.length)];
+  SPEED_CUR = { vnd: pick[0], ctx: pick[1] };
+
+  document.getElementById('spCtx').textContent = SPEED_CUR.ctx;
+  document.getElementById('spVnd').textContent = fmtVnd(SPEED_CUR.vnd);
+  document.getElementById('spSplit').innerHTML = renderSplit4(SPEED_CUR.vnd);
+  document.getElementById('spSplit').style.display = SHOW_SPLIT ? 'inline-flex' : 'none';
+
+  document.getElementById('spAnswer').classList.remove('show');
+  document.getElementById('btnRevealSpeed').style.display = '';
+  document.getElementById('btnSpeedOk').style.display = 'none';
+  document.getElementById('btnSpeedRetry').style.display = 'none';
+
+  var fill = document.getElementById('spTimerFill');
+  var txt = document.getElementById('spTimerTxt');
+  if (TIMER_SEC > 0) {
+    var left = TIMER_SEC * 10;
+    var total = left;
+    fill.style.width = '100%';
+    txt.textContent = 'Còn ' + TIMER_SEC.toFixed(1) + ' giây — Hãy nói to bằng tiếng Trung!';
+    SPEED_TIMER_ID = setInterval(function(){
+      left--;
+      fill.style.width = Math.max(0, (left / total) * 100) + '%';
+      if (left <= 0) {
+        stopSpeedTimer();
+        txt.textContent = '⏰ Hết giờ! Đáp án đã tự động mở để bạn đối chiếu.';
+        revealSpeed();
+      } else {
+        txt.textContent = 'Còn ' + (left / 10).toFixed(1) + ' giây — Đọc to bằng tiếng Trung!';
+      }
+    }, 100);
+  } else {
+    fill.style.width = '100%';
+    txt.textContent = 'Chế độ tự do — Đọc xong bấm Space hoặc "Mở đáp án".';
+  }
+}
+function renderSpeedAnswerText() {
+  var c = vndToChinese(SPEED_CUR.vnd);
+  document.getElementById('spZh').textContent = t2s(c.full);
+  document.getElementById('spShort').textContent = '🗣️ HDV nói nhanh: ' + t2s(c.short);
+  document.getElementById('spPy').textContent = c.py;
+  document.getElementById('spPy').style.display = SHOW_PY ? '' : 'none';
+  var twd = Math.round(SPEED_CUR.vnd / RATES.TWD);
+  var cny = Math.round(SPEED_CUR.vnd / RATES.CNY);
+  var usd = (SPEED_CUR.vnd / RATES.USD).toFixed(1);
+  document.getElementById('spFx').textContent =
+    '💱 Quy đổi nhanh: ≈ ' + fmtNum(twd) + ' TWD · ≈ ' + fmtNum(cny) + ' CNY · ≈ ' + usd + ' USD';
+}
+function revealSpeed() {
+  if (SPEED_REVEALED) return;
+  SPEED_REVEALED = true;
+  stopSpeedTimer();
+  renderSpeedAnswerText();
+  document.getElementById('spAnswer').classList.add('show');
+  document.getElementById('btnRevealSpeed').style.display = 'none';
+  document.getElementById('btnSpeedOk').style.display = '';
+  document.getElementById('btnSpeedRetry').style.display = '';
+  speakCurrentSpeed();
+}
+function speakCurrentSpeed() {
+  var c = vndToChinese(SPEED_CUR.vnd);
+  speakZh(c.full);
+}
+function markSpeed(ok) {
+  addScore(ok);
+  nextSpeed();
+}
+
+// ================= TAB 2: LISTENING REFLEX =================
+var LISTEN_MODE = 'mcq';
+var LISTEN_LEVEL = 'normal';
+var LISTEN_CUR = 250000;
+var LISTEN_ANSWERED = false;
+
+function setListenMode(m, el) {
+  LISTEN_MODE = m;
+  el.parentElement.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+  nextListen();
+}
+function setListenLevel(lv, el) {
+  LISTEN_LEVEL = lv;
+  el.parentElement.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+  nextListen();
+}
+function genListenVal() {
+  var arrNormal = [15000,25000,35000,50000,75000,85000,120000,150000,180000,250000,350000,450000,500000,650000,850000,1200000,1500000,2500000,3800000,5000000];
+  var arrHard = [125000,165000,245000,375000,485000,625000,1050000,1250000,1850000,2350000,3650000,4750000,6500000,8900000,12500000,18000000,24500000,35000000,42000000];
+  var pool = LISTEN_LEVEL === 'normal' ? arrNormal : arrHard;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+function buildZeroTrapOptions(ans) {
+  var set = [ans];
+  var candidates = [ans * 10, Math.round(ans / 10), ans + 10000, ans + 100000, Math.max(5000, ans - 100000), ans * 2];
+  candidates.forEach(function(v){
+    if (v >= 1000 && v <= 900000000 && set.indexOf(v) === -1 && set.length < 4) set.push(v);
+  });
+  while (set.length < 4) {
+    var r = ans + (set.length * 50000);
+    if (set.indexOf(r) === -1) set.push(r);
+  }
+  return set.sort(function(){ return Math.random() - 0.5; });
+}
+function nextListen() {
+  LISTEN_ANSWERED = false;
+  LISTEN_CUR = genListenVal();
+  document.getElementById('lsFeedback').classList.remove('show');
+  document.getElementById('lsTypeInput').value = '';
+
+  var grid = document.getElementById('lsOptGrid');
+  var typeRow = document.getElementById('lsTypeRow');
+  if (LISTEN_MODE === 'mcq') {
+    grid.style.display = 'grid';
+    typeRow.style.display = 'none';
+    var opts = buildZeroTrapOptions(LISTEN_CUR);
+    grid.innerHTML = opts.map(function(v){
+      return '<button class="opt-btn" onclick="checkListenMcq(' + v + ', this)">' + fmtVnd(v) + '</button>';
+    }).join('');
+  } else {
+    grid.style.display = 'none';
+    typeRow.style.display = 'flex';
+  }
+}
+function playListenAudio(rate) {
+  var c = vndToChinese(LISTEN_CUR);
+  speakZh(c.full, rate);
+}
+function showListenFeedback(ok, chosen) {
+  LISTEN_ANSWERED = true;
+  addScore(ok);
+  var c = vndToChinese(LISTEN_CUR);
+  var fb = document.getElementById('lsFeedback');
+  fb.innerHTML =
+    '<div style="font-weight:800;font-size:15px;color:' + (ok ? '#065f46' : '#991b1b') + ';margin-bottom:6px">' +
+    (ok ? '✅ Chính xác tuyệt đối! (+10 điểm)' : '❌ Suýt nữa! Bạn chọn ' + fmtVnd(chosen) + ' — Đáp án đúng là ' + fmtVnd(LISTEN_CUR)) +
+    '</div>' +
+    '<div class="zh-main" style="font-size:22px">' + t2s(c.full) + ' <span style="font-size:14px;color:#64748b">(' + renderSplit4(LISTEN_CUR) + ')</span></div>' +
+    '<div class="py-line" style="display:' + (SHOW_PY ? '' : 'none') + '">' + c.py + '</div>';
+  fb.classList.add('show');
+}
+function checkListenMcq(val, btn) {
+  if (LISTEN_ANSWERED) return;
+  var ok = (val === LISTEN_CUR);
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) {
+    document.querySelectorAll('#lsOptGrid .opt-btn').forEach(function(b){
+      if (b.textContent === fmtVnd(LISTEN_CUR)) b.classList.add('correct');
+    });
+  }
+  showListenFeedback(ok, val);
+}
+function checkListenType() {
+  if (LISTEN_ANSWERED) return;
+  var raw = document.getElementById('lsTypeInput').value.replace(/[^\d]/g, '');
+  if (!raw) return;
+  var val = parseInt(raw, 10);
+  showListenFeedback(val === LISTEN_CUR, val);
+}
+
+// ================= TAB 3: EXCHANGE & MENTAL MATH =================
+var EX_DIR = 'toVND';
+var EX_CURR = 'ALL';
+var EX_CUR = null;
+var EX_ANSWERED = false;
+
+function saveRates() {
+  RATES.TWD = Math.max(1, Number(document.getElementById('rateTWD').value) || 800);
+  RATES.CNY = Math.max(1, Number(document.getElementById('rateCNY').value) || 3550);
+  RATES.USD = Math.max(1, Number(document.getElementById('rateUSD').value) || 25500);
+  RATES.HKD = Math.max(1, Number(document.getElementById('rateHKD').value) || 3250);
+  RATES.SGD = Math.max(1, Number(document.getElementById('rateSGD').value) || 19000);
+  try { localStorage.setItem('nhung_vnd_rates_v1', JSON.stringify(RATES)); } catch (e) {}
+  updateCalc();
+  nextExchange();
+}
+function setExDir(d, el) {
+  EX_DIR = d;
+  el.parentElement.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+  nextExchange();
+}
+function setExCurr(c, el) {
+  EX_CURR = c;
+  el.parentElement.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('active'); });
+  el.classList.add('active');
+  nextExchange();
+}
+var CURR_META = {
+  TWD: { zh: '台幣', py: 'Táibì', unit: 'TWD', amounts: [500, 1000, 2000, 3000, 5000, 10000] },
+  CNY: { zh: '人民幣', py: 'Rénmínbì', unit: 'CNY', amounts: [100, 200, 500, 1000, 2000] },
+  USD: { zh: '美金', py: 'Měijīn', unit: 'USD', amounts: [20, 50, 100, 200, 300, 500] }
+};
+function nextExchange() {
+  EX_ANSWERED = false;
+  document.getElementById('exFeedback').classList.remove('show');
+  var keys = EX_CURR === 'ALL' ? ['TWD', 'CNY', 'USD'] : [EX_CURR];
+  var curCode = keys[Math.floor(Math.random() * keys.length)];
+  var meta = CURR_META[curCode];
+  var dir = EX_DIR === 'mix' ? (Math.random() < 0.5 ? 'toVND' : 'fromVND') : EX_DIR;
+  var rate = RATES[curCode];
+
+  var qText = '', ansVal = 0, ansLabel = '', opts = [], replyZh = '', replyPy = '';
+
+  if (dir === 'toVND') {
+    var amt = meta.amounts[Math.floor(Math.random() * meta.amounts.length)];
+    ansVal = Math.round((amt * rate) / 1000) * 1000;
+    ansLabel = fmtVnd(ansVal);
+    qText = 'Khách đưa ' + fmtNum(amt) + ' ' + meta.unit + ' (' + t2s(meta.zh) + ') muốn đổi sang tiền Việt. Với tỷ giá 1 ' + meta.unit + ' = ' + fmtNum(rate) + '₫, khoảng bao nhiêu VND?';
+    var traps = [ansVal, Math.round(ansVal * 0.8 / 1000) * 1000, Math.round(ansVal * 1.25 / 1000) * 1000, Math.round(ansVal / 10 / 1000) * 1000 || ansVal + 200000];
+    opts = Array.from(new Set(traps)).slice(0, 4);
+    while (opts.length < 4) opts.push(ansVal + opts.length * 100000);
+    opts = opts.sort(function(){ return Math.random() - 0.5; }).map(function(v){ return { val: v, label: fmtVnd(v) }; });
+
+    var cAmt = vndToChinese(amt).plainZh;
+    var cVnd = vndToChinese(ansVal);
+    replyZh = cAmt + '塊' + meta.zh + '大約可以換' + cVnd.full + '。';
+    replyPy = vndToChinese(amt).py.replace(' Yuèdùn','') + ' kuài ' + meta.py + ' dàyuē kěyǐ huàn ' + cVnd.py + '.';
+  } else {
+    var vndPool = [160000, 320000, 400000, 500000, 800000, 1000000, 1200000, 1600000, 2000000, 2550000];
+    var vndAmt = vndPool[Math.floor(Math.random() * vndPool.length)];
+    ansVal = Math.round(vndAmt / rate);
+    ansLabel = '≈ ' + fmtNum(ansVal) + ' ' + meta.unit;
+    qText = 'Hóa đơn / món quà giá ' + fmtVnd(vndAmt) + '. Khách hỏi bằng khoảng bao nhiêu ' + meta.unit + ' (' + t2s(meta.zh) + ')?';
+    var traps2 = [ansVal, Math.max(1, Math.round(ansVal * 0.75)), Math.round(ansVal * 1.3) + 2, Math.round(ansVal * 2) + 5];
+    opts = Array.from(new Set(traps2)).slice(0, 4).sort(function(){ return Math.random() - 0.5; }).map(function(v){
+      return { val: v, label: '≈ ' + fmtNum(v) + ' ' + meta.unit };
+    });
+    var cVnd2 = vndToChinese(vndAmt);
+    var cOut = vndToChinese(ansVal);
+    replyZh = cVnd2.full + '大約合' + cOut.plainZh + '塊' + meta.zh + '。';
+    replyPy = cVnd2.py + ' dàyuē hé ' + cOut.py.replace(' Yuèdùn','') + ' kuài ' + meta.py + '.';
+  }
+
+  EX_CUR = { ansVal: ansVal, ansLabel: ansLabel, replyZh: replyZh, replyPy: replyPy };
+  document.getElementById('exQuestion').textContent = qText;
+  document.getElementById('exOptGrid').innerHTML = opts.map(function(o){
+    return '<button class="opt-btn" onclick="checkExchange(' + o.val + ', this)">' + o.label + '</button>';
+  }).join('');
+}
+function checkExchange(val, btn) {
+  if (EX_ANSWERED) return;
+  EX_ANSWERED = true;
+  var ok = (val === EX_CUR.ansVal);
+  addScore(ok);
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) {
+    document.querySelectorAll('#exOptGrid .opt-btn').forEach(function(b){
+      if (b.textContent === EX_CUR.ansLabel) b.classList.add('correct');
+    });
+  }
+  var fb = document.getElementById('exFeedback');
+  fb.innerHTML =
+    '<div style="font-weight:800;font-size:15px;color:' + (ok ? '#065f46' : '#991b1b') + ';margin-bottom:6px">' +
+    (ok ? '✅ Tính nhẩm chuẩn không cần chỉnh! (+10 điểm)' : '❌ Đáp án chuẩn: ' + EX_CUR.ansLabel) +
+    '</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+    '<div class="zh-main" style="font-size:20px">🗣️ ' + t2s(EX_CUR.replyZh) + '</div>' +
+    '<button class="btn btn-pink" style="padding:8px 14px;font-size:13px" onclick="speakZh(EX_CUR.replyZh)">🔊 Nghe câu thoại</button>' +
+    '</div>' +
+    '<div class="py-line" style="display:' + (SHOW_PY ? '' : 'none') + '">' + EX_CUR.replyPy + '</div>';
+  fb.classList.add('show');
+  speakZh(EX_CUR.replyZh);
+}
+
+// ================= TAB 4: CHANGE-MAKING & 12 ROLEPLAY SCENARIOS =================
+var CH_CUR = null;
+var CH_ANSWERED = false;
+var CHANGE_LIST = [
+  { bill: 35000, paid: 50000 }, { bill: 65000, paid: 100000 }, { bill: 125000, paid: 200000 },
+  { bill: 175000, paid: 500000 }, { bill: 375000, paid: 500000 }, { bill: 420000, paid: 500000 },
+  { bill: 640000, paid: 1000000 }, { bill: 850000, paid: 1000000 }, { bill: 1350000, paid: 1500000 },
+  { bill: 1620000, paid: 2000000 }
+];
+function nextChange() {
+  CH_ANSWERED = false;
+  document.getElementById('chFeedback').classList.remove('show');
+  var item = CHANGE_LIST[Math.floor(Math.random() * CHANGE_LIST.length)];
+  var change = item.paid - item.bill;
+  var cBill = vndToChinese(item.bill), cPaid = vndToChinese(item.paid), cCh = vndToChinese(change);
+  var zh = '總共' + cBill.short + '，收您' + cPaid.short + '，找您' + cCh.full + '！';
+  var py = 'Zǒnggòng ' + cBill.py.replace(' Yuèdùn','') + ', shōu nín ' + cPaid.py.replace(' Yuèdùn','') + ', zhǎo nín ' + cCh.py + '!';
+  CH_CUR = { change: change, zh: zh, py: py };
+  document.getElementById('chPrompt').textContent =
+    '🧾 Hóa đơn ' + fmtVnd(item.bill) + ' · Khách đưa ' + fmtVnd(item.paid) + ' → Thối lại bao nhiêu?';
+
+  var opts = [change, change + 10000, Math.max(5000, change - 10000), change + 50000];
+  opts = Array.from(new Set(opts)).sort(function(){ return Math.random() - 0.5; });
+  document.getElementById('chOptGrid').innerHTML = opts.map(function(v){
+    return '<button class="opt-btn" onclick="checkChange(' + v + ', this)">' + fmtVnd(v) + '</button>';
+  }).join('');
+}
+function checkChange(val, btn) {
+  if (CH_ANSWERED) return;
+  CH_ANSWERED = true;
+  var ok = (val === CH_CUR.change);
+  addScore(ok);
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) {
+    document.querySelectorAll('#chOptGrid .opt-btn').forEach(function(b){
+      if (b.textContent === fmtVnd(CH_CUR.change)) b.classList.add('correct');
+    });
+  }
+  var fb = document.getElementById('chFeedback');
+  fb.innerHTML =
+    '<div style="font-weight:800;font-size:15px;color:' + (ok ? '#065f46' : '#991b1b') + ';margin-bottom:6px">' +
+    (ok ? '✅ Phản xạ thối tiền cực nhanh! (+10 điểm)' : '❌ Số tiền thối đúng là: ' + fmtVnd(CH_CUR.change)) +
+    '</div>' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+    '<div class="zh-main" style="font-size:19px">🗣️ ' + t2s(CH_CUR.zh) + '</div>' +
+    '<button class="btn btn-pink" style="padding:8px 14px;font-size:13px" onclick="speakZh(CH_CUR.zh)">🔊 Nghe</button>' +
+    '</div>' +
+    '<div class="py-line" style="display:' + (SHOW_PY ? '' : 'none') + '">' + CH_CUR.py + '</div>';
+  fb.classList.add('show');
+  speakZh(CH_CUR.zh);
+}
+
+var SCENARIOS = [
+  { cat:'exchange', tag:'Đổi tiền · Tỷ giá', q:'1. Khách hỏi đổi Đài tệ ở sân bay hay tiệm vàng lợi hơn?', zh:'機場的匯率比較差，我建議大家先在機場換一兩千塊台幣就好，進市區後我再帶大家去銀樓換，匯率好很多！', py:'Jīchǎng de huìlǜ bǐjiào chà, wǒ jiànyì dàjiā xiān zài jīchǎng huàn yì liǎng qiān kuài Táibì jiù hǎo, jìn shìqū hòu wǒ zài dài dàjiā qù yínlóu huàn, huìlǜ hǎo hěn duō!', tip:'銀樓 (yínlóu) = tiệm vàng (cách người Đài Loan gọi tiệm vàng đổi tiền rất tự nhiên).' },
+  { cat:'exchange', tag:'Cảnh báo mệnh giá', q:'2. Nhắc khách trên xe cẩn thận nhầm tờ 500.000₫ với tờ 20.000₫.', zh:'請大家特別注意！五十萬越盾是藍綠色的，跟兩萬塊的藍色非常像，付錢的時候一定要看清楚後面有幾個零喔！', py:'Qǐng dàjiā tèbié zhùyì! Wǔshí wàn Yuèdùn shì lánlǜsè de, gēn liǎng wàn kuài de lánsè fēicháng xiàng, fùqián de shíhou yídìng yào kàn qīngchu hòumiàn yǒu jǐ ge líng o!', tip:'Cặp dễ nhầm số 1 ở Việt Nam: 500k ↔ 20k và 100k ↔ 10k.' },
+  { cat:'exchange', tag:'Đổi tiền lẻ', q:'3. Khách chỉ có tờ 500.000₫ muốn đổi sang tiền lẻ đi chợ đêm.', zh:'沒問題，我可以幫您把這張五十萬換成兩張二十萬、一張五萬和五張一萬，逛夜市買小吃會方便很多。', py:'Méi wèntí, wǒ kěyǐ bāng nín bǎ zhè zhāng wǔshí wàn huàn chéng liǎng zhāng èrshí wàn, yì zhāng wǔ wàn hé wǔ zhāng yí wàn, guàng yèshì mǎi xiǎochī huì fāngbiàn hěn duō.', tip:'換零錢 (huàn língqián) = đổi tiền lẻ; 張 (zhāng) = lượng từ cho tờ tiền.' },
+  { cat:'exchange', tag:'Tiền rách / cũ', q:'4. Tiệm vàng từ chối nhận tờ USD bị rách góc hoặc cũ.', zh:'不好意思，越南這邊換美金要求紙鈔要新、不能有破損或摺痕，您有別張比較新的百元美鈔嗎？', py:'Bù hǎoyìsi, Yuènán zhèbiān huàn Měijīn yāoqiú zhǐchāo yào xīn, bù néng yǒu pòsǔn huò zhéhén, nín yǒu bié zhāng bǐjiào xīn de bǎiyuán Měichāo ma?', tip:'紙鈔 (zhǐchāo) = tiền giấy; 破損 (pòsǔn) = rách/hư hại.' },
+  { cat:'shopping', tag:'Mặc cả chợ đêm', q:'5. Giúp khách mặc cả chiếc túi cói ở chợ Đầm từ 350k xuống 250k.', zh:'老闆娘，這個包包三十五萬太貴了，我們團裡有好幾個人要買，算便宜一點，二十五萬可以嗎？', py:'Lǎobǎnniáng, zhège bāobao sānshíwǔ wàn tài guì le, wǒmen tuán lǐ yǒu hǎo jǐ ge rén yào mǎi, suàn piányi yìdiǎn, èrshíwǔ wàn kěyǐ ma?', tip:'算便宜一點 (suàn piányi yìdiǎn) = tính rẻ chút nhé (mềm mỏng, dễ thành công hơn 殺價).' },
+  { cat:'shopping', tag:'Bẫy giảm giá 打折', q:'6. Cửa hàng treo biển "Giảm 20%", giải thích cho khách bằng tiếng Trung.', zh:'這家店今天全館打八折，也就是便宜百分之二十！原本五十萬的東西，打完折只要四十萬越盾。', py:'Zhè jiā diàn jīntiān quánguǎn dǎ bā zhé, yě jiùshì piányi bǎifēnzhī èrshí! Yuánběn wǔshí wàn de dōngxi, dǎ wán zhé zhǐyào sìshí wàn Yuèdùn.', tip:'CẨN THẬN BẪY: Giảm 20% = 打八折 (dǎ bā zhé — trả 80%); Giảm 30% = 打七折!' },
+  { cat:'shopping', tag:'Quẹt thẻ vs Tiền mặt', q:'7. Khách hỏi có quẹt thẻ tín dụng được không và có tính phí không.', zh:'這家店可以刷信用卡，不過刷卡要多收百分之三的手續費；如果您付現金的話，老闆還可以免費送一包小禮物喔！', py:'Zhè jiā diàn kěyǐ shuā xìnyòngkǎ, búguò shuākǎ yào duō shōu bǎifēnzhī sān de shǒuxùfèi; rúguǒ nín fù xiànjīn de huà, lǎobǎn hái kěyǐ miǎnfèi sòng yì bāo xiǎo lǐwù o!', tip:'手續費 (shǒuxùfèi) = phí giao dịch; 付現金 (fù xiànjīn) = trả tiền mặt.' },
+  { cat:'shopping', tag:'Tách đơn / AA制', q:'8. Nhóm 4 khách muốn chia đều hóa đơn quán cà phê 260.000₫.', zh:'這張帳單總共二十六萬越盾，我們四個人平分的話，一個人剛好是六萬五千越盾。', py:'Zhè zhāng zhàngdān zǒnggòng èrshíliù wàn Yuèdùn, wǒmen sì ge rén píngfēn de huà, yí ge rén gānghǎo shì liù wàn wǔqiān Yuèdùn.', tip:'平分 (píngfēn) / AA制 = chia đều; 剛好 (gānghǎo) = vừa tròn.' },
+  { cat:'tour', tag:'Thu tiền Tip', q:'9. Thông báo lịch sự về tiền Tip (tiểu phí) cho tài xế & HDV cuối tour.', zh:'按照慣例，五天四夜的行程，司機和導遊的小費是每天每人十萬越盾，總共五十萬越盾，也可以折合台幣六百塊喔。', py:'Ànzhào guànlì, wǔ tiān sì yè de xíngchéng, sījī hé dǎoyóu de xiǎofèi shì měitiān měirén shí wàn Yuèdùn, zǒnggòng wǔshí wàn Yuèdùn, yě kěyǐ zhéhé Táibì liùbǎi kuài o.', tip:'折合 (zhéhé) = quy đổi tương đương sang loại tiền khác.' },
+  { cat:'tour', tag:'Hải sản tính ký', q:'10. Giải thích giá tôm hùm Nha Trang tính theo kg (tránh nhầm 1 cân Đài Loan = 600g).', zh:'提醒大家，越南算重量都是用「公斤」，不是台灣的台斤喔！這種龍蝦一公斤一百六十萬越盾，這隻八百公克，大約一百二十八萬。', py:'Tíxǐng dàjiā, Yuènán suàn zhòngliàng dōu shì yòng "gōngjīn", bú shì Táiwān de táijīn o! Zhè zhǒng lóngxiā yì gōngjīn yìbǎi liùshí wàn Yuèdùn, zhè zhī bābǎi gōngkè, dàyuē yìbǎi èrshíbā wàn.', tip:'Cực kỳ giá trị! 1 台斤 (Đài Loan) = 600g, 1 斤 (Trung Quốc) = 500g, còn VN dùng 公斤 = 1.000g.' },
+  { cat:'tour', tag:'Vé tham quan', q:'11. Báo giá vé VinWonders / cáp treo cho người lớn và trẻ em.', zh:'珍珠樂園的門票包含來回纜車，大人一張九十五萬越盾，身高一公尺到一公尺四的小朋友是七十一萬越盾。', py:'Zhēnzhū Lèyuán de ménpiào bāohán láihuí lǎnchē, dàrén yì zhāng jiǔshíwǔ wàn Yuèdùn, shēngāo yì gōngchǐ dào yì gōngchǐ sì de xiǎopéngyou shì qīshíyī wàn Yuèdùn.', tip:'來回纜車 (láihuí lǎnchē) = cáp treo khứ hồi; 公尺 (gōngchǐ) = mét (Đài Loan dùng 公尺 thay cho 米).' },
+  { cat:'tour', tag:'Mua SIM 4G', q:'12. Tư vấn khách mua SIM 4G du lịch tại sân bay.', zh:'這張七天吃到飽的 4G 上網卡只要十八萬越盾，大約台幣兩百二，網速很快，我馬上幫您裝好測試！', py:'Zhè zhāng qī tiān chīdàobǎo de 4G shàngwǎngkǎ zhǐyào shíbā wàn Yuèdùn, dàyuē Táibì liǎngbǎi èr, wǎngsù hěn kuài, wǒ mǎshàng bāng nín zhuāng hǎo cèshì!', tip:'吃到飽 (chīdàobǎo) = không giới hạn dung lượng (từ cực chuẩn Đài Loan!).' }
+];
+
+var CUR_SCENE_FILTER = 'all';
+function filterScenes(cat, el) {
+  CUR_SCENE_FILTER = cat;
+  el.parentElement.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+  renderScenes();
+}
+function renderScenes() {
+  var list = SCENARIOS.filter(function(s){ return CUR_SCENE_FILTER === 'all' || s.cat === CUR_SCENE_FILTER; });
+  document.getElementById('sceneGrid').innerHTML = list.map(function(s, idx){
+    return '<div class="scene-card">' +
+      '<div><span class="scene-tag">' + s.tag + '</span><div class="scene-q">' + s.q + '</div></div>' +
+      '<div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button class="btn btn-outline" style="padding:7px 12px;font-size:12.5px" onclick="toggleSceneAns(this)">👁️ Xem câu thoại HDV</button>' +
+          '<button class="btn btn-pink" style="padding:7px 12px;font-size:12.5px" onclick="speakZh(SCENARIOS[' + SCENARIOS.indexOf(s) + '].zh)">🔊 Nghe</button>' +
+        '</div>' +
+        '<div class="scene-ans">' +
+          '<div class="scene-zh">' + t2s(s.zh) + '</div>' +
+          '<div class="scene-py" style="display:' + (SHOW_PY ? '' : 'none') + '">' + s.py + '</div>' +
+          '<div class="scene-tip">💡 ' + s.tip + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+function toggleSceneAns(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  box.classList.toggle('show');
+  btn.textContent = box.classList.contains('show') ? '🙈 Ẩn câu thoại' : '👁️ Xem câu thoại HDV';
+}
+
+// ================= TAB 5: INSTANT CALCULATOR & 9 BANKNOTES =================
+function setCalcVal(v) {
+  document.getElementById('calcInput').value = v;
+  updateCalc();
+}
+function getCalcNum() {
+  var raw = (document.getElementById('calcInput').value || '').replace(/[^\d]/g, '');
+  return Math.min(999999999, parseInt(raw || '0', 10));
+}
+function updateCalc() {
+  var n = getCalcNum();
+  var c = vndToChinese(n);
+  document.getElementById('calcZh').textContent = t2s(c.full);
+  document.getElementById('calcShort').textContent = '🗣️ HDV nói tắt: ' + t2s(c.short);
+  document.getElementById('calcSplit').innerHTML = renderSplit4(n);
+  document.getElementById('calcPy').textContent = c.py;
+  document.getElementById('calcPy').style.display = SHOW_PY ? '' : 'none';
+
+  var twd = Math.round(n / RATES.TWD);
+  var cny = Math.round(n / RATES.CNY);
+  var usd = (n / RATES.USD).toFixed(2);
+  var hkd = Math.round(n / RATES.HKD);
+  var sgd = (n / RATES.SGD).toFixed(2);
+
+  var quoteZh = '這個總共是' + c.full + '，大約合台幣' + vndToChinese(twd).plainZh + '塊。';
+  document.getElementById('calcSentence').textContent = '🗣️ Câu báo giá mẫu: ' + t2s(quoteZh);
+  document.getElementById('calcFxCards').innerHTML =
+    '<div class="fx-card"><span>🇹🇼 Đài tệ (TWD)</span><strong>≈ ' + fmtNum(twd) + ' TWD</strong></div>' +
+    '<div class="fx-card"><span>🇨🇳 Nhân dân tệ (CNY)</span><strong>≈ ' + fmtNum(cny) + ' CNY</strong></div>' +
+    '<div class="fx-card"><span>🇺🇸 Đô la Mỹ (USD)</span><strong>≈ ' + usd + ' USD</strong></div>' +
+    '<div class="fx-card"><span>🇭🇰 Đô Hồng Kông (HKD)</span><strong>≈ ' + fmtNum(hkd) + ' HKD</strong></div>' +
+    '<div class="fx-card"><span>🇸🇬 Đô Singapore (SGD)</span><strong>≈ ' + sgd + ' SGD</strong></div>';
+}
+function speakCalc() {
+  speakZh(vndToChinese(getCalcNum()).full);
+}
+function speakCalcQuote() {
+  var n = getCalcNum();
+  var c = vndToChinese(n);
+  var twd = Math.round(n / RATES.TWD);
+  speakZh('這個總共是' + c.full + '，大約合台幣' + vndToChinese(twd).plainZh + '塊。');
+}
+
+var BANKNOTES = [
+  { v: 500000, color: 'linear-gradient(90deg,#0284c7,#0d9488)', desc: 'Xanh lơ đậm (Polymer) · Lớn nhất', warn: '⚠️ DỄ NHẦM VỚI TỜ 20.000₫! Luôn dặn khách đếm đủ 5 số 0.' },
+  { v: 200000, color: 'linear-gradient(90deg,#ea580c,#dc2626)', desc: 'Đỏ cam (Polymer) · Rất phổ biến', warn: '⚠️ Ánh sáng yếu đôi khi dễ nhầm với 50.000₫.' },
+  { v: 100000, color: 'linear-gradient(90deg,#16a34a,#65a30d)', desc: 'Xanh lá cây đậm (Polymer)', warn: '⚠️ DỄ NHẦM VỚI TỜ 10.000₫ khi vội trả tiền.' },
+  { v: 50000,  color: 'linear-gradient(90deg,#db2777,#e11d48)', desc: 'Hồng tím đỏ (Polymer)', ok: 'Tờ "vàng" đi chợ đêm, uống cà phê & mua đồ ăn vặt.' },
+  { v: 20000,  color: 'linear-gradient(90deg,#2563eb,#38bdf8)', desc: 'Xanh dương đậm (Polymer)', warn: '⚠️ Rất giống màu tờ 500.000₫ — nhắc khách để riêng ngăn ví!' },
+  { v: 10000,  color: 'linear-gradient(90deg,#ca8a04,#a16207)', desc: 'Vàng nâu ánh xanh (Polymer)', ok: 'Mệnh giá nhỏ nhất bằng Polymer (1 vạn = 一萬).' },
+  { v: 5000,   color: 'linear-gradient(90deg,#1d4ed8,#60a5fa)', desc: 'Xanh lam sẫm (Giấy cotton)', ok: 'Thường dùng mua nước suối, gửi xe, thối tiền lẻ.' },
+  { v: 2000,   color: 'linear-gradient(90deg,#64748b,#94a3b8)', desc: 'Xám trắng (Giấy cotton)', ok: 'Tiền lẻ siêu thị / đi chùa công đức.' },
+  { v: 1000,   color: 'linear-gradient(90deg,#a16207,#d97706)', desc: 'Vàng nâu cổ điển (Giấy cotton)', ok: 'Hay dùng đi lễ chùa, thối tiền lẻ.' }
+];
+function renderBanknotes() {
+  document.getElementById('notesGrid').innerHTML = BANKNOTES.map(function(b){
+    var c = vndToChinese(b.v);
+    return '<div class="note-card">' +
+      '<div class="note-swatch" style="background:' + b.color + '"></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+        '<div class="note-val">' + fmtVnd(b.v) + '</div>' +
+        '<button class="pill-btn" onclick="speakZh(\'' + c.full + '\')">🔊</button>' +
+      '</div>' +
+      '<div class="note-zh">' + t2s(c.full) + '</div>' +
+      '<div class="note-py" style="display:' + (SHOW_PY ? '' : 'none') + '">' + c.py + '</div>' +
+      '<div style="font-size:12px;color:#475569;margin-top:4px">' + b.desc + '</div>' +
+      (b.warn ? '<div class="note-warn">' + b.warn + '</div>' : '<div class="note-ok">💡 ' + b.ok + '</div>') +
+    '</div>';
+  }).join('');
+}
+
+function refreshAllText() {
+  if (SPEED_REVEALED) renderSpeedAnswerText();
+  renderScenes();
+  renderBanknotes();
+  updateCalc();
+}
+
+// Keyboard shortcut: Space to reveal/next in Speed tab
+document.addEventListener('keydown', function(e){
+  if (e.code === 'Space' && document.getElementById('panel-speed').classList.contains('active')) {
+    var tag = (e.target && e.target.tagName || '').toUpperCase();
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    e.preventDefault();
+    if (!SPEED_REVEALED) revealSpeed();
+    else markSpeed(true);
+  }
+});
+
+// Init
+document.getElementById('rateTWD').value = RATES.TWD;
+document.getElementById('rateCNY').value = RATES.CNY;
+document.getElementById('rateUSD').value = RATES.USD;
+document.getElementById('rateHKD').value = RATES.HKD;
+document.getElementById('rateSGD').value = RATES.SGD;
+
+nextSpeed();
+nextListen();
+nextExchange();
+nextChange();
+renderScenes();
+renderBanknotes();
+updateCalc();
+</script>
+<script src="./protect-l1.js" defer></script>
+</body>
+</html>

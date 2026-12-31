@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nhung nói tiếng trung · Đương Đại 2 — Bài 15: 過春節</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --pink: #E11D48;
+      --pink-btn: #F43F5E;
+      --pink-soft: #FFF1F5;
+      --pink-border: #FBCFE8;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --mint: #0D9488;
+      --mint-soft: #E6FBF6;
+      --mint-border: #99F6E4;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --sky-border: #7DD3FC;
+      --ink: #3B272B;
+      --muted: #7B6368;
+      --paper: #FFFBFD;
+      --shadow: 0 18px 46px rgba(225, 29, 72, 0.11), 0 4px 14px rgba(59, 39, 43, 0.05);
+      --shadow-sm: 0 5px 14px rgba(225, 29, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 212, 224, 0.72) 0, transparent 36%),
+        radial-gradient(circle at 92% 16%, rgba(204, 244, 238, 0.65) 0, transparent 32%),
+        radial-gradient(circle at 85% 88%, rgba(254, 240, 199, 0.72) 0, transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(253, 226, 236, 0.7) 0, transparent 35%),
+        #FFF7FA;
+    }
+
+    .zh { font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif; }
+
+    /* === FULL-VIEWPORT WIDE SHELL === */
+    .deck-shell {
+      height: 100dvh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 8px 14px 8px;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* === BOOK 1 STYLE CUTE TOOLBAR === */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 12px 5px 8px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-name { font-size: 12.5px; font-weight: 800; color: var(--pink); white-space: nowrap; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .tools-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Cute Book 1 jelly pill buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 2px 0 rgba(244, 63, 94, 0.12);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .pill-btn:hover { transform: translateY(-1px); background: var(--pink-soft); }
+    .pill-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .pill-btn.soft-amber { background: #FFFBEB; border-color: var(--amber-border); color: #92400E; }
+    .pill-btn.soft-amber.active { background: #F59E0B; color: #fff; border-color: #D97706; }
+    .pill-btn.soft-mint { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .pill-btn.soft-mint.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .pill-btn.soft-sky { background: var(--sky-soft); border-color: var(--sky-border); color: #0369A1; }
+    .pill-btn.clock-pill {
+      background: var(--pink-soft);
+      border-color: var(--pink-border);
+      color: var(--pink);
+      font-variant-numeric: tabular-nums;
+      cursor: default;
+    }
+
+    .swatch-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 999px;
+      padding: 3px 6px;
+      background: #fff;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    .swatch.active { box-shadow: 0 0 0 2px #3B272B; transform: scale(1.1); }
+
+    /* === WIDE SLIDE STAGE (fills almost entire viewport!) === */
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1680px;
+      height: 100%;
+      /* Signature Book 1 cute pink graph-paper grid! */
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(244, 114, 152, 0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 152, 0.085) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px 26px 22px;
+      display: none;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      animation: slideFade 0.24s ease;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-watermark {
+      position: absolute;
+      right: 18px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.6;
+      pointer-events: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .slide-watermark img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-border);
+      object-fit: cover;
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .slide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      white-space: nowrap;
+    }
+    .badge.mint { background: var(--mint-soft); color: #0F766E; border-color: var(--mint-border); }
+    .badge.amber { background: var(--amber-soft); color: #92400E; border-color: var(--amber-border); }
+    .slide-title {
+      font-size: clamp(17px, 1.55vw, 23px);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* === BOOK 1 AUDIO BAR (Seek + Time + Speed!) === */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF6F9;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .audio-bar .ab-play {
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-play:hover { background: #BE123C; }
+    .audio-bar .ab-sec {
+      border: 1.5px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-sec:hover { background: var(--pink-soft); }
+    .audio-seek-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 130px;
+    }
+    .audio-seek {
+      width: 110px;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+    .audio-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* === BOTTOM NAV BAR === */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .nav-btn.secondary {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      box-shadow: none;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-area { flex: 1; display: flex; align-items: center; gap: 12px; max-width: 680px; }
+    .progress-track { flex: 1; height: 9px; background: #FCE7F3; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #F43F5E, #FBBF24, #2DD4BF); border-radius: 999px; transition: width .22s ease; }
+    .slide-counter { font-size: 12.5px; font-weight: 800; color: var(--pink); min-width: 62px; text-align: center; }
+
+    /* === COVER SLIDE (WIDE, CUTE, BOOK 1 VIBES) === */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      height: 100%;
+      align-items: center;
+      padding: 0 12px;
+    }
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .cover-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 16px 5px 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cover-brand-badge img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--amber-border); object-fit: cover; }
+    .cover-brand-badge span { font-size: 15px; font-weight: 800; color: var(--pink); }
+    .cover-zh { font-size: clamp(38px, 4.4vw, 60px); font-weight: 900; line-height: 1.15; color: var(--ink); }
+    .cover-zh span { color: var(--pink); }
+    .cover-py { font-size: clamp(16px, 1.4vw, 21px); font-weight: 700; color: var(--pink); }
+    .cover-vi { font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: var(--muted); }
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .goal-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      color: var(--ink);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+    .cover-art-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: 0 18px 40px rgba(225, 29, 72, 0.16);
+      width: 100%;
+      aspect-ratio: 16/10;
+    }
+    .cover-art-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art-sticker {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255,255,255,0.93);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    /* === ROADMAP === */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-content: center;
+    }
+    .rm-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .rm-card:hover { transform: translateY(-3px); border-color: var(--pink); background: var(--pink-soft); }
+    .rm-top { display: flex; align-items: center; justify-content: space-between; }
+    .rm-icon { font-size: 32px; }
+    .rm-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+    .rm-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* === SPLIT 2 COLUMNS === */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .split-2.art-left { grid-template-columns: 0.92fr 1.08fr; }
+
+    .dlg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      justify-content: center;
+      min-height: 0;
+    }
+    .dlg-row {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .dlg-row:hover { background: var(--pink-soft); border-color: var(--pink); transform: translateX(3px); }
+    .sp-badge { font-size: 11.5px; font-weight: 800; text-align: center; padding: 5px 6px; border-radius: 11px; }
+    .sp-luren { background: var(--mint-soft); color: #0F766E; border: 1.5px solid var(--mint-border); }
+    .sp-antong { background: var(--amber-soft); color: #92400E; border: 1.5px solid var(--amber-border); }
+    .dlg-zh { font-size: clamp(15px, 1.3vw, 19px); font-weight: 800; color: var(--ink); }
+    .dlg-py { font-size: 12px; color: var(--pink); font-weight: 700; }
+    .dlg-vi { font-size: 12px; color: var(--muted); }
+    .mini-play { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--pink-border); background: var(--pink-soft); color: var(--pink); font-size: 12px; cursor: pointer; }
+
+    .map-card, .art-frame {
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-card { border-color: var(--mint-border); }
+    .art-frame img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; border-radius: 16px; display: block; }
+    .art-caption { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--pink-soft); border-radius: 13px; padding: 8px 12px; line-height: 1.4; }
+
+    /* === BOOK 1 STYLE VOCAB CARDS (🔊 Nghe + ✍️ Nét động!) === */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .v-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 5px 14px rgba(244, 114, 152, 0.08);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .v-card:hover { transform: translateY(-2px); border-color: var(--pink); }
+    .v-card.special { background: #FFFDF2; border-color: var(--amber-border); }
+    .v-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .v-zh { font-size: clamp(28px, 2.5vw, 38px); font-weight: 900; color: var(--ink); line-height: 1.15; }
+    .v-pos {
+      background: var(--amber-soft);
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v-py { font-size: 14px; font-weight: 800; color: var(--pink); }
+    .v-meaning { font-size: 13.5px; font-weight: 600; color: #544045; line-height: 1.35; }
+    .v-btns { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .v-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--pink-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .v-action:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .v-action.stroke { background: #FFF8E1; border-color: var(--amber-border); color: #92400E; }
+    .v-action.stroke:hover { background: #F59E0B; color: #fff; border-color: #D97706; }
+
+    /* === READING === */
+    .read-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 20px 24px;
+    }
+    .read-zh { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.85; font-weight: 700; color: var(--ink); }
+    .read-zh kw { background: var(--amber-soft); border-bottom: 3px solid #F59E0B; border-radius: 7px; padding: 0 4px; cursor: pointer; }
+    .read-zh kw:hover { background: var(--pink-soft); border-bottom-color: var(--pink); }
+    .read-vi { font-size: 14.5px; line-height: 1.55; color: #544045; background: var(--pink-soft); border-radius: 15px; padding: 12px 16px; }
+
+    /* === GRAMMAR & TRANSLATION DRILLS === */
+    .g-formula {
+      background: linear-gradient(90deg, var(--pink-soft), var(--amber-soft));
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 18px;
+      font-size: clamp(15px, 1.35vw, 19px);
+      font-weight: 800;
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .g-tip {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint-border);
+      border-radius: 15px;
+      padding: 10px 15px;
+      font-size: 13px;
+      color: #0F766E;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .g-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; flex: 1; align-content: center; }
+    .g-ex-card {
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .g-ex-card:hover { border-color: var(--mint); background: var(--mint-soft); }
+    .g-ex-zh { font-size: clamp(17px, 1.5vw, 22px); font-weight: 800; color: var(--ink); }
+    .g-ex-py { font-size: 12.5px; color: var(--pink); font-weight: 700; }
+    .g-ex-vi { font-size: 13px; color: var(--muted); }
+
+    .drill-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+    .drill-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+    .drill-card.done { border-color: var(--mint); background: var(--mint-soft); }
+    .drill-q { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .drill-input {
+      width: 100%;
+      border: 2px solid #F5D0DF;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Noto Serif TC', 'Be Vietnam Pro', serif;
+      font-size: 16px;
+      outline: none;
+    }
+    .drill-input:focus { border-color: var(--pink); }
+    .drill-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .d-btn { border: 1.5px solid var(--pink-border); background: #fff; color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .d-btn.ans { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .d-btn.hint { background: var(--amber-soft); border-color: var(--amber-border); color: #92400E; }
+    .d-box { font-size: 12px; border-radius: 10px; padding: 6px 10px; background: #fff; border: 1.5px dashed var(--mint-border); display: none; }
+    .d-box.show { display: block; }
+    .d-box .zh { font-size: 15.5px; font-weight: 800; color: var(--mint); }
+
+    /* === ACTIVITIES, QUIZ, CULTURE === */
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; }
+    .act-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    .act-card h4 { font-size: 16px; font-weight: 800; color: var(--pink); }
+    .act-card p { font-size: 13.5px; color: #544045; line-height: 1.5; }
+
+    .quiz-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 11px; flex: 1; min-height: 0; }
+    .q-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 18px; padding: 11px 16px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .q-text { font-size: 14.5px; font-weight: 800; }
+    .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .q-opt { text-align: left; border: 1.5px solid #F3CFD9; background: #FFFBFD; border-radius: 11px; padding: 7px 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .q-opt.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .q-opt.wrong { background: #FFE4E6; border-color: var(--pink); color: #9F1239; }
+    .q-exp { font-size: 11.5px; color: #0F766E; font-weight: 700; display: none; }
+    .q-exp.show { display: block; }
+
+    .addr-stack { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .addr-step { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--mint-border); border-radius: 16px; padding: 10px 14px; }
+    .addr-chip { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 900; background: var(--mint); color: #fff; border-radius: 11px; padding: 5px 12px; min-width: 90px; text-align: center; }
+    .addr-info { font-size: 13.5px; color: var(--ink); }
+
+    .end-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+    .end-logo { width: 124px; height: 124px; border-radius: 50%; border: 4px solid var(--pink-border); box-shadow: var(--shadow); object-fit: cover; background: #fff; }
+    .stat-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .stat-pill { background: var(--amber-soft); border: 2px solid var(--amber-border); border-radius: 16px; padding: 10px 20px; font-size: 14.5px; font-weight: 800; color: #92400E; }
+
+    /* === VISIBILITY TOGGLES === */
+    body.hide-py .py-txt { display: none !important; }
+    body.hide-vi .vi-txt { display: none !important; }
+    body:not(.show-simp) .simp-txt { display: none !important; }
+
+    /* === DRAWING CANVAS OVERLAY (✏️ Bút vẽ) === */
+    #drawCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #drawCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* === FLOATING TIMER (⏱️) === */
+    #timerWidget {
+      position: fixed;
+      right: 22px;
+      top: 72px;
+      z-index: 55;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 215px;
+    }
+    #timerWidget.show { display: flex; }
+    #timerDisp { font-size: 32px; font-weight: 900; color: var(--pink); font-variant-numeric: tabular-nums; }
+
+    /* === MODALS (Quick Stroke, Overview, Board, Picker) === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 39, 43, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 85vh;
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      overflow: hidden;
+    }
+    .modal-card.compact { max-width: 460px; align-items: center; text-align: center; }
+
+    .tianzige {
+      width: 236px;
+      height: 236px;
+      border: 3px solid var(--pink-border);
+      border-radius: 18px;
+      background:
+        linear-gradient(to right, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        #FFFBFD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .char-tab {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .char-tab.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+    .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; overflow-y: auto; }
+    .ov-item { border: 1.5px solid var(--pink-border); background: #fff; border-radius: 13px; padding: 9px 11px; cursor: pointer; text-align: left; font-family: inherit; }
+    .ov-item:hover, .ov-item.current { background: var(--pink-soft); border-color: var(--pink); }
+    .ov-num { font-size: 10.5px; font-weight: 800; color: var(--pink); }
+    .ov-title { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+
+    #kw-pop {
+      position: fixed;
+      z-index: 90;
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 14px;
+      padding: 9px 13px;
+      box-shadow: 0 12px 26px rgba(225,29,72,.2);
+      display: none;
+      max-width: 240px;
+    }
+    #kw-pop .kw-t { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; }
+    #kw-pop .kw-p { color: var(--pink); font-weight: 800; font-size: 12.5px; }
+    #kw-pop .kw-m { color: var(--muted); font-size: 12px; }
+
+    #nhung-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%);
+      background: #3B272B;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    #nhung-toast.show { opacity: 1; }
+
+
+    .read-py {
+      font-size: clamp(13.5px, 1.15vw, 16px);
+      line-height: 1.65;
+      color: var(--pink);
+      font-weight: 600;
+      background: #FFF6F9;
+      border-left: 4px solid var(--pink);
+      border-radius: 0 12px 12px 0;
+      padding: 9px 14px;
+    }
+    .v-en {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 1px;
+    }
+    .v-ex-box {
+      margin-top: 8px;
+      background: #FFF6F9;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 13px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .v-ex-box:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+    }
+    .v-ex-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .v-ex-zh {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .v-note-pill {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F766E;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      line-height: 1.35;
+    }
+    /* === RESPONSIVE ADAPTIVE (TABLET & PHONE!) === */
+    @media (max-width: 1024px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; overflow-y: auto; padding-right: 2px; }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); overflow-y: auto; }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .deck-shell { padding: 6px; gap: 6px; }
+      .slide { padding: 14px 14px 20px; border-radius: 20px; overflow-y: auto; }
+      .cover-grid, .split-2, .split-2.art-left, .g-ex-grid, .drill-grid, .act-grid, .roadmap-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .audio-bar { width: 100%; flex-wrap: wrap; border-radius: 16px; justify-content: space-between; }
+      .audio-seek-wrap { flex: 1; min-width: 110px; }
+      .audio-seek { width: 100%; }
+      .cover-zh { font-size: 32px; }
+      .pill-btn { font-size: 11px; padding: 4px 9px; }
+      .brand-sub { display: none; }
+      .q-opts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="drawCanvas"></canvas>
+
+  <div class="deck-shell">
+    <!-- TOP BAR (Book 1 Cute Toolbar!) -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="pill-btn" href="../index.html" title="Về trang chủ">← Trang chủ</a>
+        <div class="brand-pill" onclick="goSlide(0)">
+          <img class="brand-logo" src="./assets_b15/logo.png" alt="Nhung nói tiếng trung" />
+          <div class="brand-text">
+            <span class="brand-name">Nhung nói tiếng trung</span>
+            <span class="brand-sub">當代中文課程 2 · 第十五課</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <button class="pill-btn active" id="btn-py" onclick="toggleOpt('py')" title="Phím tắt: P">🔤 Pinyin: Hiện</button>
+        <button class="pill-btn active" id="btn-vi" onclick="toggleOpt('vi')" title="Phím tắt: V">🇻🇳 Việt: Hiện</button>
+        <button class="pill-btn" id="btn-simp" onclick="toggleOpt('simp')" title="Phím tắt: S">簡 Giản thể</button>
+        <button class="pill-btn" id="btn-pen" onclick="togglePen()" title="Phím tắt: D">✏️ Bút vẽ</button>
+        <div class="swatch-box" id="swatchBox" style="display:none;">
+          <button class="swatch active" style="background:#E11D48" onclick="setPenColor('#E11D48', this)" title="Đỏ hồng"></button>
+          <button class="swatch" style="background:#0284C7" onclick="setPenColor('#0284C7', this)" title="Xanh dương"></button>
+          <button class="swatch" style="background:#D97706" onclick="setPenColor('#D97706', this)" title="Cam vàng"></button>
+          <button class="swatch" style="background:#059669" onclick="setPenColor('#059669', this)" title="Xanh lá"></button>
+          <button class="pill-btn" id="btn-eraser" style="padding:2px 8px;font-size:10.5px;" onclick="toggleEraser()" title="Tẩy nét (phím E)">🧽 Tẩy</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;" onclick="undoStroke()" title="Hoàn tác (phím Z)">↩</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;background:#FFE4E6;color:#9F1239;border-color:#FDA4AF;" onclick="clearCanvas()" title="Xóa toàn bộ (phím C)">🗑️ Xóa hết</button>
+        </div>
+        <button class="pill-btn soft-amber" id="btn-timer" onclick="toggleTimer()" title="Phím tắt: T">⏱️ Timer</button>
+        <button class="pill-btn soft-mint" onclick="toggleBoard()" title="Phím tắt: B">📝 Bảng nháp GV</button>
+        <button class="pill-btn soft-sky" onclick="openModal('pickerModal')">🐬 Gọi tên</button>
+        <button class="pill-btn soft-amber" id="btn-gv" onclick="toggleGV()" title="Phím tắt: G">👑 GV</button>
+        <span class="pill-btn clock-pill" id="liveClock">00:00:00</span>
+        <button class="pill-btn" onclick="openModal('ovModal')" title="Mục lục 28 slide">☰</button>
+      </div>
+    </header>
+
+    <!-- WIDE SLIDE STAGE -->
+    <main class="stage-wrap" id="stage"></main>
+
+    <!-- BOTTOM NAV -->
+    <footer class="navbar">
+      <button class="nav-btn secondary" id="btn-prev" onclick="prevSlide()">← Trước</button>
+      <div class="progress-area">
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="slide-counter" id="slide-counter">01 / 29</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="nav-btn secondary" onclick="toggleFull()" title="Toàn màn hình">⛶</button>
+        <button class="nav-btn" id="btn-next" onclick="nextSlide()">Sau →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING TIMER -->
+  <div id="timerWidget">
+    <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:12px;color:#92400E;">⏱️ Đồng hồ lớp học</b>
+      <button class="pill-btn" style="padding:2px 7px;font-size:10px;" onclick="toggleTimer()">✕</button>
+    </div>
+    <div id="timerDisp">02:00</div>
+    <div style="display:flex;gap:5px;">
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(30)">30s</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(60)">1p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(120)">2p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(300)">5p</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="pill-btn active" id="timerStartBtn" onclick="toggleTimerRun()">▶ Chạy</button>
+      <button class="pill-btn" onclick="resetTimer()">↺ Đặt lại</button>
+    </div>
+  </div>
+
+  <!-- QUICK STROKE MODAL (✍️ Nét động Hanzi Writer!) -->
+  <div class="modal-backdrop" id="quickStrokeModal" onclick="if(event.target===this) closeModal('quickStrokeModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:var(--pink);">✍️ Nét động chữ Hán Phồn thể</b>
+        <button class="pill-btn" onclick="closeModal('quickStrokeModal')">✕</button>
+      </div>
+      <div class="char-tabs" id="quickStrokeTabs"></div>
+      <div class="tianzige" id="quickTianzige"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button class="pill-btn active" onclick="quickReplay()">▶ Viết mẫu</button>
+        <button class="pill-btn soft-mint" onclick="quickQuiz()">✍️ Tập tô</button>
+        <button class="pill-btn soft-amber" onclick="speakZh(quickCurrentChar)">🔊 Nghe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER SCRATCHPAD MODAL (📝 Bảng nháp GV) -->
+  <div class="modal-backdrop" id="boardModal" onclick="if(event.target===this) closeModal('boardModal')">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:#0F766E;">📝 Bảng nháp Giáo viên (tự lưu trên máy)</b>
+        <button class="pill-btn" onclick="closeModal('boardModal')">✕ Đóng</button>
+      </div>
+      <textarea id="boardText" style="width:100%;height:260px;border:2px solid var(--mint-border);border-radius:16px;padding:12px;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;outline:none;" placeholder="Ghi nhanh từ vựng, lỗi sai học viên, bài tập về nhà..."></textarea>
+    </div>
+  </div>
+
+  <!-- RANDOM STUDENT PICKER MODAL (🐬 Gọi tên) -->
+  <div class="modal-backdrop" id="pickerModal" onclick="if(event.target===this) closeModal('pickerModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:#0369A1;">🐬 Gọi tên học viên ngẫu nhiên</b>
+        <button class="pill-btn" onclick="closeModal('pickerModal')">✕</button>
+      </div>
+      <div id="pickedName" style="font-size:34px;font-weight:900;color:var(--pink);padding:14px 20px;background:var(--pink-soft);border-radius:20px;width:100%;">Sẵn sàng!</div>
+      <textarea id="studentListInput" style="width:100%;height:70px;border:1.5px solid var(--sky-border);border-radius:12px;padding:8px;font-family:inherit;font-size:13px;" placeholder="Nhập tên cách nhau bởi dấu phẩy...">Chi, Trân, Thảo, Linh, Phương, Minh, An</textarea>
+      <button class="pill-btn active" onclick="spinStudent()">🎲 Quay tên ngay!</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW MODAL (☰) -->
+  <div class="modal-backdrop" id="ovModal" onclick="if(event.target===this) closeModal('ovModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:var(--pink);">☰ Mục lục Slide — Bài 15 (當代中文課程 2)</b>
+        <button class="pill-btn" onclick="closeModal('ovModal')">✕ Đóng</button>
+      </div>
+      <div class="overview-grid" id="ov-grid"></div>
+    </div>
+  </div>
+
+  <!-- KEYWORD POPOVER -->
+  <div id="kw-pop">
+    <div class="kw-t" id="kwp-zh"></div>
+    <div class="kw-p" id="kwp-py"></div>
+    <div class="kw-m" id="kwp-vi"></div>
+  </div>
+
+  <div id="nhung-toast"></div>
+  <audio id="globalAudio" preload="metadata"></audio>
+
+  <script>
+    const ASSETS = {"logo": "./assets_b15/logo.png", "cover": "./assets_b15/cover.jpg", "reunion": "./assets_b15/reunion.jpg", "prep": "./assets_b15/prep.jpg", "midnight": "./assets_b15/midnight.jpg", "culture": "./assets_b15/culture.jpg"};
+    const AUDIO_PREFIX = '../audio/b2/';
+
+    const DIALOGUE = [
+      { sp: '馬丁', cls: 'sp-antong', zh: '陳伯伯、陳伯母，謝謝你們請我來吃年夜飯，她是林愛麗。', simp: '陈伯伯、陈伯母，谢谢你们请我来吃年夜饭，她是林爱丽。', py: 'Chén bóbo, Chén bómǔ, xièxie nǐmen qǐng wǒ lái chī niányèfàn, tā shì Lín Àilì.', vi: 'Cháu chào bác Trần trai, bác Trần gái, cảm ơn hai bác đã mời cháu sang ăn cơm tất niên, đây là Lâm Ái Lệ ạ.', step: 0 },
+      { sp: '愛麗', cls: 'sp-luren', zh: '陳伯伯、陳伯母好！不好意思，打擾你們了。', simp: '陈伯伯、陈伯母好！不好意思，打扰你们了。', py: 'Chén bóbo, Chén bómǔ hǎo! Bù hǎoyìsi, dǎrǎo nǐmen le.', vi: 'Cháu chào hai bác Trần ạ! Thật ngại quá, làm phiền hai bác rồi.', step: 0 },
+      { sp: '陳先生', cls: 'sp-antong', zh: '過年就是要熱熱鬧鬧的，人越多越有過年的氣氛。', simp: '过年就是要热热闹闹的，人越多越有过年的气氛。', py: 'Guònián jiùshì yào rèrènàonào de, rén yuè duō yuè yǒu guònián de qìfēn.', vi: 'Ăn Tết là phải thật náo nhiệt, càng đông người càng có không khí Tết chứ!', step: 0 },
+      { sp: '陳太太', cls: 'sp-luren', zh: '我們女兒在國外念書，不能回來跟我們一起吃年夜飯，還好你們來陪我們圍爐。', simp: '我们女儿在国外念书，不能回来跟我们一起吃年夜饭，还好你们来陪我们围炉。', py: 'Wǒmen nǚ’ér zài guówài niànshū, bù néng huílái gēn wǒmen yìqǐ chī niányèfàn, háihǎo nǐmen lái péi wǒmen wéilú.', vi: 'Con gái hai bác đang du học ở nước ngoài, không thể về ăn tất niên cùng bọn bác được, may mà có hai cháu sang ăn bữa cơm đoàn viên cùng.', step: 1 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '「圍爐」是什麼意思？', simp: '「围炉」是什么意思？', py: '“Wéilú” shì shénme yìsi?', vi: '“Vi lô” (圍爐) nghĩa là gì vậy ạ?', step: 1 },
+      { sp: '陳先生', cls: 'sp-antong', zh: '「圍爐」就是除夕夜全家一起吃年夜飯。', simp: '「围炉」就是除夕夜全家一起吃年夜饭。', py: '“Wéilú” jiùshì chúxī yè quánjiā yìqǐ chī niányèfàn.', vi: '“Vi lô” chính là cả nhà quây quần bên nhau ăn bữa cơm tất niên đêm giao thừa đấy.', step: 1 },
+      { sp: '愛麗', cls: 'sp-luren', zh: '我在加拿大的時候，每年過年都跟父母、親戚一起吃年夜飯。吃了飯，一家人就開開心地聊天，一直聊到半夜。', simp: '我在加拿大时候，每年过年都跟父母、亲戚一起吃年夜饭。吃了饭，一家人就开开心地聊天，一直聊到半夜。', py: 'Wǒ zài Jiānádà de shíhou, měinián guònián dōu gēn fùmǔ, qīnqi yìqǐ chī niányèfàn. Chī le fàn, yìjiārén jiù kāikāixīnxīn de liáotiān, yìzhí liáo dào bànyè.', vi: 'Lúc ở Canada, năm nào Tết cháu cũng ăn tất niên cùng bố mẹ và họ hàng. Ăn xong, cả nhà vui vẻ trò chuyện mãi tới tận nửa đêm.', step: 2 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '有那麼多事能聊啊！', simp: '有那么多事能聊啊！', py: 'Yǒu nàme duō shì néng liáo a!', vi: 'Có nhiều chuyện để nói đến thế cơ à!', step: 2 },
+      { sp: '陳太太', cls: 'sp-luren', zh: '很多人在離家很遠的地方工作、念書，不能常跟家人見面。過年大家都回來了，當然有說不完的話。', simp: '很多人在离家很远的地方工作、念书，不能常跟家人见面。过年大家都回来了，当然有说不完的话。', py: 'Hěnduō rén zài lí jiā hěn yuǎn de dìfang gōngzuò, niànshū, bù néng cháng gēn jiārén jiànmiàn. Guònián dàjiā dōu huílái le, dāngrán yǒu shuō bu wán de huà.', vi: 'Nhiều người đi làm, đi học xa nhà, không thường xuyên gặp người thân được. Tết ai cũng về sum họp, tất nhiên có biết bao chuyện nói mãi không hết.', step: 2 },
+      { sp: '愛麗', cls: 'sp-luren', zh: '對，現在我在台灣念書，每次我給爸爸、媽媽打電話，都要說好久。', simp: '对，现在我在台湾念书，每次我给爸爸、妈妈打电话，都要说好久。', py: 'Duì, xiànzài wǒ zài Táiwān niànshū, měicì wǒ gěi bàba, māma dǎ diànhuà, dōu yào shuō hǎojiǔ.', vi: 'Đúng ạ, giờ cháu học ở Đài Loan, lần nào gọi điện cho bố mẹ cũng nói chuyện rất lâu.', step: 2 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '那小孩子呢？一定會累得睡著了吧！', simp: '那小孩子呢？一定会累得睡着了吧！', py: 'Nà xiǎoháizi ne? Yídìng huì lèi de shuìzháo le ba!', vi: 'Thế còn trẻ con thì sao ạ? Chắc sẽ mệt đến ngủ gục mất chứ ạ!', step: 2 },
+      { sp: '陳太太', cls: 'sp-luren', zh: '有那麼多好吃的東西，還等著拿壓歲錢，怎麼睡得著？', simp: '有那么多好吃的东西，还等着拿压岁钱，怎么睡得着？', py: 'Yǒu nàme duō hǎochī de dōngxi, hái děngzhe ná yāsuìqián, zěnme shuì de zháo?', vi: 'Có bao nhiêu đồ ăn ngon lại còn chờ nhận tiền lì xì, làm sao mà ngủ được cơ chứ?', step: 3 },
+      { sp: '愛麗', cls: 'sp-luren', zh: '我覺得過年最開心的就是拿紅包了。', simp: '我觉得过年最开心的就是拿红包了。', py: 'Wǒ juéde guònián zuì kāixīn de jiùshì ná hóngbāo le.', vi: 'Cháu thấy vui nhất ngày Tết chính là được nhận phong bao lì xì đó ạ.', step: 3 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '我知道，拿紅包以前，得先說「恭喜發財」。', simp: '我知道，拿红包以前，得先说「恭喜发财」。', py: 'Wǒ zhīdào, ná hóngbāo yǐqián, děi xiān shuō “gōngxǐ fācái”.', vi: 'Cháu biết mà, trước khi nhận lì xì phải nói câu “Cung hỷ phát tài” trước.', step: 3 },
+      { sp: '陳先生', cls: 'sp-antong', zh: '真不錯，這你也學會了。', simp: '真不错，这也学会了。', py: 'Zhēn búcuò, zhè nǐ yě xuéhuì le.', vi: 'Khá lắm, câu này cháu cũng học thuộc rồi cơ đấy.', step: 3 },
+      { sp: '陳太太', cls: 'sp-luren', zh: '想起以前，我們孩子得一個一個跟爸爸、媽媽說吉祥話，才拿得到壓歲錢。', simp: '想起以前，我们孩子得一个一个跟爸爸、妈妈说吉祥话，才拿得到压岁钱。', py: 'Xiǎngqǐ yǐqián, wǒmen háizi děi yígè yígè gēn bàba, māma shuō jíxiáng huà, cái ná de dào yāsuìqián.', vi: 'Nhớ hồi xưa, bọn trẻ nhà bác phải lần lượt từng đứa một chúc lời cát tường với bố mẹ thì mới nhận được tiền lì xì.', step: 3 },
+      { sp: '陳先生', cls: 'sp-antong', zh: '吃了年夜飯，我們也給你們壓歲錢。', simp: '吃了年夜饭，我们也给你们压岁钱。', py: 'Chī le niányèfàn, wǒmen yě gěi nǐmen yāsuìqián.', vi: 'Ăn cơm tất niên xong, hai bác cũng lì xì cho các cháu nhé.', step: 3 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '我們不是小孩了，也可以拿紅包嗎？', simp: '我们不是小孩了，也可以拿红包吗？', py: 'Wǒmen búshì xiǎohái le, yě kěyǐ ná hóngbāo ma?', vi: 'Bọn cháu đâu còn là trẻ con nữa, cũng được nhận lì xì sao ạ?', step: 3 },
+      { sp: '陳先生', cls: 'sp-antong', zh: '當然可以！你們的年紀跟我女兒差不多大，就像我們的孩子一樣。', simp: '当然可以！你们的年纪跟我女儿差不多大，就像我们的孩子一样。', py: 'Dāngrán kěyǐ! Nǐmen de niánjì gēn wǒ nǚ’ér chàbuduō dà, jiù xiàng wǒmen de háizi yíyàng.', vi: 'Tất nhiên là được chứ! Tuổi hai cháu xấp xỉ con gái bác, cũng giống như con cái trong nhà vậy.', step: 3 },
+      { sp: '陳太太', cls: 'sp-luren', zh: '好了，菜都準備好了，我們一邊吃，一邊聊吧！', simp: '好了，菜都准备好了，我们一边吃，一边聊吧！', py: 'Hǎo le, cài dōu zhǔnbèi hǎo le, wǒmen yìbiān chī, yìbiān liáo ba!', vi: 'Thôi nào, món ăn dọn sẵn cả rồi, chúng ta vừa ăn vừa trò chuyện nhé!', step: 3 }
+    ];
+
+    const VOCAB1 = [
+      { n: 1, zh: '春節', py: 'chūnjié', pos: 'N', vi: 'Tết Nguyên đán, Xuân tiết', en: 'the Lunar New Year, Spring Festival', ex: '春節是華人一年裡最大的一個節日。' },
+      { n: 2, zh: '伯伯', py: 'bóbo', pos: 'N', vi: 'bác trai (anh bố / bố bạn bè)', en: '(older) uncle, friends’ fathers', ex: '陳伯伯，謝謝您請我們來吃年夜飯。' },
+      { n: 3, zh: '年夜飯', py: 'niányèfàn', pos: 'N', vi: 'bữa cơm tất niên đêm giao thừa', en: 'Lunar New Year’s Eve dinner', ex: '除夕夜全家一起吃年夜飯真熱鬧。' },
+      { n: 4, zh: '打擾', py: 'dǎrǎo', pos: 'V', vi: 'làm phiền, quấy rầy', en: 'to trouble, to disturb', ex: '不好意思，今天來打擾你們了。' },
+      { n: 5, zh: '女兒', py: 'nǚ’ér', pos: 'N', vi: 'con gái', en: 'daughter', ex: '陳太太的女兒在國外念書。' },
+      { n: 6, zh: '國外', py: 'guówài', pos: 'N', vi: 'nước ngoài', en: 'abroad', ex: '他在國外工作了好幾年，今年才回來過年。' },
+      { n: 7, zh: '圍爐', py: 'wéilú', pos: 'V-sep', vi: 'ăn tất niên đoàn viên (bên nồi lẩu)', en: 'gather over New Year’s Eve dinner', ex: '還好你們來陪我們一起圍爐。' },
+      { n: 8, zh: '意思', py: 'yìsi', pos: 'N', vi: 'ý nghĩa, nghĩa là', en: 'meaning', ex: '請問，「圍爐」是什麼意思？' },
+      { n: 9, zh: '全家', py: 'quánjiā', pos: 'N', vi: 'cả nhà, toàn gia đình', en: 'the entire family', ex: '過年時，全家人都聚在一起聊天。' },
+      { n: 10, zh: '孩子', py: 'háizi', pos: 'N', vi: 'trẻ con, con cái', en: 'children', ex: '過年前，父母常會給孩子買新衣服。' },
+      { n: 11, zh: '吉祥', py: 'jíxiáng', pos: 'Vs', vi: 'cát tường, tốt lành, may mắn', en: 'auspicious', ex: '拿紅包以前要先說吉祥話。' },
+      { n: 12, zh: '年紀', py: 'niánjì', pos: 'N', vi: 'tuổi tác', en: 'age', ex: '你們的年紀跟我女兒差不多大。' },
+      { n: 13, zh: '過年', py: 'guònián', pos: 'Phrase', vi: 'ăn Tết, đón Tết Nguyên đán', en: 'to celebrate the Lunar New Year', ex: '過年就是要熱熱鬧鬧的。' },
+      { n: 14, zh: '除夕夜', py: 'chúxī yè', pos: 'Phrase', vi: 'đêm Giao thừa', en: 'Lunar New Year’s Eve', ex: '除夕夜大家會一邊吃飯一邊守歲。' },
+      { n: 15, zh: '睡著', py: 'shuìzháo', pos: 'Phrase', vi: 'ngủ thiếp đi, ngủ được', en: 'to fall asleep', ex: '小孩子等著拿紅包，怎麼睡得著？' },
+      { n: 16, zh: '壓歲錢', py: 'yāsuìqián', pos: 'Phrase', vi: 'tiền mừng tuổi, tiền lì xì', en: 'New Year’s Eve money', ex: '父母給孩子壓歲錢，希望他們平平安安。' },
+      { n: 17, zh: '恭喜發財', py: 'gōngxǐ fācái', pos: 'Phrase', vi: 'Cung hỷ phát tài', en: 'Wish you wealth & prosperity', ex: '新年快樂！恭喜發財！紅包拿來！' },
+      { n: 18, zh: '好了', py: 'hǎo le', pos: 'Phrase', vi: 'được rồi, thôi nào', en: 'OK, all set', ex: '好了，菜都準備好了，快來吃吧！' }
+    ];
+
+    const VOCAB2 = [
+      { n: 1, zh: '節日', py: 'jiérì', pos: 'N', vi: 'ngày lễ, lễ hội', en: 'holiday, festival', ex: '春節是華人最重要的傳統節日。' },
+      { n: 2, zh: '打掃', py: 'dǎsǎo', pos: 'V', vi: 'dọn dẹp, quét dọn', en: 'to clean up (sweep)', ex: '過年前要把家裡打掃乾淨。' },
+      { n: 3, zh: '另外', py: 'lìngwài', pos: 'Conj', vi: 'ngoài ra, thêm vào đó', en: 'in addition', ex: '另外，每家門口都要貼上春聯。' },
+      { n: 4, zh: '春聯', py: 'chūnlián', pos: 'N', vi: 'câu đối Tết, liễn đỏ ngày xuân', en: 'New Year’s couplets', ex: '門口貼上紅色的春聯，馬上就有過年氣氛。' },
+      { n: 5, zh: '除夕', py: 'chúxī', pos: 'N', vi: 'ngày 30 Tết, Giao thừa', en: 'Lunar New Year’s Eve', ex: '春節前一天是除夕，大家早早就回家。' },
+      { n: 6, zh: '年糕', py: 'niángāo', pos: 'N', vi: 'bánh tổ / bánh gạo Tết', en: 'new year rice cake', ex: '過年吃年糕象徵步步高升。' },
+      { n: 7, zh: '橘子', py: 'júzi', pos: 'N', vi: 'quả quýt', en: 'orange, tangerine', ex: '吃橘子是希望新的一年大吉大利。' },
+      { n: 8, zh: '守歲', py: 'shǒusuì', pos: 'Vi', vi: 'thủ tuế (thức đón giao thừa)', en: 'stay up for New Year’s Eve', ex: '吃了年夜飯，一家人看電視守歲。' },
+      { n: 9, zh: '說法', py: 'shuōfǎ', pos: 'N', vi: 'cách nói, quan niệm truyền thống', en: 'way of saying, theory', ex: '傳統的說法是孩子越晚睡，父母越長壽。' },
+      { n: 10, zh: '晚', py: 'wǎn', pos: 'Vs', vi: 'muộn, trễ', en: 'late', ex: '除夕夜孩子睡得很晚，為了替父母守歲。' },
+      { n: 11, zh: '活', py: 'huó', pos: 'Vs', vi: 'sống', en: 'to live, stay active', ex: '大家都希望爺爺奶奶活得健康又長久。' },
+      { n: 12, zh: '平安', py: 'píng’ān', pos: 'Vs', vi: 'bình an, yên ổn', en: 'peaceful, safe', ex: '祝你新的一年平平安安、順順利利。' },
+      { n: 13, zh: '出門', py: 'chūmén', pos: 'V-sep', vi: 'ra khỏi nhà, đi ra ngoài', en: 'to go out, leave the house', ex: '大年初一大家穿新衣出門拜年。' },
+      { n: 14, zh: '拜年', py: 'bàinián', pos: 'V-sep', vi: 'chúc Tết, đi chúc Tết', en: 'to pay a New Year visit', ex: '他一個一個地給朋友打電話拜年。' },
+      { n: 15, zh: '又', py: 'yòu', pos: 'Adv', vi: 'lại (lặp lại sự việc đã xảy ra)', en: 'again', ex: '到了大年初五，街上又熱鬧起來了。' },
+      { n: 16, zh: '起來', py: 'qǐlái', pos: 'Ptc', vi: 'lên (bổ ngữ chỉ sự bắt đầu)', en: 'begin to (inchoative)', ex: '春節快到了，魚和肉都貴起來了。' },
+      { n: 17, zh: '華人', py: 'Huárén', pos: 'Name', vi: 'người Hoa (gốc Hoa toàn cầu)', en: 'ethnic Chinese people', ex: '全世界的華人都慶祝春節。' },
+      { n: 18, zh: '貼上', py: 'tiēshàng', pos: 'Phrase', vi: 'dán lên', en: 'to stick on (the wall/door)', ex: '爸爸在門口貼上了新的春聯。' },
+      { n: 19, zh: '年年有餘', py: 'niánnián yǒuyú', pos: 'Phrase', vi: 'năm nào cũng dư dả (餘=魚)', en: 'abundance every year', ex: '年夜飯一定要有魚，代表年年有餘。' },
+      { n: 20, zh: '步步高升', py: 'bùbù gāoshēng', pos: 'Phrase', vi: 'từng bước thăng tiến (高=糕)', en: 'rise step by step', ex: '吃年糕是祝大家工作、功課步步高升。' },
+      { n: 21, zh: '大吉大利', py: 'dàjí dàlì', pos: 'Phrase', vi: 'đại cát đại lợi (吉≈橘)', en: 'great luck & prosperity', ex: '送你兩顆大橘子，祝你新的一年大吉大利！' },
+      { n: 22, zh: '放鞭炮', py: 'fàng biānpào', pos: 'Phrase', vi: 'đốt pháo', en: 'to set off firecrackers', ex: '過了十二點，很多人到外面放鞭炮慶祝。' },
+      { n: 23, zh: '大年初一', py: 'dànián chūyī', pos: 'Phrase', vi: 'ngày mùng 1 Tết', en: '1st day of Lunar New Year', ex: '大年初一大家去給親戚朋友拜年。' },
+      { n: 24, zh: '大年初五', py: 'dànián chūwǔ', pos: 'Phrase', vi: 'ngày mùng 5 Tết', en: '5th day of Lunar New Year', ex: '大年初五開工，大部分的人都得上班。' }
+    ];
+
+    const GRAMMAR = [
+      {
+        id: 'g1', audio: '15-05', tab: 'I. V + 到 (cho đến mốc thời gian)',
+        title: 'I. Giới từ sau động từ 到 (dào — cho đến...)',
+        formula: '(從 + Mốc 1) + V + 到 + Mốc thời gian',
+        tip: 'Khi động từ theo sau bởi 到 + cụm từ chỉ thời gian, câu diễn tả hành động tiếp diễn đến mốc thời gian đó ("cho đến..."). Có thể thêm 從 phía trước thành "từ... đến...". Phủ định đặt 沒 trước động từ (chưa làm tới mốc đó đã dừng).',
+        examples: [
+          { type: 'Khẳng định', zh: '中國人過年要一直過到一月十五號。我們吃年夜飯，吃到晚上快十二點。', py: 'Zhōngguórén guònián yào yìzhí guò dào yīyuè shíwǔ hào. Wǒmen chī niányèfàn, chī dào wǎnshang kuài shí’èr diǎn.', vi: 'Người Trung Quốc ăn Tết kéo dài đến tận ngày 15 tháng Giêng. Chúng tôi ăn tất niên tới gần 12 giờ đêm.' },
+          { type: 'Từ… đến…', zh: '他們包水餃，從下午包到晚上才包完。', py: 'Tāmen bāo shuǐjiǎo, cóng xiàwǔ bāo dào wǎnshang cái bāo wán.', vi: 'Họ gói sủi cảo từ chiều đến tối mới gói xong.' },
+          { type: 'Phủ định', zh: '老師今天上課，沒上到五點就下課了。那家店的水果還沒賣到中午就賣光了。', py: 'Lǎoshī jīntiān shàngkè, méi shàng dào wǔ diǎn jiù xiàkè le. Nà jiā diàn de shuǐguǒ hái méi mài dào zhōngwǔ jiù mài guāng le.', vi: 'Hôm nay thầy dạy chưa đến 5 giờ đã tan lớp. Trái cây tiệm đó chưa bán tới trưa đã bán sạch.' },
+          { type: 'Nghi vấn', zh: '星期六你都睡到幾點才起床？作業你昨天寫到什麼時候才寫完？', py: 'Xīngqīliù nǐ dōu shuì dào jǐ diǎn cái qǐchuáng? Zuòyè nǐ zuótiān xiě dào shénme shíhou cái xiě wán?', vi: 'Thứ Bảy bạn hay ngủ đến mấy giờ mới dậy? Bài tập hôm qua bạn làm đến lúc nào mới xong?' }
+        ],
+        drills: [
+          { vi: '1. Học kỳ này học cho đến thứ Sáu tuần sau.', hint: '這學期的課 · 上到下星期五', ans: '這學期的課上到下星期五。', py: 'Zhè xuéqī de kè shàng dào xià xīngqīwǔ.' },
+          { vi: '2. Thứ Bảy bạn thường ngủ đến mấy giờ mới dậy?', hint: '星期六 · 睡到幾點才起床', ans: '星期六你都睡到幾點才起床？', py: 'Xīngqīliù nǐ dōu shuì dào jǐ diǎn cái qǐchuáng?' },
+          { vi: '3. Tiểu Trương chưa làm tới cuối tháng đã quyết định nghỉ việc rồi.', hint: '小張沒做到月底 · 就決定不做了', ans: '小張沒做到月底，就決定不做了。', py: 'Xiǎozhāng méi zuò dào yuèdǐ, jiù juédìng bú zuò le.' },
+          { vi: '4. Martin thứ Hai học tiếng Trung từ 9 giờ sáng đến 12 giờ trưa.', hint: '馬丁星期一上中文課 · 從早上九點上到中午十二點', ans: '馬丁星期一上中文課，他從早上九點上到中午十二點。', py: 'Mǎdīng xīngqīyī shàng Zhōngwén kè, tā cóng zǎoshang jiǔ diǎn shàng dào zhōngwǔ shí’èr diǎn.' }
+        ]
+      },
+      {
+        id: 'g2', audio: '15-06', tab: 'II. 一 M 一 M (từng cái một)',
+        title: 'II. Cách thức lần lượt: 一 M 一 M (地) + V',
+        formula: '一 + Lượng từ + 一 + Lượng từ + (地) + V',
+        tip: 'Bổ nghĩa cho động từ để diễn tả làm việc "lần lượt từng cái / từng người một". Trợ từ 地 có thể lược bỏ. Phủ định đặt 不 / 沒 ngay trước 一 M 一 M.',
+        examples: [
+          { type: 'Khẳng định', zh: '老師叫學生一個一個地練習發音。李太太把教室一間一間都打掃完了。', py: 'Lǎoshī jiào xuéshēng yígè yígè de liànxí fāyīn. Lǐ tàitai bǎ jiàoshì yìjiān yìjiān dōu dǎsǎo wán le.', vi: 'Giáo viên gọi học sinh luyện phát âm từng người một. Cô Lý đã dọn sạch lần lượt từng phòng học.' },
+          { type: 'Mở rộng', zh: '田中一個一個地給朋友打電話拜年。麵包店的師父把蛋糕一層一層地做好了。', py: 'Tiánzhōng yígè yígè de gěi péngyou dǎ diànhuà bàinián. Miànbāodiàn de shīfu bǎ dàngāo yìcéng yìcéng de zuòhǎo le.', vi: 'Tanaka gọi điện chúc Tết từng người bạn một. Thợ bánh làm xong chiếc bánh kem từng tầng một.' },
+          { type: 'Phủ định', zh: '學生的作業，主任沒一本一本地檢查。時間不夠了，這些店我們就不一家一家逛了。', py: 'Xuéshēng de zuòyè, zhǔrèn méi yìběn yìběn de jiǎnchá. Shíjiān búgòu le, zhèxiē diàn wǒmen jiù bù yìjiā yìjiā guàng le.', vi: 'Bài tập của học sinh chủ nhiệm không kiểm tra từng cuốn một. Hết giờ rồi, mấy tiệm này ta không dạo từng tiệm nữa.' },
+          { type: 'Nghi vấn', zh: '買手機以前，你是不是都一支一支地試試看？', py: 'Mǎi shǒujī yǐqián, nǐ shìbushì dōu yìzhī yìzhī de shìshikàn?', vi: 'Trước khi mua điện thoại, có phải bạn đều thử từng chiếc một không?' }
+        ],
+        drills: [
+          { vi: '1. Bọn trẻ phải từng đứa một chúc lời cát tường với bố mẹ.', hint: '孩子得一個一個 · 跟爸爸、媽媽說吉祥話', ans: '孩子得一個一個跟爸爸、媽媽說吉祥話。', py: 'Háizi děi yígè yígè gēn bàba, māma shuō jíxiáng huà.' },
+          { vi: '2. Khi thi, học sinh kiểm tra lại từng lượt một vì sợ viết sai chữ.', hint: '考試的時候 · 一遍一遍地檢查', ans: '考試的時候，學生一遍一遍地檢查，怕不小心寫錯了字。', py: 'Kǎoshì de shíhou, xuéshēng yíbiàn yíbiàn de jiǎnchá, pà bù xiǎoxīn xiěcuò le zì.' },
+          { vi: '3. Có phải bạn đã tải ảnh hoạt động lên website từng tấm một rồi không?', hint: '把照片 · 一張一張上傳到網站上了', ans: '你是不是把大家參加活動的照片，一張一張上傳到網站上了？', py: 'Nǐ shìbushì bǎ dàjiā cānjiā huódòng de zhàopiàn, yìzhāng yìzhāng shàngchuán dào wǎngzhàn shàng le?' },
+          { vi: '4. Người đến phỏng vấn đông quá, ông chủ không xem hồ sơ từng người một đâu.', hint: '來面談的人太多了 · 老闆不一個一個看了', ans: '來面談的人太多了，他們的資料老闆不一個一個看了。', py: 'Lái miàntán de rén tài duō le, tāmen de zīliào lǎobǎn bù yígè yígè kàn le.' }
+        ]
+      },
+      {
+        id: 'g3', audio: '15-07', tab: 'III. 一 M 比 一 M (ngày càng…)',
+        title: 'III. Tăng tiến mức độ: 一 M 比 一 M (cái sau hơn cái trước)',
+        formula: 'Chủ ngữ + 一 M 比 一 M + Hình dung từ / Động từ trạng thái',
+        tip: 'Diễn tả mức độ tăng tiến liên tục trong một nhóm (一個比一個, 一件比一件) hoặc theo thời gian (一天比一天, 一年比一年). Với thời gian, mẫu này thay thế tương đương với 越來越 (安同的太極拳打得一天比一天好 ↔ 越來越好).',
+        examples: [
+          { type: 'Trong nhóm', zh: '這幾個學生一個比一個不愛念書。那一家人說起話來，一個比一個不客氣。', py: 'Zhè jǐ ge xuéshēng yígè bǐ yígè bú ài niànshū. Nà yìjiārén shuōqǐ huà lái, yígè bǐ yígè bú kèqi.', vi: 'Mấy học sinh này đứa sau lười học hơn đứa trước. Nhà kia nói chuyện người sau còn khách sáo ít hơn người trước.' },
+          { type: 'Thời gian', zh: '父親年紀大了，一天比一天不願意動。小文一天比一天瘦，一天比一天不快樂。', py: 'Fùqīn niánjì dà le, yìtiān bǐ yìtiān bú yuànyì dòng. Xiǎowén yìtiān bǐ yìtiān shòu, yìtiān bǐ yìtiān bú kuàilè.', vi: 'Bố lớn tuổi rồi, ngày càng ngại vận động. Tiểu Văn ngày một gầy đi và càng không vui.' },
+          { type: 'Nghi vấn', zh: '那家店的衣服是不是一件比一件好看，所以沒幾天就賣完了？', py: 'Nà jiā diàn de yīfu shìbushì yíjiàn bǐ yíjiàn hǎokàn, suǒyǐ méi jǐ tiān jiù màiwán le?', vi: 'Quần áo tiệm đó có phải bộ sau đẹp hơn bộ trước nên chẳng mấy ngày đã bán sạch không?' },
+          { type: 'Tương đương 越來越', zh: '學校附近的那家餐廳生意一年比一年好。（＝越來越好）', py: 'Xuéxiào fùjìn de nà jiā cāntīng shēngyì yìnián bǐ yìnián hǎo.', vi: 'Việc làm ăn của nhà hàng gần trường năm sau khấm khá hơn năm trước.' }
+        ],
+        drills: [
+          { vi: '1. Kinh tế không tốt, người muốn ra nước ngoài học có phải năm sau ít hơn năm trước không?', hint: '經濟不好 · 一年比一年少嗎', ans: '經濟不好，想到外國念書的人一年比一年少嗎？', py: 'Jīngjì bù hǎo, xiǎng dào wàiguó niànshū de rén yìnián bǐ yìnián shǎo ma?' },
+          { vi: '2. Để sang Trung Quốc kinh doanh, người muốn học tiếng Trung có phải ngày càng đông không?', hint: '為了到中國做生意 · 一天比一天多', ans: '為了到中國做生意，想學中文的人是不是一天比一天多？', py: 'Wèile dào Zhōngguó zuò shēngyì, xiǎng xué Zhōngwén de rén shìbushì yìtiān bǐ yìtiān duō?' },
+          { vi: '3. An Đồng đánh Thái Cực Quyền ngày càng giỏi hơn.', hint: '安同的太極拳打得 · 一天比一天好', ans: '安同的太極拳打得一天比一天好。', py: 'Āntóng de tàijíquán dǎ de yìtiān bǐ yìtiān hǎo.' },
+          { vi: '4. Mấy cuốn sách giáo sư Trương dịch mấy năm nay có phải cuốn sau bán chạy hơn cuốn trước không?', hint: '張教授翻譯的那幾本書 · 一本比一本賣得好', ans: '這幾年張教授翻譯的那幾本書是不是一本比一本賣得好？', py: 'Zhè jǐ nián Zhāng jiàoshòu fānyì de nà jǐ běn shū shìbushì yìběn bǐ yìběn mài de hǎo?' }
+        ]
+      },
+      {
+        id: 'g4', audio: '15-08', tab: 'IV. V + 起來 (bắt đầu hành động)',
+        title: 'IV. Bổ ngữ khởi phát: V / Vs + 起來 (qǐlái)',
+        formula: 'V / Vs + 起來(了)  |  Phủ định: V + 不起來',
+        tip: 'Biểu thị sự BẮT ĐẦU của một hành động hoặc trạng thái mới ("bắt đầu... lên"). Trợ từ 了 có thể đứng sau động từ (笑了起來) hoặc sau 起來 (聊起來了). CHÚ Ý: Dạng phủ định CHỈ dùng cấu trúc khả năng V 不起來 (胖不起來, 好不起來, 聊不起來)!',
+        examples: [
+          { type: 'Trạng thái', zh: '春節快到了，魚、肉都貴起來了。到夏天，旅行的人就多起來了。', py: 'Chūnjié kuài dào le, yú, ròu dōu guì qǐlái le. Dào xiàtiān, lǚxíng de rén jiù duō qǐlái le.', vi: 'Tết sắp tới rồi, cá thịt đều bắt đầu đắt lên. Đến mùa hè, người đi du lịch liền đông lên.' },
+          { type: 'Hành động', zh: '他們進了教室坐下來，就聊起來了。他想到昨天喜宴上的事，就笑了起來。', py: 'Tāmen jìn le jiàoshì zuò xiàlái, jiù liáo qǐlái le. Tā xiǎngdào zuótiān xǐyàn shàng de shì, jiù xiào le qǐlái.', vi: 'Họ vào lớp ngồi xuống là bắt đầu tán gẫu. Anh ấy nhớ tới chuyện tiệc cưới hôm qua liền bật cười.' },
+          { type: 'Phủ định V不起來', zh: '他雖然吃得很多，可是還是胖不起來。他們想法不一樣，所以聊不起來。', py: 'Tā suīrán chī de hěn duō, kěshì háishì pàng bu qǐlái. Tāmen xiǎngfǎ bù yíyàng, suǒyǐ liáo bu qǐlái.', vi: 'Dù ăn rất nhiều nhưng anh ấy vẫn không béo lên nổi. Suy nghĩ khác nhau nên họ chẳng bắt chuyện được.' },
+          { type: 'Nghi vấn', zh: '買了糖給弟弟，他是不是就高興起來了？他們是不是一見面就聊起來了？', py: 'Mǎi le táng gěi dìdi, tā shìbushì jiù gāoxìng qǐlái le? Tāmen shìbushì yí jiànmiàn jiù liáo qǐlái le?', vi: 'Mua kẹo cho em trai xong, có phải em ấy vui lên ngay không? Có phải họ vừa gặp đã trò chuyện rôm rả không?' }
+        ],
+        drills: [
+          { vi: '1. Nhờ có phân loại rác nên môi trường đã bắt đầu sạch sẽ lên rồi.', hint: '因為垃圾分類的關係 · 環境乾淨起來了', ans: '因為垃圾分類的關係，環境乾淨起來了。', py: 'Yīnwèi lèsè fēnlèi de guānxi, huánjìng gānjìng qǐlái le.' },
+          { vi: '2. Tôi uống thuốc lâu lắm rồi nhưng sức khỏe mãi không khỏe lại nổi.', hint: '吃藥吃了很久 · 身體一直好不起來', ans: '我吃藥吃了很久，可是身體一直好不起來。', py: 'Wǒ chīyào chī le hěn jiǔ, kěshì shēntǐ yìzhí hǎo bu qǐlái.' },
+          { vi: '3. Anh ấy chẳng đợi anh chị em về mà tự mình bắt đầu ăn luôn.', hint: '不等兄弟姐妹回來 · 自己就吃了起來', ans: '他不等兄弟姐妹回來，自己就吃了起來。', py: 'Tā bù děng xiōngdì jiěmèi huílái, zìjǐ jiù chī le qǐlái.' },
+          { vi: '4. Đến mùng 5 Tết, ngoài phố lại bắt đầu nhộn nhịp trở lại.', hint: '到了大年初五 · 街上又熱鬧起來了', ans: '到了大年初五，街上又熱鬧起來了。', py: 'Dào le dànián chūwǔ, jiēshàng yòu rènào qǐlái le.' }
+        ]
+      },
+      {
+        id: 'g5', audio: '15-09', tab: 'V. Cụm 4 chữ 四字格 (大A大B / 有A有B)',
+        title: 'V. Thành ngữ 4 chữ 四字格: 「大 A 大 B」 & 「有 A 有 B」',
+        formula: '大 A 大 B (A, B đồng nghĩa)  |  有 A 有 B (có A có B)',
+        tip: '① 「大 A 大 B」 chỉ mức độ lớn/nhiều: 大吉大利, 大魚大肉, 大吃大喝, 大吵大鬧 (cụm cố định — KHÔNG tự ghép *大平大安, *大跑大跳, *大快大樂). ② 「有 A 有 B」 chỉ song hành/đối lập: 有好有壞, 有甜有鹹, 有山有水, 有說有笑; nhớ riêng 有頭有臉 (có thể diện) và 有聲有色 (sinh động).',
+        examples: [
+          { type: '大 A 大 B', zh: '過年時大家常大魚大肉、大吃大喝，容易變胖。祝你大吉大利！', py: 'Guònián shí dàjiā cháng dàyú-dàròu, dàchī-dàhē, róngyì biànpàng. Zhù nǐ dàjí-dàlì!', vi: 'Dịp Tết mọi người hay ăn uống linh đình, cá thịt đầy bàn nên dễ tăng cân. Chúc bạn đại cát đại lợi!' },
+          { type: '有 A 有 B (đối lập)', zh: '這件事有好有壞。菜的味道有酸有甜，衣服有新有舊，速度有快有慢。', py: 'Zhè jiàn shì yǒuhǎo-yǒuhuài. Cài de wèidào yǒusuān-yǒutián, yīfu yǒuxīn-yǒujiù, sùdù yǒukuài-yǒumàn.', vi: 'Chuyện này có mặt tốt mặt xấu. Món ăn có chua có ngọt, quần áo có mới có cũ, tốc độ có nhanh có chậm.' },
+          { type: '有 A 有 B (song hành)', zh: '一家人圍爐吃飯，有說有笑、有吃有喝，真開心！', py: 'Yìjiārén wéilú chīfàn, yǒushuō-yǒuxiào, yǒuchī-yǒuhē, zhēn kāixīn!', vi: 'Cả nhà quây quần ăn tất niên, vừa nói vừa cười, đủ ăn đủ uống, thật vui!' },
+          { type: 'Nghĩa đặc biệt', zh: '他在當地是有頭有臉的人物；這場活動辦得有聲有色。', py: 'Tā zài dāngdì shì yǒutóu-yǒuliǎn de rénwù; zhè chǎng huódòng bàn de yǒushēng-yǒusè.', vi: 'Ông ấy là nhân vật có máu mặt ở địa phương; sự kiện này tổ chức vô cùng sinh động, ấn tượng.' }
+        ],
+        drills: [
+          { vi: '1. Phong cảnh chỗ đó có núi có nước, đẹp lắm!', hint: '那個地方 · 有山有水', ans: '那個地方有山有水，風景漂亮極了！', py: 'Nàge dìfang yǒushān-yǒushuǐ, fēngjǐng piàoliang jíle!' },
+          { vi: '2. Hai anh em họ lúc nào cũng cãi vã ầm ĩ.', hint: '他們兄弟倆 · 大吵大鬧', ans: '他們兄弟倆常常大吵大鬧。', py: 'Tāmen xiōngdì liǎ chángcháng dàchǎo-dànào.' },
+          { vi: '3. Quần áo trong tiệm này có đồ mới có đồ cũ, tha hồ chọn.', hint: '這家店的衣服 · 有新有舊', ans: '這家店的衣服有新有舊，可以慢慢挑。', py: 'Zhè jiā diàn de yīfu yǒuxīn-yǒujiù, kěyǐ mànman tiāo.' },
+          { vi: '4. Tốc độ nói chuyện của mỗi người có nhanh có chậm.', hint: '每個人說話的速度 · 有快有慢', ans: '每個人說話的速度有快有慢。', py: 'Měi ge rén shuōhuà de sùdù yǒukuài-yǒumàn.' }
+        ]
+      }
+    ];
+
+    const QUIZ = [
+      { q: '1. Trong hội thoại Bài 15, từ 「圍爐 (wéilú)」 có nghĩa là gì?', opts: ['Đi chùa cầu bình an ngày mùng 1', 'Cả gia đình quây quần ăn cơm tất niên đêm giao thừa', 'Đốt pháo lúc 12 giờ đêm', 'Dán câu đối đỏ trước cửa nhà'], ans: 1, exp: 'Ông Trần giải thích: 「圍爐」就是除夕夜全家一起吃年夜飯。' },
+      { q: '2. Theo bài đọc, món nào dưới đây tượng trưng cho 「步步高升」 (công việc, học hành ngày càng thăng tiến)?', opts: ['吃魚 (cá)', '吃橘子 (quýt)', '吃年糕 (bánh tổ)', '吃餃子 (sủi cảo)'], ans: 2, exp: 'Chữ 糕 (gāo - bánh) đồng âm với 高 (gāo - cao) trong 步步高升!' },
+      { q: '3. Phủ định đúng của mẫu khởi phát 「V + 起來」 là gì?', opts: ['不聊起來', '沒聊起來', '聊不起來', '聊起來不'], ans: 2, exp: 'Dạng phủ định của 起來 chỉ dùng cấu trúc khả năng V 不起來 (ví dụ: 胖不起來, 聊不起來).' },
+      { q: '4. Theo quan niệm truyền thống (傳統的說法), đêm giao thừa con cái thức 「守歲」 càng muộn thì mang ý nghĩa gì?', opts: ['Nhận được nhiều tiền lì xì hơn', 'Bố mẹ sẽ sống càng thọ hơn', 'Năm sau học càng giỏi hơn', 'Thời tiết năm mới càng ấm hơn'], ans: 1, exp: '除夕夜孩子越晚睡，父母就活得越久。' },
+      { q: '5. Cụm từ 4 chữ nào KHÔNG phải cụm cố định hợp lệ trong tiếng Trung?', opts: ['大吉大利', '有說有笑', '大魚大肉', '大平大安'], ans: 3, exp: 'Cấu trúc 大A大B là cụm cố định; người bản xứ nói 平平安安 chứ KHÔNG nói *大平大安.' },
+      { q: '6. Trong tiếng Đài Loan (Mân Nam), quả dứa (鳳梨) đọc là ông-lâi mang ý nghĩa gì ngày Tết?', opts: ['Bình an vô sự', 'Vận may và thịnh vượng đang tới', 'Trường thọ trăm tuổi', 'Học hành đỗ đạt'], ans: 1, exp: '鳳梨 tiếng Đài đọc là ông-lâi (旺來), đồng âm với “vận may/thịnh vượng đang kéo tới”!' }
+    ];
+
+    const READING_SCENES = [
+      {
+        id: 'r1',
+        badge: 'Đoạn 1 / 3 · Chuẩn bị đón Tết Nguyên đán & Dán câu đối đỏ',
+        imgKey: 'prep',
+        trad: `<kw data-py="chūnjié" data-vi="Tết Nguyên đán">春節</kw>就是中國新年，是<kw data-py="Huárén" data-vi="người Hoa">華人</kw>一年裡最大的一個<kw data-py="jiérì" data-vi="ngày lễ, lễ hội">節日</kw>。過年前一個月大家就忙<kw data-py="qǐlái" data-vi="bắt đầu (khởi phát)">起來</kw>了，得把家裡<kw data-py="dǎsǎo" data-vi="quét dọn">打掃</kw>乾淨，也要準備過年的食物，還要給孩子買新衣服。<kw data-py="lìngwài" data-vi="ngoài ra">另外</kw>，每家門口都要<kw data-py="tiēshàng" data-vi="dán lên">貼上</kw><kw data-py="chūnlián" data-vi="câu đối Tết">春聯</kw>，才有過年的氣氛。`,
+        simp: `春节就是中国新年，是华人一年里最大的一个节日。过年前一个月大家就忙起来了，得把家里打扫干净，也要准备过年的食物，还要给孩子买新衣服。另外，每家门口都要贴上春联，才有过年的气氛。`,
+        py: `Chūnjié jiùshì Zhōngguó Xīnnián, shì Huárén yìnián lǐ zuì dà de yíge jiérì. Guònián qián yíge yuè dàjiā jiù máng qǐlái le, děi bǎ jiālǐ dǎsǎo gānjìng, yě yào zhǔnbèi guònián de shíwù, hái yào gěi háizi mǎi xīn yīfu. Lìngwài, měi jiā ménkǒu dōu yào tiēshàng chūnlián, cái yǒu guònián de qìfēn.`,
+        vi: 'Xuân tiết chính là Tết Nguyên đán, lễ hội lớn nhất trong năm của người Hoa. Trước Tết một tháng mọi người đã bắt đầu tất bật: phải dọn dẹp nhà cửa sạch sẽ, chuẩn bị thực phẩm đón Tết và mua quần áo mới cho trẻ nhỏ. Ngoài ra, cửa mỗi nhà đều phải dán câu đối đỏ thì mới có không khí Tết.'
+      },
+      {
+        id: 'r2',
+        badge: 'Đoạn 2 / 3 · Đêm Giao thừa & Ý nghĩa cát tường của món ăn Tết',
+        imgKey: 'cover',
+        trad: `春節前一天是<kw data-py="chúxī" data-vi="ngày 30 Tết, Giao thừa">除夕</kw>，大部分的人都比平常早回家，因為大家要吃<kw data-py="niányèfàn" data-vi="bữa cơm tất niên">年夜飯</kw>。過年的食物都有特別的意思，吃魚的意思是<kw data-py="niánnián yǒuyú" data-vi="năm nào cũng dư dả">年年有餘</kw>（魚）；吃<kw data-py="niángāo" data-vi="bánh tổ / bánh gạo Tết">年糕</kw>是<kw data-py="bùbù gāoshēng" data-vi="từng bước thăng tiến">步步高（糕）升</kw>，希望大家工作、功課一年比一年好；吃<kw data-py="júzi" data-vi="quả quýt">橘子</kw>是希望新的一年<kw data-py="dàjí dàlì" data-vi="đại cát đại lợi">大吉大利</kw>。`,
+        simp: `春节前一天是除夕，大部分的人都比平常早回家，因为大家要吃年夜饭。过年的食物都有特别的意思，吃鱼的意思是年年有余（鱼）；吃年糕是步步高（糕）升，希望大家工作、功课一年比一年好；吃橘子是希望新的一年大吉大利。`,
+        py: `Chūnjié qián yìtiān shì Chúxī, dàbùfèn de rén dōu bǐ píngcháng zǎo huíjiā, yīnwèi dàjiā yào chī niányèfàn. Guònián de shíwù dōu yǒu tèbié de yìsi, chī yú de yìsi shì niánnián yǒuyú (yú); chī niángāo shì bùbù gāo(gāo)shēng, xīwàng dàjiā gōngzuò, gōngkè yìnián bǐ yìnián hǎo; chī júzi shì xīwàng xīn de yìnián dàjí dàlì.`,
+        vi: 'Ngày trước Tết là ngày 30 (Giao thừa), phần lớn mọi người về nhà sớm hơn thường ngày để ăn cơm tất niên. Các món ăn ngày Tết đều có ý nghĩa đặc biệt: ăn cá là “niên niên hữu dư” (dư dả mỗi năm); ăn bánh tổ là “bộ bộ cao thăng”, mong công việc và học hành năm sau giỏi hơn năm trước; ăn quýt là chúc năm mới đại cát đại lợi.'
+      },
+      {
+        id: 'r3',
+        badge: 'Đoạn 3 / 3 · Thủ tuế, Lì xì, Đốt pháo & Mùng 1–Mùng 5 Tết',
+        imgKey: 'midnight',
+        trad: `吃了年夜飯，一家人就一起聊聊天、看看電視，等新的一年開始，這叫<kw data-py="shǒusuì" data-vi="thủ tuế (thức đón giao thừa)">守歲</kw>。傳統的<kw data-py="shuōfǎ" data-vi="quan niệm, cách nói">說法</kw>是：除夕夜孩子越<kw data-py="wǎn" data-vi="muộn, trễ">晚</kw>睡，父母就<kw data-py="huó" data-vi="sống">活</kw>得越久。父母也會給孩子<kw data-py="yāsuìqián" data-vi="tiền lì xì, mừng tuổi">壓歲錢</kw>，希望他們新的一年都能<kw data-py="píng’ān" data-vi="bình an">平平安安</kw>的。過了十二點，很多人就到外面<kw data-py="fàng biānpào" data-vi="đốt pháo">放鞭炮</kw>，慶祝新年。新年的第一天，也叫<kw data-py="dànián chūyī" data-vi="mùng 1 Tết">大年初一</kw>。大家會<kw data-py="chūmén" data-vi="ra ngoài">出門</kw>給親戚、朋友<kw data-py="bàinián" data-vi="chúc Tết">拜年</kw>，祝他們新年快樂。到了<kw data-py="dànián chūwǔ" data-vi="mùng 5 Tết">大年初五</kw>，大部分的人都得上班，街上<kw data-py="yòu" data-vi="lại">又</kw>熱鬧<kw data-py="qǐlái" data-vi="bắt đầu lên">起來</kw>了。`,
+        simp: `吃了年夜饭，一家人就一起聊聊天、看看电视，等新的一年开始，这叫守岁。传统的说法是：除夕夜孩子越晚睡，父母就活得越久。父母也会给孩子压岁钱，希望他们新的一年都能平平安安的。过了十二点，很多人就到外面放鞭炮，庆祝新年。新年的第一天，也叫大年初一。大家会出门给亲戚、朋友拜年，祝他们新年快乐。到了大年初五，大部分的人都得上班，街上又热闹起来了。`,
+        py: `Chī le niányèfàn, yìjiārén jiù yìqǐ liáoliaotiān, kànkan diànshì, děng xīn de yìnián kāishǐ, zhè jiào shǒusuì. Chuántǒng de shuōfǎ shì: chúxī yè háizi yuè wǎn shuì, fùmǔ jiù huó de yuè jiǔ. Fùmǔ yě huì gěi háizi yāsuìqián, xīwàng tāmen xīn de yìnián dōu néng píngpíng’ān’ān de. Guò le shí’èr diǎn, hěnduō rén jiù dào wàimiàn fàng biānpào, qìngzhù xīnnián. Xīnnián de dìyī tiān, yě jiào dànián chūyī. Dàjiā huì chūmén gěi qīnqi, péngyou bàinián, zhù tāmen xīnnián kuàilè. Dào le dànián chūwǔ, dàbùfèn de rén dōu děi shàngbān, jiēshàng yòu rènào qǐlái le.`,
+        vi: 'Ăn tất niên xong, cả nhà cùng trò chuyện, xem tivi chờ năm mới sang, gọi là thủ tuế. Quan niệm truyền thống cho rằng đêm giao thừa con cái thức càng khuya, bố mẹ sống càng thọ. Bố mẹ cũng lì xì cho con cầu một năm bình an. Qua 12 giờ, nhiều người ra ngoài đốt pháo mừng năm mới. Mùng 1 Tết mọi người ra ngoài chúc Tết họ hàng, bạn bè. Tới mùng 5, phần lớn mọi người đi làm lại và phố phường lại nhộn nhịp trở lại.'
+      }
+    ];
+
+
+    const ACTIVITIES = [
+      { icon: '⏰', title: '1. Một ngày hôm qua của bạn (How My Day Went)', desc: 'Bắt cặp hỏi đáp mốc thời gian kết thúc các hoạt động hôm qua bằng mẫu V + 到 và 從…V 到… (VD: 我睡到 7:30 起床；從 8:00 吃到 8:30).' },
+      { icon: '📈', title: '2. Mô tả biến đổi trạng thái với 起來', desc: 'Quan sát 6 tình huống biến đổi (giá nhà tăng, cậu bé đọc sách, phố đêm lên đèn, người ốm khỏe lại, trời nóng 30°C biển đông, tăng cân dịp Tết) và đặt câu với V + 起來!' },
+      { icon: '🧧', title: '3. Phong tục Tết & Lời chúc cát tường', desc: 'Nhìn tranh 圍爐, 給壓歲錢, 拜年, 發糕, 貼春聯, 守歲, 魚, 蘋果 để ghép đúng câu chúc: 恭喜發財 · 年年有餘 · 步步高升 · 大吉大利 · 平平安安.' },
+      { icon: '🌍', title: '4. Lễ hội truyền thống các nước (Festivals)', desc: 'Trao đổi với 2 bạn học để điền bảng 5 cột: 國家 (Quốc gia) · 節日 (Lễ hội) · 時間 (Thời gian) · 重要活動 (Hoạt động) · 吃的東西 (Món ăn).' }
+    ];
+
+    // === STATE ===
+    let curSlide = 0, totalSlides = 0;
+    let showPy = true, showVi = true, showSimp = false, showGV = false;
+    let quizAnswers = {};
+    let revealedDrills = new Set();
+    let activeMapStep = 0, walkTimer = null;
+
+    // === AUDIO BAR (Seek + Time + Speed!) ===
+    const SPEEDS = [0.75, 1, 1.25, 1.5];
+    let audioSpeed = 1;
+    let activeTrackCode = '';
+    const gAudio = document.getElementById('globalAudio');
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}`;
+    }
+
+    function audioBarHtml(code) {
+      const isCur = activeTrackCode === code;
+      const playing = isCur && !gAudio.paused;
+      const dur = isCur && isFinite(gAudio.duration) ? gAudio.duration : 0;
+      const cur = isCur ? gAudio.currentTime : 0;
+      const pct = dur > 0 ? Math.min(100, (cur/dur)*100) : 0;
+      return `
+        <div class="audio-bar" data-track="${code}">
+          <span>🎧 ${code}.mp3</span>
+          <button class="ab-play" onclick="playTrack('${code}')">${playing ? '⏸ Dừng' : '▶ Phát'}</button>
+          <button class="ab-sec" onclick="skipAudio(-5)">-5s</button>
+          <div class="audio-seek-wrap">
+            <input class="audio-seek" type="range" min="0" max="100" step="0.2" value="${pct.toFixed(1)}" oninput="seekAudio(this.value)" />
+            <span class="audio-time">${fmtTime(cur)} / ${fmtTime(dur)}</span>
+          </div>
+          <button class="ab-sec" onclick="skipAudio(5)">+5s</button>
+          <button class="ab-sec" onclick="cycleSpeed()">${audioSpeed}x</button>
+        </div>`;
+    }
+
+    function syncAudioUI() {
+      document.querySelectorAll('.audio-bar').forEach(bar => {
+        const code = bar.dataset.track;
+        const isCur = activeTrackCode === code;
+        const playing = isCur && !gAudio.paused;
+        const dur = isCur && isFinite(gAudio.duration) ? gAudio.duration : 0;
+        const cur = isCur ? gAudio.currentTime : 0;
+        const pct = dur > 0 ? Math.min(100, (cur/dur)*100) : 0;
+        bar.querySelector('.ab-play').textContent = playing ? '⏸ Dừng' : '▶ Phát';
+        bar.querySelector('.audio-seek').value = pct.toFixed(1);
+        bar.querySelector('.audio-time').textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+        bar.querySelectorAll('.ab-sec')[2].textContent = `${audioSpeed}x`;
+      });
+    }
+
+    function playTrack(code) {
+      if (activeTrackCode === code && !gAudio.paused) { gAudio.pause(); syncAudioUI(); return; }
+      if (activeTrackCode !== code) {
+        activeTrackCode = code;
+        gAudio.src = `${AUDIO_PREFIX}${code}.mp3`;
+      }
+      gAudio.playbackRate = audioSpeed;
+      gAudio.play().then(syncAudioUI).catch(() => {
+        showToast(`⚠️ Chưa có file ${code}.mp3 trong audio/b2/`);
+        syncAudioUI();
+      });
+    }
+    function seekAudio(val) {
+      if (!isFinite(gAudio.duration) || gAudio.duration <= 0) return;
+      gAudio.currentTime = (parseFloat(val) / 100) * gAudio.duration;
+      syncAudioUI();
+    }
+    function skipAudio(delta) {
+      if (!isFinite(gAudio.duration) || gAudio.duration <= 0) return;
+      gAudio.currentTime = Math.max(0, Math.min(gAudio.duration, gAudio.currentTime + delta));
+      syncAudioUI();
+    }
+    function cycleSpeed() {
+      const i = SPEEDS.indexOf(audioSpeed);
+      audioSpeed = SPEEDS[(i + 1) % SPEEDS.length];
+      gAudio.playbackRate = audioSpeed;
+      syncAudioUI();
+      showToast(`⏩ Tốc độ phát: ${audioSpeed}x`);
+    }
+    gAudio.addEventListener('timeupdate', syncAudioUI);
+    gAudio.addEventListener('loadedmetadata', syncAudioUI);
+    gAudio.addEventListener('ended', syncAudioUI);
+    gAudio.addEventListener('pause', syncAudioUI);
+
+    // === NATURAL TAIWAN TTS ===
+    let bestZhVoice = null;
+    function pickBestZhVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return voices.find(v => /zh[-_]TW/i.test(v.lang) && /HsiaoChen|HsiaoYu|YunJhe|Natural|Neural|Google/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang) && /Mei/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+             voices.find(v => /zh/i.test(v.lang)) || null;
+    }
+    if ('speechSynthesis' in window) {
+      bestZhVoice = pickBestZhVoice();
+      window.speechSynthesis.onvoiceschanged = () => { bestZhVoice = pickBestZhVoice(); };
+    }
+    function speakZh(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = Math.min(1.25, Math.max(0.7, 0.88 * audioSpeed));
+      const v = bestZhVoice || pickBestZhVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('nhung-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // === QUICK HANZI WRITER STROKE MODAL ===
+    let quickWriter = null, quickCurrentChar = '';
+    function openQuickStroke(word) {
+      const chars = Array.from(word || '').filter(c => /[\u4e00-\u9fff]/.test(c));
+      if (!chars.length) { showToast('Không tìm thấy chữ Hán'); return; }
+      openModal('quickStrokeModal');
+      document.getElementById('quickStrokeTabs').innerHTML = chars.map((c,i) =>
+        `<button class="char-tab ${i===0?'active':''}" onclick="loadQuickChar('${c}', this)">${c}</button>`
+      ).join('');
+      loadQuickChar(chars[0]);
+    }
+    function loadQuickChar(ch, btn) {
+      quickCurrentChar = ch;
+      if (btn) {
+        document.querySelectorAll('#quickStrokeTabs .char-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const box = document.getElementById('quickTianzige');
+      box.innerHTML = '';
+      if (typeof HanziWriter !== 'undefined') {
+        quickWriter = HanziWriter.create('quickTianzige', ch, {
+          width: 224, height: 224, padding: 12,
+          strokeColor: '#E11D48', outlineColor: '#E2E8F0', drawingColor: '#0284C7',
+          strokeAnimationSpeed: 1.0, delayBetweenStrokes: 220
+        });
+        quickWriter.animateCharacter();
+      } else {
+        box.innerHTML = `<span class="zh" style="font-size:110px;color:#E11D48;">${ch}</span>`;
+      }
+    }
+    function quickReplay() { quickWriter?.animateCharacter(); }
+    function quickQuiz() { quickWriter?.quiz(); showToast('✍️ Kéo tay tô theo nét chữ nhé!'); }
+
+    // === SVG MAP ===
+    function buildMapSVG() {
+      return `
+      <svg viewBox="0 0 420 265" width="100%" style="max-height:225px;border-radius:16px;background:linear-gradient(180deg,#fff7f3,#fff1e6);border:1.5px solid #ffd5cc;">
+        <defs>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+          </marker>
+        </defs>
+        <text x="16" y="23" font-size="11.5" font-weight="800" fill="#be123c" font-family="Nunito,sans-serif">🏮 Sơ đồ Đêm Giao thừa 除夕夜 nhà ông bà Trần</text>
+        <path d="M 70 86 Q 145 48 210 86" fill="none" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#arrRed)" />
+        <path d="M 210 86 Q 285 48 345 86" fill="none" stroke="#f97316" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#arrRed)" />
+        <path d="M 345 110 Q 285 182 210 182" fill="none" stroke="#eab308" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#arrRed)" />
+        <path d="M 210 182 Q 130 182 70 112" fill="none" stroke="#10b981" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#arrRed)" />
+
+        <g class="map-node" onclick="setMapStep(0)" style="cursor:pointer">
+          <rect x="20" y="66" width="104" height="44" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2" />
+          <text x="72" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">1. 拜訪問候</text>
+          <text x="72" y="101" text-anchor="middle" font-size="9.5" fill="#be123c">馬丁 &amp; 林愛麗</text>
+        </g>
+        <g class="map-node" onclick="setMapStep(1)" style="cursor:pointer">
+          <rect x="156" y="66" width="108" height="44" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2" />
+          <text x="210" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412">2. 全家圍爐</text>
+          <text x="210" y="101" text-anchor="middle" font-size="9.5" fill="#c2410c">除夕吃年夜飯</text>
+        </g>
+        <g class="map-node" onclick="setMapStep(2)" style="cursor:pointer">
+          <rect x="292" y="66" width="108" height="44" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" />
+          <text x="346" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#854d0e">3. 聊天守歲</text>
+          <text x="346" y="101" text-anchor="middle" font-size="9.5" fill="#a16207">一直聊到半夜</text>
+        </g>
+        <g class="map-node" onclick="setMapStep(3)" style="cursor:pointer">
+          <rect x="135" y="160" width="150" height="46" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+          <text x="210" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">4. 說吉祥話 · 拿壓歲錢</text>
+          <text x="210" y="196" text-anchor="middle" font-size="9.5" fill="#15803d">「恭喜發財！」🧧</text>
+        </g>
+
+        <circle id="mapPulse" cx="72" cy="88" r="7" fill="#e11d48" opacity="0.25" />
+        <text x="210" y="242" text-anchor="middle" font-size="10.2" font-weight="700" fill="#7c2d12">👆 Nhấn vào từng trạm để xem diễn biến đêm Giao thừa</text>
+      </svg>`;
+    }
+    const ROUTE_COORDS = [
+      { cx: 72, cy: 88, label: 'Trạm 1 · Martin & Lâm Ái Lệ đến chào bác Trần trai, bác Trần gái: 「不好意思，打擾你們了！」' },
+      { cx: 210, cy: 88, label: 'Trạm 2 · 圍爐 (Vi lô): Con gái nhà bác Trần du học nước ngoài, hai bạn sang ăn tất niên thật ấm cúng!' },
+      { cx: 346, cy: 88, label: 'Trạm 3 · Cả nhà nói chuyện không dứt tới tận nửa đêm — trẻ con háo hức chờ lì xì chẳng ngủ được!' },
+      { cx: 210, cy: 183, label: 'Trạm 4 · Nói lời cát tường 「恭喜發財」 rồi nhận phong bao 壓歲錢 từ hai bác Trần!' }
+    ];
+    function setMapStep(idx) {
+      activeMapStep = Math.max(0, Math.min(ROUTE_COORDS.length - 1, idx));
+      const dot = document.getElementById('walker-dot');
+      const st = document.getElementById('map-status');
+      const c = ROUTE_COORDS[activeMapStep];
+      if (dot) { dot.setAttribute('cx', c.cx); dot.setAttribute('cy', c.cy); }
+      if (st) st.textContent = c.label;
+    }
+    function animateRoute() {
+      if (walkTimer) clearInterval(walkTimer);
+      let s = 0; setMapStep(0);
+      walkTimer = setInterval(() => {
+        s++; if (s >= ROUTE_COORDS.length) { clearInterval(walkTimer); walkTimer = null; return; }
+        setMapStep(s);
+      }, 900);
+    }
+
+
+    const VOCAB_NOTES = {
+      '春節': '春 (xuân) + 節 (tiết/lễ) → Tết Nguyên đán. Đài Loan cũng hay gọi là 過年 hoặc 農曆新年.',
+      '伯伯': 'Xưng hô kính trọng với anh trai của bố, hoặc bố của bạn bè (tương ứng nữ là 伯母 bómǔ).',
+      '年夜飯': 'Bữa cơm tất niên tối 30 Tết (除夕夜); miền Bắc TQ còn gọi là 團圓飯.',
+      '打擾': 'Câu khách sáo cực chuẩn khi ghé thăm nhà người Đài Loan: 不好意思，打擾你們了！',
+      '女兒': 'Chú ý viết 兒 (không nhầm với 兄). Con trai là 兒子 (érzi).',
+      '國外': 'Ở nước ngoài: 在國外念書 (du học), 出國 (đi nước ngoài).',
+      '圍爐': 'Động từ ly hợp (V-sep): xưa là quây quanh bếp than sưởi ấm ăn lẩu đêm 30, nay chỉ ăn tất niên đoàn viên.',
+      '意思': 'Hỏi nghĩa từ vựng: 「X」是什麼意思？ Chú ý thanh nhẹ ở chữ 思.',
+      '全家': 'Cả gia đình (= 全家人). Ví dụ: 全家一起圍爐.',
+      '孩子': 'Trẻ em nói chung hoặc con cái của mình (我們孩子).',
+      '吉祥': 'Cát tường, tốt lành. 說吉祥話 = nói lời chúc may mắn ngày Tết.',
+      '年紀': 'Tuổi tác (dùng thân mật/lịch sự hơn 年齡): 年紀差不多大 (tuổi xấp xỉ nhau).',
+      '過年': 'Động từ ly hợp: 過一個快樂的年 / 過年就是要熱熱鬧鬧的.',
+      '除夕夜': 'Đêm 30 Tết (Giao thừa). Chú ý 除夕 là cả ngày 30, thêm 夜 nhấn mạnh buổi tối.',
+      '睡著': 'Bổ ngữ kết quả 著 (zháo): đạt được trạng thái ngủ. Dạng khả năng: 睡得著 / 睡不著.',
+      '壓歲錢': 'Tiền mừng tuổi (nghĩa gốc: trấn áp tuổi cũ/ma quỷ để trẻ bình an); bỏ trong 紅包.',
+      '恭喜發財': 'Câu chúc Tết kinh điển nhất! Trẻ con hay nói đùa thêm: 恭喜發財，紅包拿來！',
+      '好了': 'Dùng đầu câu để chuyển chủ đề hoặc kêu gọi bắt đầu việc mới ("Thôi nào / Xong rồi").',
+      '節日': 'Ngày lễ truyền thống hoặc ngày lễ lớn (春節, 中秋節, 端午節).',
+      '打掃': 'Dọn dẹp có quét tước. Thường kết hợp bổ ngữ kết quả: 打掃乾淨 (dọn sạch sẽ).',
+      '另外': 'Liên từ chuyển ý bổ sung: "Ngoài ra, thêm vào đó...".',
+      '春聯': 'Câu đối đỏ dán hai bên cửa chính; ở Đài Loan còn hay dán chữ 春 / 福 hình thoi ngược.',
+      '除夕': 'Ngày cuối cùng của năm âm lịch (29 hoặc 30 tháng Chạp).',
+      '年糕': 'Bánh tổ làm từ gạo nếp và đường đỏ; 糕 đồng âm 高 → 步步高升.',
+      '橘子': 'Quả quýt vàng óng; chữ 橘 (jú) gần âm 吉 (jí - cát) → 大吉大利.',
+      '守歲': 'Thức đêm giao thừa chờ khoảnh khắc bước sang năm mới, cầu mong cha mẹ trường thọ.',
+      '說法': 'Cách nói / quan niệm / giả thuyết: 傳統的說法 (quan niệm truyền thống).',
+      '晚': 'Muộn, trễ (trái nghĩa 早): 越晚睡 (ngủ càng muộn).',
+      '活': 'Sống: 活得越久 (sống càng lâu). Phân biệt với 生活 (cuộc sống).',
+      '平安': 'Bình an, vô sự. Lặp lại dạng AABB để tăng sắc thái cầu chúc: 平平安安.',
+      '出門': 'Động từ ly hợp: ra khỏi nhà. 出門拜年 (ra ngoài đi chúc Tết).',
+      '拜年': 'Chúc Tết: 給親戚朋友拜年 / 打電話拜年.',
+      '又': 'Phó từ chỉ sự lặp lại đã/chắc chắn xảy ra (khác 再 dùng cho tương lai chưa xảy ra).',
+      '起來': 'Bổ ngữ khởi phát chỉ hành động/trạng thái bắt đầu diễn ra (忙起來, 貴起來, 熱鬧起來).',
+      '華人': 'Chỉ người gốc Hoa nói chung (ở Đài Loan, Trung Quốc, Singapore, Malaysia, hải ngoại...).',
+      '貼上': 'Dán lên bề mặt (cửa, tường): 貼上春聯.',
+      '年年有餘': 'Thành ngữ chơi chữ đồng âm 餘 (dư dả) = 魚 (cá) → ăn cá đêm 30 để cả năm sung túc.',
+      '步步高升': 'Thành ngữ chúc thăng tiến từng bước trong công việc và học tập (ăn 年糕).',
+      '大吉大利': 'Thành ngữ chúc đại cát đại lợi, gặp nhiều may mắn (ăn/tặng 橘子).',
+      '放鞭炮': 'Đốt pháo đón giao thừa (động từ 放 dùng cho pháo/pháo hoa: 放鞭炮, 放煙火).',
+      '大年初一': 'Ngày mùng 1 Tết (âm lịch).',
+      '大年初五': 'Ngày mùng 5 Tết — ngày khai xuân mở hàng (開工) truyền thống tại Đài Loan.'
+    };
+
+    // === VOCAB CARDS (Book 1 style + Example + Usage Note!) ===
+    function vocabCardsHTML(list) {
+      return list.map(v => {
+        const w = v.zh || v.word || '';
+        const safeW = w.replace(/'/g, "\\'");
+        const ex = v.ex || '';
+        const safeEx = ex.replace(/'/g, "\\'");
+        const note = VOCAB_NOTES[w] || '';
+        const isSpec = ['春節','圍爐','年夜飯','吉祥','春聯','守歲','拜年','平安'].includes(w);
+        return `
+          <div class="v-card ${isSpec ? 'special' : ''}">
+            <div>
+              <div class="v-head">
+                <div class="v-zh zh">${w}</div>
+                <span class="v-pos">${v.pos || ''}</span>
+              </div>
+              <div class="v-py py-txt">${v.py}</div>
+              <div class="v-meaning vi-txt">${v.vi || ''}</div>
+              ${v.en ? `<div class="v-en vi-txt">${v.en}</div>` : ''}
+              ${note ? `<div class="v-note-pill vi-txt">💡 ${note}</div>` : ''}
+              ${ex ? `<div class="v-ex-box" onclick="speakZh('${safeEx}')" title="Bấm để nghe câu ví dụ">
+                <div class="v-ex-label"><span>Ví dụ</span><span>🔊</span></div>
+                <div class="v-ex-zh zh">${ex}</div>
+              </div>` : ''}
+            </div>
+            <div class="v-btns">
+              <button class="v-action" onclick="speakZh('${safeW}')">🔊 Nghe</button>
+              <button class="v-action stroke" onclick="openQuickStroke('${safeW}')">✍️ Nét động</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // === BUILD 28 SLIDES ===
+    const SLIDE_META = [];
+    function wm() { return `<div class="slide-watermark"><img src="${ASSETS.logo}" alt=""/>Nhung nói tiếng trung</div>`; }
+
+    function buildSlides() {
+      const slides = [];
+      const add = (meta, html) => {
+        SLIDE_META.push(meta);
+        slides.push(`<section class="slide">${html}${meta.includes('Trang bìa') || meta.includes('Tổng kết') ? '' : wm()}</section>`);
+      };
+
+      // 1. COVER
+      add('🌸 Trang bìa · 過春節', `
+        <div class="cover-grid">
+          <div class="cover-left">
+            <div class="cover-brand-badge">
+              <img src="${ASSETS.logo}" alt="Nhung nói tiếng trung" />
+              <span>Nhung nói tiếng trung</span>
+            </div>
+            <span class="badge mint">當代中文課程 2 · 第十五課 · 節日</span>
+            <h1 class="cover-zh zh">過<span>春節</span></h1>
+            <div class="cover-py py-txt">Guò Chūnjié</div>
+            <div class="cover-vi vi-txt">Đón Tết Nguyên đán (Lunar New Year)</div>
+            <div class="goal-pills">
+              <span class="goal-pill">42 Từ mới + Nét động</span>
+              <span class="goal-pill">Phong tục &amp; Lời chúc Tết</span>
+              <span class="goal-pill">5 Ngữ pháp + 20 câu dịch</span>
+              <span class="goal-pill">9 file nghe gốc</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+              <button class="nav-btn" onclick="goSlide(1)">Bắt đầu bài học ▶</button>
+              <button class="pill-btn soft-amber" onclick="openQuickStroke('春節')">✍️ Luyện nét động</button>
+              <button class="pill-btn soft-mint" onclick="playTrack('15-01')">🎧 Nghe 15-01</button>
+            </div>
+          </div>
+          <div class="cover-art-card">
+            <img src="${ASSETS.cover}" alt="Đài Bắc" />
+            <div class="art-sticker">🌸 Đài Bắc</div>
+          </div>
+        </div>
+      `);
+
+      // 2. ROADMAP
+      add('🗺️ Lộ trình Bài 15', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">Lộ trình</span><h2 class="slide-title">6 trạm học tập Bài 15 — 當代中文課程 2</h2></div>
+          <span class="badge amber">29 slide trình chiếu</span>
+        </div>
+        <div class="roadmap-grid">
+          <div class="rm-card" onclick="goSlide(2)"><div class="rm-top"><span class="rm-icon">💬</span><span class="badge mint">15-01</span></div><div class="rm-title">Hội thoại &amp; Bữa cơm tất niên 圍爐</div><div class="rm-desc">20 câu thoại chia 2 trang + sơ đồ đêm Giao thừa ăn 圍爐, nói lời cát tường và nhận lì xì.</div></div>
+          <div class="rm-card" onclick="goSlide(4)"><div class="rm-top"><span class="rm-icon">🧁</span><span class="badge mint">15-02</span></div><div class="rm-title">Từ vựng I (18 từ)</div><div class="rm-desc">Mỗi thẻ đều có nút Nghe &amp; Nét động Hanzi Writer như Quyển 1.</div></div>
+          <div class="rm-card" onclick="goSlide(7)"><div class="rm-top"><span class="rm-icon">🍜</span><span class="badge mint">15-03</span></div><div class="rm-title">Đoạn văn (3 cảnh)</div><div class="rm-desc">Chuẩn bị đón Tết, ý nghĩa cá/bánh tổ/quýt, thủ tuế đêm 30 &amp; mùng 1–mùng 5 + Pinyin.</div></div>
+          <div class="rm-card" onclick="goSlide(10)"><div class="rm-top"><span class="rm-icon">🎒</span><span class="badge mint">15-04</span></div><div class="rm-title">Từ vựng II (24 từ)</div><div class="rm-desc">Mỗi thẻ có nút Nghe &amp; Nét động, từ vựng lễ Tết 春聯, 除夕, 年糕, 橘子, 守歲, 拜年, 年年有餘, 步步高升 &amp; 大吉大利.</div></div>
+          <div class="rm-card" onclick="goSlide(13)"><div class="rm-top"><span class="rm-icon">✍️</span><span class="badge mint">15-05→09</span></div><div class="rm-title">5 Ngữ pháp + 20 câu dịch</div><div class="rm-desc">Mỗi điểm có 1 slide giảng &amp; 1 slide luyện dịch Việt → Phồn thể.</div></div>
+          <div class="rm-card" onclick="goSlide(23)"><div class="rm-top"><span class="rm-icon">🏮</span><span class="badge amber">Quiz &amp; Văn hóa</span></div><div class="rm-title">Hoạt động, Quiz &amp; Món ngon cát tường</div><div class="rm-desc">4 hoạt động lớp, 6 câu trắc nghiệm &amp; văn hóa ẩm thực cát tường ngày Tết Đài Loan (長年菜, 髮菜, 發糕, 菜頭粿, 鳳梨).</div></div>
+        </div>
+      `);
+
+      // 3. DIALOGUE 1
+      const d1 = DIALOGUE.slice(0,10).map(d => `
+        <div class="dlg-row" onclick="speakZh('${d.zh.replace(/'/g,"\\'")}'); setMapStep(${Math.min(4, d.step || 0)})">
+          <div class="sp-badge ${d.cls}">${d.sp}</div>
+          <div>
+            <div class="dlg-zh zh">${d.zh}</div>
+            <div class="dlg-zh zh simp-txt" style="color:var(--mint);font-size:14px;">簡: ${d.simp}</div>
+            <div class="dlg-py py-txt">${d.py}</div>
+            <div class="dlg-vi vi-txt">${d.vi}</div>
+          </div>
+          <button class="mini-play">▶</button>
+        </div>`).join('');
+      add('💬 Hội thoại (1/2)', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">對話 1/2</span><h2 class="slide-title">Chào hỏi đêm Giao thừa &amp; Ý nghĩa 圍爐 (Câu 1–10)</h2></div>
+          ${audioBarHtml('15-01')}
+        </div>
+        <div class="split-2">
+          <div class="dlg-list">${d1}</div>
+          <div class="map-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:13px;color:#0F766E;">🏮 Đêm Giao thừa 圍爐 nhà ông bà Trần</b>
+              <button class="pill-btn soft-mint active" onclick="animateRoute()">🚶 Mô phỏng đi</button>
+            </div>
+            ${buildMapSVG()}
+            <div id="map-status" style="font-size:12.5px;font-weight:700;color:var(--pink);background:var(--pink-soft);padding:8px 12px;border-radius:12px;text-align:center;">Bấm câu thoại hoặc nút "Mô phỏng đi" để xem đường!</div>
+          </div>
+        </div>
+      `);
+
+      // 4. DIALOGUE 2
+      const d2 = DIALOGUE.slice(10).map(d => `
+        <div class="dlg-row" onclick="speakZh('${d.zh.replace(/'/g,"\\'")}')">
+          <div class="sp-badge ${d.cls}">${d.sp}</div>
+          <div>
+            <div class="dlg-zh zh">${d.zh}</div>
+            <div class="dlg-zh zh simp-txt" style="color:var(--mint);font-size:14px;">簡: ${d.simp}</div>
+            <div class="dlg-py py-txt">${d.py}</div>
+            <div class="dlg-vi vi-txt">${d.vi}</div>
+          </div>
+          <button class="mini-play">▶</button>
+        </div>`).join('');
+      add('💬 Hội thoại (2/2)', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">對話 2/2</span><h2 class="slide-title">Chờ lì xì, nói lời cát tường &amp; Khai tiệc tất niên (Câu 11–20)</h2></div>
+          ${audioBarHtml('15-01')}
+        </div>
+        <div class="split-2">
+          <div class="dlg-list">${d2}</div>
+          <div class="art-frame">
+            <img src="${ASSETS.reunion}" alt="Đài Bắc" />
+            <div class="art-caption">💡 Điểm sáng giao tiếp: <b>打擾你們了</b> (làm phiền gia đình rồi), <b>怎麼睡得著？</b> (sao mà ngủ được chứ?), và <b>恭喜發財</b> (Cung hỷ phát tài)!</div>
+          </div>
+        </div>
+      `);
+
+      // 5-7. VOCAB 1 (Audio bar 15-02 + 🔊 Nghe + ✍️ Nét động!)
+      [[0,6,'1/3'],[6,12,'2/3'],[12,18,'3/3']].forEach(([s,e,lbl]) => {
+        add(`🧁 Từ vựng I (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge mint">生詞一 · ${lbl}</span><h2 class="slide-title">Từ vựng I (#${s+1}–#${e})</h2></div>
+            ${audioBarHtml('15-02')}
+          </div>
+          <div class="vocab-grid">${vocabCardsHTML(VOCAB1.slice(s,e))}</div>
+        `);
+      });
+
+      // 8-10. READING (3 scenes + Audio bar 15-03)
+      READING_SCENES.forEach((sc, idx) => {
+        add(`📖 Đoạn văn (${idx+1}/3)`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge amber">短文 · ${idx+1}/3</span><h2 class="slide-title">${sc.badge}</h2></div>
+            ${audioBarHtml('15-03')}
+          </div>
+          <div class="split-2 art-left">
+            <div class="art-frame">
+              <img src="${ASSETS[sc.imgKey]}" alt="Đài Bắc" />
+              <div class="art-caption">✨ Chạm vào các <b>từ tô vàng</b> để xem Pinyin &amp; nghĩa tiếng Việt.</div>
+            </div>
+            <div class="read-box">
+              <div class="read-zh zh">${sc.trad}</div>
+              <div class="read-py py-txt">${sc.py}</div>
+              <div class="read-zh zh simp-txt" style="font-size:18px;color:var(--mint);border-top:2px dashed var(--mint-border);padding-top:10px;">簡體: ${sc.simp}</div>
+              <div class="read-vi vi-txt"><b>Dịch nghĩa:</b> ${sc.vi}</div>
+            </div>
+          </div>
+        `);
+      });
+
+      // 11-13. VOCAB 2 (Audio bar 15-04 + 🔊 Nghe + ✍️ Nét động!)
+      [[0,8,'1/3'],[8,16,'2/3'],[16,24,'3/3']].forEach(([s,e,lbl]) => {
+        add(`🎒 Từ vựng II (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge mint">生詞二 · ${lbl}</span><h2 class="slide-title">Từ vựng II (#${s+1}–#${e})</h2></div>
+            ${audioBarHtml('15-04')}
+          </div>
+          <div class="vocab-grid">${vocabCardsHTML(VOCAB2.slice(s,e))}</div>
+        `);
+      });
+
+      // 14-23. 5 GRAMMAR POINTS + DRILLS
+      GRAMMAR.forEach((g, gIdx) => {
+        const exHTML = g.examples.map(ex => `
+          <div class="g-ex-card" onclick="speakZh('${ex.zh.replace(/'/g,"\\'")}')">
+            <span class="badge mint" style="width:fit-content;font-size:10.5px;padding:2px 8px;">${ex.type || 'Ví dụ'}</span>
+            <div class="g-ex-zh zh">${ex.zh}</div>
+            <div class="g-ex-py py-txt">${ex.py}</div>
+            <div class="g-ex-vi vi-txt">${ex.vi}</div>
+          </div>`).join('');
+        add(`📘 Ngữ pháp ${g.tab}`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge">語法 ${gIdx+1}/5</span><h2 class="slide-title">${g.title}</h2></div>
+            ${audioBarHtml(g.audio)}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;">
+            <div class="g-formula"><span>${g.formula}</span><button class="pill-btn active" onclick="goSlide(${slides.length+1})">Luyện dịch ngay →</button></div>
+            <div class="g-tip">💡 ${g.tip}</div>
+            <div class="g-ex-grid">${exHTML}</div>
+          </div>
+        `);
+
+        const drillHTML = g.drills.map((dr, dIdx) => {
+          const key = `${g.id}_${dIdx}`;
+          const ansText = dr.ans || '';
+          return `
+            <div class="drill-card" id="dc-${key}">
+              <div class="drill-q">${dr.vi}</div>
+              <input class="drill-input" type="text" placeholder="Gõ câu Phồn thể của bạn..." />
+              <div class="drill-actions">
+                <button class="d-btn hint" onclick="toggleBox('ht-${key}')">💡 Gợi ý</button>
+                <button class="d-btn ans" onclick="revealDrill('${key}')">✅ Đáp án</button>
+                <button class="d-btn" onclick="speakZh('${ansText.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+              </div>
+              <div class="d-box" id="ht-${key}">Gợi ý: <b>${dr.hint}</b></div>
+              <div class="d-box gv-ans" id="an-${key}"><div class="zh">${ansText}</div><div class="py-txt" style="color:var(--pink);font-weight:700;">${dr.py}</div></div>
+            </div>`;
+        }).join('');
+        add(`✍️ Luyện dịch ${g.tab}`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge amber">Luyện dịch Việt → Trung</span><h2 class="slide-title">${g.tab} (4 câu thực hành)</h2></div>
+            <span class="badge mint" id="prog-${g.id}">Đã mở: 0/4</span>
+          </div>
+          <div class="drill-grid">${drillHTML}</div>
+        `);
+      });
+
+      // 24. ACTIVITIES
+      add('🎯 Hoạt động lớp', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge amber">課堂活動</span><h2 class="slide-title">4 Hoạt động thực hành giao tiếp</h2></div>
+          <button class="pill-btn soft-amber" onclick="setTimerSec(120); if(!document.getElementById('timerWidget').classList.contains('show')) toggleTimer(); toggleTimerRun();">⏱️ Đếm ngược 2 phút</button>
+        </div>
+        <div class="act-grid">
+          ${ACTIVITIES.map(a => `<div class="act-card"><div style="font-size:30px;">${a.icon}</div><h4>${a.title}</h4><p>${a.desc}</p></div>`).join('')}
+        </div>
+      `);
+
+      // 25-26. QUIZ
+      [[0,3,'1/2'],[3,6,'2/2']].forEach(([s,e,lbl]) => {
+        const qHTML = QUIZ.slice(s,e).map((q,i) => {
+          const gi = s + i;
+          return `<div class="q-card">
+            <div class="q-text">${q.q}</div>
+            <div class="q-opts">${q.opts.map((o,oi)=>`<button class="q-opt" id="qo-${gi}-${oi}" onclick="pickQuiz(${gi},${oi},${q.ans})">${o}</button>`).join('')}</div>
+            <div class="q-exp" id="qe-${gi}">✨ ${q.exp}</div>
+          </div>`;
+        }).join('');
+        add(`🧩 Mini Quiz (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge">Mini Quiz · ${lbl}</span><h2 class="slide-title">Kiểm tra nhanh Bài 15</h2></div>
+            <span class="badge mint" id="quiz-score-${lbl}">Điểm: 0 / ${QUIZ.length}</span>
+          </div>
+          <div class="quiz-stack">${qHTML}</div>
+        `);
+      });
+
+      // 27. CULTURE
+      add('🏮 Văn hóa · Ẩm thực cát tường ngày Tết Đài Loan', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge amber">文化小百科</span><h2 class="slide-title">Ăn ngon đón lộc — Các món ăn cát tường dịp Tết Đài Loan</h2></div>
+        </div>
+        <div class="split-2 art-left">
+          <div class="art-frame">
+            <img src="${ASSETS.culture}" alt="Đài Bắc" />
+            <div class="art-caption">🍊 Mỗi món ăn trên mâm cỗ Tết Đài Loan đều gửi gắm một lời chúc tốt lành qua cách chơi chữ đồng âm!</div>
+          </div>
+          <div class="addr-stack">
+            <div class="addr-step"><div class="addr-chip">長年菜 &amp; 髮菜</div><div class="addr-info"><b>Rau cải bẹ (長年菜)</b> nấu nguyên cả rễ lẫn thân, ăn từng lá từ ngọn xuống gốc để cầu <b>trường thọ</b>; <b>tóc tiên (髮菜)</b> gần âm <b>發財</b> (phát tài).</div></div>
+            <div class="addr-step"><div class="addr-chip">發糕 &amp; 菜頭粿</div><div class="addr-info"><b>Bánh phát tài (發糕)</b> mang chữ <b>發</b> (phát đạt); <b>bánh củ cải (菜頭粿)</b> tiếng Đài đọc là <i>tshài-thâu</i>, đồng âm với <b>điềm lành (好彩頭)</b>!</div></div>
+            <div class="addr-step"><div class="addr-chip">雞 &amp; 肉丸</div><div class="addr-info">Tiếng Đài <b>gà (雞)</b> và <b>nhà (家)</b> đều đọc là <i>ke</i> → ăn gà đêm giao thừa cầu <b>hưng thịnh gia đạo (起家)</b>; <b>thịt viên</b> tròn đầy tượng trưng cho <b>đoàn viên</b>.</div></div>
+            <div class="addr-step"><div class="addr-chip">Trái cây may mắn</div><div class="addr-info">Ngoài <b>quýt (橘子 · 大吉大利)</b>, còn có <b>táo (蘋果 · 平平安安)</b> và <b>dứa (鳳梨 · tiếng Đài <i>ông-lâi / 旺來</i>)</b> nghĩa là vận may, thịnh vượng đang tới!</div></div>
+          </div>
+        </div>
+      `);
+
+      // 28. ENDING
+      add('🎉 Tổng kết Bài 15', `
+        <div class="end-wrap">
+          <img class="end-logo" src="${ASSETS.logo}" alt="Nhung nói tiếng trung" />
+          <span class="badge" style="font-size:13.5px;padding:6px 16px;">Nhung nói tiếng trung</span>
+          <h2 class="zh" style="font-size:clamp(30px,3.2vw,46px);font-weight:900;">太棒了！你完成第十五課了 🎉</h2>
+          <p style="font-size:15.5px;color:var(--muted);max-width:560px;line-height:1.5;">Chúc mừng bạn đã hoàn thành trọn vẹn Bài 15 — 當代中文課程 2 với chủ đề Tết Nguyên đán 過春節, 42 từ vựng có nét động, đoạn văn 3 cảnh, 5 ngữ pháp (V+到/一M一M/一M比一M/V+起來/四字格) + 20 câu luyện dịch.</p>
+          <div class="stat-row">
+            <div class="stat-pill" id="end-drill-stat">✍️ Luyện dịch đã mở: 0 / 20</div>
+            <div class="stat-pill" id="end-quiz-stat">🧩 Mini Quiz đúng: 0 / 6</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button class="nav-btn secondary" onclick="goSlide(0)">↺ Về trang bìa</button>
+            <button class="nav-btn" onclick="openModal('ovModal')">☰ Chọn slide bất kỳ</button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('stage').innerHTML = slides.join('');
+      totalSlides = slides.length;
+      document.getElementById('ov-grid').innerHTML = SLIDE_META.map((t,i) => `
+        <button class="ov-item" onclick="goSlide(${i}); closeModal('ovModal');">
+          <div class="ov-num">Slide ${String(i+1).padStart(2,'0')}</div>
+          <div class="ov-title">${t}</div>
+        </button>`).join('');
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= totalSlides) return;
+      const all = document.querySelectorAll('.slide');
+      all[curSlide]?.classList.remove('active');
+      curSlide = idx;
+      all[curSlide]?.classList.add('active');
+      document.getElementById('slide-counter').textContent = `${String(curSlide+1).padStart(2,'0')} / ${totalSlides}`;
+      document.getElementById('prog-fill').style.width = `${((curSlide+1)/totalSlides)*100}%`;
+      document.getElementById('btn-prev').disabled = (curSlide === 0);
+      document.getElementById('btn-next').disabled = (curSlide === totalSlides - 1);
+      document.getElementById('kw-pop').style.display = 'none';
+      document.querySelectorAll('.ov-item').forEach((el,i) => el.classList.toggle('current', i===curSlide));
+      updateEndStats();
+      syncAudioUI();
+    }
+    function nextSlide() { goSlide(curSlide + 1); }
+    function prevSlide() { goSlide(curSlide - 1); }
+
+    function toggleOpt(type) {
+      if (type === 'py') {
+        showPy = !showPy;
+        document.body.classList.toggle('hide-py', !showPy);
+        const b = document.getElementById('btn-py');
+        b.classList.toggle('active', showPy);
+        b.textContent = `🔤 Pinyin: ${showPy ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'vi') {
+        showVi = !showVi;
+        document.body.classList.toggle('hide-vi', !showVi);
+        const b = document.getElementById('btn-vi');
+        b.classList.toggle('active', showVi);
+        b.textContent = `🇻🇳 Việt: ${showVi ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'simp') {
+        showSimp = !showSimp;
+        document.body.classList.toggle('show-simp', showSimp);
+        document.getElementById('btn-simp').classList.toggle('active', showSimp);
+      }
+    }
+
+    function toggleGV() {
+      showGV = !showGV;
+      document.getElementById('btn-gv').classList.toggle('active', showGV);
+      document.querySelectorAll('.gv-ans').forEach(el => {
+        el.classList.toggle('show', showGV);
+        if (showGV) {
+          const key = el.id.replace('an-','');
+          revealedDrills.add(key);
+          document.getElementById(`dc-${key}`)?.classList.add('done');
+        }
+      });
+      updateDrillCounts();
+    }
+
+    function toggleBox(id) { document.getElementById(id)?.classList.toggle('show'); }
+    function revealDrill(key) {
+      const box = document.getElementById(`an-${key}`);
+      if (!box) return;
+      box.classList.toggle('show');
+      if (box.classList.contains('show')) {
+        revealedDrills.add(key);
+        document.getElementById(`dc-${key}`)?.classList.add('done');
+      }
+      updateDrillCounts();
+    }
+    function updateDrillCounts() {
+      GRAMMAR.forEach(g => {
+        let c = 0; for (let i=0;i<g.drills.length;i++) if (revealedDrills.has(`${g.id}_${i}`)) c++;
+        const el = document.getElementById(`prog-${g.id}`);
+        if (el) el.textContent = `Đã mở: ${c}/${g.drills.length}`;
+      });
+      updateEndStats();
+    }
+    function pickQuiz(gi, oi, ans) {
+      quizAnswers[gi] = (oi === ans);
+      QUIZ[gi].opts.forEach((_, idx) => {
+        const b = document.getElementById(`qo-${gi}-${idx}`);
+        b.classList.remove('correct','wrong');
+        if (idx === ans) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('wrong');
+      });
+      document.getElementById(`qe-${gi}`)?.classList.add('show');
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      ['1/2','2/2'].forEach(lbl => {
+        const el = document.getElementById(`quiz-score-${lbl}`);
+        if (el) el.textContent = `Điểm: ${right} / ${QUIZ.length}`;
+      });
+      updateEndStats();
+    }
+    function updateEndStats() {
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      const d = document.getElementById('end-drill-stat');
+      const q = document.getElementById('end-quiz-stat');
+      if (d) d.textContent = `✍️ Luyện dịch đã mở: ${revealedDrills.size} / 20`;
+      if (q) q.textContent = `🧩 Mini Quiz đúng: ${right} / ${QUIZ.length}`;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    // === DRAWING PEN (DPR-sharp + Eraser + Undo + Clear All!) ===
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, eraserOn = false, penColor = '#E11D48';
+    let strokes = [], currentStroke = null;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAll();
+    }
+    function redrawAll() {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      strokes.forEach(s => {
+        if (!s.pts.length) return;
+        ctx.save();
+        ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function togglePen() {
+      penOn = !penOn;
+      canvas.classList.toggle('drawing', penOn);
+      document.getElementById('btn-pen').classList.toggle('active', penOn);
+      document.getElementById('swatchBox').style.display = penOn ? 'inline-flex' : 'none';
+      if (penOn) {
+        eraserOn = false;
+        document.getElementById('btn-eraser')?.classList.remove('active');
+        canvas.style.cursor = 'crosshair';
+        showToast('✏️ Đã bật bút vẽ (E: Tẩy · Z: Hoàn tác · C: Xóa hết)');
+      } else {
+        showToast('Đã tắt bút vẽ');
+      }
+    }
+    function setPenColor(c, btn) {
+      penColor = c;
+      eraserOn = false;
+      document.getElementById('btn-eraser')?.classList.remove('active');
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn?.classList.add('active');
+      canvas.style.cursor = 'crosshair';
+    }
+    function toggleEraser() {
+      eraserOn = !eraserOn;
+      document.getElementById('btn-eraser')?.classList.toggle('active', eraserOn);
+      canvas.style.cursor = eraserOn ? 'cell' : 'crosshair';
+      showToast(eraserOn ? '🧽 Chế độ Tẩy (kéo qua nét để xóa)' : '✏️ Chế độ Bút vẽ');
+    }
+    function undoStroke() {
+      if (!strokes.length) { showToast('Không còn nét nào để hoàn tác'); return; }
+      strokes.pop();
+      redrawAll();
+    }
+    function clearCanvas() {
+      strokes = [];
+      redrawAll();
+      showToast('🗑️ Đã xóa sạch nét vẽ');
+    }
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!penOn) return;
+      e.preventDefault();
+      drawing = true;
+      canvas.setPointerCapture?.(e.pointerId);
+      const p = getPt(e);
+      currentStroke = { color: penColor, erase: eraserOn, width: eraserOn ? 24 : 4, pts: [p] };
+      strokes.push(currentStroke);
+      redrawAll();
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!penOn || !drawing || !currentStroke) return;
+      e.preventDefault();
+      const p = getPt(e);
+      currentStroke.pts.push(p);
+      ctx.save();
+      ctx.globalCompositeOperation = currentStroke.erase ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const n = currentStroke.pts.length;
+      ctx.beginPath();
+      ctx.moveTo(currentStroke.pts[n - 2].x, currentStroke.pts[n - 2].y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+    const endDraw = () => { drawing = false; currentStroke = null; };
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+
+    // === CLASSROOM TIMER ===
+    let timerTotal = 120, timerLeft = 120, timerIv = null;
+    function toggleTimer() {
+      const w = document.getElementById('timerWidget');
+      w.classList.toggle('show');
+      document.getElementById('btn-timer').classList.toggle('active', w.classList.contains('show'));
+    }
+    function updateTimerDisp() {
+      document.getElementById('timerDisp').textContent = fmtTime(timerLeft);
+    }
+    function setTimerSec(sec) {
+      timerTotal = sec; timerLeft = sec;
+      clearInterval(timerIv); timerIv = null;
+      document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      updateTimerDisp();
+    }
+    function resetTimer() { setTimerSec(timerTotal); }
+    function toggleTimerRun() {
+      if (timerIv) {
+        clearInterval(timerIv); timerIv = null;
+        document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      } else {
+        document.getElementById('timerStartBtn').textContent = '⏸ Dừng';
+        timerIv = setInterval(() => {
+          if (timerLeft > 0) { timerLeft--; updateTimerDisp(); }
+          else { clearInterval(timerIv); timerIv = null; document.getElementById('timerStartBtn').textContent = '▶ Chạy'; showToast('⏰ Hết giờ rồi!'); }
+        }, 1000);
+      }
+    }
+
+    // === LIVE CLOCK ===
+    function tickClock() {
+      const d = new Date();
+      document.getElementById('liveClock').textContent =
+        `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    }
+    tickClock(); setInterval(tickClock, 1000);
+
+    // === SCRATCHPAD & RANDOM PICKER ===
+    const boardEl = document.getElementById('boardText');
+    try { boardEl.value = localStorage.getItem('nhung_b2u15_board') || ''; } catch(e) {}
+    boardEl.addEventListener('input', () => { try { localStorage.setItem('nhung_b2u15_board', boardEl.value); } catch(e) {} });
+
+    function spinStudent() {
+      const names = document.getElementById('studentListInput').value.split(',').map(s=>s.trim()).filter(Boolean);
+      if (!names.length) return;
+      const box = document.getElementById('pickedName');
+      let ticks = 0;
+      const iv = setInterval(() => {
+        box.textContent = names[Math.floor(Math.random()*names.length)];
+        ticks++;
+        if (ticks > 12) { clearInterval(iv); box.textContent = '🎉 ' + names[Math.floor(Math.random()*names.length)]; }
+      }, 70);
+    }
+
+    // === KEYWORD POPOVER ===
+    document.addEventListener('click', (e) => {
+      const kw = e.target.closest('kw');
+      const pop = document.getElementById('kw-pop');
+      if (kw) {
+        document.getElementById('kwp-zh').textContent = kw.textContent;
+        document.getElementById('kwp-py').textContent = kw.dataset.py || '';
+        document.getElementById('kwp-vi').textContent = kw.dataset.vi || '';
+        pop.style.display = 'block';
+        const r = kw.getBoundingClientRect();
+        pop.style.left = Math.min(window.innerWidth - 250, Math.max(10, r.left)) + 'px';
+        pop.style.top = Math.min(window.innerHeight - 110, r.bottom + 8) + 'px';
+        speakZh(kw.textContent);
+        e.stopPropagation();
+      } else if (!e.target.closest('#kw-pop')) {
+        pop.style.display = 'none';
+      }
+    });
+
+    function toggleBoard() {
+      const m = document.getElementById('boardModal');
+      if (m.classList.contains('open')) closeModal('boardModal');
+      else openModal('boardModal');
+    }
+
+    // === KEYBOARD SHORTCUTS (Matching Book 1: P / V / D / B / T / S / G / ← / → / Esc) ===
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (k === 'p') { toggleOpt('py'); showToast(showPy ? '🔤 Đã hiện Pinyin (phím P)' : '🙈 Đã ẩn Pinyin (phím P)'); }
+      else if (k === 'v') { toggleOpt('vi'); showToast(showVi ? '🇻🇳 Đã hiện tiếng Việt (phím V)' : '🙈 Đã ẩn tiếng Việt (phím V)'); }
+      else if (k === 's') { toggleOpt('simp'); showToast(showSimp ? '簡 Đã hiện Giản thể (phím S)' : 'Đã ẩn Giản thể (phím S)'); }
+      else if (k === 'd') togglePen();
+      else if (k === 'e' && penOn) toggleEraser();
+      else if (k === 'c' && penOn) clearCanvas();
+      else if (k === 'z' && penOn) undoStroke();
+      else if (k === 't') toggleTimer();
+      else if (k === 'b') toggleBoard();
+      else if (k === 'g') { toggleGV(); showToast(showGV ? '👑 Đã mở đáp án GV (phím G)' : 'Đã ẩn đáp án GV (phím G)'); }
+      else if (e.key === 'Escape') ['ovModal','quickStrokeModal','boardModal','pickerModal'].forEach(closeModal);
+    });
+
+    let tx = 0;
+    document.addEventListener('touchstart', e => { if (!penOn) tx = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (penOn) return;
+      const dx = e.changedTouches[0].screenX - tx;
+      if (Math.abs(dx) > 70) { dx < 0 ? nextSlide() : prevSlide(); }
+    }, { passive: true });
+
+    buildSlides();
+    goSlide(0);
+  </script>
+<script src="../protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

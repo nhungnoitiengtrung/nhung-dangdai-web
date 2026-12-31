@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nhung nói tiếng trung · Đương Đại 2 — Bài 11: 台灣好玩的地方真多</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --pink: #E11D48;
+      --pink-btn: #F43F5E;
+      --pink-soft: #FFF1F5;
+      --pink-border: #FBCFE8;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --mint: #0D9488;
+      --mint-soft: #E6FBF6;
+      --mint-border: #99F6E4;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --sky-border: #7DD3FC;
+      --ink: #3B272B;
+      --muted: #7B6368;
+      --paper: #FFFBFD;
+      --shadow: 0 18px 46px rgba(225, 29, 72, 0.11), 0 4px 14px rgba(59, 39, 43, 0.05);
+      --shadow-sm: 0 5px 14px rgba(225, 29, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 212, 224, 0.72) 0, transparent 36%),
+        radial-gradient(circle at 92% 16%, rgba(204, 244, 238, 0.65) 0, transparent 32%),
+        radial-gradient(circle at 85% 88%, rgba(254, 240, 199, 0.72) 0, transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(253, 226, 236, 0.7) 0, transparent 35%),
+        #FFF7FA;
+    }
+
+    .zh { font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif; }
+
+    /* === FULL-VIEWPORT WIDE SHELL === */
+    .deck-shell {
+      height: 100dvh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 8px 14px 8px;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* === BOOK 1 STYLE CUTE TOOLBAR === */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 12px 5px 8px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-name { font-size: 12.5px; font-weight: 800; color: var(--pink); white-space: nowrap; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .tools-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Cute Book 1 jelly pill buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 2px 0 rgba(244, 63, 94, 0.12);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .pill-btn:hover { transform: translateY(-1px); background: var(--pink-soft); }
+    .pill-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .pill-btn.soft-amber { background: #FFFBEB; border-color: var(--amber-border); color: #92400E; }
+    .pill-btn.soft-amber.active { background: #F59E0B; color: #fff; border-color: #D97706; }
+    .pill-btn.soft-mint { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .pill-btn.soft-mint.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .pill-btn.soft-sky { background: var(--sky-soft); border-color: var(--sky-border); color: #0369A1; }
+    .pill-btn.clock-pill {
+      background: var(--pink-soft);
+      border-color: var(--pink-border);
+      color: var(--pink);
+      font-variant-numeric: tabular-nums;
+      cursor: default;
+    }
+
+    .swatch-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 999px;
+      padding: 3px 6px;
+      background: #fff;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    .swatch.active { box-shadow: 0 0 0 2px #3B272B; transform: scale(1.1); }
+
+    /* === WIDE SLIDE STAGE (fills almost entire viewport!) === */
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1680px;
+      height: 100%;
+      /* Signature Book 1 cute pink graph-paper grid! */
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(244, 114, 152, 0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 152, 0.085) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px 26px 22px;
+      display: none;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      animation: slideFade 0.24s ease;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-watermark {
+      position: absolute;
+      right: 18px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.6;
+      pointer-events: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .slide-watermark img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-border);
+      object-fit: cover;
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .slide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      white-space: nowrap;
+    }
+    .badge.mint { background: var(--mint-soft); color: #0F766E; border-color: var(--mint-border); }
+    .badge.amber { background: var(--amber-soft); color: #92400E; border-color: var(--amber-border); }
+    .slide-title {
+      font-size: clamp(17px, 1.55vw, 23px);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* === BOOK 1 AUDIO BAR (Seek + Time + Speed!) === */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF6F9;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .audio-bar .ab-play {
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-play:hover { background: #BE123C; }
+    .audio-bar .ab-sec {
+      border: 1.5px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-sec:hover { background: var(--pink-soft); }
+    .audio-seek-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 130px;
+    }
+    .audio-seek {
+      width: 110px;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+    .audio-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* === BOTTOM NAV BAR === */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .nav-btn.secondary {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      box-shadow: none;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-area { flex: 1; display: flex; align-items: center; gap: 12px; max-width: 680px; }
+    .progress-track { flex: 1; height: 9px; background: #FCE7F3; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #F43F5E, #FBBF24, #2DD4BF); border-radius: 999px; transition: width .22s ease; }
+    .slide-counter { font-size: 12.5px; font-weight: 800; color: var(--pink); min-width: 62px; text-align: center; }
+
+    /* === COVER SLIDE (WIDE, CUTE, BOOK 1 VIBES) === */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      height: 100%;
+      align-items: center;
+      padding: 0 12px;
+    }
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .cover-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 16px 5px 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cover-brand-badge img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--amber-border); object-fit: cover; }
+    .cover-brand-badge span { font-size: 15px; font-weight: 800; color: var(--pink); }
+    .cover-zh { font-size: clamp(38px, 4.4vw, 60px); font-weight: 900; line-height: 1.15; color: var(--ink); }
+    .cover-zh span { color: var(--pink); }
+    .cover-py { font-size: clamp(16px, 1.4vw, 21px); font-weight: 700; color: var(--pink); }
+    .cover-vi { font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: var(--muted); }
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .goal-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      color: var(--ink);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+    .cover-art-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: 0 18px 40px rgba(225, 29, 72, 0.16);
+      width: 100%;
+      aspect-ratio: 16/10;
+    }
+    .cover-art-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art-sticker {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255,255,255,0.93);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    /* === ROADMAP === */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-content: center;
+    }
+    .rm-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .rm-card:hover { transform: translateY(-3px); border-color: var(--pink); background: var(--pink-soft); }
+    .rm-top { display: flex; align-items: center; justify-content: space-between; }
+    .rm-icon { font-size: 32px; }
+    .rm-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+    .rm-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* === SPLIT 2 COLUMNS === */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .split-2.art-left { grid-template-columns: 0.92fr 1.08fr; }
+
+    .dlg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      justify-content: center;
+      min-height: 0;
+    }
+    .dlg-row {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .dlg-row:hover { background: var(--pink-soft); border-color: var(--pink); transform: translateX(3px); }
+    .sp-badge { font-size: 11.5px; font-weight: 800; text-align: center; padding: 5px 6px; border-radius: 11px; }
+    .sp-luren { background: var(--mint-soft); color: #0F766E; border: 1.5px solid var(--mint-border); }
+    .sp-antong { background: var(--amber-soft); color: #92400E; border: 1.5px solid var(--amber-border); }
+    .dlg-zh { font-size: clamp(15px, 1.3vw, 19px); font-weight: 800; color: var(--ink); }
+    .dlg-py { font-size: 12px; color: var(--pink); font-weight: 700; }
+    .dlg-vi { font-size: 12px; color: var(--muted); }
+    .mini-play { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--pink-border); background: var(--pink-soft); color: var(--pink); font-size: 12px; cursor: pointer; }
+
+    .map-card, .art-frame {
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-card { border-color: var(--mint-border); }
+    .art-frame img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; border-radius: 16px; display: block; }
+    .art-caption { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--pink-soft); border-radius: 13px; padding: 8px 12px; line-height: 1.4; }
+
+    /* === BOOK 1 STYLE VOCAB CARDS (🔊 Nghe + ✍️ Nét động!) === */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .v-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 5px 14px rgba(244, 114, 152, 0.08);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .v-card:hover { transform: translateY(-2px); border-color: var(--pink); }
+    .v-card.special { background: #FFFDF2; border-color: var(--amber-border); }
+    .v-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .v-zh { font-size: clamp(28px, 2.5vw, 38px); font-weight: 900; color: var(--ink); line-height: 1.15; }
+    .v-pos {
+      background: var(--amber-soft);
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v-py { font-size: 14px; font-weight: 800; color: var(--pink); }
+    .v-meaning { font-size: 13.5px; font-weight: 600; color: #544045; line-height: 1.35; }
+    .v-btns { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .v-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--pink-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .v-action:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .v-action.stroke { background: #FFF8E1; border-color: var(--amber-border); color: #92400E; }
+    .v-action.stroke:hover { background: #F59E0B; color: #fff; border-color: #D97706; }
+
+    /* === READING === */
+    .read-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 20px 24px;
+    }
+    .read-zh { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.85; font-weight: 700; color: var(--ink); }
+    .read-zh kw { background: var(--amber-soft); border-bottom: 3px solid #F59E0B; border-radius: 7px; padding: 0 4px; cursor: pointer; }
+    .read-zh kw:hover { background: var(--pink-soft); border-bottom-color: var(--pink); }
+    .read-vi { font-size: 14.5px; line-height: 1.55; color: #544045; background: var(--pink-soft); border-radius: 15px; padding: 12px 16px; }
+
+    /* === GRAMMAR & TRANSLATION DRILLS === */
+    .g-formula {
+      background: linear-gradient(90deg, var(--pink-soft), var(--amber-soft));
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 18px;
+      font-size: clamp(15px, 1.35vw, 19px);
+      font-weight: 800;
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .g-tip {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint-border);
+      border-radius: 15px;
+      padding: 10px 15px;
+      font-size: 13px;
+      color: #0F766E;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .g-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; flex: 1; align-content: center; }
+    .g-ex-card {
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .g-ex-card:hover { border-color: var(--mint); background: var(--mint-soft); }
+    .g-ex-zh { font-size: clamp(17px, 1.5vw, 22px); font-weight: 800; color: var(--ink); }
+    .g-ex-py { font-size: 12.5px; color: var(--pink); font-weight: 700; }
+    .g-ex-vi { font-size: 13px; color: var(--muted); }
+
+    .drill-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+    .drill-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+    .drill-card.done { border-color: var(--mint); background: var(--mint-soft); }
+    .drill-q { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .drill-input {
+      width: 100%;
+      border: 2px solid #F5D0DF;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Noto Serif TC', 'Be Vietnam Pro', serif;
+      font-size: 16px;
+      outline: none;
+    }
+    .drill-input:focus { border-color: var(--pink); }
+    .drill-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .d-btn { border: 1.5px solid var(--pink-border); background: #fff; color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .d-btn.ans { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .d-btn.hint { background: var(--amber-soft); border-color: var(--amber-border); color: #92400E; }
+    .d-box { font-size: 12px; border-radius: 10px; padding: 6px 10px; background: #fff; border: 1.5px dashed var(--mint-border); display: none; }
+    .d-box.show { display: block; }
+    .d-box .zh { font-size: 15.5px; font-weight: 800; color: var(--mint); }
+
+    /* === ACTIVITIES, QUIZ, CULTURE === */
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; }
+    .act-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    .act-card h4 { font-size: 16px; font-weight: 800; color: var(--pink); }
+    .act-card p { font-size: 13.5px; color: #544045; line-height: 1.5; }
+
+    .quiz-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 11px; flex: 1; min-height: 0; }
+    .q-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 18px; padding: 11px 16px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .q-text { font-size: 14.5px; font-weight: 800; }
+    .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .q-opt { text-align: left; border: 1.5px solid #F3CFD9; background: #FFFBFD; border-radius: 11px; padding: 7px 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .q-opt.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .q-opt.wrong { background: #FFE4E6; border-color: var(--pink); color: #9F1239; }
+    .q-exp { font-size: 11.5px; color: #0F766E; font-weight: 700; display: none; }
+    .q-exp.show { display: block; }
+
+    .addr-stack { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .addr-step { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--mint-border); border-radius: 16px; padding: 10px 14px; }
+    .addr-chip { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 900; background: var(--mint); color: #fff; border-radius: 11px; padding: 5px 12px; min-width: 90px; text-align: center; }
+    .addr-info { font-size: 13.5px; color: var(--ink); }
+
+    .end-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+    .end-logo { width: 124px; height: 124px; border-radius: 50%; border: 4px solid var(--pink-border); box-shadow: var(--shadow); object-fit: cover; background: #fff; }
+    .stat-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .stat-pill { background: var(--amber-soft); border: 2px solid var(--amber-border); border-radius: 16px; padding: 10px 20px; font-size: 14.5px; font-weight: 800; color: #92400E; }
+
+    /* === VISIBILITY TOGGLES === */
+    body.hide-py .py-txt { display: none !important; }
+    body.hide-vi .vi-txt { display: none !important; }
+    body:not(.show-simp) .simp-txt { display: none !important; }
+
+    /* === DRAWING CANVAS OVERLAY (✏️ Bút vẽ) === */
+    #drawCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #drawCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* === FLOATING TIMER (⏱️) === */
+    #timerWidget {
+      position: fixed;
+      right: 22px;
+      top: 72px;
+      z-index: 55;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 215px;
+    }
+    #timerWidget.show { display: flex; }
+    #timerDisp { font-size: 32px; font-weight: 900; color: var(--pink); font-variant-numeric: tabular-nums; }
+
+    /* === MODALS (Quick Stroke, Overview, Board, Picker) === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 39, 43, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 85vh;
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      overflow: hidden;
+    }
+    .modal-card.compact { max-width: 460px; align-items: center; text-align: center; }
+
+    .tianzige {
+      width: 236px;
+      height: 236px;
+      border: 3px solid var(--pink-border);
+      border-radius: 18px;
+      background:
+        linear-gradient(to right, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        #FFFBFD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .char-tab {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .char-tab.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+    .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; overflow-y: auto; }
+    .ov-item { border: 1.5px solid var(--pink-border); background: #fff; border-radius: 13px; padding: 9px 11px; cursor: pointer; text-align: left; font-family: inherit; }
+    .ov-item:hover, .ov-item.current { background: var(--pink-soft); border-color: var(--pink); }
+    .ov-num { font-size: 10.5px; font-weight: 800; color: var(--pink); }
+    .ov-title { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+
+    #kw-pop {
+      position: fixed;
+      z-index: 90;
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 14px;
+      padding: 9px 13px;
+      box-shadow: 0 12px 26px rgba(225,29,72,.2);
+      display: none;
+      max-width: 240px;
+    }
+    #kw-pop .kw-t { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; }
+    #kw-pop .kw-p { color: var(--pink); font-weight: 800; font-size: 12.5px; }
+    #kw-pop .kw-m { color: var(--muted); font-size: 12px; }
+
+    #nhung-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%);
+      background: #3B272B;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    #nhung-toast.show { opacity: 1; }
+
+
+    .read-py {
+      font-size: clamp(13.5px, 1.15vw, 16px);
+      line-height: 1.65;
+      color: var(--pink);
+      font-weight: 600;
+      background: #FFF6F9;
+      border-left: 4px solid var(--pink);
+      border-radius: 0 12px 12px 0;
+      padding: 9px 14px;
+    }
+    .v-en {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 1px;
+    }
+    .v-ex-box {
+      margin-top: 8px;
+      background: #FFF6F9;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 13px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .v-ex-box:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+    }
+    .v-ex-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .v-ex-zh {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .v-note-pill {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F766E;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      line-height: 1.35;
+    }
+    /* === RESPONSIVE ADAPTIVE (TABLET & PHONE!) === */
+    @media (max-width: 1024px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; overflow-y: auto; padding-right: 2px; }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); overflow-y: auto; }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .deck-shell { padding: 6px; gap: 6px; }
+      .slide { padding: 14px 14px 20px; border-radius: 20px; overflow-y: auto; }
+      .cover-grid, .split-2, .split-2.art-left, .g-ex-grid, .drill-grid, .act-grid, .roadmap-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .audio-bar { width: 100%; flex-wrap: wrap; border-radius: 16px; justify-content: space-between; }
+      .audio-seek-wrap { flex: 1; min-width: 110px; }
+      .audio-seek { width: 100%; }
+      .cover-zh { font-size: 32px; }
+      .pill-btn { font-size: 11px; padding: 4px 9px; }
+      .brand-sub { display: none; }
+      .q-opts { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="drawCanvas"></canvas>
+
+  <div class="deck-shell">
+    <!-- TOP BAR (Book 1 Cute Toolbar!) -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="pill-btn" href="../index.html" title="Về trang chủ">← Trang chủ</a>
+        <div class="brand-pill" onclick="goSlide(0)">
+          <img class="brand-logo" src="./assets_b11/logo.png" alt="Nhung nói tiếng trung" />
+          <div class="brand-text">
+            <span class="brand-name">Nhung nói tiếng trung</span>
+            <span class="brand-sub">當代中文課程 2 · 第十一課</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <button class="pill-btn active" id="btn-py" onclick="toggleOpt('py')" title="Phím tắt: P">🔤 Pinyin: Hiện</button>
+        <button class="pill-btn active" id="btn-vi" onclick="toggleOpt('vi')" title="Phím tắt: V">🇻🇳 Việt: Hiện</button>
+        <button class="pill-btn" id="btn-simp" onclick="toggleOpt('simp')" title="Phím tắt: S">簡 Giản thể</button>
+        <button class="pill-btn" id="btn-pen" onclick="togglePen()" title="Phím tắt: D">✏️ Bút vẽ</button>
+        <div class="swatch-box" id="swatchBox" style="display:none;">
+          <button class="swatch active" style="background:#E11D48" onclick="setPenColor('#E11D48', this)" title="Đỏ hồng"></button>
+          <button class="swatch" style="background:#0284C7" onclick="setPenColor('#0284C7', this)" title="Xanh dương"></button>
+          <button class="swatch" style="background:#D97706" onclick="setPenColor('#D97706', this)" title="Cam vàng"></button>
+          <button class="swatch" style="background:#059669" onclick="setPenColor('#059669', this)" title="Xanh lá"></button>
+          <button class="pill-btn" id="btn-eraser" style="padding:2px 8px;font-size:10.5px;" onclick="toggleEraser()" title="Tẩy nét (phím E)">🧽 Tẩy</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;" onclick="undoStroke()" title="Hoàn tác (phím Z)">↩</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;background:#FFE4E6;color:#9F1239;border-color:#FDA4AF;" onclick="clearCanvas()" title="Xóa toàn bộ (phím C)">🗑️ Xóa hết</button>
+        </div>
+        <button class="pill-btn soft-amber" id="btn-timer" onclick="toggleTimer()" title="Phím tắt: T">⏱️ Timer</button>
+        <button class="pill-btn soft-mint" onclick="toggleBoard()" title="Phím tắt: B">📝 Bảng nháp GV</button>
+        <button class="pill-btn soft-sky" onclick="openModal('pickerModal')">🐬 Gọi tên</button>
+        <button class="pill-btn soft-amber" id="btn-gv" onclick="toggleGV()" title="Phím tắt: G">👑 GV</button>
+        <span class="pill-btn clock-pill" id="liveClock">00:00:00</span>
+        <button class="pill-btn" onclick="openModal('ovModal')" title="Mục lục 28 slide">☰</button>
+      </div>
+    </header>
+
+    <!-- WIDE SLIDE STAGE -->
+    <main class="stage-wrap" id="stage"></main>
+
+    <!-- BOTTOM NAV -->
+    <footer class="navbar">
+      <button class="nav-btn secondary" id="btn-prev" onclick="prevSlide()">← Trước</button>
+      <div class="progress-area">
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="slide-counter" id="slide-counter">01 / 29</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="nav-btn secondary" onclick="toggleFull()" title="Toàn màn hình">⛶</button>
+        <button class="nav-btn" id="btn-next" onclick="nextSlide()">Sau →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING TIMER -->
+  <div id="timerWidget">
+    <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:12px;color:#92400E;">⏱️ Đồng hồ lớp học</b>
+      <button class="pill-btn" style="padding:2px 7px;font-size:10px;" onclick="toggleTimer()">✕</button>
+    </div>
+    <div id="timerDisp">02:00</div>
+    <div style="display:flex;gap:5px;">
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(30)">30s</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(60)">1p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(120)">2p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(300)">5p</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="pill-btn active" id="timerStartBtn" onclick="toggleTimerRun()">▶ Chạy</button>
+      <button class="pill-btn" onclick="resetTimer()">↺ Đặt lại</button>
+    </div>
+  </div>
+
+  <!-- QUICK STROKE MODAL (✍️ Nét động Hanzi Writer!) -->
+  <div class="modal-backdrop" id="quickStrokeModal" onclick="if(event.target===this) closeModal('quickStrokeModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:var(--pink);">✍️ Nét động chữ Hán Phồn thể</b>
+        <button class="pill-btn" onclick="closeModal('quickStrokeModal')">✕</button>
+      </div>
+      <div class="char-tabs" id="quickStrokeTabs"></div>
+      <div class="tianzige" id="quickTianzige"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button class="pill-btn active" onclick="quickReplay()">▶ Viết mẫu</button>
+        <button class="pill-btn soft-mint" onclick="quickQuiz()">✍️ Tập tô</button>
+        <button class="pill-btn soft-amber" onclick="speakZh(quickCurrentChar)">🔊 Nghe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER SCRATCHPAD MODAL (📝 Bảng nháp GV) -->
+  <div class="modal-backdrop" id="boardModal" onclick="if(event.target===this) closeModal('boardModal')">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:#0F766E;">📝 Bảng nháp Giáo viên (tự lưu trên máy)</b>
+        <button class="pill-btn" onclick="closeModal('boardModal')">✕ Đóng</button>
+      </div>
+      <textarea id="boardText" style="width:100%;height:260px;border:2px solid var(--mint-border);border-radius:16px;padding:12px;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;outline:none;" placeholder="Ghi nhanh từ vựng, lỗi sai học viên, bài tập về nhà..."></textarea>
+    </div>
+  </div>
+
+  <!-- RANDOM STUDENT PICKER MODAL (🐬 Gọi tên) -->
+  <div class="modal-backdrop" id="pickerModal" onclick="if(event.target===this) closeModal('pickerModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:#0369A1;">🐬 Gọi tên học viên ngẫu nhiên</b>
+        <button class="pill-btn" onclick="closeModal('pickerModal')">✕</button>
+      </div>
+      <div id="pickedName" style="font-size:34px;font-weight:900;color:var(--pink);padding:14px 20px;background:var(--pink-soft);border-radius:20px;width:100%;">Sẵn sàng!</div>
+      <textarea id="studentListInput" style="width:100%;height:70px;border:1.5px solid var(--sky-border);border-radius:12px;padding:8px;font-family:inherit;font-size:13px;" placeholder="Nhập tên cách nhau bởi dấu phẩy...">Chi, Trân, Thảo, Linh, Phương, Minh, An</textarea>
+      <button class="pill-btn active" onclick="spinStudent()">🎲 Quay tên ngay!</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW MODAL (☰) -->
+  <div class="modal-backdrop" id="ovModal" onclick="if(event.target===this) closeModal('ovModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:var(--pink);">☰ Mục lục Slide — Bài 11 (當代中文課程 2)</b>
+        <button class="pill-btn" onclick="closeModal('ovModal')">✕ Đóng</button>
+      </div>
+      <div class="overview-grid" id="ov-grid"></div>
+    </div>
+  </div>
+
+  <!-- KEYWORD POPOVER -->
+  <div id="kw-pop">
+    <div class="kw-t" id="kwp-zh"></div>
+    <div class="kw-p" id="kwp-py"></div>
+    <div class="kw-m" id="kwp-vi"></div>
+  </div>
+
+  <div id="nhung-toast"></div>
+  <audio id="globalAudio" preload="metadata"></audio>
+
+  <script>
+    const ASSETS = {"logo": "./assets_b11/logo.png", "cover": "./assets_b11/cover.jpg", "kenting": "./assets_b11/kenting.jpg", "minsu": "./assets_b11/minsu.jpg", "dusk": "./assets_b11/dusk.jpg", "culture": "./assets_b11/culture.jpg"};
+    const AUDIO_PREFIX = '../audio/b2/';
+
+    const DIALOGUE = [
+      { sp: '馬丁', cls: 'sp-antong', zh: '我來台灣以後，沒離開過台北，所以想到其他地方去看看。', simp: '我来台湾以后，没离开过台北，所以想到其他地方去看看。', py: 'Wǒ lái Táiwān yǐhòu, méi líkāi guò Táiběi, suǒyǐ xiǎng dào qítā dìfāng qù kànkan.', vi: 'Từ sau khi đến Đài Loan, mình chưa rời khỏi Đài Bắc bao giờ, nên muốn đi xem những nơi khác.', step: 0 },
+      { sp: '如玉', cls: 'sp-luren', zh: '假期快到了，你可以計畫一下啊！', simp: '假期快到了，你可以计划一下啊！', py: 'Jiàqī kuài dào le, nǐ kěyǐ jìhuà yíxià a!', vi: 'Kỳ nghỉ sắp đến rồi, cậu có thể lên kế hoạch thử xem!', step: 0 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '你們去過很多地方，可不可以告訴我，哪裡一定要去看看呢？', simp: '你们去过很多地方，可不可以告诉我，哪里一定要去看看呢？', py: 'Nǐmen qù guò hěn duō dìfāng, kě bù kěyǐ gàosù wǒ, nǎlǐ yídìng yào qù kànkan ne?', vi: 'Các cậu đã đi qua nhiều nơi rồi, có thể nói cho mình biết chỗ nào nhất định phải đi xem không?', step: 0 },
+      { sp: '美玲', cls: 'sp-luren', zh: '如果你喜歡海邊和游泳，可以到墾丁去，那裡有各種水上活動。', simp: '如果你喜欢海边和游泳，可以到垦丁去，那里有各种水上活动。', py: 'Rúguǒ nǐ xǐhuān hǎibiān hàn yóuyǒng, kěyǐ dào Kěndīng qù, nàlǐ yǒu gèzhǒng shuǐshàng huódòng.', vi: 'Nếu cậu thích biển và bơi lội thì có thể đến Khẩn Đinh, ở đó có đủ loại hoạt động dưới nước.', step: 2 },
+      { sp: '如玉', cls: 'sp-luren', zh: '上次我朋友來，去綠島玩了三天，她說風景很美，而且海邊有個溫泉，非常特別。', simp: '上次我朋友来，去绿岛玩了三天，她说风景很美，而且海边有个温泉，非常特别。', py: 'Shàngcì wǒ péngyǒu lái, qù Lǜdǎo wán le sāntiān, tā shuō fēngjǐng hěn měi, érqiě hǎibiān yǒu ge wēnquán, fēicháng tèbié.', vi: 'Lần trước bạn mình sang, đi Đảo Xanh chơi ba ngày, cô ấy bảo phong cảnh rất đẹp, lại còn có suối nước nóng ngay bờ biển, vô cùng đặc biệt.', step: 1 },
+      { sp: '美玲', cls: 'sp-luren', zh: '綠島我去過兩次。如果時間夠，我建議你去看看。', simp: '绿岛我去过两次。如果时间够，我建议你去看看。', py: 'Lǜdǎo wǒ qù guò liǎng cì. Rúguǒ shíjiān gòu, wǒ jiànyì nǐ qù kànkan.', vi: 'Đảo Xanh mình đi qua hai lần rồi. Nếu đủ thời gian, mình khuyên cậu nên đến xem.', step: 1 },
+      { sp: '如玉', cls: 'sp-luren', zh: '夏天去綠島的人很多，船票常常買不到，你可以考慮去墾丁，交通比較方便。', simp: '夏天去绿岛的人很多，船票常常买不到，你可以考虑去垦丁，交通比较方便。', py: 'Xiàtiān qù Lǜdǎo de rén hěn duō, chuánpiào chángcháng mǎi bú dào, nǐ kěyǐ kǎolǜ qù Kěndīng, jiāotōng bǐjiào fāngbiàn.', vi: 'Mùa hè người đi Đảo Xanh rất đông, vé tàu thường xuyên không mua nổi, cậu có thể cân nhắc đi Khẩn Đinh, giao thông tiện hơn.', step: 2 },
+      { sp: '美玲', cls: 'sp-luren', zh: '墾丁也不錯。你回來的時候，可以順便去台中玩，台中附近也有很多有名的風景區。', simp: '垦丁也不错。你回来的时候，可以顺便去台中玩，台中附近也有很多有名的风景区。', py: 'Kěndīng yě búcuò. Nǐ huílái de shíhòu, kěyǐ shùnbiàn qù Táizhōng wán, Táizhōng fùjìn yě yǒu hěn duō yǒumíng de fēngjǐngqū.', vi: 'Khẩn Đinh cũng tuyệt lắm. Lúc về cậu có thể tiện đường ghé Đài Trung chơi, gần Đài Trung cũng có nhiều khu danh thắng nổi tiếng.', step: 3 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '噢！我聽說有個地方叫什麼湖？', simp: '噢！我听说有个地方叫什么湖？', py: 'Ò! Wǒ tīngshuō yǒu ge dìfāng jiào shénme hú?', vi: 'Ồ! Mình nghe nói có một nơi tên là hồ gì ấy nhỉ?', step: 3 },
+      { sp: '如玉', cls: 'sp-luren', zh: '你說的是日月潭吧！在台灣中部，離台中不遠。那裡不錯，有山有水，還有原住民的文化。', simp: '你说的是日月潭吧！在台湾中部，离台中不远。那里不错，有山有水，还有原住民的文化。', py: 'Nǐ shuō de shì Rìyuè Tán ba! Zài Táiwān zhōngbù, lí Táizhōng bù yuǎn. Nàlǐ búcuò, yǒu shān yǒu shuǐ, hái yǒu yuánzhùmín de wénhuà.', vi: 'Cậu đang nói Hồ Nhật Nguyệt đúng không! Ở miền Trung Đài Loan, không xa Đài Trung. Chỗ đó đẹp lắm, có núi có nước, lại có văn hóa người dân tộc bản địa.', step: 3 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '我也聽說台中的夜市有各種小吃，比台北多。', simp: '我也听说台中的夜市有各种小吃，比台北多。', py: 'Wǒ yě tīngshuō Táizhōng de yèshì yǒu gèzhǒng xiǎochī, bǐ Táiběi duō.', vi: 'Mình cũng nghe nói chợ đêm Đài Trung có đủ loại đồ ăn vặt, còn nhiều hơn cả Đài Bắc.', step: 3 },
+      { sp: '美玲', cls: 'sp-luren', zh: '對，上個月我本來計畫去台中玩一趟，後來因為颱風就沒去。', simp: '对，上个月我本来计划去台中玩一趟，后来因为台风就没去。', py: 'Duì, shàng ge yuè wǒ běnlái jìhuà qù Táizhōng wán yí tàng, hòulái yīnwèi táifēng jiù méi qù.', vi: 'Đúng rồi, tháng trước mình vốn định đi Đài Trung chơi một chuyến, sau đó vì bão nên không đi nữa.', step: 3 },
+      { sp: '如玉', cls: 'sp-luren', zh: '好可惜，台中很有意思。', simp: '好可惜，台中很有意思。', py: 'Hǎo kěxí, Táizhōng hěn yǒu yìsi.', vi: 'Tiếc quá, Đài Trung thú vị lắm.', step: 3 },
+      { sp: '美玲', cls: 'sp-luren', zh: '沒關係，以後一定還有機會。', simp: '没关系，以后一定还有机会。', py: 'Méi guānxi, yǐhòu yídìng hái yǒu jīhuì.', vi: 'Không sao đâu, sau này chắc chắn vẫn còn cơ hội.', step: 3 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '聽了你們的建議，我打算先去墾丁，然後再到台中去玩。', simp: '听了你们的建议，我打算先去垦丁，然后再到台中去玩。', py: 'Tīng le nǐmen de jiànyì, wǒ dǎsuàn xiān qù Kěndīng, ránhòu zài dào Táizhōng qù wán.', vi: 'Nghe lời khuyên của các cậu, mình định đi Khẩn Đinh trước, sau đó mới đến Đài Trung chơi.', step: 4 },
+      { sp: '如玉', cls: 'sp-luren', zh: '夏天去玩的人很多，去墾丁一定要先訂好旅館，才不會找不到地方住。', simp: '夏天去玩的人很多，去垦丁一定要先订好旅馆，才不会找不到地方住。', py: 'Xiàtiān qù wán de rén hěn duō, qù Kěndīng yídìng yào xiān dìng hǎo lǚguǎn, cái búhuì zhǎo bú dào dìfāng zhù.', vi: 'Mùa hè người đi chơi rất đông, đến Khẩn Đinh nhất định phải đặt phòng khách sạn trước thì mới không bị cảnh không tìm được chỗ ở.', step: 4 },
+      { sp: '馬丁', cls: 'sp-antong', zh: '還要注意什麼呢？', simp: '还要注意什么呢？', py: 'Hái yào zhùyì shénme ne?', vi: 'Còn cần chú ý điều gì nữa không?', step: 4 },
+      { sp: '美玲', cls: 'sp-luren', zh: '我上一次去的時候，把錢包和衣服放在沙灘上，沒想到錢包不見了，大概被偷了。', simp: '我上一次去的时候，把钱包和衣服放在沙滩上，没想到钱包不见了，大概被偷了。', py: 'Wǒ shàng yí cì qù de shíhòu, bǎ qiánbāo hàn yīfú fàng zài shātān shàng, méi xiǎngdào qiánbāo bújiàn le, dàgài bèi tōu le.', vi: 'Lần trước mình đi, để ví tiền và quần áo trên bãi cát, không ngờ ví tiền biến mất, chắc là bị lấy trộm rồi.', step: 4 },
+      { sp: '如玉', cls: 'sp-luren', zh: '雖然台灣很安全，但是還是要小心一點啊！', simp: '虽然台湾很安全，但是还是要小心一点啊！', py: 'Suīrán Táiwān hěn ānquán, dànshì háishì yào xiǎoxīn yìdiǎn a!', vi: 'Tuy Đài Loan rất an toàn, nhưng vẫn phải cẩn thận một chút nhé!', step: 4 },
+      { sp: '美玲', cls: 'sp-luren', zh: '除了這件事，墾丁真的很值得去。', simp: '除了这件事，垦丁真的很值得去。', py: 'Chúle zhè jiàn shì, Kěndīng zhēnde hěn zhídé qù.', vi: 'Ngoại trừ chuyện đó ra, Khẩn Đinh thực sự rất đáng để đi.', step: 4 }
+    ];
+
+    const VOCAB1 = [
+      { n: 1, zh: '其他', py: 'qítā', pos: 'Det', vi: 'khác, những cái còn lại', en: 'other, the remaining', ex: '想到其他地方去看看。' },
+      { n: 2, zh: '假期', py: 'jiàqī', pos: 'N', vi: 'kỳ nghỉ', en: 'vacation, holiday', ex: '假期快到了，你可以計畫一下！' },
+      { n: 3, zh: '溫泉', py: 'wēnquán', pos: 'N', vi: 'suối nước nóng', en: 'hot springs', ex: '綠島海邊有個溫泉，非常特別。' },
+      { n: 4, zh: '建議', py: 'jiànyì', pos: 'V/N', vi: 'gợi ý, khuyên, đề nghị', en: 'to suggest, recommend', ex: '我建議你去看看。' },
+      { n: 5, zh: '票', py: 'piào', pos: 'N', vi: 'vé (tàu, xe, phim)', en: 'ticket', ex: '夏天去綠島船票常常買不到。' },
+      { n: 6, zh: '考慮', py: 'kǎolǜ', pos: 'V', vi: 'cân nhắc, suy nghĩ kỹ', en: 'to consider', ex: '你可以考慮去墾丁。' },
+      { n: 7, zh: '順便', py: 'shùnbiàn', pos: 'Adv', vi: 'tiện thể, tiện đường', en: 'on the way, while at it', ex: '回來的時候可以順便去台中玩。' },
+      { n: 8, zh: '湖', py: 'hú', pos: 'N', vi: 'hồ', en: 'lake', ex: '我聽說有個地方叫什麼湖？' },
+      { n: 9, zh: '原住民', py: 'yuánzhùmín', pos: 'N', vi: 'người dân tộc bản địa', en: 'aborigines', ex: '日月潭有原住民的文化。' },
+      { n: 10, zh: '趟', py: 'tàng', pos: 'M', vi: 'chuyến, lượt (đi-về)', en: 'MW for a trip', ex: '我本來計畫去台中玩一趟。' },
+      { n: 11, zh: '後來', py: 'hòulái', pos: 'Adv', vi: 'sau đó (trong quá khứ)', en: 'later (past)', ex: '後來因為颱風就沒去。' },
+      { n: 12, zh: '注意', py: 'zhùyì', pos: 'V', vi: 'chú ý, lưu ý', en: 'to pay attention to', ex: '去墾丁還要注意什麼呢？' },
+      { n: 13, zh: '沙灘', py: 'shātān', pos: 'N', vi: 'bãi cát, bãi biển', en: 'beach', ex: '把錢包和衣服放在沙灘上。' },
+      { n: 14, zh: '錢包', py: 'qiánbāo', pos: 'N', vi: 'ví tiền', en: 'wallet, purse', ex: '沒想到錢包不見了。' },
+      { n: 15, zh: '不見', py: 'bújiàn', pos: 'Vp', vi: 'bị mất, biến mất', en: 'to be lost, disappear', ex: '我的手機不見了！' },
+      { n: 16, zh: '被', py: 'bèi', pos: 'Ptc', vi: 'bị, được (câu bị động)', en: 'passive marker', ex: '錢包大概被偷了。' },
+      { n: 17, zh: '偷', py: 'tōu', pos: 'V', vi: 'ăn trộm, lấy cắp', en: 'to steal', ex: '我的自行車昨天被偷了。' },
+      { n: 18, zh: '安全', py: 'ānquán', pos: 'Vs', vi: 'an toàn', en: 'safe', ex: '雖然台灣很安全，還是要小心。' },
+      { n: 19, zh: '值得', py: 'zhídé', pos: 'Vs', vi: 'đáng, xứng đáng', en: 'worthwhile, worth', ex: '墾丁真的很值得去。' },
+      { n: 20, zh: '墾丁', py: 'Kěndīng', pos: 'Name', vi: 'Khẩn Đinh (cực Nam Đài Loan)', en: 'Kenting', ex: '夏天到墾丁游泳很棒！' },
+      { n: 21, zh: '台中', py: 'Táizhōng', pos: 'Name', vi: 'Đài Trung (miền Trung)', en: 'Taichung', ex: '台中的夜市有各種小吃。' },
+      { n: 22, zh: '日月潭', py: 'Rìyuè Tán', pos: 'Name', vi: 'Hồ Nhật Nguyệt', en: 'Sun Moon Lake', ex: '日月潭有山有水，離台中不遠。' },
+      { n: 23, zh: '水上活動', py: 'shuǐshàng huódòng', pos: 'Phrase', vi: 'hoạt động dưới nước', en: 'water activities', ex: '墾丁有各種水上活動。' },
+      { n: 24, zh: '風景區', py: 'fēngjǐngqū', pos: 'Phrase', vi: 'khu danh thắng', en: 'scenic area', ex: '台中附近有很多有名的風景區。' }
+    ];
+
+    const VOCAB2 = [
+      { n: 1, zh: '又', py: 'yòu', pos: 'Adv', vi: 'lại, rồi lại (tiếp nối)', en: 'then, again', ex: '先去墾丁，然後又到台中玩兩天。' },
+      { n: 2, zh: '遍', py: 'biàn', pos: 'M', vi: 'lượt, lần (từ đầu đến cuối)', en: 'MW for complete times', ex: '把網路上的資料都看了一遍。' },
+      { n: 3, zh: '民宿', py: 'mínsù', pos: 'N', vi: 'homestay, nhà nghỉ dân dã', en: 'B&B lodgings', ex: '他先訂了一家海邊的民宿。' },
+      { n: 4, zh: '運氣', py: 'yùnqi', pos: 'N', vi: 'vận may, may mắn', en: 'luck', ex: '他覺得自己的運氣太好了。' },
+      { n: 5, zh: '摩托車', py: 'mótuōchē', pos: 'N', vi: 'xe máy', en: 'motorcycle', ex: '馬丁一到墾丁就租了摩托車。' },
+      { n: 6, zh: '熱帶', py: 'rèdài', pos: 'N', vi: 'nhiệt đới', en: 'tropical region', ex: '墾丁有很多熱帶植物。' },
+      { n: 7, zh: '植物', py: 'zhíwù', pos: 'N', vi: 'thực vật, cây cối', en: 'plants', ex: '這裡的熱帶植物很特別。' },
+      { n: 8, zh: '所有', py: 'suǒyǒu', pos: 'Vs-attr', vi: 'tất cả, toàn bộ', en: 'all', ex: '第一天就把所有的地方逛了一遍。' },
+      { n: 9, zh: '白天', py: 'báitiān', pos: 'N', vi: 'ban ngày', en: 'in the daytime', ex: '第二天白天馬丁去海邊游泳。' },
+      { n: 10, zh: '躺', py: 'tǎng', pos: 'Vi', vi: 'nằm', en: 'to lie down', ex: '游累了就躺在沙灘上曬太陽。' },
+      { n: 11, zh: '黃昏', py: 'huánghūn', pos: 'N', vi: 'hoàng hôn, lúc chạng vạng', en: 'dusk', ex: '黃昏，馬丁逛到墾丁最熱鬧的街。' },
+      { n: 12, zh: '條', py: 'tiáo', pos: 'M', vi: 'con (đường, phố, cá)', en: 'MW for street', ex: '墾丁最熱鬧的那條街。' },
+      { n: 13, zh: '街', py: 'jiē', pos: 'N', vi: 'phố, con đường phố', en: 'street', ex: '這條街上有很多餐廳。' },
+      { n: 14, zh: '啤酒', py: 'píjiǔ', pos: 'N', vi: 'bia', en: 'beer', ex: '聽著音樂、喝著啤酒聊聊天。' },
+      { n: 15, zh: '上', py: 'shàng', pos: 'Ptc', vi: 'tiểu từ bổ ngữ (tiếp xúc/gắn kết)', en: 'coming into contact', ex: '王先生穿上西裝去上班。' },
+      { n: 16, zh: '又', py: 'yòu', pos: 'Conj', vi: 'vừa… vừa… (又 A 又 B)', en: 'and (both...and)', ex: '輕鬆又浪漫的氣氛。' },
+      { n: 17, zh: '浪漫', py: 'làngmàn', pos: 'Vs', vi: 'lãng mạn', en: 'romantic', ex: '墾丁的夜晚真是太浪漫了。' },
+      { n: 18, zh: '家鄉', py: 'jiāxiāng', pos: 'N', vi: 'quê hương', en: 'hometown', ex: '好像回到了自己的家鄉。' },
+      { n: 19, zh: '觀光客', py: 'guānguāngkè', pos: 'Phrase', vi: 'du khách, khách du lịch', en: 'tourist', ex: '夏天墾丁的觀光客特別多。' },
+      { n: 20, zh: '水上摩托車', py: 'shuǐshàng mótuōchē', pos: 'Phrase', vi: 'mô tô nước (jet ski)', en: 'jet skis', ex: '很多人在騎水上摩托車。' },
+      { n: 21, zh: '曬太陽', py: 'shài tàiyáng', pos: 'Phrase', vi: 'tắm nắng, phơi nắng', en: 'to sunbathe', ex: '躺在沙灘上曬太陽很舒服。' },
+      { n: 22, zh: '愛上', py: 'àishàng', pos: 'Phrase', vi: 'phải lòng, trót yêu', en: 'to fall in love with', ex: '他愛上了這種輕鬆又浪漫的氣氛。' }
+    ];
+
+    const GRAMMAR = [
+      {
+        id: 'g1', audio: '11-05', tab: 'I. 其他的 / 別的 / 另外的',
+        title: 'I. Phân biệt 其他的 (những cái còn lại) · 別的 (cái khác) · 另外的 (cái kia)',
+        formula: '其他(的) / 別的 / 另外(的) + Danh từ',
+        tip: '⚠️ <b>別的</b> KHÔNG ghép với số từ (sai: ❌ 別的三個人). <b>其他</b> chỉ ghép với số từ <b>từ 2 trở lên</b> (其他五家, sai: ❌ 其他一條). <b>另外</b> ghép được với cả số 1 (另外一條) lẫn số nhiều (另外三個人)!',
+        examples: [
+          { type: '別的 (cái khác)', zh: '他來台灣以後，只去過花蓮，沒去過別的地方。', py: 'Tā lái Táiwān yǐhòu, zhǐ qù guò Huālián, méi qù guò biéde dìfāng.', vi: 'Từ khi đến Đài Loan, anh ấy chỉ đi Hoa Liên, chưa đi nơi nào khác.' },
+          { type: '其他的 (còn lại)', zh: '李先生結婚的事，只有我知道，其他的人都不知道。', py: 'Lǐ xiānshēng jiéhūn de shì, zhǐyǒu wǒ zhīdào, qítā de rén dōu bù zhīdào.', vi: 'Chuyện anh Lý kết hôn chỉ có mình tôi biết, những người còn lại đều không biết.' },
+          { type: '另外的 (cái khác)', zh: '除了這家民宿，另外的旅館都沒房間了。', py: 'Chúle zhè jiā mínsù, lìngwài de lǚguǎn dōu méi fángjiān le.', vi: 'Ngoài homestay này ra, các khách sạn khác đều hết phòng rồi.' }
+        ],
+        drills: [
+          { vi: '1. Tôi không thích ăn thịt bò, chúng ta gọi món khác đi!', hint: '我不喜歡吃牛肉 · 我們點別的菜吧', ans: '我不喜歡吃牛肉，我們點別的菜吧！', py: 'Wǒ bù xǐhuān chī niúròu, wǒmen diǎn biéde cài ba!' },
+          { vi: '2. Tôi chỉ nghe nói cô ấy chuyển nhà, những chuyện còn lại tôi đều không nghe nói.', hint: '只聽說她搬家了 · 其他的事都沒聽說', ans: '我只聽說她搬家了，其他的事我都沒聽說。', py: 'Wǒ zhǐ tīngshuō tā bānjiā le, qítā de shì wǒ dōu méi tīngshuō.' },
+          { vi: '3. Ba người còn lại đi bằng cách nào?', hint: '另外三個人 ／ 其他三個人', ans: '另外三個人怎麼去？（／其他三個人怎麼去？）', py: 'Lìngwài sān ge rén zěnme qù? (/ Qítā sān ge rén zěnme qù?)' },
+          { vi: '4. Công ty hiện tại xa nhà quá, tôi định tìm một công việc khác.', hint: '離家太遠 · 找另外的工作', ans: '現在的公司離家太遠，我打算找另外的工作。', py: 'Xiànzài de gōngsī lí jiā tài yuǎn, wǒ dǎsuàn zhǎo lìngwài de gōngzuò.' }
+        ]
+      },
+      {
+        id: 'g2', audio: '11-06', tab: 'II. 動量詞 下·趟·遍·次',
+        title: 'II. Động lượng từ: 下 (xià) · 趟 (tàng) · 遍 (biàn) · 次 (cì)',
+        formula: 'V + (了/過) + Số từ + 次 / 趟 / 遍 / 下 + (O)',
+        tip: '📌 <b>次</b> (số lần nói chung), <b>趟</b> (một chuyến đi-về: 來/去/走/跑), <b>遍</b> (trọn từ đầu đến cuối: 看/念/聽/寫), <b>下</b> (động tác nhanh/ngắn). Nếu O là đại từ nhân xưng thì đứng trước động lượng từ (他打了我兩下)!',
+        examples: [
+          { type: '趟 (chuyến đi-về)', zh: '泰國真好玩，我跟朋友去過兩趟。', py: 'Tàiguó zhēn hǎowán, wǒ gēn péngyǒu qù guò liǎng tàng.', vi: 'Thái Lan vui lắm, tôi đã cùng bạn đi hai chuyến rồi.' },
+          { type: '遍 (trọn quá trình)', zh: '那個電影我太喜歡了，所以看了好幾遍。', py: 'Nàge diànyǐng wǒ tài xǐhuān le, suǒyǐ kàn le hǎojǐ biàn.', vi: 'Bộ phim đó tôi thích quá nên đã xem đi xem lại mấy lượt từ đầu đến cuối.' },
+          { type: '下 (nhanh/nhẹ)', zh: '同學輕輕地打了他一下。', py: 'Tóngxué qīngqīng de dǎ le tā yíxià.', vi: 'Bạn học vỗ nhẹ cậu ấy một cái.' }
+        ],
+        drills: [
+          { vi: '1. Cậu ở Đài Loan ăn tiệc cưới mấy lần rồi?', hint: '在台灣 · 喝過幾次喜酒', ans: '你在台灣喝過幾次喜酒？', py: 'Nǐ zài Táiwān hē guò jǐ cì xǐjiǔ?' },
+          { vi: '2. Hôm qua cậu đã đọc bài khóa số 3 một lượt từ đầu đến cuối chưa?', hint: '昨天 · 把第三課念過一遍了嗎', ans: '你昨天把第三課念過一遍了嗎？', py: 'Nǐ zuótiān bǎ dì-sān kè niàn guò yí biàn le ma?' },
+          { vi: '3. Tôi lưu tài liệu hai lần rồi, sao lại biến mất thế nhỉ?', hint: '存了兩次資料 · 怎麼不見了', ans: '我存了兩次資料，怎麼不見了？', py: 'Wǒ cún le liǎng cì zīliào, zěnme bújiàn le?' },
+          { vi: '4. Anh ấy đọc hết một lượt quyển sách rồi đi ngủ luôn.', hint: '把書看了一遍 · 就去睡覺了', ans: '他把書看了一遍就去睡覺了。', py: 'Tā bǎ shū kàn le yí biàn jiù qù shuìjiào le.' }
+        ]
+      },
+      {
+        id: 'g3', audio: '11-07', tab: 'III. 然後 / 後來 / 以後',
+        title: 'III. Trình tự tiếp nối: 然後 (ránhòu) · 後來 (hòulái) · 以後 (yǐhòu)',
+        formula: 'Mệnh đề 1，然後 / 後來 / 以後 + Mệnh đề 2',
+        tip: '📌 <b>然後</b> (liên tiếp ngay sau đó — quá khứ & tương lai), <b>後來</b> (về sau — CHỈ dùng cho quá khứ), <b>以後</b> (sau này — CHỈ dùng cho tương lai khi đứng độc lập; nhưng "Thời gian/V + 以後" dùng được cả 2 thì!).',
+        examples: [
+          { type: '然後 (liên tiếp)', zh: '我們先去台中玩了一天，然後去了墾丁。', py: 'Wǒmen xiān qù Táizhōng wán le yìtiān, ránhòu qù le Kěndīng.', vi: 'Chúng tôi đi Đài Trung chơi một ngày trước, sau đó đi Khẩn Đinh.' },
+          { type: '後來 (quá khứ)', zh: '我以為弟弟今天回國，後來才知道他明天才回來。', py: 'Wǒ yǐwéi dìdi jīntiān huíguó, hòulái cái zhīdào tā míngtiān cái huílái.', vi: 'Tôi tưởng em trai hôm nay về nước, về sau mới biết ngày mai nó mới về.' },
+          { type: '以後 (tương lai)', zh: '今年我們去日本，以後再去越南。', py: 'Jīnnián wǒmen qù Rìběn, yǐhòu zài qù Yuènán.', vi: 'Năm nay chúng tôi đi Nhật Bản, sau này sẽ đi Việt Nam.' }
+        ],
+        drills: [
+          { vi: '1. Cậu rửa rau qua một chút, sau đó bắt đầu nấu canh nhé!', hint: '把菜洗一洗 · 然後開始煮湯', ans: '請你把菜洗一洗，然後開始煮湯！', py: 'Qǐng nǐ bǎ cài xǐ yì xǐ, ránhòu kāishǐ zhǔ tāng!' },
+          { vi: '2. Hôm qua ví tiền cậu bị mất, sau đó tìm lại bằng cách nào?', hint: '錢包不見了 · 後來怎麼找到的', ans: '昨天你的錢包不見了，後來怎麼找到的？', py: 'Zuótiān nǐde qiánbāo bújiàn le, hòulái zěnme zhǎodào de?' },
+          { vi: '3. Tuy bây giờ tôi vẫn chưa biết đi xe đạp, nhưng sau này nhất định sẽ học được.', hint: '雖然還不會騎腳踏車 · 以後一定能學會', ans: '雖然現在我還不會騎腳踏車，可是以後一定能學會。', py: 'Suīrán xiànzài wǒ hái búhuì qí jiǎotàchē, kěshì yǐhòu yídìng néng xuéhuì.' },
+          { vi: '4. Tôi vốn không muốn học Thái Cực Quyền, về sau thấy thú vị vô cùng nên đi học luôn.', hint: '本來不想學 · 後來發現有趣得不得了', ans: '我本來不想學太極拳，後來發現有趣得不得了，就去學了。', py: 'Wǒ běnlái bù xiǎng xué Tàijíquán, hòulái fāxiàn yǒuqù de bùdéliǎo, jiù qù xué le.' }
+        ]
+      },
+      {
+        id: 'g4', audio: '11-08', tab: 'IV. 才 (điều kiện → mới)',
+        title: 'IV. Phó từ điều kiện 才 (cái): "...thì mới..."',
+        formula: '得 / 要 / 為了 / 因為 + Điều kiện，才 + Kết quả',
+        tip: '📌 Nhấn mạnh kết quả ở mệnh đề 2 CHỈ xảy ra khi điều kiện tiên quyết ở mệnh đề 1 được đáp ứng. <b>才</b> luôn đứng <b>trước</b> trợ động từ (才能, 才可以, 才不會)!',
+        examples: [
+          { type: '得…才…', zh: '做餃子得先準備好餃子皮和餡兒，才能包。', py: 'Zuò jiǎozi děi xiān zhǔnbèi hǎo jiǎozipí hàn xiànr, cái néng bāo.', vi: 'Làm sủi cảo phải chuẩn bị sẵn vỏ và nhân trước thì mới gói được.' },
+          { type: '為了…才…', zh: '大家為了幫你，才給你這些建議。', py: 'Dàjiā wèile bāng nǐ, cái gěi nǐ zhèxiē jiànyì.', vi: 'Mọi người vì muốn giúp cậu nên mới cho cậu những gợi ý này.' },
+          { type: '得先…才能…', zh: '觀光客得先買票，才能參觀博物館。', py: 'Guānguāngkè děi xiān mǎipiào, cái néng cānguān bówùguǎn.', vi: 'Du khách phải mua vé trước thì mới có thể tham quan bảo tàng.' }
+        ],
+        drills: [
+          { vi: '1. Cặp đôi mới cưới phải chọn ngày lành thì mới có thể kết hôn.', hint: '新人得選好日子 · 才能結婚', ans: '新人得選好日子，才能結婚。', py: 'Xīnrén děi xuǎn hǎo rìzi, cái néng jiéhūn.' },
+          { vi: '2. Có phải ngày nào cũng luyện tập thì Thái Cực Quyền mới đánh giỏi không?', hint: '是不是要天天練習 · 太極拳才打得好', ans: '是不是要天天練習，太極拳才打得好？', py: 'Shì bú shì yào tiāntiān liànxí, Tàijíquán cái dǎ de hǎo?' },
+          { vi: '3. Vì hợp đồng sắp hết hạn nên Lý Đông Kiện mới tìm nhà để chuyển.', hint: '因為合約快到期了 · 才找房子搬家', ans: '因為合約快到期了，李東健才找房子搬家。', py: 'Yīnwèi héyuē kuài dàoqī le, Lǐ Dōngjiàn cái zhǎo fángzi bānjiā.' },
+          { vi: '4. Để kỳ thi có thành tích tốt, anh ấy mới học lâu như thế mỗi ngày.', hint: '為了考試有個好成績 · 他才每天念那麼久的書', ans: '為了考試有個好成績，他才每天念那麼久的書。', py: 'Wèile kǎoshì yǒu ge hǎo chéngjī, tā cái měitiān niàn nàme jiǔ de shū.' }
+        ]
+      },
+      {
+        id: 'g5', audio: '11-09', tab: 'V. 被字句 (Câu bị động)',
+        title: 'V. Câu bị động với 被 (bèi): chịu tác động / sự cố bất lợi',
+        formula: 'Đối tượng (O) + 被 + (Tác nhân) + V + Thành phần khác',
+        tip: '⚠️ Phủ định đặt <b>沒 / 別</b> đứng <b>TRƯỚC 被</b>: 沒被偷 (không bị trộm), 小心別被球打到 (cẩn thận kẻo bị bóng đập trúng). Nếu không rõ tác nhân có thể lược bỏ hoặc dùng 人!',
+        examples: [
+          { type: 'Lược tác nhân', zh: '我的自行車昨天被偷了。', py: 'Wǒde zìxíngchē zuótiān bèi tōu le.', vi: 'Xe đạp của tôi hôm qua bị trộm mất rồi.' },
+          { type: 'Có tác nhân', zh: '這些餃子包得不錯，但是被我煮破了。', py: 'Zhèxiē jiǎozi bāo de búcuò, dànshì bèi wǒ zhǔ pò le.', vi: 'Mấy cái sủi cảo này gói khá đẹp, nhưng bị tôi luộc rách mất rồi.' },
+          { type: 'Phủ định 沒被', zh: '沒關係，我的錢沒被偷。', py: 'Méi guānxi, wǒde qián méi bèi tōu.', vi: 'Không sao đâu, tiền của tôi không bị lấy trộm.' }
+        ],
+        drills: [
+          { vi: '1. Chân tôi bị cậu ấy đá rất đau.', hint: '我的腿 · 被他踢得很痛', ans: '我的腿被他踢得很痛。', py: 'Wǒde tuǐ bèi tā tī de hěn tòng.' },
+          { vi: '2. Mấy cái bát đó không phải bị em trai làm vỡ.', hint: '那些碗 · 沒被弟弟打破', ans: '那些碗沒被弟弟打破。', py: 'Nàxiē wǎn méi bèi dìdi dǎ pò.' },
+          { vi: '3. Nghe nói điện thoại cậu mất rồi, có phải bị trộm không?', hint: '手機不見了 · 是不是被偷了', ans: '聽說你的手機不見了，是不是被偷了？', py: 'Tīngshuō nǐde shǒujī bújiàn le, shì bú shì bèi tōu le?' },
+          { vi: '4. Mỗi lần mẹ mua bánh xoài về là lập tức bị em gái ăn sạch!', hint: '買芒果蛋糕回來 · 馬上就被妹妹吃光了', ans: '媽媽每次買芒果蛋糕回來，馬上就被妹妹吃光了。', py: 'Māma měicì mǎi mángguǒ dàngāo huílái, mǎshàng jiù bèi mèimei chī guāng le.' }
+        ]
+      },
+      {
+        id: 'g6', audio: '11-10', tab: 'VI. V 了 V (quá khứ)',
+        title: 'VI. Động từ láy trong quá khứ: V 了 V',
+        formula: 'S + V 了 V + (O)，+ Mệnh đề 2',
+        tip: '📌 Chỉ dùng với động từ <b>đơn âm tiết</b>, diễn tả hành động ngắn gọn/thử qua <b>đã xảy ra trong quá khứ</b>. Khác với V-V, <b>V 了 V</b> BẮT BUỘC đi kèm một mệnh đề khác!',
+        examples: [
+          { type: '穿了穿 (mặc thử)', zh: '媽媽穿了穿那件衣服，覺得很舒服。', py: 'Māma chuān le chuān nà jiàn yīfú, juéde hěn shūfú.', vi: 'Mẹ mặc thử cái áo đó, cảm thấy rất thoải mái.' },
+          { type: '嚐了嚐 (nếm thử)', zh: '朋友告訴我夏天芒果很甜，我就嚐了嚐。', py: 'Péngyǒu gàosù wǒ xiàtiān mángguǒ hěn tián, wǒ jiù cháng le cháng.', vi: 'Bạn bảo mùa hè xoài rất ngọt, thế là tôi nếm thử một chút.' },
+          { type: '看了看 (xem qua)', zh: '老闆看了看我寫的計畫，然後說沒問題。', py: 'Lǎobǎn kàn le kàn wǒ xiě de jìhuà, ránhòu shuō méi wèntí.', vi: 'Sếp xem qua bản kế hoạch tôi viết, rồi bảo không có vấn đề gì.' }
+        ],
+        drills: [
+          { vi: '1. Ông Vương hôm qua đến rồi có phải ngồi một lát là đi ngay không?', hint: '昨天來了以後 · 是不是坐了坐就走了', ans: '王先生昨天來了以後，是不是坐了坐就走了？', py: 'Wáng xiānshēng zuótiān lái le yǐhòu, shì bú shì zuò le zuò jiù zǒu le?' },
+          { vi: '2. Anh ấy không mua quyển sách đó có phải vì xem qua một chút rồi đọc không nổi nữa không?', hint: '沒買那本書 · 看了看就看不下去了', ans: '他沒買那本書，是不是因為看了看就看不下去了？', py: 'Tā méi mǎi nà běn shū, shì bú shì yīnwèi kàn le kàn jiù kàn bú xiàqù le?' },
+          { vi: '3. Có phải anh ấy suy nghĩ một lúc rồi vẫn quyết định về nước làm việc?', hint: '是不是想了想 · 還是決定回到自己國家工作', ans: '他是不是想了想，還是決定回到自己國家工作？', py: 'Tā shì bú shì xiǎng le xiǎng, háishì juédìng huídào zìjǐ guójiā gōngzuò?' },
+          { vi: '4. Thấy nhiều người cưỡi mô tô nước, Martin cũng thử một chút.', hint: '騎水上摩托車 · 馬丁也試了試', ans: '看見很多人在騎水上摩托車，馬丁也試了試。', py: 'Kànjiàn hěn duō rén zài qí shuǐshàng mótuōchē, Mǎdīng yě shì le shì.' }
+        ]
+      },
+      {
+        id: 'g7', audio: '11-11', tab: 'VII. V + 上 (tiếp xúc/gắn kết)',
+        title: 'VII. Bổ ngữ kết quả tiếp xúc & gắn kết: V + 上 (shàng)',
+        formula: 'V + 上 (穿上 / 換上 / 追上 / 搭上 / 喜歡上 / 看上 / 愛上)',
+        tip: '📌 Biểu thị sự <b>tiếp xúc, gắn kết hoặc đạt được mục tiêu</b> (mặc vào, đuổi kịp, bắt kịp xe, phải lòng). Phủ định dùng <b>沒 / 不 + V + 上</b> (沒搭上最後那班捷運)!',
+        examples: [
+          { type: '穿上 (mặc vào)', zh: '王先生穿上西裝，準備去上班。', py: 'Wáng xiānshēng chuān shàng xīzhuāng, zhǔnbèi qù shàngbān.', vi: 'Ông Vương mặc bộ vest vào, chuẩn bị đi làm.' },
+          { type: '追上 (đuổi kịp)', zh: '他跑了好久。最後，追上了垃圾車。', py: 'Tā pǎo le hǎojiǔ. Zuìhòu, zhuī shàng le lèsèchē.', vi: 'Anh ấy chạy thật lâu. Cuối cùng cũng đuổi kịp xe rác.' },
+          { type: '愛上 (phải lòng)', zh: '哥哥愛上了她，想跟她結婚。', py: 'Gēge ài shàng le tā, xiǎng gēn tā jiéhūn.', vi: 'Anh trai đã phải lòng cô ấy, muốn kết hôn với cô ấy.' }
+        ],
+        drills: [
+          { vi: '1. Cô dâu thay sang một chiếc váy lễ phục đẹp khác.', hint: '新娘換上了 · 另外一件漂亮的禮服', ans: '新娘換上了另外一件漂亮的禮服。', py: 'Xīnniáng huàn shàng le lìngwài yí jiàn piàoliàng de lǐfú.' },
+          { vi: '2. Lâm Ái Lệ đến Đài Loan rồi liền thích mê xoài Đài Loan.', hint: '到台灣以後 · 喜歡上了台灣的芒果', ans: '林愛麗到台灣以後就喜歡上了台灣的芒果。', py: 'Lín Àilì dào Táiwān yǐhòu jiù xǐhuān shàng le Táiwān de mángguǒ.' },
+          { vi: '3. Vừa bước vào tiệm, chị gái đã chấm ngay chiếc ba lô màu đỏ đó.', hint: '一走進店裡去 · 姐姐就看上了紅色的背包', ans: '我們一走進店裡去，姐姐就看上了那個紅色的背包。', py: 'Wǒmen yì zǒujìn diàn lǐ qù, jiějie jiù kàn shàng le nàge hóngsè de bēibāo.' },
+          { vi: '4. Mẹ không bắt kịp chuyến tàu điện ngầm cuối cùng đó.', hint: '媽媽沒搭上 · 最後那班捷運', ans: '媽媽沒搭上最後那班捷運。', py: 'Māma méi dā shàng zuìhòu nà bān jiéyùn.' }
+        ]
+      }
+    ];
+
+    const QUIZ = [
+      { q: '1. Câu nào ĐÚNG ngữ pháp khi ghép với số từ "3 người"?',
+        opts: ['別的三個人怎麼去？', '另外三個人怎麼去？', '其他一個人怎麼去？', '別的一個人怎麼去？'], ans: 1,
+        exp: '別的 không ghép được với số từ; 其他 chỉ ghép với số từ từ 2 trở lên; 另外 ghép được với cả 1 lẫn số nhiều!' },
+      { q: '2. Phân biệt động lượng từ: 「這本書，我看了一___」(đọc trọn từ đầu đến cuối)?',
+        opts: ['趟', '下', '遍', '次'], ans: 2,
+        exp: '遍 (biàn) nhấn mạnh toàn bộ quá trình từ đầu đến cuối (看了一遍 / 念了一遍)!' },
+      { q: '3. Câu nào dùng SAI từ nối trình tự thời gian?',
+        opts: ['我們先去台中，然後去了墾丁。', '我以為他今天回來，後來才知道明天才來。', '今年我們去日本，後來再去越南。', '今年我們去日本，以後再去越南。'], ans: 2,
+        exp: '後來 CHỈ dùng cho quá khứ! Chuyện tương lai (sau này đi Việt Nam) phải dùng 以後.' },
+      { q: '4. Hoàn thành câu: 「去墾丁一定要先訂好旅館，___不會找不到地方住。」',
+        opts: ['才', '就', '又', '被'], ans: 0,
+        exp: 'Cấu trúc điều kiện tiên quyết 一定要…，才… (nhất định phải đặt phòng trước thì MỚI không bị thiếu chỗ ở).' },
+      { q: '5. Câu phủ định nào ĐÚNG với cấu trúc bị động 被?',
+        opts: ['我的錢被沒偷。', '我的錢沒被偷。', '我的錢不被偷了。', '沒被我的錢偷。'], ans: 1,
+        exp: 'Phó từ phủ định 沒 luôn đứng TRƯỚC 被: 「我的錢沒被偷。」' },
+      { q: '6. Trong đoạn văn, Martin đã "trót yêu" điều gì ở Khẩn Đinh?',
+        opts: ['Áo vest và tiệc cưới', 'Không khí thư giãn lại lãng mạn (輕鬆又浪漫的氣氛)', 'Bão mùa hè và vé tàu Đảo Xanh', 'Khu chợ đêm ở Đài Bắc'], ans: 1,
+        exp: '「他愛上了這種輕鬆又浪漫的氣氛，好像回到了自己的家鄉。」' }
+    ];
+
+    const READING_SCENES = [
+      {
+        id: 'r1',
+        badge: 'Đoạn 1 / 3 · Lên kế hoạch & Homestay sát biển siêu đẹp',
+        imgKey: 'minsu',
+        trad: `馬丁利用學期假到台灣中南部去玩了一<kw data-py="tàng" data-vi="chuyến (đi-về)">趟</kw>。他先到南部的<kw data-py="Kěndīng" data-vi="Khẩn Đinh">墾丁</kw>去住了三天，然後<kw data-py="yòu" data-vi="lại, rồi lại">又</kw>到台中玩了兩天，玩得開心極了。去旅行以前，馬丁把網路上的各種資料都看了一<kw data-py="biàn" data-vi="lượt (trọn quá trình)">遍</kw>。因為夏天<kw data-py="guānguāngkè" data-vi="du khách">觀光客</kw>多，很難訂到房間，他就先訂了一家在網路上很多人都說不錯的<kw data-py="mínsù" data-vi="homestay">民宿</kw>。沒想到民宿就在海邊，風景比網站上的照片更漂亮，他覺得自己的<kw data-py="yùnqi" data-vi="vận may">運氣</kw>太好了。`,
+        simp: `马丁利用学期假到台湾中南部去玩了一趟。他先到南部的垦丁去住了三天，然后又到台中玩了两天，玩得开心极了。去旅行以前，马丁把网路上的各种资料都看了一遍。因为夏天观光客多，很难订到房间，他就先订了一家在网路上很多人都说不错的民宿。没想到民宿就在海边，风景比网站上的照片更漂亮，他觉得自己的运气太好了。`,
+        py: `Mǎdīng lìyòng xuéqījià dào Táiwān zhōng-nánbù qù wán le yí tàng. Tā xiān dào nánbù de Kěndīng qù zhù le sāntiān, ránhòu yòu dào Táizhōng wán le liǎngtiān, wán de kāixīn jíle. Qù lǚxíng yǐqián, Mǎdīng bǎ wǎnglù shàng de gèzhǒng zīliào dōu kàn le yí biàn. Yīnwèi xiàtiān guānguāngkè duō, hěn nán dìng dào fángjiān, tā jiù xiān dìng le yì jiā zài wǎnglù shàng hěn duō rén dōu shuō búcuò de mínsù. Méi xiǎngdào mínsù jiù zài hǎibiān, fēngjǐng bǐ wǎngzhàn shàng de zhàopiàn gèng piàoliàng, tā juéde zìjǐ de yùnqi tài hǎo le.`,
+        vi: `Martin tận dụng kỳ nghỉ giữa kỳ đi miền Trung – Nam Đài Loan chơi một chuyến. Cậu đến Khẩn Đinh ở miền Nam ở 3 ngày trước, rồi lại sang Đài Trung chơi 2 ngày, vui cực kỳ. Trước khi đi, Martin đọc hết một lượt mọi thông tin trên mạng. Vì mùa hè khách du lịch đông rất khó đặt phòng, cậu đặt trước một homestay được nhiều người khen. Không ngờ homestay nằm ngay sát biển, phong cảnh còn đẹp hơn ảnh trên web, cậu thấy mình may mắn hết sức.`
+      },
+      {
+        id: 'r2',
+        badge: 'Đoạn 2 / 3 · Thuê xe máy dạo biển, tắm nắng & mô tô nước',
+        imgKey: 'kenting',
+        trad: `馬丁一到墾丁，就租了<kw data-py="mótuōchē" data-vi="xe máy">摩托車</kw>到處逛逛。墾丁除了漂亮的海邊，還有很多<kw data-py="rèdài zhíwù" data-vi="thực vật nhiệt đới">熱帶植物</kw>。他第一天就把<kw data-py="suǒyǒu" data-vi="tất cả, toàn bộ">所有</kw>的地方都逛了一遍。第二天<kw data-py="báitiān" data-vi="ban ngày">白天</kw>，馬丁去海邊游泳，游累了，就<kw data-py="tǎng" data-vi="nằm">躺</kw>在沙灘上<kw data-py="shài tàiyáng" data-vi="tắm nắng">曬太陽</kw>。因為看見很多人在騎<kw data-py="shuǐshàng mótuōchē" data-vi="mô tô nước">水上摩托車</kw>，他也試了試。`,
+        simp: `马丁一到垦丁，就租了摩托车到处逛逛。垦丁除了漂亮的海边，还有很多热带植物。他第一天就把所有的地方都逛了一遍。第二天白天，马丁去海边游泳，游累了，就躺在沙滩上晒太阳。因为看见很多人在骑水上摩托车，他也试了试。`,
+        py: `Mǎdīng yí dào Kěndīng, jiù zū le mótuōchē dàochù guàngguang. Kěndīng chúle piàoliàng de hǎibiān, hái yǒu hěn duō rèdài zhíwù. Tā dì-yī tiān jiù bǎ suǒyǒu de dìfāng dōu guàng le yí biàn. Dì-èr tiān báitiān, Mǎdīng qù hǎibiān yóuyǒng, yóu lèi le, jiù tǎng zài shātān shàng shài tàiyáng. Yīnwèi kànjiàn hěn duō rén zài qí shuǐshàng mótuōchē, tā yě shì le shì.`,
+        vi: `Vừa đặt chân tới Khẩn Đinh, Martin liền thuê xe máy lượn lờ khắp nơi. Ngoài bờ biển tuyệt đẹp, Khẩn Đinh còn có rất nhiều thực vật nhiệt đới. Ngay ngày đầu tiên cậu đã đi dạo trọn một vòng tất cả các điểm. Ban ngày hôm thứ hai, Martin ra biển bơi, bơi mệt liền nằm trên bãi cát tắm nắng. Thấy nhiều người chơi mô tô nước, cậu cũng thử một phen.`
+      },
+      {
+        id: 'r3',
+        badge: 'Đoạn 3 / 3 · Hoàng hôn phố biển & Không khí thư giãn lãng mạn',
+        imgKey: 'dusk',
+        trad: `<kw data-py="huánghūn" data-vi="hoàng hôn">黃昏</kw>，馬丁逛到墾丁最熱鬧的那<kw data-py="tiáo" data-vi="con (đường/phố)">條</kw><kw data-py="jiē" data-vi="phố">街</kw>，看見賣各國食物的餐廳，他選了一家走進去。在餐廳裡，馬丁聽著音樂、喝著<kw data-py="píjiǔ" data-vi="bia">啤酒</kw>，跟別的觀光客聊聊天，他<kw data-py="àishàng" data-vi="phải lòng, trót yêu">愛上</kw>了這種輕鬆又<kw data-py="làngmàn" data-vi="lãng mạn">浪漫</kw>的氣氛，好像回到了自己的<kw data-py="jiāxiāng" data-vi="quê hương">家鄉</kw>。馬丁覺得這一趟旅行真是太<kw data-py="zhídé" data-vi="xứng đáng">值得</kw>了。`,
+        simp: `黄昏，马丁逛到垦丁最热闹的那条街，看见卖各国食物的餐厅，他选了一家走进去。在餐厅里，马丁听着音乐、喝着啤酒，跟别的观光客聊聊天，他爱上了这种轻松又浪漫的气氛，好像回到了自己的家乡。马丁觉得这一趟旅行真是太值得了。`,
+        py: `Huánghūn, Mǎdīng guàng dào Kěndīng zuì rènào de nà tiáo jiē, kànjiàn mài gèguó shíwù de cāntīng, tā xuǎn le yì jiā zǒu jìnqù. Zài cāntīng lǐ, Mǎdīng tīng zhe yīnyuè, hē zhe píjiǔ, gēn biéde guānguāngkè liáoliáotiān, tā àishàng le zhèzhǒng qīngsōng yòu làngmàn de qìfēn, hǎoxiàng huídào le zìjǐ de jiāxiāng. Mǎdīng juéde zhè yí tàng lǚxíng zhēnshì tài zhídé le.`,
+        vi: `Hoàng hôn buông xuống, Martin dạo tới con phố náo nhiệt nhất Khẩn Đinh, thấy nhiều nhà hàng bán món ăn các nước nên chọn một quán bước vào. Trong quán, cậu nghe nhạc, nhâm nhi bia, trò chuyện cùng các du khách khác, và trót yêu bầu không khí vừa thư thái vừa lãng mạn này — ngỡ như đang trở về quê hương mình. Martin cảm thấy chuyến đi này thật quá xứng đáng.`
+      }
+    ];
+
+
+    const ACTIVITIES = [
+      { icon: '🗓️', title: '1. Lập kế hoạch du lịch Đài Loan 5 ngày cho gia đình', desc: 'Thiết kế lịch trình 5 ngày đi Đài Bắc – Đài Trung – Cao Hùng theo 4 cột (時間 · 要去參觀的地方 · 特色 · 晚上住的地方) rồi thuyết trình trước lớp!' },
+      { icon: '🗺️', title: '2. Đố vui bản đồ danh thắng Đài Loan', desc: 'Bắt cặp ghép đúng vị trí 20 địa danh nổi tiếng: 故宮博物院, 101大樓, 陽明山, 貓空, 日月潭, 阿里山, 玉山, 太魯閣, 綠島海底溫泉, 墾丁公園 & 台南孔廟.' },
+      { icon: '🌅', title: '3. Giới thiệu một điểm đến yêu thích nhất', desc: 'Giới thiệu một nơi đẹp mà bạn thích (phong cảnh, hoạt động vui chơi, món ăn & cảm nhận), vận dụng các mẫu 值得去, 輕鬆又浪漫, 順便.' },
+      { icon: '😱', title: '4. Kể chuyện "xui xẻo" qua tranh bằng câu chữ 被', desc: 'Quan sát 5 tình huống (bị trộm ba lô, bị mẹ mắng, bị đá trúng chân khi đá bóng, bị cô phạt vì điểm kém, mất đồ ở phòng gym) và đặt câu với 被!' }
+    ];
+
+    // === STATE ===
+    let curSlide = 0, totalSlides = 0;
+    let showPy = true, showVi = true, showSimp = false, showGV = false;
+    let quizAnswers = {};
+    let revealedDrills = new Set();
+    let activeMapStep = 0, walkTimer = null;
+
+    // === AUDIO BAR (Seek + Time + Speed!) ===
+    const SPEEDS = [0.75, 1, 1.25, 1.5];
+    let audioSpeed = 1;
+    let activeTrackCode = '';
+    const gAudio = document.getElementById('globalAudio');
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(Math.floor(sec%60)).padStart(2,'0')}`;
+    }
+
+    function audioBarHtml(code) {
+      const isCur = activeTrackCode === code;
+      const playing = isCur && !gAudio.paused;
+      const dur = isCur && isFinite(gAudio.duration) ? gAudio.duration : 0;
+      const cur = isCur ? gAudio.currentTime : 0;
+      const pct = dur > 0 ? Math.min(100, (cur/dur)*100) : 0;
+      return `
+        <div class="audio-bar" data-track="${code}">
+          <span>🎧 ${code}.mp3</span>
+          <button class="ab-play" onclick="playTrack('${code}')">${playing ? '⏸ Dừng' : '▶ Phát'}</button>
+          <button class="ab-sec" onclick="skipAudio(-5)">-5s</button>
+          <div class="audio-seek-wrap">
+            <input class="audio-seek" type="range" min="0" max="100" step="0.2" value="${pct.toFixed(1)}" oninput="seekAudio(this.value)" />
+            <span class="audio-time">${fmtTime(cur)} / ${fmtTime(dur)}</span>
+          </div>
+          <button class="ab-sec" onclick="skipAudio(5)">+5s</button>
+          <button class="ab-sec" onclick="cycleSpeed()">${audioSpeed}x</button>
+        </div>`;
+    }
+
+    function syncAudioUI() {
+      document.querySelectorAll('.audio-bar').forEach(bar => {
+        const code = bar.dataset.track;
+        const isCur = activeTrackCode === code;
+        const playing = isCur && !gAudio.paused;
+        const dur = isCur && isFinite(gAudio.duration) ? gAudio.duration : 0;
+        const cur = isCur ? gAudio.currentTime : 0;
+        const pct = dur > 0 ? Math.min(100, (cur/dur)*100) : 0;
+        bar.querySelector('.ab-play').textContent = playing ? '⏸ Dừng' : '▶ Phát';
+        bar.querySelector('.audio-seek').value = pct.toFixed(1);
+        bar.querySelector('.audio-time').textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+        bar.querySelectorAll('.ab-sec')[2].textContent = `${audioSpeed}x`;
+      });
+    }
+
+    function playTrack(code) {
+      if (activeTrackCode === code && !gAudio.paused) { gAudio.pause(); syncAudioUI(); return; }
+      if (activeTrackCode !== code) {
+        activeTrackCode = code;
+        gAudio.src = `${AUDIO_PREFIX}${code}.mp3`;
+      }
+      gAudio.playbackRate = audioSpeed;
+      gAudio.play().then(syncAudioUI).catch(() => {
+        showToast(`⚠️ Chưa có file ${code}.mp3 trong audio/b2/`);
+        syncAudioUI();
+      });
+    }
+    function seekAudio(val) {
+      if (!isFinite(gAudio.duration) || gAudio.duration <= 0) return;
+      gAudio.currentTime = (parseFloat(val) / 100) * gAudio.duration;
+      syncAudioUI();
+    }
+    function skipAudio(delta) {
+      if (!isFinite(gAudio.duration) || gAudio.duration <= 0) return;
+      gAudio.currentTime = Math.max(0, Math.min(gAudio.duration, gAudio.currentTime + delta));
+      syncAudioUI();
+    }
+    function cycleSpeed() {
+      const i = SPEEDS.indexOf(audioSpeed);
+      audioSpeed = SPEEDS[(i + 1) % SPEEDS.length];
+      gAudio.playbackRate = audioSpeed;
+      syncAudioUI();
+      showToast(`⏩ Tốc độ phát: ${audioSpeed}x`);
+    }
+    gAudio.addEventListener('timeupdate', syncAudioUI);
+    gAudio.addEventListener('loadedmetadata', syncAudioUI);
+    gAudio.addEventListener('ended', syncAudioUI);
+    gAudio.addEventListener('pause', syncAudioUI);
+
+    // === NATURAL TAIWAN TTS ===
+    let bestZhVoice = null;
+    function pickBestZhVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return voices.find(v => /zh[-_]TW/i.test(v.lang) && /HsiaoChen|HsiaoYu|YunJhe|Natural|Neural|Google/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang) && /Mei/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+             voices.find(v => /zh/i.test(v.lang)) || null;
+    }
+    if ('speechSynthesis' in window) {
+      bestZhVoice = pickBestZhVoice();
+      window.speechSynthesis.onvoiceschanged = () => { bestZhVoice = pickBestZhVoice(); };
+    }
+    function speakZh(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = Math.min(1.25, Math.max(0.7, 0.88 * audioSpeed));
+      const v = bestZhVoice || pickBestZhVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('nhung-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // === QUICK HANZI WRITER STROKE MODAL ===
+    let quickWriter = null, quickCurrentChar = '';
+    function openQuickStroke(word) {
+      const chars = Array.from(word || '').filter(c => /[\u4e00-\u9fff]/.test(c));
+      if (!chars.length) { showToast('Không tìm thấy chữ Hán'); return; }
+      openModal('quickStrokeModal');
+      document.getElementById('quickStrokeTabs').innerHTML = chars.map((c,i) =>
+        `<button class="char-tab ${i===0?'active':''}" onclick="loadQuickChar('${c}', this)">${c}</button>`
+      ).join('');
+      loadQuickChar(chars[0]);
+    }
+    function loadQuickChar(ch, btn) {
+      quickCurrentChar = ch;
+      if (btn) {
+        document.querySelectorAll('#quickStrokeTabs .char-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const box = document.getElementById('quickTianzige');
+      box.innerHTML = '';
+      if (typeof HanziWriter !== 'undefined') {
+        quickWriter = HanziWriter.create('quickTianzige', ch, {
+          width: 224, height: 224, padding: 12,
+          strokeColor: '#E11D48', outlineColor: '#E2E8F0', drawingColor: '#0284C7',
+          strokeAnimationSpeed: 1.0, delayBetweenStrokes: 220
+        });
+        quickWriter.animateCharacter();
+      } else {
+        box.innerHTML = `<span class="zh" style="font-size:110px;color:#E11D48;">${ch}</span>`;
+      }
+    }
+    function quickReplay() { quickWriter?.animateCharacter(); }
+    function quickQuiz() { quickWriter?.quiz(); showToast('✍️ Kéo tay tô theo nét chữ nhé!'); }
+
+    // === SVG MAP ===
+    function buildMapSVG() {
+      return `
+        <svg viewBox="0 0 380 250" style="width:100%;height:auto;border-radius:16px;background:#F0F9FF;border:2px solid #7DD3FC;">
+          <!-- Taiwan Travel Route: Taipei -> Taichung/Sun Moon Lake -> Kenting + Green Island -->
+          <path d="M 196 42 Q 140 90 124 126 Q 112 175 186 206" fill="none" stroke="#F43F5E" stroke-width="5.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <path d="M 204 202 Q 282 186 306 142" fill="none" stroke="#0D9488" stroke-width="4" stroke-dasharray="5 5" stroke-linecap="round"/>
+          <!-- Taipei -->
+          <rect x="150" y="18" width="92" height="40" rx="10" fill="#FFF1F5" stroke="#E11D48" stroke-width="2"/>
+          <text x="196" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#E11D48">🏙️ 台北</text>
+          <text x="196" y="50" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7B6368">Điểm xuất phát</text>
+          <!-- Taichung & Sun Moon Lake -->
+          <rect x="24" y="100" width="134" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+          <text x="91" y="119" text-anchor="middle" font-size="10.5" font-weight="900" fill="#92400E">🏮 台中 · 日月潭</text>
+          <text x="91" y="135" text-anchor="middle" font-size="8.5" font-weight="700" fill="#7B6368">夜市小吃 · 原住民文化</text>
+          <!-- Kenting -->
+          <rect x="128" y="184" width="118" height="46" rx="12" fill="#ECFDF5" stroke="#0D9488" stroke-width="2.5"/>
+          <text x="187" y="203" text-anchor="middle" font-size="11" font-weight="900" fill="#0F766E">🌊 墾丁 (屏東)</text>
+          <text x="187" y="219" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0D9488">沙灘 · 民宿 · 水上活動</text>
+          <!-- Green Island -->
+          <rect x="266" y="106" width="98" height="44" rx="10" fill="#EFF6FF" stroke="#0284C7" stroke-width="2"/>
+          <text x="315" y="124" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0369A1">♨️ 綠島 (台東)</text>
+          <text x="315" y="139" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0284C7">海邊溫泉 · 船票難買</text>
+          <!-- Moving Dot -->
+          <circle id="walker-dot" cx="196" cy="42" r="9" fill="#E11D48" stroke="#fff" stroke-width="3">
+            <animate attributeName="r" values="8;10.5;8" dur="1.3s" repeatCount="indefinite"/>
+          </circle>
+          <text x="14" y="244" font-size="10" font-weight="700" fill="#0369A1">🧭 Cung đường khám phá Đài Loan của Martin: 台北 → 墾丁 → 台中</text>
+        </svg>`;
+    }
+    const ROUTE_COORDS = [
+      { cx: 196, cy: 42, label: 'Đài Bắc (台北): Martin chưa từng rời Đài Bắc, chuẩn bị lên kế hoạch kỳ nghỉ!' },
+      { cx: 315, cy: 128, label: 'Đảo Xanh (綠島): Có suối nước nóng sát biển cực độc, nhưng mùa hè rất khó mua vé tàu!' },
+      { cx: 187, cy: 206, label: 'Khẩn Đinh (墾丁): Thiên đường biển & thể thao dưới nước — nhớ đặt phòng trước & coi chừng ví tiền!' },
+      { cx: 91, cy: 124, label: 'Đài Trung & Hồ Nhật Nguyệt (台中 · 日月潭): Tiện đường ghé chơi lúc về — núi nước, chợ đêm & văn hóa bản địa!' },
+      { cx: 187, cy: 206, label: 'Chốt kèo của Martin: Đi Khẩn Đinh trước (先去墾丁), sau đó ghé Đài Trung chơi (再到台中)!' }
+    ];
+    function setMapStep(idx) {
+      activeMapStep = Math.max(0, Math.min(ROUTE_COORDS.length - 1, idx));
+      const dot = document.getElementById('walker-dot');
+      const st = document.getElementById('map-status');
+      const c = ROUTE_COORDS[activeMapStep];
+      if (dot) { dot.setAttribute('cx', c.cx); dot.setAttribute('cy', c.cy); }
+      if (st) st.textContent = c.label;
+    }
+    function animateRoute() {
+      if (walkTimer) clearInterval(walkTimer);
+      let s = 0; setMapStep(0);
+      walkTimer = setInterval(() => {
+        s++; if (s >= ROUTE_COORDS.length) { clearInterval(walkTimer); walkTimer = null; return; }
+        setMapStep(s);
+      }, 900);
+    }
+
+
+    const VOCAB_NOTES = {
+      '其他': 'Dùng với số từ ≥ 2 (其他三個人, 其他地方); không nói 其他一個人.',
+      '假期': 'Kỳ nghỉ (放假 nghỉ lễ, 寒假 nghỉ đông, 暑假 nghỉ hè, 學期假 nghỉ giữa kỳ).',
+      '溫泉': 'Suối nước nóng — 泡溫泉 (tắm suối nước nóng). Đảo Xanh có suối nước nóng đáy biển hiếm gặp!',
+      '建議': 'Vừa là động từ (建議你去) vừa là danh từ (聽了你們的建議).',
+      '票': 'Lượng từ là 張 (一張船票, 一張機票, 買不到票).',
+      '考慮': 'Cân nhắc kỹ trước khi quyết định (考慮一下, 考慮去墾丁).',
+      '順便': 'Phó từ "tiện thể, tiện đường": 回來的時候順便去台中玩.',
+      '湖': 'Hồ nước (湖邊 bờ hồ). Ở Đài Loan còn hay gọi hồ là 潭 (日月潭).',
+      '原住民': 'Các dân tộc bản địa Đài Loan (Đài Loan công nhận 16 dân tộc bản địa, văn hóa vô cùng đặc sắc).',
+      '趟': 'Động lượng từ chỉ một chuyến đi-về: 去玩一趟, 走一趟.',
+      '後來': 'CHỈ dùng cho quá khứ (sau đó thì…); khác với 以後 (tương lai).',
+      '注意': 'Chú ý (注意安全, 還要注意什麼?).',
+      '沙灘': 'Bãi cát ven biển (躺在沙灘上曬太陽).',
+      '錢包': 'Ví tiền — 錢包不見了 / 錢包被偷了.',
+      '不見': 'Biến mất, thất lạc (nhấn mạnh trạng thái không thấy đâu nữa).',
+      '被': 'Giới từ đánh dấu câu bị động (thường là việc không may): 被偷了, 被打破了.',
+      '偷': 'Ăn trộm, lấy cắp (小偷 tên trộm, 被偷了 bị trộm mất).',
+      '安全': 'An toàn (很安全, 注意安全 ↔ 危險 nguy hiểm).',
+      '值得': 'Đáng giá, xứng đáng (很值得去, 這一趟太值得了).',
+      '墾丁': 'Khẩn Đinh (huyện Bình Đông, cực Nam Đài Loan) — thiên đường biển nhiệt đới!',
+      '台中': 'Đài Trung — thành phố lớn miền Trung nổi tiếng chợ đêm Phùng Giáp & trà sữa trân châu.',
+      '日月潭': 'Hồ Nhật Nguyệt (huyện Nam Đầu) — thắng cảnh sơn thủy nổi tiếng nhất Đài Loan.',
+      '水上活動': 'Các hoạt động thể thao dưới nước (bơi, lặn, chèo thuyền, mô tô nước).',
+      '風景區': 'Khu danh lam thắng cảnh (有名的風景區).',
+      '又': 'Phó từ nối tiếp hành động (rồi lại) & Liên từ 又 A 又 B (輕鬆又浪漫).',
+      '遍': 'Động lượng từ chỉ trọn 1 lượt từ đầu đến cuối (看了一遍, 逛了一遍).',
+      '民宿': 'Homestay / nhà nghỉ gia đình — đặc sản du lịch siêu dễ thương ở Đài Loan!',
+      '運氣': 'Vận may (運氣很好 / 運氣太好了).',
+      '摩托車': 'Xe máy (Đài Loan còn gọi là 機車 jīchē) — 租摩托車 (thuê xe máy).',
+      '熱帶': 'Vùng nhiệt đới (熱帶水果 trái cây nhiệt đới, 熱帶植物).',
+      '植物': 'Thực vật, cây cối (↔ 動物 động vật).',
+      '所有': 'Tất cả, toàn bộ — đứng trước danh từ: 所有的地方, 所有的人.',
+      '白天': 'Ban ngày (↔ 晚上 buổi tối).',
+      '躺': 'Nằm xuống (躺在沙灘上, 躺在床上).',
+      '黃昏': 'Hoàng hôn, lúc mặt trời lặn (黃昏的時候很浪漫).',
+      '條': 'Lượng từ cho vật dài/hẹp: 一條街, 一條路, 一條魚, 一條褲子.',
+      '街': 'Đường phố, con phố (逛街 đi dạo phố, 墾丁大街 phố chính Khẩn Đinh).',
+      '啤酒': 'Bia (喝啤酒, 台灣啤酒 bia Đài Loan).',
+      '上': 'Bổ ngữ kết quả tiếp xúc/gắn kết: 穿上, 追上, 搭上, 愛上, 看上.',
+      '浪漫': 'Lãng mạn (phiên âm từ "romantic" — 輕鬆又浪漫).',
+      '家鄉': 'Quê hương, quê nhà (回到自己的家鄉).',
+      '觀光客': 'Khách du lịch, du khách (夏天觀光客很多).',
+      '水上摩托車': 'Mô tô nước (jet ski) — 騎水上摩托車.',
+      '曬太陽': 'Tắm nắng, phơi nắng (躺在沙灘上曬太陽).',
+      '愛上': 'Phải lòng, trót yêu (愛上這種氣氛, 愛上了她).'
+    };
+
+    // === VOCAB CARDS (Book 1 style + Example + Usage Note!) ===
+    function vocabCardsHTML(list) {
+      return list.map(v => {
+        const w = v.zh || v.word || '';
+        const safeW = w.replace(/'/g, "\\'");
+        const ex = v.ex || '';
+        const safeEx = ex.replace(/'/g, "\\'");
+        const note = VOCAB_NOTES[w] || '';
+        const isSpec = ['溫泉','順便','原住民','沙灘','民宿','黃昏','浪漫','愛上'].includes(w);
+        return `
+          <div class="v-card ${isSpec ? 'special' : ''}">
+            <div>
+              <div class="v-head">
+                <div class="v-zh zh">${w}</div>
+                <span class="v-pos">${v.pos || ''}</span>
+              </div>
+              <div class="v-py py-txt">${v.py}</div>
+              <div class="v-meaning vi-txt">${v.vi || ''}</div>
+              ${v.en ? `<div class="v-en vi-txt">${v.en}</div>` : ''}
+              ${note ? `<div class="v-note-pill vi-txt">💡 ${note}</div>` : ''}
+              ${ex ? `<div class="v-ex-box" onclick="speakZh('${safeEx}')" title="Bấm để nghe câu ví dụ">
+                <div class="v-ex-label"><span>Ví dụ</span><span>🔊</span></div>
+                <div class="v-ex-zh zh">${ex}</div>
+              </div>` : ''}
+            </div>
+            <div class="v-btns">
+              <button class="v-action" onclick="speakZh('${safeW}')">🔊 Nghe</button>
+              <button class="v-action stroke" onclick="openQuickStroke('${safeW}')">✍️ Nét động</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // === BUILD 28 SLIDES ===
+    const SLIDE_META = [];
+    function wm() { return `<div class="slide-watermark"><img src="${ASSETS.logo}" alt=""/>Nhung nói tiếng trung</div>`; }
+
+    function buildSlides() {
+      const slides = [];
+      const add = (meta, html) => {
+        SLIDE_META.push(meta);
+        slides.push(`<section class="slide">${html}${meta.includes('Trang bìa') || meta.includes('Tổng kết') ? '' : wm()}</section>`);
+      };
+
+      // 1. COVER
+      add('🌸 Trang bìa · 台灣好玩的地方真多', `
+        <div class="cover-grid">
+          <div class="cover-left">
+            <div class="cover-kicker">當代中文課程 2 · 第十一課 · 旅行 Traveling</div>
+            <h1 class="cover-h1">台灣好玩的地方真多</h1>
+            <div class="cover-py">Táiwān hǎowán de dìfāng zhēn duō</div>
+            <div class="cover-vi">Đài Loan thật nhiều nơi vui chơi — Khẩn Đinh, Đảo Xanh, Hồ Nhật Nguyệt &amp; hành trình khám phá miền Trung – Nam!</div>
+            <div class="goal-pills">
+              <span class="goal-pill">32 slide tương tác</span>
+              <span class="goal-pill">46 từ vựng + nét động</span>
+              <span class="goal-pill">7 ngữ pháp · 28 câu dịch</span>
+              <span class="goal-pill">11 file nghe gốc</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+              <button class="nav-btn" onclick="goSlide(1)">Bắt đầu bài học ▶</button>
+              <button class="pill-btn soft-amber" onclick="openQuickStroke('溫泉')">✍️ Luyện nét động</button>
+              <button class="pill-btn soft-mint" onclick="playTrack('11-01')">🎧 Nghe 11-01</button>
+            </div>
+          </div>
+          <div class="cover-art-card">
+            <img src="${ASSETS.cover}" alt="Khẩn Đinh Đài Loan" />
+            <div class="art-sticker">🌊 Khẩn Đinh</div>
+          </div>
+        </div>
+      `);
+
+      // 2. ROADMAP
+      add('🗺️ Lộ trình Bài 11', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">Lộ trình</span><h2 class="slide-title">6 trạm học tập Bài 11 — 當代中文課程 2</h2></div>
+          <span class="badge amber">29 slide trình chiếu</span>
+        </div>
+        <div class="roadmap-grid">
+          <div class="rm-card" onclick="goSlide(2)"><div class="rm-top"><span class="rm-icon">💬</span><span class="badge mint">11-01</span></div><div class="rm-title">Hội thoại &amp; Du lịch Đài Loan</div><div class="rm-desc">20 câu thoại chia 2 trang + bản đồ cung đường Khẩn Đinh, Đảo Xanh, Đài Trung &amp; Hồ Nhật Nguyệt.</div></div>
+          <div class="rm-card" onclick="goSlide(4)"><div class="rm-top"><span class="rm-icon">🧁</span><span class="badge mint">11-02</span></div><div class="rm-title">Từ vựng I (24 từ)</div><div class="rm-desc">Mỗi thẻ đều có nút Nghe &amp; Nét động Hanzi Writer như Quyển 1.</div></div>
+          <div class="rm-card" onclick="goSlide(7)"><div class="rm-top"><span class="rm-icon">🍜</span><span class="badge mint">11-03</span></div><div class="rm-title">Đoạn văn (3 cảnh)</div><div class="rm-desc">Hành trình 5 ngày của Martin: homestay sát biển Khẩn Đinh, mô tô nước &amp; phố đêm hoàng hôn + Pinyin.</div></div>
+          <div class="rm-card" onclick="goSlide(10)"><div class="rm-top"><span class="rm-icon">🎒</span><span class="badge mint">11-04</span></div><div class="rm-title">Từ vựng II (22 từ)</div><div class="rm-desc">Mỗi thẻ có nút Nghe &amp; Nét động, từ vựng du lịch 遍, 民宿, 運氣, 摩托車, 熱帶植物, 黃昏, 曬太陽 &amp; 愛上.</div></div>
+          <div class="rm-card" onclick="goSlide(13)"><div class="rm-top"><span class="rm-icon">✍️</span><span class="badge mint">11-05→11</span></div><div class="rm-title">7 Ngữ pháp + 28 câu dịch</div><div class="rm-desc">Mỗi điểm có 1 slide giảng &amp; 1 slide luyện dịch Việt → Phồn thể.</div></div>
+          <div class="rm-card" onclick="goSlide(27)"><div class="rm-top"><span class="rm-icon">🏮</span><span class="badge amber">Quiz &amp; Văn hóa</span></div><div class="rm-title">Hoạt động, Quiz &amp; Tín ngưỡng</div><div class="rm-desc">4 hoạt động lớp, 6 câu trắc nghiệm &amp; văn hóa tín ngưỡng dân gian Đài Loan: dung hợp Phật – Đạo – Nho &amp; đền miếu đa thần.</div></div>
+        </div>
+      `);
+
+      // 3. DIALOGUE 1
+      const d1 = DIALOGUE.slice(0,9).map(d => `
+        <div class="dlg-row" onclick="speakZh('${d.zh.replace(/'/g,"\\'")}'); setMapStep(${Math.min(4, d.step || 0)})">
+          <div class="sp-badge ${d.cls}">${d.sp}</div>
+          <div>
+            <div class="dlg-zh zh">${d.zh}</div>
+            <div class="dlg-zh zh simp-txt" style="color:var(--mint);font-size:14px;">簡: ${d.simp}</div>
+            <div class="dlg-py py-txt">${d.py}</div>
+            <div class="dlg-vi vi-txt">${d.vi}</div>
+          </div>
+          <button class="mini-play">▶</button>
+        </div>`).join('');
+      add('💬 Hội thoại (1/2)', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">對話 1/2</span><h2 class="slide-title">Gợi ý điểm đến: Khẩn Đinh, Đảo Xanh &amp; Hồ Nhật Nguyệt (Câu 1–10)</h2></div>
+          ${audioBarHtml('11-01')}
+        </div>
+        <div class="split-2">
+          <div class="dlg-list">${d1}</div>
+          <div class="map-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <b style="font-size:13px;color:#0F766E;">🌊 Bãi biển Khẩn Đinh &amp; Thể thao dưới nước</b>
+              <button class="pill-btn soft-mint active" onclick="animateRoute()">🚶 Mô phỏng đi</button>
+            </div>
+            ${buildMapSVG()}
+            <div id="map-status" style="font-size:12.5px;font-weight:700;color:var(--pink);background:var(--pink-soft);padding:8px 12px;border-radius:12px;text-align:center;">Bấm câu thoại hoặc nút "Mô phỏng đi" để xem đường!</div>
+          </div>
+        </div>
+      `);
+
+      // 4. DIALOGUE 2
+      const d2 = DIALOGUE.slice(10).map(d => `
+        <div class="dlg-row" onclick="speakZh('${d.zh.replace(/'/g,"\\'")}')">
+          <div class="sp-badge ${d.cls}">${d.sp}</div>
+          <div>
+            <div class="dlg-zh zh">${d.zh}</div>
+            <div class="dlg-zh zh simp-txt" style="color:var(--mint);font-size:14px;">簡: ${d.simp}</div>
+            <div class="dlg-py py-txt">${d.py}</div>
+            <div class="dlg-vi vi-txt">${d.vi}</div>
+          </div>
+          <button class="mini-play">▶</button>
+        </div>`).join('');
+      add('💬 Hội thoại (2/2)', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge">對話 2/2</span><h2 class="slide-title">Chợ đêm Đài Trung, đặt phòng trước &amp; lưu ý an toàn (Câu 11–20)</h2></div>
+          ${audioBarHtml('11-01')}
+        </div>
+        <div class="split-2">
+          <div class="dlg-list">${d2}</div>
+          <div class="art-frame">
+            <img src="${ASSETS.kenting}" alt="Đài Bắc" />
+            <div class="art-caption">💡 Ghi nhớ 3 cấu trúc vàng trong bài: <b>先訂好旅館，才不會…</b> (điều kiện → mới…), <b>被偷了</b> (câu bị động 被), và <b>很值得去</b> (rất đáng để đi)!</div>
+          </div>
+        </div>
+      `);
+
+      // 5-7. VOCAB 1 (Audio bar 11-02 + 🔊 Nghe + ✍️ Nét động!)
+      [[0,8,'1/3'],[8,16,'2/3'],[16,24,'3/3']].forEach(([s,e,lbl]) => {
+        add(`🧁 Từ vựng I (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge mint">生詞一 · ${lbl}</span><h2 class="slide-title">Từ vựng I (#${s+1}–#${e})</h2></div>
+            ${audioBarHtml('11-02')}
+          </div>
+          <div class="vocab-grid">${vocabCardsHTML(VOCAB1.slice(s,e))}</div>
+        `);
+      });
+
+      // 8-10. READING (3 scenes + Audio bar 11-03)
+      READING_SCENES.forEach((sc, idx) => {
+        add(`📖 Đoạn văn (${idx+1}/3)`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge amber">短文 · ${idx+1}/3</span><h2 class="slide-title">${sc.badge}</h2></div>
+            ${audioBarHtml('11-03')}
+          </div>
+          <div class="split-2 art-left">
+            <div class="art-frame">
+              <img src="${ASSETS[sc.imgKey]}" alt="Đài Bắc" />
+              <div class="art-caption">✨ Chạm vào các <b>từ tô vàng</b> để xem Pinyin &amp; nghĩa tiếng Việt.</div>
+            </div>
+            <div class="read-box">
+              <div class="read-zh zh">${sc.trad}</div>
+              <div class="read-py py-txt">${sc.py}</div>
+              <div class="read-zh zh simp-txt" style="font-size:18px;color:var(--mint);border-top:2px dashed var(--mint-border);padding-top:10px;">簡體: ${sc.simp}</div>
+              <div class="read-vi vi-txt"><b>Dịch nghĩa:</b> ${sc.vi}</div>
+            </div>
+          </div>
+        `);
+      });
+
+      // 11-13. VOCAB 2 (Audio bar 11-04 + 🔊 Nghe + ✍️ Nét động!)
+      [[0,8,'1/3'],[8,15,'2/3'],[15,22,'3/3']].forEach(([s,e,lbl]) => {
+        add(`🎒 Từ vựng II (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge mint">生詞二 · ${lbl}</span><h2 class="slide-title">Từ vựng II (#${s+1}–#${e})</h2></div>
+            ${audioBarHtml('11-04')}
+          </div>
+          <div class="vocab-grid">${vocabCardsHTML(VOCAB2.slice(s,e))}</div>
+        `);
+      });
+
+      // 14-23. 5 GRAMMAR POINTS + DRILLS
+      GRAMMAR.forEach((g, gIdx) => {
+        const exHTML = g.examples.map(ex => `
+          <div class="g-ex-card" onclick="speakZh('${ex.zh.replace(/'/g,"\\'")}')">
+            <span class="badge mint" style="width:fit-content;font-size:10.5px;padding:2px 8px;">${ex.type || 'Ví dụ'}</span>
+            <div class="g-ex-zh zh">${ex.zh}</div>
+            <div class="g-ex-py py-txt">${ex.py}</div>
+            <div class="g-ex-vi vi-txt">${ex.vi}</div>
+          </div>`).join('');
+        add(`📘 Ngữ pháp ${g.tab}`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge">語法 ${gIdx+1}/5</span><h2 class="slide-title">${g.title}</h2></div>
+            ${audioBarHtml(g.audio)}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;">
+            <div class="g-formula"><span>${g.formula}</span><button class="pill-btn active" onclick="goSlide(${slides.length+1})">Luyện dịch ngay →</button></div>
+            <div class="g-tip">💡 ${g.tip}</div>
+            <div class="g-ex-grid">${exHTML}</div>
+          </div>
+        `);
+
+        const drillHTML = g.drills.map((dr, dIdx) => {
+          const key = `${g.id}_${dIdx}`;
+          const ansText = dr.ans || '';
+          return `
+            <div class="drill-card" id="dc-${key}">
+              <div class="drill-q">${dr.vi}</div>
+              <input class="drill-input" type="text" placeholder="Gõ câu Phồn thể của bạn..." />
+              <div class="drill-actions">
+                <button class="d-btn hint" onclick="toggleBox('ht-${key}')">💡 Gợi ý</button>
+                <button class="d-btn ans" onclick="revealDrill('${key}')">✅ Đáp án</button>
+                <button class="d-btn" onclick="speakZh('${ansText.replace(/'/g,"\\'")}')">🔊 Nghe</button>
+              </div>
+              <div class="d-box" id="ht-${key}">Gợi ý: <b>${dr.hint}</b></div>
+              <div class="d-box gv-ans" id="an-${key}"><div class="zh">${ansText}</div><div class="py-txt" style="color:var(--pink);font-weight:700;">${dr.py}</div></div>
+            </div>`;
+        }).join('');
+        add(`✍️ Luyện dịch ${g.tab}`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge amber">Luyện dịch Việt → Trung</span><h2 class="slide-title">${g.tab} (4 câu thực hành)</h2></div>
+            <span class="badge mint" id="prog-${g.id}">Đã mở: 0/4</span>
+          </div>
+          <div class="drill-grid">${drillHTML}</div>
+        `);
+      });
+
+      // 24. ACTIVITIES
+      add('🎯 Hoạt động lớp', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge amber">課堂活動</span><h2 class="slide-title">4 Hoạt động thực hành giao tiếp</h2></div>
+          <button class="pill-btn soft-amber" onclick="setTimerSec(120); if(!document.getElementById('timerWidget').classList.contains('show')) toggleTimer(); toggleTimerRun();">⏱️ Đếm ngược 2 phút</button>
+        </div>
+        <div class="act-grid">
+          ${ACTIVITIES.map(a => `<div class="act-card"><div style="font-size:30px;">${a.icon}</div><h4>${a.title}</h4><p>${a.desc}</p></div>`).join('')}
+        </div>
+      `);
+
+      // 25-26. QUIZ
+      [[0,3,'1/2'],[3,6,'2/2']].forEach(([s,e,lbl]) => {
+        const qHTML = QUIZ.slice(s,e).map((q,i) => {
+          const gi = s + i;
+          return `<div class="q-card">
+            <div class="q-text">${q.q}</div>
+            <div class="q-opts">${q.opts.map((o,oi)=>`<button class="q-opt" id="qo-${gi}-${oi}" onclick="pickQuiz(${gi},${oi},${q.ans})">${o}</button>`).join('')}</div>
+            <div class="q-exp" id="qe-${gi}">✨ ${q.exp}</div>
+          </div>`;
+        }).join('');
+        add(`🧩 Mini Quiz (${lbl})`, `
+          <div class="slide-head">
+            <div class="slide-title-wrap"><span class="badge">Mini Quiz · ${lbl}</span><h2 class="slide-title">Kiểm tra nhanh Bài 11</h2></div>
+            <span class="badge mint" id="quiz-score-${lbl}">Điểm: 0 / ${QUIZ.length}</span>
+          </div>
+          <div class="quiz-stack">${qHTML}</div>
+        `);
+      });
+
+      // 27. CULTURE
+      add('🏮 Văn hóa · Tín ngưỡng dân gian Đài Loan (台灣民間信仰)', `
+        <div class="slide-head">
+          <div class="slide-title-wrap"><span class="badge amber">文化小百科</span><h2 class="slide-title">Đền miếu khắp nơi &amp; Sự dung hợp Phật – Đạo – Nho tại Đài Loan</h2></div>
+        </div>
+        <div class="split-2 art-left">
+          <div class="art-frame">
+            <img src="${ASSETS.culture}" alt="Miếu tín ngưỡng dân gian Đài Loan" />
+            <div class="art-caption">🏮 Đền miếu truyền thống Đài Loan — mái cong rồng phượng rực rỡ, đèn lồng đỏ &amp; hương khói ấm áp</div>
+          </div>
+          <div class="addr-stack">
+            <div class="addr-step"><div class="addr-chip">Dung hợp 3 giáo</div><div class="addr-info">Tín ngưỡng người Đài Loan là sự hòa quyện tự nhiên giữa <b>Phật giáo, Đạo giáo và Nho giáo</b> cùng phong tục địa phương, thờ đa thần.</div></div>
+            <div class="addr-step"><div class="addr-chip">Phật – Đạo đan xen</div><div class="addr-info">Ranh giới rất mềm mại: trong một ngôi chùa thờ <b>Quan Thế Âm Bồ Tát (觀世音菩薩)</b> vẫn thường thờ thêm <b>Thiên Hậu Thánh Mẫu (媽祖)</b> của Đạo giáo!</div></div>
+            <div class="addr-step"><div class="addr-chip">Cầu bình an</div><div class="addr-info">Người dân thường đến đền miếu cầu <b>hôn nhân hạnh phúc, sức khỏe bình an</b> và <b>thi cử, công việc hanh thông</b>.</div></div>
+            <div class="addr-step"><div class="addr-chip">Nghi lễ tang ma</div><div class="addr-info">Phần lớn các nghi lễ tang ma truyền thống tại Đài Loan được cử hành trang trọng theo nghi thức <b>Đạo giáo</b>.</div></div>
+          </div>
+        </div>
+      `);
+
+      // 28. ENDING
+      add('🎉 Tổng kết Bài 11', `
+        <div class="end-wrap">
+          <img class="end-logo" src="${ASSETS.logo}" alt="Nhung nói tiếng trung" />
+          <span class="badge" style="font-size:13.5px;padding:6px 16px;">Nhung nói tiếng trung</span>
+          <h2 class="zh" style="font-size:clamp(30px,3.2vw,46px);font-weight:900;">太棒了！你完成第十一課了 🎉</h2>
+          <p style="font-size:15.5px;color:var(--muted);max-width:560px;line-height:1.5;">Chúc mừng bạn đã hoàn thành trọn vẹn Bài 11 — 當代中文課程 2 với hành trình du lịch Khẩn Đinh – Đài Trung – Hồ Nhật Nguyệt, 46 từ vựng có nét động, đoạn văn 3 cảnh, 7 ngữ pháp (其他·別的·另外/下·趟·遍·次/然後·後來·以後/才/被/V了V/V+上) + 28 câu luyện dịch.</p>
+          <div class="stat-row">
+            <div class="stat-pill" id="end-drill-stat">✍️ Luyện dịch đã mở: 0 / 28</div>
+            <div class="stat-pill" id="end-quiz-stat">🧩 Mini Quiz đúng: 0 / 6</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button class="nav-btn secondary" onclick="goSlide(0)">↺ Về trang bìa</button>
+            <button class="nav-btn" onclick="openModal('ovModal')">☰ Chọn slide bất kỳ</button>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('stage').innerHTML = slides.join('');
+      totalSlides = slides.length;
+      document.getElementById('ov-grid').innerHTML = SLIDE_META.map((t,i) => `
+        <button class="ov-item" onclick="goSlide(${i}); closeModal('ovModal');">
+          <div class="ov-num">Slide ${String(i+1).padStart(2,'0')}</div>
+          <div class="ov-title">${t}</div>
+        </button>`).join('');
+    }
+
+    function goSlide(idx) {
+      if (idx < 0 || idx >= totalSlides) return;
+      const all = document.querySelectorAll('.slide');
+      all[curSlide]?.classList.remove('active');
+      curSlide = idx;
+      all[curSlide]?.classList.add('active');
+      document.getElementById('slide-counter').textContent = `${String(curSlide+1).padStart(2,'0')} / ${totalSlides}`;
+      document.getElementById('prog-fill').style.width = `${((curSlide+1)/totalSlides)*100}%`;
+      document.getElementById('btn-prev').disabled = (curSlide === 0);
+      document.getElementById('btn-next').disabled = (curSlide === totalSlides - 1);
+      document.getElementById('kw-pop').style.display = 'none';
+      document.querySelectorAll('.ov-item').forEach((el,i) => el.classList.toggle('current', i===curSlide));
+      updateEndStats();
+      syncAudioUI();
+    }
+    function nextSlide() { goSlide(curSlide + 1); }
+    function prevSlide() { goSlide(curSlide - 1); }
+
+    function toggleOpt(type) {
+      if (type === 'py') {
+        showPy = !showPy;
+        document.body.classList.toggle('hide-py', !showPy);
+        const b = document.getElementById('btn-py');
+        b.classList.toggle('active', showPy);
+        b.textContent = `🔤 Pinyin: ${showPy ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'vi') {
+        showVi = !showVi;
+        document.body.classList.toggle('hide-vi', !showVi);
+        const b = document.getElementById('btn-vi');
+        b.classList.toggle('active', showVi);
+        b.textContent = `🇻🇳 Việt: ${showVi ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'simp') {
+        showSimp = !showSimp;
+        document.body.classList.toggle('show-simp', showSimp);
+        document.getElementById('btn-simp').classList.toggle('active', showSimp);
+      }
+    }
+
+    function toggleGV() {
+      showGV = !showGV;
+      document.getElementById('btn-gv').classList.toggle('active', showGV);
+      document.querySelectorAll('.gv-ans').forEach(el => {
+        el.classList.toggle('show', showGV);
+        if (showGV) {
+          const key = el.id.replace('an-','');
+          revealedDrills.add(key);
+          document.getElementById(`dc-${key}`)?.classList.add('done');
+        }
+      });
+      updateDrillCounts();
+    }
+
+    function toggleBox(id) { document.getElementById(id)?.classList.toggle('show'); }
+    function revealDrill(key) {
+      const box = document.getElementById(`an-${key}`);
+      if (!box) return;
+      box.classList.toggle('show');
+      if (box.classList.contains('show')) {
+        revealedDrills.add(key);
+        document.getElementById(`dc-${key}`)?.classList.add('done');
+      }
+      updateDrillCounts();
+    }
+    function updateDrillCounts() {
+      GRAMMAR.forEach(g => {
+        let c = 0; for (let i=0;i<g.drills.length;i++) if (revealedDrills.has(`${g.id}_${i}`)) c++;
+        const el = document.getElementById(`prog-${g.id}`);
+        if (el) el.textContent = `Đã mở: ${c}/${g.drills.length}`;
+      });
+      updateEndStats();
+    }
+    function pickQuiz(gi, oi, ans) {
+      quizAnswers[gi] = (oi === ans);
+      QUIZ[gi].opts.forEach((_, idx) => {
+        const b = document.getElementById(`qo-${gi}-${idx}`);
+        b.classList.remove('correct','wrong');
+        if (idx === ans) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('wrong');
+      });
+      document.getElementById(`qe-${gi}`)?.classList.add('show');
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      ['1/2','2/2'].forEach(lbl => {
+        const el = document.getElementById(`quiz-score-${lbl}`);
+        if (el) el.textContent = `Điểm: ${right} / ${QUIZ.length}`;
+      });
+      updateEndStats();
+    }
+    function updateEndStats() {
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      const d = document.getElementById('end-drill-stat');
+      const q = document.getElementById('end-quiz-stat');
+      if (d) d.textContent = `✍️ Luyện dịch đã mở: ${revealedDrills.size} / 28`;
+      if (q) q.textContent = `🧩 Mini Quiz đúng: ${right} / ${QUIZ.length}`;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    // === DRAWING PEN (DPR-sharp + Eraser + Undo + Clear All!) ===
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, eraserOn = false, penColor = '#E11D48';
+    let strokes = [], currentStroke = null;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAll();
+    }
+    function redrawAll() {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      strokes.forEach(s => {
+        if (!s.pts.length) return;
+        ctx.save();
+        ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function togglePen() {
+      penOn = !penOn;
+      canvas.classList.toggle('drawing', penOn);
+      document.getElementById('btn-pen').classList.toggle('active', penOn);
+      document.getElementById('swatchBox').style.display = penOn ? 'inline-flex' : 'none';
+      if (penOn) {
+        eraserOn = false;
+        document.getElementById('btn-eraser')?.classList.remove('active');
+        canvas.style.cursor = 'crosshair';
+        showToast('✏️ Đã bật bút vẽ (E: Tẩy · Z: Hoàn tác · C: Xóa hết)');
+      } else {
+        showToast('Đã tắt bút vẽ');
+      }
+    }
+    function setPenColor(c, btn) {
+      penColor = c;
+      eraserOn = false;
+      document.getElementById('btn-eraser')?.classList.remove('active');
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn?.classList.add('active');
+      canvas.style.cursor = 'crosshair';
+    }
+    function toggleEraser() {
+      eraserOn = !eraserOn;
+      document.getElementById('btn-eraser')?.classList.toggle('active', eraserOn);
+      canvas.style.cursor = eraserOn ? 'cell' : 'crosshair';
+      showToast(eraserOn ? '🧽 Chế độ Tẩy (kéo qua nét để xóa)' : '✏️ Chế độ Bút vẽ');
+    }
+    function undoStroke() {
+      if (!strokes.length) { showToast('Không còn nét nào để hoàn tác'); return; }
+      strokes.pop();
+      redrawAll();
+    }
+    function clearCanvas() {
+      strokes = [];
+      redrawAll();
+      showToast('🗑️ Đã xóa sạch nét vẽ');
+    }
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!penOn) return;
+      e.preventDefault();
+      drawing = true;
+      canvas.setPointerCapture?.(e.pointerId);
+      const p = getPt(e);
+      currentStroke = { color: penColor, erase: eraserOn, width: eraserOn ? 24 : 4, pts: [p] };
+      strokes.push(currentStroke);
+      redrawAll();
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!penOn || !drawing || !currentStroke) return;
+      e.preventDefault();
+      const p = getPt(e);
+      currentStroke.pts.push(p);
+      ctx.save();
+      ctx.globalCompositeOperation = currentStroke.erase ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const n = currentStroke.pts.length;
+      ctx.beginPath();
+      ctx.moveTo(currentStroke.pts[n - 2].x, currentStroke.pts[n - 2].y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+    const endDraw = () => { drawing = false; currentStroke = null; };
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+
+    // === CLASSROOM TIMER ===
+    let timerTotal = 120, timerLeft = 120, timerIv = null;
+    function toggleTimer() {
+      const w = document.getElementById('timerWidget');
+      w.classList.toggle('show');
+      document.getElementById('btn-timer').classList.toggle('active', w.classList.contains('show'));
+    }
+    function updateTimerDisp() {
+      document.getElementById('timerDisp').textContent = fmtTime(timerLeft);
+    }
+    function setTimerSec(sec) {
+      timerTotal = sec; timerLeft = sec;
+      clearInterval(timerIv); timerIv = null;
+      document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      updateTimerDisp();
+    }
+    function resetTimer() { setTimerSec(timerTotal); }
+    function toggleTimerRun() {
+      if (timerIv) {
+        clearInterval(timerIv); timerIv = null;
+        document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      } else {
+        document.getElementById('timerStartBtn').textContent = '⏸ Dừng';
+        timerIv = setInterval(() => {
+          if (timerLeft > 0) { timerLeft--; updateTimerDisp(); }
+          else { clearInterval(timerIv); timerIv = null; document.getElementById('timerStartBtn').textContent = '▶ Chạy'; showToast('⏰ Hết giờ rồi!'); }
+        }, 1000);
+      }
+    }
+
+    // === LIVE CLOCK ===
+    function tickClock() {
+      const d = new Date();
+      document.getElementById('liveClock').textContent =
+        `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    }
+    tickClock(); setInterval(tickClock, 1000);
+
+    // === SCRATCHPAD & RANDOM PICKER ===
+    const boardEl = document.getElementById('boardText');
+    try { boardEl.value = localStorage.getItem('nhung_b2u11_board') || ''; } catch(e) {}
+    boardEl.addEventListener('input', () => { try { localStorage.setItem('nhung_b2u11_board', boardEl.value); } catch(e) {} });
+
+    function spinStudent() {
+      const names = document.getElementById('studentListInput').value.split(',').map(s=>s.trim()).filter(Boolean);
+      if (!names.length) return;
+      const box = document.getElementById('pickedName');
+      let ticks = 0;
+      const iv = setInterval(() => {
+        box.textContent = names[Math.floor(Math.random()*names.length)];
+        ticks++;
+        if (ticks > 12) { clearInterval(iv); box.textContent = '🎉 ' + names[Math.floor(Math.random()*names.length)]; }
+      }, 70);
+    }
+
+    // === KEYWORD POPOVER ===
+    document.addEventListener('click', (e) => {
+      const kw = e.target.closest('kw');
+      const pop = document.getElementById('kw-pop');
+      if (kw) {
+        document.getElementById('kwp-zh').textContent = kw.textContent;
+        document.getElementById('kwp-py').textContent = kw.dataset.py || '';
+        document.getElementById('kwp-vi').textContent = kw.dataset.vi || '';
+        pop.style.display = 'block';
+        const r = kw.getBoundingClientRect();
+        pop.style.left = Math.min(window.innerWidth - 250, Math.max(10, r.left)) + 'px';
+        pop.style.top = Math.min(window.innerHeight - 110, r.bottom + 8) + 'px';
+        speakZh(kw.textContent);
+        e.stopPropagation();
+      } else if (!e.target.closest('#kw-pop')) {
+        pop.style.display = 'none';
+      }
+    });
+
+    function toggleBoard() {
+      const m = document.getElementById('boardModal');
+      if (m.classList.contains('open')) closeModal('boardModal');
+      else openModal('boardModal');
+    }
+
+    // === KEYBOARD SHORTCUTS (Matching Book 1: P / V / D / B / T / S / G / ← / → / Esc) ===
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (k === 'p') { toggleOpt('py'); showToast(showPy ? '🔤 Đã hiện Pinyin (phím P)' : '🙈 Đã ẩn Pinyin (phím P)'); }
+      else if (k === 'v') { toggleOpt('vi'); showToast(showVi ? '🇻🇳 Đã hiện tiếng Việt (phím V)' : '🙈 Đã ẩn tiếng Việt (phím V)'); }
+      else if (k === 's') { toggleOpt('simp'); showToast(showSimp ? '簡 Đã hiện Giản thể (phím S)' : 'Đã ẩn Giản thể (phím S)'); }
+      else if (k === 'd') togglePen();
+      else if (k === 'e' && penOn) toggleEraser();
+      else if (k === 'c' && penOn) clearCanvas();
+      else if (k === 'z' && penOn) undoStroke();
+      else if (k === 't') toggleTimer();
+      else if (k === 'b') toggleBoard();
+      else if (k === 'g') { toggleGV(); showToast(showGV ? '👑 Đã mở đáp án GV (phím G)' : 'Đã ẩn đáp án GV (phím G)'); }
+      else if (e.key === 'Escape') ['ovModal','quickStrokeModal','boardModal','pickerModal'].forEach(closeModal);
+    });
+
+    let tx = 0;
+    document.addEventListener('touchstart', e => { if (!penOn) tx = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (penOn) return;
+      const dx = e.changedTouches[0].screenX - tx;
+      if (Math.abs(dx) > 70) { dx < 0 ? nextSlide() : prevSlide(); }
+    }, { passive: true });
+
+    buildSlides();
+    goSlide(0);
+  </script>
+<script src="../protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

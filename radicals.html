@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>50 Bộ Thủ Vàng Phồn Thể — Nhung nói tiếng Trung</title>
+  <style id="nhungGateLockStyle">html { visibility: hidden !important; }</style>
+  <script>
+    (async function verifyNhungSubpageAccess() {
+      function unlock() {
+        var st = document.getElementById('nhungGateLockStyle');
+        if (st) st.remove();
+      }
+      function kick() {
+        window.location.replace('./index.html');
+      }
+      try {
+        var cfgRes = await fetch('./content/supabase-config.json?v=' + Date.now());
+        if (!cfgRes.ok) { unlock(); return; }
+        var cfg = await cfgRes.json();
+        var url = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+        var key = String(cfg.supabaseAnonKey || cfg.publishableKey || cfg.anonKey || '').trim();
+        if (!url || !key) { unlock(); return; }
+
+        // 1. Check live Admin JWT against admin_users
+        var rawAdm = sessionStorage.getItem('nhung_admin_session_v1') || localStorage.getItem('nhung_admin_supabase_session');
+        if (rawAdm) {
+          try {
+            var adm = JSON.parse(rawAdm);
+            if (adm && adm.access_token && adm.user_id) {
+              var aRes = await fetch(url + '/rest/v1/admin_users?user_id=eq.' + encodeURIComponent(adm.user_id) + '&select=user_id', {
+                headers: { apikey: key, Authorization: 'Bearer ' + adm.access_token }
+              });
+              if (aRes.ok) {
+                var aRows = await aRes.json();
+                if (Array.isArray(aRows) && aRows.length > 0) { unlock(); return; }
+              }
+            }
+          } catch (e) {}
+        }
+
+        // 2. Check if Email Gate is toggled OFF in lesson_locks
+        var lockRes = await fetch(url + '/rest/v1/lesson_locks?target_type=eq.site&target_id=eq.__email_gate_off__&select=is_locked', {
+          headers: { apikey: key }
+        });
+        if (lockRes.ok) {
+          var lRows = await lockRes.json();
+          if (Array.isArray(lRows) && lRows.length > 0 && lRows[0].is_locked === true) {
+            unlock(); return;
+          }
+        }
+
+        // 3. Live-verify student email via RPC check_email_access
+        var email = '';
+        try { email = String(localStorage.getItem('nhung_student_email_v1') || '').trim().toLowerCase(); } catch (e) {}
+        if (!email) { kick(); return; }
+
+        var rpcRes = await fetch(url + '/rest/v1/rpc/check_email_access', {
+          method: 'POST',
+          headers: { apikey: key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email })
+        });
+        if (rpcRes.ok) {
+          var stVal = await rpcRes.json();
+          if (stVal === 'approved') { unlock(); return; }
+          kick(); return;
+        }
+        var tRes = await fetch(url + '/rest/v1/email_access_requests?email=eq.' + encodeURIComponent(email) + '&select=status', {
+          headers: { apikey: key }
+        });
+        if (tRes.ok) {
+          var tRows = await tRes.json();
+          if (Array.isArray(tRows) && tRows.length > 0 && tRows[0].status === 'approved') { unlock(); return; }
+        }
+        kick();
+      } catch (e) {
+        kick();
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --cream: #FFFDF9;
+      --blush: #FFF2F5;
+      --rose: #EE798B;
+      --rose-deep: #C94A63;
+      --honey: #F59E0B;
+      --sage: #10B981;
+      --sky: #3B82F6;
+      --violet: #8B5CF6;
+      --ink: #3D2E38;
+      --muted: #6E5966;
+      --border: #F5D7DF;
+      --card: rgba(255, 255, 255, 0.96);
+      --han-font: "Noto Serif TC", "PMingLiU", "PingFang TC", "Microsoft JhengHei", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: "Be Vietnam Pro", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 6%, #FFEBF0 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, #FEF6E4 0%, transparent 38%),
+        radial-gradient(circle at 50% 95%, #ECFDF5 0%, transparent 45%),
+        var(--cream);
+      overflow-x: hidden;
+      padding-bottom: 56px;
+    }
+
+    /* ===== TOP NAV ===== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      color: var(--rose-deep);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: transform 0.16s, background 0.16s;
+      flex-shrink: 0;
+    }
+    .back-btn:hover { background: var(--blush); transform: translateY(-1px); }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #F3B8C6;
+      box-shadow: 0 3px 8px rgba(201, 74, 99, 0.16);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--rose-deep);
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFF5F7, #FFFBEB);
+      border: 1.5px solid #F5D7DF;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rose-deep);
+    }
+
+    .sfx-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      cursor: pointer;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s;
+    }
+    .sfx-btn:hover { transform: scale(1.07); }
+
+    /* ===== MAIN CONTAINER & TABS ===== */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .hero-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: #FFF0F4;
+      border: 1px solid #F7C5D2;
+      color: var(--rose-deep);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero-head h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4vw, 31px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .hero-head p {
+      margin: 0 auto;
+      max-width: 660px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+      box-shadow: 0 3px 10px rgba(61, 46, 56, 0.04);
+    }
+    .tab-btn:hover { transform: translateY(-1px); border-color: var(--rose); color: var(--rose-deep); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #F06C84, #E2516F);
+      color: #FFF;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(226, 81, 111, 0.3);
+    }
+    .mini-count {
+      background: rgba(255,255,255,0.28);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .tab-btn:not(.active) .mini-count {
+      background: #FFF0F4;
+      color: var(--rose-deep);
+    }
+
+    .tab-pane { display: none; animation: fadeInUp 0.25s ease; }
+    .tab-pane.active { display: block; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ISLAND MAP GRID ===== */
+    .island-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 18px;
+    }
+
+    .island-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s;
+      box-shadow: 0 8px 24px rgba(61, 46, 56, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .island-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgba(201, 74, 99, 0.14);
+      border-color: var(--rose);
+    }
+
+    .island-cover-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #FDF2F5;
+    }
+    .island-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .island-card:hover .island-cover { transform: scale(1.05); }
+
+    .island-num-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .island-badge-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.94);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .wm-pill {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px 3px 4px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.84);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(245, 215, 223, 0.9);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      pointer-events: none;
+    }
+    .wm-pill img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .island-body {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .island-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0;
+    }
+    .island-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .island-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .mini-rad-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--han-font);
+      font-size: 15px;
+      font-weight: 700;
+      background: #FFF6F8;
+      border: 1px solid #F6D5DF;
+      color: var(--ink);
+    }
+    .mini-rad-chip.done {
+      background: #D1FAE5;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    .prog-row {
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .prog-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: #F5E6EA;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F06C84, #F59E0B);
+      transition: width 0.35s ease;
+    }
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* ===== ISLAND STAGE VIEW ===== */
+    .stage-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .stage-back:hover { background: var(--blush); color: var(--rose-deep); }
+
+    .stage-hero {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(61, 46, 56, 0.08);
+      min-height: 190px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .stage-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .stage-hero-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 22px 20px 18px;
+      background: linear-gradient(180deg, rgba(35, 22, 30, 0.08) 0%, rgba(35, 22, 30, 0.78) 100%);
+      color: #FFF;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stage-hero h2 { margin: 0 0 4px; font-size: 23px; font-weight: 900; }
+    .stage-hero p { margin: 0; font-size: 13.5px; opacity: 0.94; max-width: 580px; }
+
+    .quiz-cta-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #F59E0B, #EC4899);
+      color: #FFF;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
+      transition: transform 0.16s;
+    }
+    .quiz-cta-btn:hover { transform: scale(1.04); }
+
+    .rad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .rad-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      box-shadow: 0 6px 18px rgba(61, 46, 56, 0.04);
+    }
+    .rad-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      border-color: var(--rose);
+      box-shadow: 0 12px 26px rgba(201, 74, 99, 0.14);
+    }
+    .rad-card.learned {
+      border-color: #6EE7B7;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+    }
+    .rad-done-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #10B981;
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rad-art-thumb {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 6px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFDF9;
+      border: 1.5px solid #F6E0E6;
+      box-shadow: 0 4px 12px rgba(61, 46, 56, 0.06);
+    }
+    .rad-art-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .morph-layer-svg img {
+      width: 158px;
+      height: 158px;
+      object-fit: contain;
+      display: block;
+    }
+    .fc-art-img {
+      width: 136px;
+      height: 136px;
+      object-fit: contain;
+      border-radius: 18px;
+      margin-bottom: 4px;
+    }
+
+    .rad-svg-thumb {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 4px;
+      opacity: 0.92;
+    }
+    .rad-big-char {
+      font-family: var(--han-font);
+      font-size: 46px;
+      line-height: 1.1;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .rad-var-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFF0F4;
+      color: var(--rose-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .rad-hv {
+      margin-top: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--rose-deep);
+    }
+    .rad-mean {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ===== RADICAL DETAIL MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(42, 26, 36, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFDF9;
+      border: 2px solid #F7C8D5;
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(42, 26, 36, 0.3);
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .modal-close:hover { background: var(--blush); color: var(--rose-deep); }
+
+    .morph-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: linear-gradient(135deg, #FFF5F8 0%, #FFFBEB 100%);
+      border: 1.5px solid #F6D2DC;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 580px) {
+      .morph-box { grid-template-columns: 1fr; }
+    }
+
+    .morph-stage {
+      position: relative;
+      height: 170px;
+      background: #FFF;
+      border-radius: 16px;
+      border: 1.5px dashed #F3B8C6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .morph-layer-svg, .morph-layer-char {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .morph-layer-svg svg { width: 120px; height: 120px; }
+    .morph-layer-char {
+      font-family: var(--han-font);
+      font-size: 98px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .morph-controls {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .morph-slider {
+      width: 100%;
+      accent-color: #EC4899;
+      cursor: pointer;
+    }
+    .morph-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #EC4899, #F59E0B);
+      color: #FFF;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+
+    .rad-py-pill {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0284C7;
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .reading-box {
+      background: linear-gradient(135deg, #F0F9FF 0%, #EEF2FF 100%);
+      border: 1.5px solid #BAE6FD;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #0C4A6E;
+      margin-bottom: 12px;
+    }
+    .reading-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .reading-py {
+      font-size: 17px;
+      font-weight: 900;
+      color: #0369A1;
+    }
+    .detail-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .mnemonic-box {
+      background: #FFF9EB;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #78350F;
+      margin-bottom: 14px;
+    }
+
+    .ex-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .ex-card {
+      background: #FFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .ex-card:hover { border-color: var(--rose); transform: translateY(-2px); }
+    .ex-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ex-han {
+      font-family: var(--han-font);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .ex-py {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+    .ex-mean {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .ex-split {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Magic Brush Pad */
+    .brush-section {
+      background: #FFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .tianzige-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 16px;
+      border: 2px solid #F3B8C6;
+      background: #FFFDFB;
+      overflow: hidden;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+    .tianzige-wrap::before, .tianzige-wrap::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+    .tianzige-wrap::before {
+      left: 50%; top: 0; bottom: 0;
+      border-left: 1.5px dashed #F4D2DC;
+    }
+    .tianzige-wrap::after {
+      top: 50%; left: 0; right: 0;
+      border-top: 1.5px dashed #F4D2DC;
+    }
+    .tianzige-ghost {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--han-font);
+      font-size: 108px;
+      color: rgba(238, 121, 139, 0.16);
+      pointer-events: none;
+      user-select: none;
+    }
+    #brushCanvas {
+      position: relative;
+      z-index: 2;
+      width: 148px;
+      height: 148px;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-pill.primary {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+    }
+    .btn-pill.done-btn {
+      background: #ECFDF5;
+      color: #047857;
+      border-color: #6EE7B7;
+    }
+
+    /* ===== FUSION LAB (TAB 2) ===== */
+    .fusion-shell {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(61, 46, 56, 0.06);
+    }
+    .stem-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .stem-pill {
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      transition: all 0.16s;
+    }
+    .stem-pill span { font-family: var(--han-font); font-size: 20px; margin-right: 4px; }
+    .stem-pill.active {
+      background: linear-gradient(135deg, #8B5CF6, #EC4899);
+      color: #FFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.28);
+    }
+
+    .fusion-arena {
+      position: relative;
+      background: linear-gradient(135deg, #FFF5F8 0%, #F5F3FF 50%, #FFFBEB 100%);
+      border: 2px dashed #E9C7D8;
+      border-radius: 22px;
+      padding: 24px 16px;
+      text-align: center;
+      overflow: hidden;
+      min-height: 230px;
+    }
+    .fusion-equation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .fusion-tile {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: #FFF;
+      border: 2px solid #F3B8C6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(61, 46, 56, 0.08);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .fusion-tile.stem { border-color: #C4B5FD; background: #FAF5FF; }
+    .fusion-tile.result {
+      width: 104px;
+      height: 104px;
+      border-color: #F59E0B;
+      background: linear-gradient(135deg, #FFFBEB, #FFF0F4);
+      cursor: pointer;
+    }
+    .fusion-tile .big { font-family: var(--han-font); font-size: 42px; font-weight: 800; line-height: 1; }
+    .fusion-tile.result .big { font-size: 56px; color: var(--rose-deep); }
+    .fusion-tile .lbl { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+    .fusion-op { font-size: 26px; font-weight: 900; color: var(--rose); }
+
+    .fusion-burst {
+      animation: fusionPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes fusionPop {
+      0% { transform: scale(0.5) rotate(-8deg); opacity: 0.3; }
+      60% { transform: scale(1.16) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .fusion-choices {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .fusion-rad-btn {
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: 1.5px solid #F3B8C6;
+      background: #FFF;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s;
+    }
+    .fusion-rad-btn .rchar { font-family: var(--han-font); font-size: 24px; color: var(--rose-deep); }
+    .fusion-rad-btn:hover { transform: translateY(-2px); background: #FFF0F4; border-color: var(--rose); }
+    .fusion-rad-btn.picked { background: #ECFDF5; border-color: #34D399; color: #065F46; }
+
+    /* Confetti particle */
+    .confetti-dot {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 250;
+      animation: confettiFall 0.9s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(320deg); opacity: 0; }
+    }
+
+    /* ===== QUIZ & FLASHCARD (TAB 3) ===== */
+    .sub-switch {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sub-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .sub-pill.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+
+    .game-card {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(61, 46, 56, 0.06);
+    }
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      color: #C2410C;
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+    .detective-word {
+      font-family: var(--han-font);
+      font-size: 86px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 10px 0 4px;
+      cursor: pointer;
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .opt-btn {
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      transition: all 0.16s;
+    }
+    .opt-btn .ochar { font-family: var(--han-font); font-size: 26px; display: block; margin-bottom: 2px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--rose); background: #FFF5F8; }
+    .opt-btn.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .opt-btn.wrong { background: #FFE4E6; border-color: #F43F5E; color: #9F1239; }
+
+    /* 3D Flashcard */
+    .fc-scene {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 380px;
+      height: 270px;
+      margin: 14px auto;
+      cursor: pointer;
+    }
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.34, 1.35, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .fc-scene.flipped .fc-inner { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      border: 2px solid #F5C6D4;
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFF5F8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(201, 74, 99, 0.12);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+      border-color: #FCD34D;
+    }
+
+    /* ===== TWINS TAB (TAB 4) ===== */
+    .twins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .twin-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(61, 46, 56, 0.05);
+    }
+    .twin-vs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .twin-side {
+      background: #FFF6F8;
+      border: 1px solid #F6D5DF;
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .twin-side.b { background: #EFF6FF; border-color: #BFDBFE; }
+    .twin-char { font-family: var(--han-font); font-size: 36px; font-weight: 800; line-height: 1.1; }
+    .twin-hv { font-size: 12px; font-weight: 800; color: var(--rose-deep); margin-top: 3px; }
+    .twin-side.b .twin-hv { color: #1D4ED8; }
+    .twin-ex { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .twin-diff {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: #FFFBEB;
+      border-radius: 12px;
+      padding: 9px 11px;
+      border: 1px solid #FDE68A;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #3D2E38;
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      .brand-sub { display: none; }
+      .stat-pill { font-size: 11px; padding: 5px 9px; }
+      .opt-grid { grid-template-columns: 1fr; }
+    }
+    /* ===== TAB 5: 214 KANGXI REFERENCE ===== */
+    .kangxi-panel {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .kangxi-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kangxi-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .kangxi-head p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .kangxi-stats {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--rose-deep);
+      background: #FFF0F4;
+      border: 1.5px solid #FFD6E0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .kangxi-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .kangxi-search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+    }
+    .kangxi-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .kangxi-search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 38px 11px 40px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #FFFDF9;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .kangxi-search:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(244, 114, 148, 0.16);
+    }
+    .kangxi-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #F4E8EC;
+      color: var(--ink-soft);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .kangxi-clear.show { display: flex; }
+    .kangxi-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 2px solid #F6D6A8;
+      background: #FFF9ED;
+      color: #8A5A10;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .kangxi-toggle.active {
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      border-color: #D97706;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+    .kangxi-strokes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+    .stroke-pill {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .stroke-pill:hover {
+      border-color: var(--rose);
+      color: var(--rose-deep);
+    }
+    .stroke-pill.active {
+      background: var(--rose);
+      border-color: var(--rose-deep);
+      color: #FFFFFF;
+    }
+    .stroke-pill span {
+      opacity: 0.72;
+      font-weight: 700;
+      margin-left: 2px;
+      font-size: 11px;
+    }
+    .kangxi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+      gap: 12px;
+    }
+    .kx-card {
+      background: #FFFDF9;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .kx-card:hover {
+      transform: translateY(-2px);
+      border-color: #F4A3B8;
+      box-shadow: 0 8px 18px rgba(102, 58, 72, 0.08);
+    }
+    .kx-card.is-golden {
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF7E8 100%);
+      border-color: #F3D08E;
+    }
+    .kx-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .kx-num {
+      background: #F4ECEF;
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .kx-card.is-golden .kx-num {
+      background: #FDE7B5;
+      color: #8A5300;
+    }
+    .kx-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0;
+    }
+    .kx-char {
+      font-family: "Noto Serif TC", "Kaiti TC", "DFKai-SB", "PMingLiU", serif;
+      font-size: 40px;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 48px;
+      text-align: center;
+    }
+    .kx-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .kx-pinyin {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--rose-deep);
+      line-height: 1.25;
+    }
+    .kx-hv {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .kx-var {
+      font-size: 12px;
+      color: #6B5B62;
+      font-weight: 700;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kx-vi {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.38;
+      flex: 1;
+    }
+    .kx-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .kx-btn {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .kx-btn:hover {
+      border-color: var(--rose);
+      color: var(--rose-deep);
+      background: #FFF5F8;
+    }
+    .kx-btn.gold {
+      background: #FFF1D0;
+      border-color: #EFC26A;
+      color: #8A5300;
+    }
+    .kx-btn.gold:hover {
+      background: #FDE2A3;
+      border-color: #D99B26;
+      color: #6E4100;
+    }
+    .kangxi-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-soft);
+      font-weight: 700;
+      background: #FFFDF9;
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+    }
+    @media (max-width: 600px) {
+      .kangxi-panel { padding: 14px; }
+      .kangxi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .kx-card { padding: 10px; }
+      .kx-char { font-size: 34px; min-width: 40px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header class="top-nav">
+    <div class="nav-left">
+      <a class="back-btn" href="./index.html">← Trang chủ</a>
+      <div class="brand-pill">
+        <img class="nav-logo" src="./assets/hanzi-story/img/logo.png" alt="Logo Nhung nói tiếng Trung" />
+        <div>
+          <div class="brand-title">50 Bộ Thủ Vàng Phồn Thể</div>
+          <div class="brand-sub">Nhung nói tiếng Trung · Đương Đại 1 &amp; TOCFL A1</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="stat-pill" id="globalProgressPill">⭐ 0/50 bộ</div>
+      <button type="button" class="sfx-btn" id="sfxToggleBtn" title="Bật/Tắt hiệu ứng âm thanh" onclick="toggleSfx()">🔊</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head">
+      <div class="hero-badge">🌸 Chữ Phồn Thể Đài Loan · Học qua hình ảnh, ghép chữ &amp; mini game</div>
+      <h1>Hành Trình Chinh Phục 50 Bộ Thủ Vàng</h1>
+      <p>Chia thành 6 hòn đảo nhỏ dễ nhớ — bấm vào từng bộ để xem biến hình, nghe giọng Đài Loan, tự tay ghép chữ và tô nét ngay trên màn hình!</p>
+    </section>
+
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="islands" onclick="switchTab('islands')">🗺️ Hành Trình 6 Đảo</button>
+      <button type="button" class="tab-btn" data-tab="fusion" onclick="switchTab('fusion')">🧪 Xưởng Ghép Chữ <span class="mini-count" id="fusionCountPill">0</span></button>
+      <button type="button" class="tab-btn" data-tab="practice" onclick="switchTab('practice')">🎮 Luyện Tập &amp; Ôn Quên <span class="mini-count" id="weakCountPill">0</span></button>
+      <button type="button" class="tab-btn" data-tab="twins" onclick="switchTab('twins')">👀 Cặp Dễ Nhầm (8)</button>
+      <button type="button" class="tab-btn" data-tab="kangxi" onclick="switchTab('kangxi')">📚 214 Bộ Khang Hy</button>
+    </nav>
+
+    <!-- TAB 1: 6 ISLANDS -->
+    <section id="tab-islands" class="tab-pane active">
+      <div id="islandMapView" class="island-grid"></div>
+      <div id="islandStageView" style="display:none;"></div>
+    </section>
+
+    <!-- TAB 2: FUSION LAB -->
+    <section id="tab-fusion" class="tab-pane">
+      <div class="fusion-shell">
+        <div style="text-align:center;margin-bottom:12px;">
+          <h2 style="margin:0 0 4px;font-size:20px;font-weight:900;">🧪 Xưởng Ghép Chữ Hình Thanh</h2>
+          <p style="margin:0;font-size:13.5px;color:var(--muted);">Chọn 1 gốc âm bên dưới rồi bấm gắn từng bộ thủ — xem phép màu biến 1 gốc thành cả họ 4–5 chữ Đương Đại 1!</p>
+        </div>
+        <div id="stemTabs" class="stem-tabs"></div>
+        <div class="fusion-arena" id="fusionArena">
+          <div class="fusion-equation">
+            <div class="fusion-tile" id="fTileRad"><div class="big" id="fRadChar">?</div><div class="lbl" id="fRadLbl">Chọn bộ thủ</div></div>
+            <div class="fusion-op">+</div>
+            <div class="fusion-tile stem"><div class="big" id="fStemChar">青</div><div class="lbl" id="fStemLbl">qīng</div></div>
+            <div class="fusion-op">=</div>
+            <div class="fusion-tile result" id="fTileRes" onclick="speakCurrentFusion()" title="Bấm nghe phát âm Đài Loan">
+              <div class="big" id="fResChar">✨</div>
+              <div class="lbl" id="fResPy">Bấm bộ bên dưới</div>
+            </div>
+          </div>
+          <div id="fResultInfo" style="font-size:14px;font-weight:700;color:var(--ink);min-height:42px;"></div>
+          <div id="fusionChoices" class="fusion-choices"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICE & WEAK BOOK -->
+    <section id="tab-practice" class="tab-pane">
+      <div class="sub-switch">
+        <button type="button" class="sub-pill active" id="subDetectiveBtn" onclick="switchPracticeMode('detective')">🔍 Kính Lúp Soi Bộ</button>
+        <button type="button" class="sub-pill" id="subFlashcardBtn" onclick="switchPracticeMode('flashcard')">🃏 Flashcard 3D</button>
+        <button type="button" class="sub-pill" id="subWeakBtn" onclick="switchPracticeMode('weak')">📝 Sổ Bộ Hay Quên (<span id="weakSubCount">0</span>)</button>
+      </div>
+      <div id="practiceContainer"></div>
+    </section>
+
+    <!-- TAB 4: CONFUSABLE TWINS -->
+    <section id="tab-twins" class="tab-pane">
+      <div class="twins-grid" id="twinsGrid"></div>
+    </section>
+
+    <!-- TAB 5: 214 KANGXI RADICALS REFERENCE -->
+    <section id="tab-kangxi" class="tab-pane">
+      <div class="kangxi-panel">
+        <div class="kangxi-head">
+          <div>
+            <h2>📚 Tra Cứu Nhanh 214 Bộ Thủ Khang Hy Phồn Thể</h2>
+            <p>Tìm theo chữ Hán, biến thể (vd: 氵, 忄, 阝), Pinyin (không dấu vẫn ra), Hán-Việt, nghĩa tiếng Việt hoặc số thứ tự (#1–#214).</p>
+          </div>
+          <div class="kangxi-stats" id="kxStats">Đang hiện 214 / 214 bộ thủ</div>
+        </div>
+
+        <div class="kangxi-controls">
+          <div class="kangxi-search-wrap">
+            <span class="kangxi-search-icon">🔍</span>
+            <input type="text" id="kxSearch" class="kangxi-search" placeholder="Tìm nhanh: 水, 氵, shuy/shui, Thủy, nước, #85..." oninput="onKxSearchInput()" autocomplete="off" />
+            <button type="button" id="kxClearBtn" class="kangxi-clear" onclick="clearKxSearch()" title="Xóa tìm kiếm">✕</button>
+          </div>
+          <button type="button" id="kxGoldenToggle" class="kangxi-toggle" onclick="toggleKxGolden()">
+            <span>⭐ Có tranh minh họa (50)</span>
+          </button>
+        </div>
+
+        <div class="kangxi-strokes" id="kxStrokeBar"></div>
+        <div class="kangxi-grid" id="kxGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RADICAL DETAIL MODAL -->
+  <div class="modal-backdrop" id="radModal" onclick="if(event.target===this) closeRadModal()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span id="mIslandBadge" style="font-size:11.5px;font-weight:800;color:var(--rose-deep);background:#FFF0F4;padding:4px 10px;border-radius:999px;"></span>
+          <h3 id="mTitle" style="margin:6px 0 0;font-size:21px;font-weight:900;"></h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeRadModal()">✕</button>
+      </div>
+
+      <div class="morph-box">
+        <div class="morph-stage">
+          <div class="morph-layer-svg" id="mSvgLayer"></div>
+          <div class="morph-layer-char" id="mCharLayer"></div>
+        </div>
+        <div class="morph-controls">
+          <div style="font-size:12.5px;font-weight:800;color:var(--ink);">✨ Kéo hoặc bấm để xem Hình → Chữ:</div>
+          <input type="range" id="morphSlider" class="morph-slider" min="0" max="100" value="100" oninput="updateMorph(this.value)" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="morph-btn" onclick="playMorphAnim()">▶ Tự động biến hình</button>
+            <button type="button" class="btn-pill" style="padding:8px 12px;" onclick="speakZh(currentModalRad.speak || currentModalRad.char)">🔊 Nghe</button>
+          </div>
+          <div id="mMetaLine" style="font-size:12px;color:var(--muted);line-height:1.5;"></div>
+        </div>
+      </div>
+
+      <div class="reading-box" id="mReadingBox"></div>
+      <div class="detail-box" id="mDetailBox"></div>
+      <div class="mnemonic-box" id="mMnemonic"></div>
+
+      <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:var(--ink);">📚 Từ vựng Đương Đại 1 &amp; TOCFL A1 (bấm từng thẻ để nghe giọng Đài Loan):</div>
+      <div class="ex-list" id="mExamples"></div>
+
+      <div class="brush-section">
+        <div class="tianzige-wrap">
+          <div class="tianzige-ghost" id="brushGhost">日</div>
+          <canvas id="brushCanvas" width="148" height="148"></canvas>
+        </div>
+        <div style="flex:1;min-width:180px;">
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">🖌️ Bút lông tô nét nhanh (5 giây nhớ lâu!)</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:10px;">Dùng ngón tay hoặc chuột tô theo nét mờ bên cạnh để tay quen dáng chữ Phồn thể.</div>
+          <button type="button" class="btn-pill" style="padding:7px 13px;font-size:12px;" onclick="clearBrush()">🧹 Xóa nét viết lại</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-pill" onclick="stepModalRad(-1)">← Bộ trước</button>
+          <button type="button" class="btn-pill" onclick="stepModalRad(1)">Bộ tiếp →</button>
+        </div>
+        <button type="button" class="btn-pill primary" id="mLearnedBtn" onclick="toggleLearnedCurrent()">✅ Đánh dấu đã nhớ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISLAND BADGE QUIZ MODAL -->
+  <div class="modal-backdrop" id="islandQuizModal" onclick="if(event.target===this) closeIslandQuiz()">
+    <div class="modal-card" style="max-width:540px;text-align:center;" id="islandQuizBody"></div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script src="./assets/radicals/radicals-data.js?v=769"></script>
+  <script src="./assets/radicals/kangxi-214-data.js?v=775"></script>
+  <script src="./assets/radicals/radicals-audio-map.js?v=775"></script>
+  <script>
+    const DATA = window.NHUNG_RADICALS_DATA;
+    const LS_LEARNED = 'nhung_radicals_learned_v1';
+    const LS_WEAK = 'nhung_radicals_weak_v1';
+    const LS_BADGES = 'nhung_radicals_badges_v1';
+    const LS_FUSION = 'nhung_radicals_fusion_v1';
+
+    let learnedSet = new Set(loadJson(LS_LEARNED, []));
+    let weakSet = new Set(loadJson(LS_WEAK, []));
+    let badgeSet = new Set(loadJson(LS_BADGES, []));
+    let fusionSet = new Set(loadJson(LS_FUSION, []));
+
+    let sfxEnabled = true;
+    let audioCtx = null;
+    let currentIslandId = null;
+    let currentModalRad = null;
+    let currentModalList = [];
+    let morphTimer = null;
+
+    let currentStemIdx = 0;
+    let currentFusionWord = '';
+
+    let practiceMode = 'detective';
+    let detIdx = 0;
+    let detCombo = 0;
+    let detAnswered = false;
+    let detOrder = [];
+
+    let fcList = [];
+    let fcIdx = 0;
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function saveState() {
+      try {
+        localStorage.setItem(LS_LEARNED, JSON.stringify([...learnedSet]));
+        localStorage.setItem(LS_WEAK, JSON.stringify([...weakSet]));
+        localStorage.setItem(LS_BADGES, JSON.stringify([...badgeSet]));
+        localStorage.setItem(LS_FUSION, JSON.stringify([...fusionSet]));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    /* ===== WEB AUDIO SFX (0 KB!) ===== */
+    function ensureAudio() {
+      if (!sfxEnabled) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    function playTone(freq, dur, type = 'sine', vol = 0.08, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+    function sfxPop() { playTone(520, 0.08, 'sine', 0.06); }
+    function sfxSuccess() {
+      playTone(587.3, 0.12, 'triangle', 0.08, 0);
+      playTone(880, 0.18, 'triangle', 0.08, 0.08);
+    }
+    function sfxFanfare() {
+      [523.2, 659.2, 783.9, 1046.5].forEach((f, i) => playTone(f, 0.2, 'triangle', 0.08, i * 0.08));
+    }
+    function sfxWrong() { playTone(220, 0.16, 'sawtooth', 0.045); }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfxToggleBtn').textContent = sfxEnabled ? '🔊' : '🔇';
+      if (sfxEnabled) sfxPop();
+    }
+
+    const RAD_AUDIO_MAP = window.NHUNG_RADICALS_AUDIO_MAP || {};
+    const radAudioPool = {};
+    let activeRadAudio = null;
+    const KANGXI_TTS_HOMOPHONE = {
+      '丨':'滾', '丶':'主', '丿':'撇', '亅':'決', '亠':'頭', '冂':'炯', '冖':'密',
+      '凵':'坎', '勹':'包', '匚':'方', '匸':'細', '卩':'節', '厂':'漢', '厶':'私',
+      '夂':'止', '夊':'雖', '尢':'汪', '屮':'徹', '巛':'川', '廴':'引', '廾':'拱',
+      '彐':'計', '彡':'衫', '癶':'撥', '禸':'柔', '虍':'呼', '襾':'亞', '釆':'辨',
+      '髟':'標', '鬯':'暢', '鬲':'歷', '黹':'止', '黽':'敏', '爿':'牆', '聿':'玉',
+      '舛':'喘', '豸':'志', '隶':'代', '隹':'追', '韋':'圍', '鬥':'鬥', '鹵':'魯',
+      '黍':'暑', '龠':'月'
+    };
+
+    function speakZhFallback(rawText) {
+      if (!rawText || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const mapped = KANGXI_TTS_HOMOPHONE[rawText] || rawText;
+        const padded = String(mapped).trim().replace(/[。！？]*$/, '。');
+        setTimeout(() => {
+          try {
+            const u = new SpeechSynthesisUtterance(padded);
+            u.lang = 'zh-TW';
+            u.rate = 0.88;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const tw =
+              voices.find(v => /zh[-_]TW/i.test(v.lang) && /(Meijia|Mei-Jia|HsiaoChen|Google|Premium|Enhanced)/i.test(v.name)) ||
+              voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+              voices.find(v => /^zh/i.test(v.lang));
+            if (tw) u.voice = tw;
+            window.speechSynthesis.speak(u);
+          } catch (e) {}
+        }, 40);
+      } catch (e) {}
+    }
+
+    function speakZh(text) {
+      const key = String(text || '').trim();
+      if (!key) return;
+      if (activeRadAudio) {
+        try { activeRadAudio.pause(); activeRadAudio.currentTime = 0; } catch (e) {}
+        activeRadAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      const file = RAD_AUDIO_MAP[key];
+      if (file) {
+        try {
+          let a = radAudioPool[file];
+          if (!a) {
+            a = new Audio('./assets/radicals/audio/' + file + '?v=775');
+            a.preload = 'auto';
+            radAudioPool[file] = a;
+          }
+          a.currentTime = 0;
+          activeRadAudio = a;
+          const p = a.play();
+          if (p && typeof p.catch === 'function') p.catch(() => speakZhFallback(key));
+          return;
+        } catch (e) {}
+      }
+      speakZhFallback(key);
+    }
+
+    function burstConfetti(x, y) {
+      const colors = ['#F472B6', '#FBBF24', '#34D399', '#60A5FA', '#A78BFA', '#FB7185'];
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'confetti-dot';
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+        dot.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
+        const dist = 48 + Math.random() * 75;
+        dot.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        dot.style.setProperty('--ty', (Math.sin(angle) * dist - 20) + 'px');
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 950);
+      }
+    }
+
+    /* ===== HEADER & TABS ===== */
+    function updateHeaderStats() {
+      const total = DATA.radicals.length;
+      document.getElementById('globalProgressPill').textContent = `⭐ ${learnedSet.size}/${total} bộ`;
+      document.getElementById('weakCountPill').textContent = weakSet.size;
+      document.getElementById('weakSubCount').textContent = weakSet.size;
+      const totalFusion = DATA.fusionFamilies.reduce((s, f) => s + f.combos.length, 0);
+      document.getElementById('fusionCountPill').textContent = `${fusionSet.size}/${totalFusion}`;
+    }
+
+    function switchTab(tab) {
+      sfxPop();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+      if (tab === 'islands') {
+        if (currentIslandId) renderIslandStage(currentIslandId);
+        else renderIslandMap();
+      } else if (tab === 'fusion') {
+        renderFusionLab();
+      } else if (tab === 'practice') {
+        renderPractice();
+      } else if (tab === 'twins') {
+        renderTwins();
+      } else if (tab === 'kangxi') {
+        renderKangxi();
+      }
+    }
+
+    /* ===== TAB 1: ISLANDS ===== */
+    function renderIslandMap() {
+      currentIslandId = null;
+      document.getElementById('islandStageView').style.display = 'none';
+      const grid = document.getElementById('islandMapView');
+      grid.style.display = 'grid';
+      grid.innerHTML = DATA.islands.map(isl => {
+        const rads = DATA.radicals.filter(r => r.island === isl.id);
+        const doneCount = rads.filter(r => learnedSet.has(r.id)).length;
+        const pct = Math.round((doneCount / rads.length) * 100);
+        const hasBadge = badgeSet.has(isl.id);
+        return `
+          <div class="island-card" onclick="openIsland('${isl.id}')">
+            <div class="island-cover-wrap">
+              <img class="island-cover" src="${isl.cover}" alt="${isl.name}" loading="lazy" />
+              <div class="island-num-pill">Chặng ${isl.num} · ${rads.length} bộ</div>
+              ${hasBadge ? `<div class="island-badge-pill">🏆 Đã nhận huy hiệu</div>` : ''}
+              <div class="wm-pill"><img src="./assets/hanzi-story/img/logo.png" alt="NABEE" />Nhung nói tiếng Trung</div>
+            </div>
+            <div class="island-body">
+              <h3 class="island-title">${isl.name}</h3>
+              <p class="island-sub">${isl.subtitle}</p>
+              <div class="island-chips">
+                ${rads.map(r => `<span class="mini-rad-chip ${learnedSet.has(r.id) ? 'done' : ''}">${r.char}</span>`).join('')}
+              </div>
+              <div class="prog-row">
+                <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+                <div class="prog-meta"><span>Đã thuộc ${doneCount}/${rads.length}</span><span>${pct}%</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openIsland(islandId) {
+      sfxPop();
+      currentIslandId = islandId;
+      renderIslandStage(islandId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderIslandStage(islandId) {
+      const isl = DATA.islands.find(i => i.id === islandId);
+      if (!isl) return renderIslandMap();
+      const rads = DATA.radicals.filter(r => r.island === islandId);
+      document.getElementById('islandMapView').style.display = 'none';
+      const stage = document.getElementById('islandStageView');
+      stage.style.display = 'block';
+      stage.innerHTML = `
+        <button type="button" class="stage-back" onclick="renderIslandMap()">← Quay lại bản đồ 6 Đảo</button>
+        <div class="stage-hero">
+          <img class="stage-hero-bg" src="${isl.cover}" alt="${isl.name}" />
+          <div class="stage-hero-overlay">
+            <div>
+              <div style="font-size:12px;font-weight:800;opacity:0.9;margin-bottom:4px;">CHẶNG ${isl.num} ${badgeSet.has(isl.id) ? '· 🏆 ĐÃ CHINH PHỤC' : ''}</div>
+              <h2>${isl.name}</h2>
+              <p>${isl.intro}</p>
+            </div>
+            <button type="button" class="quiz-cta-btn" onclick="startIslandQuiz('${isl.id}')">🏆 Thử thách nhận Huy hiệu (5 câu)</button>
+          </div>
+        </div>
+        <div class="rad-grid">
+          ${rads.map(r => `
+            <div class="rad-card ${learnedSet.has(r.id) ? 'learned' : ''}" onclick="openRadModal('${r.id}')">
+              ${learnedSet.has(r.id) ? '<div class="rad-done-tag">✓</div>' : ''}
+              ${r.art
+                ? `<div class="rad-art-thumb"><img src="${r.art}" alt="Bộ ${r.hv} ${r.char}" loading="lazy" /></div><div class="rad-big-char" style="font-size:32px;">${r.char}</div>`
+                : `<div class="rad-svg-thumb"><svg viewBox="0 0 120 120">${r.svg}</svg></div><div class="rad-big-char">${r.char}</div>`
+              }
+              ${r.variant ? `<div class="rad-var-pill">Ghép: ${r.variant}</div>` : `<div class="rad-var-pill" style="background:#F3F4F6;color:#6B7280;">${r.strokes} nét</div>`}
+              <div class="rad-py-pill">🔊 ${r.pinyin}</div>
+              <div class="rad-hv">Bộ ${r.hv}</div>
+              <div class="rad-mean">${r.mean}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* ===== RADICAL DETAIL MODAL + MORPH + MAGIC BRUSH ===== */
+    function openRadModal(radId) {
+      sfxPop();
+      const rad = DATA.radicals.find(r => r.id === radId);
+      if (!rad) return;
+      currentModalRad = rad;
+      currentModalList = DATA.radicals.filter(r => r.island === rad.island);
+      const isl = DATA.islands.find(i => i.id === rad.island);
+
+      document.getElementById('mIslandBadge').textContent = `Chặng ${isl.num} · ${isl.name}`;
+      document.getElementById('mTitle').textContent = `Bộ ${rad.hv} · ${rad.char} (${rad.pinyin}) — ${rad.mean}`;
+      document.getElementById('mSvgLayer').innerHTML = rad.art ? `<img src="${rad.art}" alt="Minh họa bộ ${rad.hv}" />` : `<svg viewBox="0 0 120 120">${rad.svg}</svg>`;
+      document.getElementById('mCharLayer').textContent = rad.char;
+      document.getElementById('mMetaLine').innerHTML = `
+        <b>Số nét:</b> ${rad.strokes} nét &nbsp;•&nbsp; <b>Vị trí:</b> ${rad.pos}<br>
+        <b>Biến thể khi ghép:</b> ${rad.variant || 'Giữ nguyên dạng gốc'}
+      `;
+      document.getElementById('mReadingBox').innerHTML = `
+        <div class="reading-top">
+          <div>
+            <span class="reading-py">/${rad.pinyin}/</span>
+            <span style="font-size:12.5px;font-weight:700;color:#475569;margin-left:6px;">• Tên gọi tiếng Trung: <b>${rad.zhName}</b></span>
+          </div>
+          <button type="button" class="btn-pill" style="padding:5px 11px;font-size:12px;border-color:#7DD3FC;color:#0369A1;" onclick="speakZh('${rad.zhName.split(' ')[0]}'); sfxPop();">🔊 Đọc tên bộ</button>
+        </div>
+        <div><b>🎙 Cách phát âm:</b> ${rad.readTip}</div>
+      `;
+      document.getElementById('mDetailBox').innerHTML = `📖 <b>Ý nghĩa &amp; Nguồn gốc chi tiết:</b> ${rad.detail}`;
+      document.getElementById('mMnemonic').innerHTML = `🎀 <b>Mẹo nhớ cô Nhung:</b> ${rad.mnemonic}`;
+      document.getElementById('mExamples').innerHTML = rad.examples.map(ex => `
+        <div class="ex-card" onclick="speakZh('${ex.han}'); sfxPop();">
+          <div class="ex-top">
+            <span class="ex-han">${ex.han}</span>
+            <span class="ex-py">🔊 ${ex.py}</span>
+          </div>
+          <div class="ex-mean">${ex.mean}</div>
+          <div class="ex-split">${ex.split}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('brushGhost').textContent = rad.char;
+      clearBrush();
+      updateLearnedBtnUI();
+
+      document.getElementById('radModal').classList.add('open');
+      playMorphAnim();
+    }
+
+    function closeRadModal() {
+      clearInterval(morphTimer);
+      document.getElementById('radModal').classList.remove('open');
+    }
+
+    function updateMorph(val) {
+      const v = Number(val) / 100;
+      const svgL = document.getElementById('mSvgLayer');
+      const charL = document.getElementById('mCharLayer');
+      svgL.style.opacity = String(1 - v * 0.94);
+      svgL.style.transform = `scale(${1 - v * 0.06})`;
+      charL.style.opacity = String(Math.max(0, (v - 0.15) / 0.85));
+      charL.style.transform = `scale(${0.92 + v * 0.08})`;
+    }
+
+    function playMorphAnim() {
+      clearInterval(morphTimer);
+      let val = 0;
+      let hold = 28;
+      const slider = document.getElementById('morphSlider');
+      slider.value = 0;
+      updateMorph(0);
+      morphTimer = setInterval(() => {
+        if (hold > 0) { hold--; return; }
+        val += 2.5;
+        if (val >= 100) {
+          val = 100;
+          clearInterval(morphTimer);
+        }
+        slider.value = val;
+        updateMorph(val);
+      }, 28);
+    }
+
+    function stepModalRad(dir) {
+      if (!currentModalRad || !currentModalList.length) return;
+      const idx = currentModalList.findIndex(r => r.id === currentModalRad.id);
+      const next = currentModalList[(idx + dir + currentModalList.length) % currentModalList.length];
+      openRadModal(next.id);
+    }
+
+    function updateLearnedBtnUI() {
+      const btn = document.getElementById('mLearnedBtn');
+      if (learnedSet.has(currentModalRad.id)) {
+        btn.className = 'btn-pill done-btn';
+        btn.textContent = '✓ Đã nhớ bộ này (Bấm để bỏ)';
+      } else {
+        btn.className = 'btn-pill primary';
+        btn.textContent = '✅ Đánh dấu đã nhớ';
+      }
+    }
+
+    function toggleLearnedCurrent() {
+      if (!currentModalRad) return;
+      if (learnedSet.has(currentModalRad.id)) {
+        learnedSet.delete(currentModalRad.id);
+        sfxPop();
+      } else {
+        learnedSet.add(currentModalRad.id);
+        weakSet.delete(currentModalRad.id);
+        sfxSuccess();
+        const rect = document.getElementById('mLearnedBtn').getBoundingClientRect();
+        burstConfetti(rect.left + rect.width / 2, rect.top);
+        showToast(`🌸 Tuyệt vời! Bạn đã thuộc bộ ${currentModalRad.hv} (${currentModalRad.char})`);
+      }
+      saveState();
+      updateLearnedBtnUI();
+      if (currentIslandId) renderIslandStage(currentIslandId);
+    }
+
+    /* Magic Brush Canvas */
+    (function initMagicBrush() {
+      const canvas = document.getElementById('brushCanvas');
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+      function getPt(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: (t.clientX - r.left) * (canvas.width / r.width), y: (t.clientY - r.top) * (canvas.height / r.height) };
+      }
+      function start(e) {
+        e.preventDefault();
+        drawing = true;
+        const p = getPt(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+      function move(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPt(e);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#E2516F';
+        ctx.shadowColor = 'rgba(236, 72, 153, 0.35)';
+        ctx.shadowBlur = 5;
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      function end() { drawing = false; }
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+      window.clearBrush = function() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+    })();
+
+    /* ===== ISLAND 5-QUESTION BADGE QUIZ ===== */
+    let iqState = null;
+    function startIslandQuiz(islandId) {
+      sfxPop();
+      const isl = DATA.islands.find(i => i.id === islandId);
+      const rads = DATA.radicals.filter(r => r.island === islandId);
+      const shuffled = [...rads].sort(() => Math.random() - 0.5).slice(0, 5);
+      iqState = { isl, qs: shuffled, idx: 0, score: 0, answered: false };
+      document.getElementById('islandQuizModal').classList.add('open');
+      renderIslandQuizStep();
+    }
+    function closeIslandQuiz() {
+      document.getElementById('islandQuizModal').classList.remove('open');
+    }
+    function renderIslandQuizStep() {
+      const box = document.getElementById('islandQuizBody');
+      if (iqState.idx >= iqState.qs.length) {
+        const passed = iqState.score >= 4;
+        if (passed) {
+          badgeSet.add(iqState.isl.id);
+          iqState.qs.forEach(q => learnedSet.add(q.id));
+          saveState();
+          sfxFanfare();
+          burstConfetti(window.innerWidth / 2, window.innerHeight / 2);
+          renderIslandStage(iqState.isl.id);
+        }
+        box.innerHTML = `
+          <div style="font-size:48px;margin-bottom:6px;">${passed ? '🏆' : '💪'}</div>
+          <h3 style="margin:0 0 6px;font-size:22px;font-weight:900;">${passed ? 'Chúc mừng! Bạn đã nhận ' + iqState.isl.badge : 'Cố lên chút nữa nhé!'}</h3>
+          <p style="font-size:14px;color:var(--muted);margin:0 0 18px;">Bạn trả lời đúng <b>${iqState.score}/${iqState.qs.length}</b> câu. ${passed ? 'Các bộ thủ trong thử thách đã được đánh dấu Đã nhớ!' : 'Đạt từ 4/5 câu là mở sáng Huy hiệu Đảo ngay!'}</p>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button type="button" class="btn-pill" onclick="startIslandQuiz('${iqState.isl.id}')">🔄 Làm lại</button>
+            <button type="button" class="btn-pill primary" onclick="closeIslandQuiz()">Hoàn tất</button>
+          </div>
+        `;
+        return;
+      }
+      const q = iqState.qs[iqState.idx];
+      const others = DATA.radicals.filter(r => r.id !== q.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [q, ...others].sort(() => Math.random() - 0.5);
+      iqState.answered = false;
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:12px;font-weight:800;color:var(--rose-deep);">🏆 Thử thách ${iqState.isl.name} · Câu ${iqState.idx + 1}/5</span>
+          <button type="button" class="modal-close" style="width:30px;height:30px;font-size:14px;" onclick="closeIslandQuiz()">✕</button>
+        </div>
+        <div style="font-size:13.5px;color:var(--muted);">Bộ thủ nào có nghĩa là:</div>
+        <div style="font-size:21px;font-weight:900;color:var(--ink);margin:6px 0 4px;">"${q.mean}"</div>
+        <div style="font-size:12.5px;color:var(--rose-deep);font-weight:700;">(Hán Việt: Bộ ${q.hv})</div>
+        <div class="opt-grid">
+          ${opts.map(o => `<button type="button" class="opt-btn" onclick="answerIslandQuiz(this, '${o.id}', '${q.id}')"><span class="ochar">${o.char}</span>${o.variant ? o.variant : o.strokes + ' nét'}</button>`).join('')}
+        </div>
+      `;
+    }
+    function answerIslandQuiz(btn, pickId, ansId) {
+      if (iqState.answered) return;
+      iqState.answered = true;
+      const ok = pickId === ansId;
+      if (ok) {
+        iqState.score++;
+        btn.classList.add('correct');
+        sfxSuccess();
+      } else {
+        btn.classList.add('wrong');
+        weakSet.add(ansId);
+        saveState();
+        sfxWrong();
+      }
+      setTimeout(() => { iqState.idx++; renderIslandQuizStep(); }, 750);
+    }
+
+    /* ===== TAB 2: FUSION LAB ===== */
+    function renderFusionLab() {
+      const tabs = document.getElementById('stemTabs');
+      tabs.innerHTML = DATA.fusionFamilies.map((f, i) => `
+        <button type="button" class="stem-pill ${i === currentStemIdx ? 'active' : ''}" onclick="selectStem(${i})">
+          <span>${f.stem}</span>${f.stemPy}
+        </button>
+      `).join('');
+
+      const fam = DATA.fusionFamilies[currentStemIdx];
+      document.getElementById('fStemChar').textContent = fam.stem;
+      document.getElementById('fStemLbl').textContent = `${fam.stemPy} (${fam.stemMean})`;
+      document.getElementById('fRadChar').textContent = '?';
+      document.getElementById('fRadLbl').textContent = 'Chọn bộ thủ';
+      document.getElementById('fResChar').textContent = '✨';
+      document.getElementById('fResPy').textContent = 'Bấm bộ bên dưới';
+      document.getElementById('fResultInfo').innerHTML = `Chọn một bộ thủ bên dưới để ghép với gốc <b>${fam.stem} (${fam.stemPy})</b>!`;
+      currentFusionWord = '';
+
+      document.getElementById('fusionChoices').innerHTML = fam.combos.map((c, idx) => `
+        <button type="button" class="fusion-rad-btn ${fusionSet.has(c.result) ? 'picked' : ''}" onclick="triggerFusion(${idx}, event)">
+          <span class="rchar">${c.rad}</span> ${c.radName} ${fusionSet.has(c.result) ? '✓' : ''}
+        </button>
+      `).join('');
+    }
+
+    function selectStem(i) {
+      sfxPop();
+      currentStemIdx = i;
+      renderFusionLab();
+    }
+
+    function triggerFusion(comboIdx, ev) {
+      const fam = DATA.fusionFamilies[currentStemIdx];
+      const c = fam.combos[comboIdx];
+      currentFusionWord = c.result;
+      fusionSet.add(c.result);
+      saveState();
+
+      document.getElementById('fRadChar').textContent = c.rad;
+      document.getElementById('fRadLbl').textContent = c.radName;
+      document.getElementById('fResChar').textContent = c.result;
+      document.getElementById('fResPy').textContent = `🔊 ${c.py}`;
+
+      const resTile = document.getElementById('fTileRes');
+      resTile.classList.remove('fusion-burst');
+      void resTile.offsetWidth;
+      resTile.classList.add('fusion-burst');
+
+      document.getElementById('fResultInfo').innerHTML = `
+        <span style="color:var(--rose-deep);font-size:16px;">${c.result} (${c.py}) — ${c.mean}</span><br>
+        <span style="font-size:13px;color:var(--muted);font-weight:600;">💡 ${c.note}</span>
+      `;
+
+      sfxSuccess();
+      const r = resTile.getBoundingClientRect();
+      burstConfetti(r.left + r.width / 2, r.top + r.height / 2);
+      speakZh(c.result);
+
+      // Update checkmark on buttons
+      document.querySelectorAll('.fusion-rad-btn').forEach((b, i) => {
+        if (fusionSet.has(fam.combos[i].result)) b.classList.add('picked');
+      });
+    }
+
+    function speakCurrentFusion() {
+      if (currentFusionWord) { sfxPop(); speakZh(currentFusionWord); }
+    }
+
+    /* ===== TAB 3: PRACTICE (DETECTIVE + FLASHCARD + WEAK) ===== */
+    function switchPracticeMode(mode) {
+      sfxPop();
+      practiceMode = mode;
+      document.getElementById('subDetectiveBtn').classList.toggle('active', mode === 'detective');
+      document.getElementById('subFlashcardBtn').classList.toggle('active', mode === 'flashcard');
+      document.getElementById('subWeakBtn').classList.toggle('active', mode === 'weak');
+      renderPractice();
+    }
+
+    function renderPractice() {
+      if (practiceMode === 'detective') {
+        if (!detOrder.length) detOrder = [...DATA.detectiveQuiz].sort(() => Math.random() - 0.5);
+        renderDetectiveCard();
+      } else if (practiceMode === 'flashcard') {
+        fcList = [...DATA.radicals];
+        fcIdx = Math.min(fcIdx, Math.max(0, fcList.length - 1));
+        renderFlashcardDeck(false);
+      } else {
+        fcList = DATA.radicals.filter(r => weakSet.has(r.id));
+        fcIdx = 0;
+        renderFlashcardDeck(true);
+      }
+    }
+
+    function renderDetectiveCard() {
+      const box = document.getElementById('practiceContainer');
+      const q = detOrder[detIdx % detOrder.length];
+      detAnswered = false;
+      const ansRad = DATA.radicals.find(r => r.id === q.ansId);
+      const wrongs = DATA.radicals.filter(r => r.id !== q.ansId).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [ansRad, ...wrongs].sort(() => Math.random() - 0.5);
+
+      box.innerHTML = `
+        <div class="game-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12.5px;font-weight:800;color:var(--muted);">🔍 Kính Lúp Soi Bộ · Câu ${(detIdx % detOrder.length) + 1}/${detOrder.length}</span>
+            <span class="combo-pill">🔥 Combo x${detCombo}</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted);">Chữ Phồn thể sau đây chứa bộ thủ nào? (Bấm chữ để nghe)</div>
+          <div class="detective-word" onclick="speakZh('${q.han}')">${q.han}</div>
+          <div style="font-size:14px;font-weight:800;color:var(--rose-deep);">${q.py} — ${q.mean}</div>
+          <div class="opt-grid">
+            ${opts.map(o => `
+              <button type="button" class="opt-btn" onclick="answerDetective(this, '${o.id}', '${q.ansId}')">
+                <span class="ochar">${o.char} ${o.variant ? '(' + o.variant.split(' ')[0] + ')' : ''}</span>
+                Bộ ${o.hv} · ${o.mean}
+              </button>
+            `).join('')}
+          </div>
+          <div id="detFeedback" style="margin-top:14px;min-height:46px;"></div>
+        </div>
+      `;
+    }
+
+    function answerDetective(btn, pickId, ansId) {
+      if (detAnswered) return;
+      detAnswered = true;
+      const q = detOrder[detIdx % detOrder.length];
+      const fb = document.getElementById('detFeedback');
+      if (pickId === ansId) {
+        detCombo++;
+        btn.classList.add('correct');
+        weakSet.delete(ansId);
+        saveState();
+        sfxSuccess();
+        if (detCombo > 0 && detCombo % 3 === 0) {
+          const r = btn.getBoundingClientRect();
+          burstConfetti(r.left + r.width / 2, r.top);
+        }
+        fb.innerHTML = `
+          <div style="background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46;padding:10px 12px;border-radius:14px;font-size:13px;font-weight:700;">
+            🎉 Chuẩn xác! <b>${q.han}</b> = ${q.split}
+          </div>
+          <button type="button" class="btn-pill primary" style="margin-top:10px;" onclick="detIdx++; renderDetectiveCard();">Câu tiếp theo →</button>
+        `;
+      } else {
+        detCombo = 0;
+        btn.classList.add('wrong');
+        weakSet.add(ansId);
+        saveState();
+        sfxWrong();
+        fb.innerHTML = `
+          <div style="background:#FFF1F2;border:1px solid #FECDD3;color:#9F1239;padding:10px 12px;border-radius:14px;font-size:13px;font-weight:700;">
+            💡 Chưa đúng rồi! <b>${q.han}</b> = ${q.split}. Đã lưu vào <b>Sổ Bộ Hay Quên</b> để ôn lại nhé!
+          </div>
+          <button type="button" class="btn-pill" style="margin-top:10px;" onclick="detIdx++; renderDetectiveCard();">Câu tiếp theo →</button>
+        `;
+      }
+    }
+
+    function renderFlashcardDeck(isWeakOnly) {
+      const box = document.getElementById('practiceContainer');
+      if (!fcList.length) {
+        box.innerHTML = `
+          <div class="game-card">
+            <div style="font-size:44px;margin-bottom:6px;">🌸</div>
+            <h3 style="margin:0 0 6px;">Sổ Bộ Hay Quên đang trống tinh!</h3>
+            <p style="font-size:13.5px;color:var(--muted);margin:0;">Mỗi khi bạn làm nhầm ở Kính Lúp Soi Bộ hoặc Thử thách Đảo, bộ thủ đó sẽ tự động gom về đây để bạn ôn lại nhanh.</p>
+          </div>
+        `;
+        return;
+      }
+      const r = fcList[fcIdx % fcList.length];
+      box.innerHTML = `
+        <div class="game-card">
+          <div style="font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">
+            ${isWeakOnly ? '📝 Ôn Bộ Hay Quên' : '🃏 Flashcard 50 Bộ Thủ Vàng'} · Thẻ ${(fcIdx % fcList.length) + 1}/${fcList.length} (Bấm vào thẻ để lật 3D!)
+          </div>
+          <div class="fc-scene" id="fcScene" onclick="this.classList.toggle('flipped'); sfxPop();">
+            <div class="fc-inner">
+              <div class="fc-face">
+                ${r.art
+                  ? `<img class="fc-art-img" src="${r.art}" alt="Bộ ${r.hv}" /><div style="font-family:var(--han-font);font-size:44px;font-weight:800;line-height:1;color:var(--ink);">${r.char}</div>`
+                  : `<div style="width:68px;height:68px;"><svg viewBox="0 0 120 120">${r.svg}</svg></div><div style="font-family:var(--han-font);font-size:84px;font-weight:800;line-height:1.1;color:var(--ink);">${r.char}</div>`
+                }
+                <div style="font-size:12.5px;font-weight:700;color:var(--rose-deep);margin-top:6px;">${r.variant ? 'Biến thể: ' + r.variant : r.strokes + ' nét'}</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div style="font-size:19px;font-weight:900;color:var(--rose-deep);">Bộ ${r.hv} (${r.pinyin}) — ${r.mean}</div>
+                <div style="font-size:12px;font-weight:700;color:#0369A1;margin-top:3px;">${r.zhName}</div>
+                <div style="font-size:13px;color:var(--ink);margin:8px 0;line-height:1.5;">${r.mnemonic}</div>
+                <div style="font-size:13px;font-weight:700;color:#92400E;">Ví dụ: ${r.examples.map(e => `${e.han} (${e.py})`).join(' · ')}</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+            <button type="button" class="btn-pill" onclick="fcIdx=(fcIdx-1+fcList.length)%fcList.length; renderFlashcardDeck(${isWeakOnly}); sfxPop();">← Trước</button>
+            <button type="button" class="btn-pill" onclick="speakZh('${r.char}'); sfxPop();">🔊 Nghe</button>
+            <button type="button" class="btn-pill primary" onclick="markFcDone('${r.id}', ${isWeakOnly})">✅ Đã thuộc</button>
+            <button type="button" class="btn-pill" onclick="fcIdx=(fcIdx+1)%fcList.length; renderFlashcardDeck(${isWeakOnly}); sfxPop();">Tiếp →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function markFcDone(id, isWeakOnly) {
+      learnedSet.add(id);
+      weakSet.delete(id);
+      saveState();
+      sfxSuccess();
+      if (isWeakOnly) {
+        fcList = DATA.radicals.filter(r => weakSet.has(r.id));
+        fcIdx = 0;
+      } else {
+        fcIdx = (fcIdx + 1) % fcList.length;
+      }
+      renderFlashcardDeck(isWeakOnly);
+    }
+
+    /* ===== TAB 4: CONFUSABLE TWINS ===== */
+    function renderTwins() {
+      document.getElementById('twinsGrid').innerHTML = DATA.twinPairs.map(p => `
+        <div class="twin-card">
+          <div class="twin-vs">
+            <div class="twin-side">
+              <div class="twin-char">${p.a.char}</div>
+              <div class="twin-hv">${p.a.hv}</div>
+              <div class="twin-ex">${p.a.ex}</div>
+            </div>
+            <div style="font-weight:900;color:var(--rose);font-size:14px;">VS</div>
+            <div class="twin-side b">
+              <div class="twin-char">${p.b.char}</div>
+              <div class="twin-hv">${p.b.hv}</div>
+              <div class="twin-ex">${p.b.ex}</div>
+            </div>
+          </div>
+          <div class="twin-diff">💡 <b>Mẹo phân biệt:</b> ${p.diff}</div>
+        </div>
+      `).join('');
+    }
+
+    /* INIT */
+    updateHeaderStats();
+    renderIslandMap();
+
+    /* ===== TAB 5: 214 KANGXI REFERENCE ===== */
+    const KANGXI_DATA = window.KANGXI_214 || [];
+    let kxStrokeFilter = 0; // 0 = all
+    let kxOnlyGolden = false;
+    let kxSearchQuery = '';
+    let kxBarsBuilt = false;
+
+    function normKxText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/ü/g, 'u')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function escapeHtmlKx(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildKxStrokeBar() {
+      if (kxBarsBuilt) return;
+      const bar = document.getElementById('kxStrokeBar');
+      if (!bar) return;
+      const counts = {};
+      KANGXI_DATA.forEach(item => {
+        counts[item.s] = (counts[item.s] || 0) + 1;
+      });
+      const strokes = Object.keys(counts).map(Number).sort((a, b) => a - b);
+      let out = `<button type="button" class="stroke-pill ${kxStrokeFilter === 0 ? 'active' : ''}" data-stroke="0" onclick="setKxStroke(0)">Tất cả<span>(${KANGXI_DATA.length})</span></button>`;
+      strokes.forEach(s => {
+        out += `<button type="button" class="stroke-pill ${kxStrokeFilter === s ? 'active' : ''}" data-stroke="${s}" onclick="setKxStroke(${s})">${s} nét<span>(${counts[s]})</span></button>`;
+      });
+      bar.innerHTML = out;
+      kxBarsBuilt = true;
+    }
+
+    function setKxStroke(s) {
+      sfxPop();
+      kxStrokeFilter = s;
+      document.querySelectorAll('#kxStrokeBar .stroke-pill').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.stroke) === s);
+      });
+      renderKangxi();
+    }
+
+    function toggleKxGolden() {
+      sfxPop();
+      kxOnlyGolden = !kxOnlyGolden;
+      const btn = document.getElementById('kxGoldenToggle');
+      if (btn) btn.classList.toggle('active', kxOnlyGolden);
+      renderKangxi();
+    }
+
+    function onKxSearchInput() {
+      const inp = document.getElementById('kxSearch');
+      const clr = document.getElementById('kxClearBtn');
+      kxSearchQuery = inp ? inp.value : '';
+      if (clr) clr.classList.toggle('show', kxSearchQuery.trim().length > 0);
+      renderKangxi();
+    }
+
+    function clearKxSearch() {
+      const inp = document.getElementById('kxSearch');
+      if (inp) { inp.value = ''; inp.focus(); }
+      kxSearchQuery = '';
+      const clr = document.getElementById('kxClearBtn');
+      if (clr) clr.classList.remove('show');
+      renderKangxi();
+    }
+
+    function renderKangxi() {
+      buildKxStrokeBar();
+      const grid = document.getElementById('kxGrid');
+      const stats = document.getElementById('kxStats');
+      if (!grid) return;
+
+      const rawQ = kxSearchQuery.trim();
+      const normQ = normKxText(rawQ);
+      const numQ = rawQ.replace(/^#/, '');
+      const isNum = /^\d+$/.test(numQ);
+
+      const list = KANGXI_DATA.filter(item => {
+        if (kxStrokeFilter > 0 && item.s !== kxStrokeFilter) return false;
+        if (kxOnlyGolden && !item.g) return false;
+        if (!normQ) return true;
+        if (isNum && String(item.n) === numQ) return true;
+        if (item.c.includes(rawQ) || (item.v && item.v.includes(rawQ))) return true;
+        const hay = normKxText(`${item.n} ${item.c} ${item.v} ${item.p} ${item.hv} ${item.vi}`);
+        return hay.includes(normQ);
+      });
+
+      if (stats) {
+        stats.textContent = `Đang hiện ${list.length} / ${KANGXI_DATA.length} bộ thủ`;
+      }
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="kangxi-empty">Không tìm thấy bộ thủ nào khớp với "${escapeHtmlKx(rawQ)}".<br><button type="button" class="kx-btn" style="max-width:190px;margin:12px auto 0;" onclick="kxStrokeFilter=0;kxOnlyGolden=false;document.getElementById('kxGoldenToggle').classList.remove('active');document.querySelectorAll('#kxStrokeBar .stroke-pill').forEach(b=>b.classList.toggle('active',Number(b.dataset.stroke)===0));clearKxSearch();">↺ Đặt lại bộ lọc</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const isGold = !!item.g;
+        const safeChar = escapeHtmlKx(item.c);
+        const varHtml = item.v ? `<div class="kx-var" title="Biến thể: ${escapeHtmlKx(item.v)}">BT: ${escapeHtmlKx(item.v)}</div>` : '';
+        const goldBtn = isGold
+          ? `<button type="button" class="kx-btn gold" onclick="openRadModal('${item.g}')">⭐ Xem tranh</button>`
+          : '';
+        return `
+          <article class="kx-card ${isGold ? 'is-golden' : ''}">
+            <div class="kx-top">
+              <span class="kx-num">#${item.n}${isGold ? ' ★' : ''}</span>
+              <span>${item.s} nét</span>
+            </div>
+            <div class="kx-main">
+              <div class="kx-char">${safeChar}</div>
+              <div class="kx-meta">
+                <div class="kx-pinyin">${escapeHtmlKx(item.p)}</div>
+                <div class="kx-hv">${escapeHtmlKx(item.hv)}</div>
+                ${varHtml}
+              </div>
+            </div>
+            <div class="kx-vi">${escapeHtmlKx(item.vi)}</div>
+            <div class="kx-actions">
+              <button type="button" class="kx-btn" onclick="speakZh('${safeChar}')">🔊 Nghe</button>
+              ${goldBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  </script>
+<script src="./protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

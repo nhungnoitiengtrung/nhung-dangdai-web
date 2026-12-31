@@ -1,0 +1,17 @@
+{
+  "name": "Nhung nói tiếng Trung · 當代中文課程",
+  "short_name": "Nhung 中文",
+  "description": "Bài giảng tương tác Tiếng Trung Phồn Thể cùng NABEE & Bé Cá Heo",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#fff5f8",
+  "theme_color": "#ff7a90",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

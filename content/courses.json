@@ -1,0 +1,296 @@
+{
+  "version": "1.25.0",
+  "updatedAt": "2026-12-18",
+  "books": [
+    {
+      "id": "dangdai-1",
+      "title": "當代中文課程 1 (Đương Đại Quyển 1)",
+      "lessons": [
+        {
+          "id": "q1-bai-01",
+          "code": "第一課",
+          "title": "第一課　歡迎你來臺灣！",
+          "subtitle": "Chào mừng bạn đến Đài Loan! • 43 từ mới • 7 nét động • 6 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-01/lesson.json",
+          "baseDir": "content/lessons/q1-bai-01",
+          "slideCount": 32,
+          "updatedAt": "2026-12-17"
+        },
+        {
+          "id": "q1-bai-02",
+          "code": "第二課",
+          "title": "第二課　我的家人",
+          "subtitle": "Gia đình của tôi • 37 từ mới • 7 nét động • 4 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-02/lesson.json",
+          "baseDir": "content/lessons/q1-bai-02",
+          "slideCount": 29,
+          "updatedAt": "2026-12-17"
+        },
+        {
+          "id": "q1-bai-03",
+          "code": "第三課",
+          "title": "第三課　週末做什麼？",
+          "subtitle": "Cuối tuần làm gì? • 38 từ mới • 7 nét động • 5 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-03/lesson.json",
+          "baseDir": "content/lessons/q1-bai-03",
+          "slideCount": 31,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-04",
+          "code": "第四課",
+          "title": "第四課　請問一共多少錢？",
+          "subtitle": "Xin hỏi tổng cộng bao nhiêu tiền? • 36 từ mới • 7 nét động • 6 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-04/lesson.json",
+          "baseDir": "content/lessons/q1-bai-04",
+          "slideCount": 32,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-05",
+          "code": "第五課",
+          "title": "第五課　牛肉麵真好吃",
+          "subtitle": "Mì bò thật là ngon • 38 từ mới • 7 nét động • 4 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-05/lesson.json",
+          "baseDir": "content/lessons/q1-bai-05",
+          "slideCount": 30,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-06",
+          "code": "第六課",
+          "title": "第六課　他們學校在山上",
+          "subtitle": "Trường học của họ ở trên núi • 41 từ mới • 7 nét động • 4 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-06/lesson.json",
+          "baseDir": "content/lessons/q1-bai-06",
+          "slideCount": 30,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-07",
+          "code": "第七課",
+          "title": "第七課　早上九點去 KTV",
+          "subtitle": "9 giờ sáng đi KTV • 39 từ mới • 7 nét động • 5 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-07/lesson.json",
+          "baseDir": "content/lessons/q1-bai-07",
+          "slideCount": 31,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-08",
+          "code": "第八課",
+          "title": "第八課　坐火車去臺南",
+          "subtitle": "Đi tàu hỏa đến Đài Nam • 34 từ mới • 6 nét động • 5 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-08/lesson.json",
+          "baseDir": "content/lessons/q1-bai-08",
+          "slideCount": 30,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-09",
+          "code": "第九課",
+          "title": "第九課　放假去哪裡玩？",
+          "subtitle": "Nghỉ lễ đi đâu chơi? • 30 từ mới • 6 nét động • 5 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-09/lesson.json",
+          "baseDir": "content/lessons/q1-bai-09",
+          "slideCount": 29,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-10",
+          "code": "第十課",
+          "title": "第十課　臺灣的水果很好吃",
+          "subtitle": "Trái cây của Đài Loan rất ngon • 34 từ mới • 6 nét động • 5 ngữ pháp • 19 bài tập",
+          "path": "content/lessons/q1-bai-10/lesson.json",
+          "baseDir": "content/lessons/q1-bai-10",
+          "slideCount": 30,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-11",
+          "code": "第十一課",
+          "title": "第十一課　我要租房子",
+          "subtitle": "Tôi muốn thuê nhà • 40 từ mới • 6 nét động • 5 ngữ pháp • 21 bài tập",
+          "path": "content/lessons/q1-bai-11/lesson.json",
+          "baseDir": "content/lessons/q1-bai-11",
+          "slideCount": 30,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-12",
+          "code": "第十二課",
+          "title": "第十二課　你在臺灣學多久的中文？",
+          "subtitle": "Bạn học tiếng Trung ở Đài Loan bao lâu? • 37 từ mới • 6 nét động • 4 ngữ pháp • 22 bài tập",
+          "path": "content/lessons/q1-bai-12/lesson.json",
+          "baseDir": "content/lessons/q1-bai-12",
+          "slideCount": 30,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-13",
+          "code": "第十三課",
+          "title": "第十三課　生日快樂",
+          "subtitle": "Chúc mừng sinh nhật • 40 từ mới • 6 nét động • 7 ngữ pháp • 22 bài tập",
+          "path": "content/lessons/q1-bai-13/lesson.json",
+          "baseDir": "content/lessons/q1-bai-13",
+          "slideCount": 33,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-14",
+          "code": "第十四課",
+          "title": "第十四課　天氣這麼冷！",
+          "subtitle": "Thời tiết lạnh thế này! • 35 từ mới • 6 nét động • 5 ngữ pháp • 22 bài tập",
+          "path": "content/lessons/q1-bai-14/lesson.json",
+          "baseDir": "content/lessons/q1-bai-14",
+          "slideCount": 30,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-bai-15",
+          "code": "第十五課",
+          "title": "第十五課　我很不舒服",
+          "subtitle": "Tôi rất không khỏe • 44 từ mới • 6 nét động • 6 ngữ pháp • 22 bài tập",
+          "path": "content/lessons/q1-bai-15/lesson.json",
+          "baseDir": "content/lessons/q1-bai-15",
+          "slideCount": 33,
+          "updatedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "dangdai-1-review",
+      "icon": "🎯",
+      "title": "當代中文課程 1 複習 (Ôn tập Đương Đại Quyển 1)",
+      "lessons": [
+        {
+          "id": "q1-ontap-01",
+          "code": "複習一",
+          "title": "複習一　Bài 1–5: Đời sống & Mua sắm",
+          "subtitle": "Chào hỏi, gia đình, cuối tuần, mua sắm & ẩm thực • 3 bảng ngữ pháp • 21 bài tập",
+          "path": "content/lessons/q1-ontap-01/lesson.json",
+          "baseDir": "content/lessons/q1-ontap-01",
+          "slideCount": 21,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-ontap-02",
+          "code": "複習二",
+          "title": "複習二　Bài 6–10: Di chuyển & So sánh",
+          "subtitle": "Phương vị, KTV, phương tiện, du lịch & trái cây • 3 bảng ngữ pháp • 22 bài tập",
+          "path": "content/lessons/q1-ontap-02/lesson.json",
+          "baseDir": "content/lessons/q1-ontap-02",
+          "slideCount": 21,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-ontap-03",
+          "code": "複習三",
+          "title": "複習三　Bài 11–15: Sinh hoạt & Ngữ pháp A2",
+          "subtitle": "Thuê nhà, sinh nhật, thời tiết, khám bệnh & ngữ pháp A2 • 4 bảng ngữ pháp • 22 bài tập",
+          "path": "content/lessons/q1-ontap-03/lesson.json",
+          "baseDir": "content/lessons/q1-ontap-03",
+          "slideCount": 21,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "q1-ontap-all",
+          "code": "總複習",
+          "title": "總複習　Tổng ôn Quyển 1 (Bài 1–15)",
+          "subtitle": "Tổng ôn 15 bài chuẩn TOCFL A1–A2 • 6 bẫy ngữ pháp • Văn hóa • 34 câu thi thử",
+          "path": "content/lessons/q1-ontap-all/lesson.json",
+          "baseDir": "content/lessons/q1-ontap-all",
+          "slideCount": 26,
+          "updatedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "tocfl-a1-8days",
+      "icon": "🏆",
+      "title": "TOCFL A1 衝刺 8 天 (Luyện thi A1 • Lộ trình 8 Ngày)",
+      "lessons": [
+        {
+          "id": "a1-day-01",
+          "code": "第 1 天",
+          "title": "第 1 天　Củng cố Bài 1–5 (Đời sống & Mua sắm)",
+          "subtitle": "24 từ khóa vàng • 4 sơ đồ ngữ pháp A1 • 26 câu luyện thi • Cai Pinyin cấp độ 1",
+          "path": "content/lessons/a1-day-01/lesson.json",
+          "baseDir": "content/lessons/a1-day-01",
+          "slideCount": 32,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "a1-day-02",
+          "code": "第 2 天",
+          "title": "第 2 天　Củng cố Bài 6–10 (Phương vị, Giao thông & So sánh)",
+          "subtitle": "24 từ khóa vàng • 4 sơ đồ ngữ pháp A1 • 26 câu luyện thi • Phân biệt chữ dễ nhầm",
+          "path": "content/lessons/a1-day-02/lesson.json",
+          "baseDir": "content/lessons/a1-day-02",
+          "slideCount": 32,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "a1-day-03",
+          "code": "第 3 天",
+          "title": "第 3 天　Củng cố Bài 11–13 (Thuê nhà, Học tiếng Trung & Sinh nhật)",
+          "subtitle": "24 từ khóa vàng • 5 sơ đồ ngữ pháp A1 • 27 câu luyện thi • Khắc chế 不 vs 沒, 是…的",
+          "path": "content/lessons/a1-day-03/lesson.json",
+          "baseDir": "content/lessons/a1-day-03",
+          "slideCount": 34,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "a1-day-04",
+          "code": "第 4 天",
+          "title": "第 4 天　Củng cố Bài 14–15 (Thời tiết, Sức khỏe & 4 Ngữ pháp Trùm cuối)",
+          "subtitle": "24 từ khóa vàng • 5 sơ đồ ngữ pháp (3 loại 了, 5 bậc so sánh, 把, V-sep) • 27 câu luyện thi",
+          "path": "content/lessons/a1-day-04/lesson.json",
+          "baseDir": "content/lessons/a1-day-04",
+          "slideCount": 34,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "a1-day-05",
+          "code": "第 5 天",
+          "title": "第 5 天　Từ vựng A1 Ngoài SGK (1/2): Trang phục, Hành động & Địa điểm",
+          "subtitle": "40 từ A1 ngoài SGK • 3 mẹo thực chiến (穿/戴/背, 借/還, Địa điểm) • 27 câu luyện thi",
+          "path": "content/lessons/a1-day-05/lesson.json",
+          "baseDir": "content/lessons/a1-day-05",
+          "slideCount": 34,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "a1-day-06",
+          "code": "第 6 天",
+          "title": "第 6 天　Từ vựng A1 Ngoài SGK (2/2): Màu sắc, Cảm xúc, 12 Lượng từ & Biển báo",
+          "subtitle": "40 từ A1 ngoài SGK • 12 lượng từ vàng • Biển báo Đài Loan & Mẹo 打折 • 27 câu luyện thi",
+          "path": "content/lessons/a1-day-06/lesson.json",
+          "baseDir": "content/lessons/a1-day-06",
+          "slideCount": 34,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "a1-day-07",
+          "code": "第 7 天",
+          "title": "第 7 天　Chiến thuật & Luyện 9 Dạng đề chuẩn TOCFL Band A",
+          "subtitle": "16 từ khóa phòng thi • 6 chiến thuật (4 phần Nghe + 5 phần Đọc) • 29 câu thực chiến",
+          "path": "content/lessons/a1-day-07/lesson.json",
+          "baseDir": "content/lessons/a1-day-07",
+          "slideCount": 36,
+          "updatedAt": "2026-12-18"
+        },
+        {
+          "id": "a1-day-08",
+          "code": "第 8 天",
+          "title": "第 8 天　Thi thử Tổng lực TOCFL A1 (Full Mock Test — Tắt Pinyin 100%)",
+          "subtitle": "12 câu Nghe TTS Đài Loan • 21 phần Đọc hiểu chuẩn Band A • Thang điểm tự chấm A1",
+          "path": "content/lessons/a1-day-08/lesson.json",
+          "baseDir": "content/lessons/a1-day-08",
+          "slideCount": 38,
+          "updatedAt": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}

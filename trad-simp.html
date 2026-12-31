@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Phồn Thể vs Giản Thể · Nhung nói tiếng Trung</title>
+  <style id="nhungGateLockStyle">html { visibility: hidden !important; }</style>
+  <script>
+    (async function verifyNhungSubpageAccess() {
+      function unlock() {
+        var st = document.getElementById('nhungGateLockStyle');
+        if (st) st.remove();
+      }
+      function kick() {
+        window.location.replace('./index.html');
+      }
+      try {
+        var cfgRes = await fetch('./content/supabase-config.json?v=' + Date.now());
+        if (!cfgRes.ok) { unlock(); return; }
+        var cfg = await cfgRes.json();
+        var url = String(cfg.supabaseUrl || '').trim().replace(/\/+$/, '');
+        var key = String(cfg.supabaseAnonKey || cfg.publishableKey || cfg.anonKey || '').trim();
+        if (!url || !key) { unlock(); return; }
+
+        var rawAdm = sessionStorage.getItem('nhung_admin_session_v1') || localStorage.getItem('nhung_admin_supabase_session');
+        if (rawAdm) {
+          try {
+            var adm = JSON.parse(rawAdm);
+            if (adm && adm.access_token && adm.user_id) {
+              var aRes = await fetch(url + '/rest/v1/admin_users?user_id=eq.' + encodeURIComponent(adm.user_id) + '&select=user_id', {
+                headers: { apikey: key, Authorization: 'Bearer ' + adm.access_token }
+              });
+              if (aRes.ok) {
+                var aRows = await aRes.json();
+                if (Array.isArray(aRows) && aRows.length > 0) { unlock(); return; }
+              }
+            }
+          } catch (e) {}
+        }
+
+        var lockRes = await fetch(url + '/rest/v1/lesson_locks?target_type=eq.site&target_id=eq.__email_gate_off__&select=is_locked', {
+          headers: { apikey: key }
+        });
+        if (lockRes.ok) {
+          var lRows = await lockRes.json();
+          if (Array.isArray(lRows) && lRows.length > 0 && lRows[0].is_locked === true) {
+            unlock(); return;
+          }
+        }
+
+        var email = '';
+        try { email = String(localStorage.getItem('nhung_student_email_v1') || '').trim().toLowerCase(); } catch (e) {}
+        if (!email) { kick(); return; }
+
+        var rpcRes = await fetch(url + '/rest/v1/rpc/check_email_access', {
+          method: 'POST',
+          headers: { apikey: key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_email: email })
+        });
+        if (rpcRes.ok) {
+          var stVal = await rpcRes.json();
+          if (stVal === 'approved') { unlock(); return; }
+          kick(); return;
+        }
+        var tRes = await fetch(url + '/rest/v1/email_access_requests?email=eq.' + encodeURIComponent(email) + '&select=status', {
+          headers: { apikey: key }
+        });
+        if (tRes.ok) {
+          var tRows = await tRes.json();
+          if (Array.isArray(tRows) && tRows.length > 0 && tRows[0].status === 'approved') { unlock(); return; }
+        }
+        kick();
+      } catch (e) {
+        kick();
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF9F5;
+      --card-bg: #FFFFFF;
+      --ink: #2C221E;
+      --muted: #786962;
+      --pink: #EE798B;
+      --pink-soft: #FFF1F4;
+      --gold: #D97706;
+      --gold-soft: #FFFBEB;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --border: #F3E4DB;
+      --shadow: 0 12px 32px rgba(92, 54, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 12% 8%, #FFF0F3 0%, transparent 42%),
+                  radial-gradient(circle at 88% 12%, #FEF3C7 0%, transparent 42%),
+                  var(--bg-cream);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 56px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 249, 245, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #FBCFE8;
+    }
+    .brand-name {
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      border-color: var(--pink);
+      color: #BE185D;
+      transform: translateY(-1px);
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 16px 0;
+    }
+    .hero-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #FFF1F2, #FEF3C7);
+      border: 1px solid #FDE68A;
+      color: #B45309;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #291D18;
+      margin-bottom: 6px;
+    }
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* Video Cinema Card */
+    .cinema-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .video-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #140F0D;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(20, 15, 13, 0.22);
+    }
+    .video-shell video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .chapter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chap-btn {
+      border: 1.5px solid var(--border);
+      background: #FFFBF8;
+      border-radius: 14px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .chap-btn:hover {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+      transform: translateY(-1px);
+    }
+    .chap-btn.active {
+      border-color: #D97706;
+      background: linear-gradient(135deg, #FFFBEB, #FFF1F4);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.14);
+    }
+    .chap-time {
+      font-size: 11px;
+      font-weight: 800;
+      color: #D97706;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .chap-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+    .story-quote {
+      margin-top: 14px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #FFF8F1, #FFF5F7);
+      border-left: 4px solid var(--pink);
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #4A3731;
+    }
+    .story-quote strong {
+      color: #B45309;
+    }
+
+    /* Comparison Section */
+    .sec-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .pair-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(92, 54, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pair-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(92, 54, 42, 0.1);
+    }
+    .pair-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .pair-name {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .pair-pinyin {
+      font-size: 12px;
+      font-weight: 700;
+      color: #BE185D;
+      background: var(--pink-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .char-duo {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .char-box {
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .char-box.trad {
+      background: var(--gold-soft);
+      border: 1.5px solid #FDE68A;
+    }
+    .char-box.simp {
+      background: var(--teal-soft);
+      border: 1.5px solid #99F6E4;
+    }
+    .char-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .char-box.trad .char-tag { color: #B45309; }
+    .char-box.simp .char-tag { color: #0F766E; }
+    .hanzi-tc {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #291D18;
+    }
+    .hanzi-sc {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #134E4A;
+    }
+    .stroke-cnt {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .vs-dot {
+      font-size: 12px;
+      font-weight: 800;
+      color: #B8A59D;
+    }
+    .pair-story {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #55443E;
+      background: #FAF6F3;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    /* Region Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .guide-box {
+      border-radius: 20px;
+      padding: 18px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+    }
+    .guide-box.trad-g {
+      background: linear-gradient(135deg, #FFFBEB, #FFFFFF);
+      border-color: #FDE68A;
+    }
+    .guide-box.simp-g {
+      background: linear-gradient(135deg, #F0FDFA, #FFFFFF);
+      border-color: #99F6E4;
+    }
+    .guide-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .guide-box ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #4A3731;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.png" alt="Nhung nói tiếng Trung" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-name">Nhung nói tiếng Trung</div>
+          <div class="brand-sub">Phồn Thể vs Giản Thể · Video 2D Kể Chuyện</div>
+        </div>
+      </a>
+      <a class="back-btn" href="./index.html">← Trang chủ</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-head">
+      <div class="hero-badge">🎬 Video 2D Cảm Xúc · Giọng Đọc Truyền Cảm</div>
+      <h1 class="hero-title">Phồn Thể (繁體) vs Giản Thể (简体)</h1>
+      <p class="hero-desc">Cùng khám phá câu chuyện văn hóa ẩn sau từng nét chữ Hán — để hiểu vì sao chữ Phồn thể giàu hình ảnh đến vậy, còn chữ Giản thể lại gọn gàng và tiện lợi.</p>
+    </section>
+
+    <section class="cinema-card">
+      <div class="video-shell">
+        <video id="storyVideo" controls playsinline preload="metadata" poster="./assets/trad-simp/poster.jpg">
+          <source src="./assets/trad-simp/phan-biet-phon-the-va-gian-the.mp4" type="video/mp4">
+          Trình duyệt của bạn không hỗ trợ phát video MP4.
+        </video>
+      </div>
+
+      <div class="chapter-bar" id="chapterBar">
+        <button type="button" class="chap-btn active" data-t="0" data-quote="Cảnh 1 · Mở đầu: Phồn thể tinh xảo như bức tranh ngàn năm, còn Giản thể gọn gàng cho nhịp sống hiện đại.">
+          <span class="chap-time">0:00</span>
+          <span class="chap-label">1. Mở đầu · 繁 vs 简</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="13.8" data-quote="Cảnh 2 · Chữ Yêu (愛 / 爱): Phồn thể ôm trọn trái tim 心 ở chính giữa; Giản thể lược bớt bộ Tâm để nhẹ nét hơn.">
+          <span class="chap-time">0:14</span>
+          <span class="chap-label">2. Chữ Yêu · 愛 / 爱</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="36.2" data-quote="Cảnh 3 · Chữ Thân (親 / 亲): Phồn thể có bộ 見 (gặp gỡ) — người thân là để nhìn thấy nhau, ở bên nhau.">
+          <span class="chap-time">0:36</span>
+          <span class="chap-label">3. Chữ Thân · 親 / 亲</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="52.8" data-quote="Cảnh 4 · Chữ Nghe (聽 / 听): Lắng nghe bằng đôi tai 耳, ánh mắt 目 và trọn vẹn cả trái tim 心.">
+          <span class="chap-time">0:53</span>
+          <span class="chap-label">4. Chữ Nghe · 聽 / 听</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="71.6" data-quote="Cảnh 5 · Chữ Mở (開 / 开): Đài Loan, Hồng Kông, Ma Cao dùng Phồn thể (có cánh cửa 門); TQ Đại lục và Singapore dùng Giản thể.">
+          <span class="chap-time">1:12</span>
+          <span class="chap-label">5. Chữ Mở · 開 / 开</span>
+        </button>
+        <button type="button" class="chap-btn" data-t="88.3" data-quote="Cảnh 6 · Kết luận: Không có chữ nào hơn chữ nào — dù chọn con đường nào, hãy học bằng cả trái tim nhé!">
+          <span class="chap-time">1:28</span>
+          <span class="chap-label">6. Kết luận · Cả trái tim</span>
+        </button>
+      </div>
+
+      <div class="story-quote" id="storyQuote">
+        <strong>Đang xem:</strong> Cảnh 1 · Mở đầu: Phồn thể tinh xảo như bức tranh ngàn năm, còn Giản thể gọn gàng cho nhịp sống hiện đại.
+      </div>
+    </section>
+
+    <h2 class="sec-title">✨ Những cặp chữ kinh điển giúp nhớ ngay sự khác biệt</h2>
+    <section class="pair-grid">
+      <article class="pair-card">
+        <div class="pair-top">
+          <span class="pair-name">Yêu thương</span>
+          <span class="pair-pinyin">ài · ㄞˋ</span>
+        </div>
+        <div class="char-duo">
+          <div class="char-box trad">
+            <span class="char-tag">Phồn thể</span>
+            <div class="hanzi-tc">愛</div>
+            <div class="stroke-cnt">13 nét</div>
+          </div>
+          <div class="vs-dot">↔</div>
+          <div class="char-box simp">
+            <span class="char-tag">Giản thể</span>
+            <div class="hanzi-sc">爱</div>
+            <div class="stroke-cnt">10 nét</div>
+          </div>
+        </div>
+        <div class="pair-story">Chữ <strong>愛</strong> ôm trọn bộ <strong>心 (Trái tim)</strong> ở giữa. Sang <strong>爱</strong>, bộ Tâm được lược bỏ để nét chữ gọn hơn.</div>
+      </article>
+
+      <article class="pair-card">
+        <div class="pair-top">
+          <span class="pair-name">Người thân</span>
+          <span class="pair-pinyin">qīn · ㄑㄧㄣ</span>
+        </div>
+        <div class="char-duo">
+          <div class="char-box trad">
+            <span class="char-tag">Phồn thể</span>
+            <div class="hanzi-tc">親</div>
+            <div class="stroke-cnt">16 nét</div>
+          </div>
+          <div class="vs-dot">↔</div>
+          <div class="char-box simp">
+            <span class="char-tag">Giản thể</span>
+            <div class="hanzi-sc">亲</div>
+            <div class="stroke-cnt">9 nét</div>
+          </div>
+        </div>
+        <div class="pair-story">Phồn thể có bộ <strong>見 (Gặp gỡ)</strong> bên phải — nhắc rằng người thân là để gặp mặt và ở bên nhau.</div>
+      </article>
+
+      <article class="pair-card">
+        <div class="pair-top">
+          <span class="pair-name">Lắng nghe</span>
+          <span class="pair-pinyin">tīng · ㄊㄧㄥ</span>
+        </div>
+        <div class="char-duo">
+          <div class="char-box trad">
+            <span class="char-tag">Phồn thể</span>
+            <div class="hanzi-tc">聽</div>
+            <div class="stroke-cnt">22 nét</div>
+          </div>
+          <div class="vs-dot">↔</div>
+          <div class="char-box simp">
+            <span class="char-tag">Giản thể</span>
+            <div class="hanzi-sc">听</div>
+            <div class="stroke-cnt">7 nét</div>
+          </div>
+        </div>
+        <div class="pair-story"><strong>聽</strong> hội tụ đủ <strong>耳 (Tai) + 目 (Mắt) + 心 (Tim)</strong>. Giản thể <strong>听</strong> chỉ còn 7 nét cực kỳ nhanh gọn.</div>
+      </article>
+
+      <article class="pair-card">
+        <div class="pair-top">
+          <span class="pair-name">Mở ra</span>
+          <span class="pair-pinyin">kāi · ㄎㄞ</span>
+        </div>
+        <div class="char-duo">
+          <div class="char-box trad">
+            <span class="char-tag">Phồn thể</span>
+            <div class="hanzi-tc">開</div>
+            <div class="stroke-cnt">12 nét</div>
+          </div>
+          <div class="vs-dot">↔</div>
+          <div class="char-box simp">
+            <span class="char-tag">Giản thể</span>
+            <div class="hanzi-sc">开</div>
+            <div class="stroke-cnt">4 nét</div>
+          </div>
+        </div>
+        <div class="pair-story">Phồn thể giữ nguyên khung <strong>門 (Cánh cửa)</strong> đang mở; Giản thể chỉ giữ phần chốt cửa bên trong với 4 nét.</div>
+      </article>
+
+      <article class="pair-card">
+        <div class="pair-top">
+          <span class="pair-name">Bay lên</span>
+          <span class="pair-pinyin">fēi · ㄈㄟ</span>
+        </div>
+        <div class="char-duo">
+          <div class="char-box trad">
+            <span class="char-tag">Phồn thể</span>
+            <div class="hanzi-tc">飛</div>
+            <div class="stroke-cnt">9 nét</div>
+          </div>
+          <div class="vs-dot">↔</div>
+          <div class="char-box simp">
+            <span class="char-tag">Giản thể</span>
+            <div class="hanzi-sc">飞</div>
+            <div class="stroke-cnt">3 nét</div>
+          </div>
+        </div>
+        <div class="pair-story"><strong>飛</strong> như chú chim đang dang cả hai cánh bay vút lên trời; <strong>飞</strong> tinh gọn thành 1 cánh chỉ 3 nét.</div>
+      </article>
+
+      <article class="pair-card">
+        <div class="pair-top">
+          <span class="pair-name">Sợi mì</span>
+          <span class="pair-pinyin">miàn · ㄇㄧㄢˋ</span>
+        </div>
+        <div class="char-duo">
+          <div class="char-box trad">
+            <span class="char-tag">Phồn thể</span>
+            <div class="hanzi-tc">麵</div>
+            <div class="stroke-cnt">20 nét</div>
+          </div>
+          <div class="vs-dot">↔</div>
+          <div class="char-box simp">
+            <span class="char-tag">Giản thể</span>
+            <div class="hanzi-sc">面</div>
+            <div class="stroke-cnt">9 nét</div>
+          </div>
+        </div>
+        <div class="pair-story">Phồn thể có bộ <strong>麥 (Lúa mạch)</strong> nên nhìn là biết mì ăn; Giản thể gộp chung với chữ <strong>面 (khuôn mặt)</strong>.</div>
+      </article>
+    </section>
+
+    <h2 class="sec-title">🧭 Nên chọn học Phồn thể hay Giản thể?</h2>
+    <section class="guide-grid">
+      <div class="guide-box trad-g">
+        <h3>🏮 Chữ Phồn Thể (繁體字)</h3>
+        <ul>
+          <li><strong>Nơi sử dụng:</strong> Đài Loan, Hồng Kông, Ma Cao &amp; nhiều cộng đồng người Hoa hải ngoại.</li>
+          <li><strong>Điểm mạnh:</strong> Giữ nguyên gốc chiết tự và bộ thủ, học rất sâu nghĩa chữ và dễ suy ra chữ Giản thể sau này.</li>
+          <li><strong>Phù hợp:</strong> Học giáo trình <em>Đương Đại (當代中文)</em>, du học/làm việc tại Đài Loan, thi TOCFL.</li>
+        </ul>
+      </div>
+      <div class="guide-box simp-g">
+        <h3>🚀 Chữ Giản Thể (简体字)</h3>
+        <ul>
+          <li><strong>Nơi sử dụng:</strong> Trung Quốc đại lục, Singapore và Malaysia.</li>
+          <li><strong>Điểm mạnh:</strong> Ít nét hơn, viết tay nhanh hơn, dễ làm quen trong giai đoạn đầu.</li>
+          <li><strong>Phù hợp:</strong> Thi HSK, giao thương – du học tại Trung Quốc đại lục hoặc Singapore.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var video = document.getElementById('storyVideo');
+      var btns = Array.prototype.slice.call(document.querySelectorAll('.chap-btn'));
+      var quoteEl = document.getElementById('storyQuote');
+
+      function setActive(idx) {
+        btns.forEach(function (b, i) {
+          b.classList.toggle('active', i === idx);
+        });
+        if (btns[idx] && quoteEl) {
+          quoteEl.innerHTML = '<strong>Đang xem:</strong> ' + btns[idx].getAttribute('data-quote');
+        }
+      }
+
+      btns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          var t = parseFloat(btn.getAttribute('data-t') || '0');
+          setActive(idx);
+          if (video) {
+            video.currentTime = t;
+            video.play().catch(function () {});
+          }
+        });
+      });
+
+      if (video) {
+        video.addEventListener('timeupdate', function () {
+          var cur = video.currentTime || 0;
+          var activeIdx = 0;
+          for (var i = 0; i < btns.length; i++) {
+            var bt = parseFloat(btns[i].getAttribute('data-t') || '0');
+            if (cur + 0.35 >= bt) activeIdx = i;
+          }
+          setActive(activeIdx);
+        });
+      }
+    })();
+  </script>
+<script src="./protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

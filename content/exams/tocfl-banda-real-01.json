@@ -1,0 +1,2966 @@
+{
+  "id": "tocfl-banda-real-01",
+  "title": "Đề Thi Thật TOCFL Band A — Tập 1 (SC-TOP Chính Thức)",
+  "subtitle": "入門基礎級模擬試題 第一冊（中越版）· 100% Tranh gốc & Giọng thu phòng thu Đài Loan",
+  "source": "國家華語測驗推動工作委員會 (SC-TOP · tocfl.edu.tw)",
+  "level": "Band A (A1–A2)",
+  "officialScale": {
+    "maxScore": 80,
+    "a1Pass": {
+      "listening": 41,
+      "reading": 42
+    },
+    "a2Pass": {
+      "listening": 57,
+      "reading": 60
+    },
+    "listeningTable": {
+      "0": 0,
+      "1": 10,
+      "2": 10,
+      "3": 12,
+      "4": 16,
+      "5": 18,
+      "6": 20,
+      "7": 22,
+      "8": 24,
+      "9": 26,
+      "10": 27,
+      "11": 28,
+      "12": 30,
+      "13": 31,
+      "14": 32,
+      "15": 33,
+      "16": 35,
+      "17": 36,
+      "18": 37,
+      "19": 38,
+      "20": 39,
+      "21": 40,
+      "22": 41,
+      "23": 42,
+      "24": 43,
+      "25": 44,
+      "26": 45,
+      "27": 46,
+      "28": 47,
+      "29": 49,
+      "30": 50,
+      "31": 51,
+      "32": 52,
+      "33": 53,
+      "34": 54,
+      "35": 56,
+      "36": 57,
+      "37": 58,
+      "38": 60,
+      "39": 61,
+      "40": 63,
+      "41": 64,
+      "42": 66,
+      "43": 68,
+      "44": 70,
+      "45": 73,
+      "46": 75,
+      "47": 79,
+      "48": 80,
+      "49": 80,
+      "50": 80
+    },
+    "readingTable": {
+      "0": 0,
+      "1": 10,
+      "2": 10,
+      "3": 12,
+      "4": 16,
+      "5": 18,
+      "6": 20,
+      "7": 22,
+      "8": 24,
+      "9": 26,
+      "10": 27,
+      "11": 28,
+      "12": 30,
+      "13": 31,
+      "14": 32,
+      "15": 33,
+      "16": 34,
+      "17": 36,
+      "18": 37,
+      "19": 38,
+      "20": 39,
+      "21": 40,
+      "22": 41,
+      "23": 42,
+      "24": 43,
+      "25": 44,
+      "26": 45,
+      "27": 46,
+      "28": 47,
+      "29": 48,
+      "30": 49,
+      "31": 50,
+      "32": 52,
+      "33": 53,
+      "34": 54,
+      "35": 55,
+      "36": 57,
+      "37": 58,
+      "38": 59,
+      "39": 61,
+      "40": 62,
+      "41": 64,
+      "42": 66,
+      "43": 68,
+      "44": 70,
+      "45": 72,
+      "46": 75,
+      "47": 78,
+      "48": 80,
+      "49": 80,
+      "50": 80
+    }
+  },
+  "durationMinutes": {
+    "full": 120,
+    "listening": 60,
+    "reading": 60
+  },
+  "questions": [
+    {
+      "id": 1,
+      "num": 1,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q01.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q01.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "銀行"
+        },
+        {
+          "label": "B",
+          "reviewText": "教室"
+        },
+        {
+          "label": "C",
+          "reviewText": "郵局"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：他們在哪裡？\n(A) 銀行　(B) 教室　(C) 郵局",
+      "explanation": "Họ đang ở trong phòng học/lớp học (教室) → (B)."
+    },
+    {
+      "id": 2,
+      "num": 2,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q02.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q02.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "窗戶破了"
+        },
+        {
+          "label": "B",
+          "reviewText": "窗戶打開了"
+        },
+        {
+          "label": "C",
+          "reviewText": "窗戶不見了"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：窗戶怎麼了？\n(A) 窗戶破了　(B) 窗戶打開了　(C) 窗戶不見了",
+      "explanation": "Cửa sổ bị vỡ rồi (窗戶破了) → (A)."
+    },
+    {
+      "id": 3,
+      "num": 3,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q03.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q03.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "桌子上有兩本書"
+        },
+        {
+          "label": "B",
+          "reviewText": "桌子上有四本書"
+        },
+        {
+          "label": "C",
+          "reviewText": "桌子上有十本書"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：書桌上有幾本書？\n(A) 桌子上有兩本書　(B) 桌子上有四本書　(C) 桌子上有十本書",
+      "explanation": "Trên bàn có 4 quyển sách (四本書) → (B)."
+    },
+    {
+      "id": 4,
+      "num": 4,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q04.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q04.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "一碗麵"
+        },
+        {
+          "label": "B",
+          "reviewText": "一碗飯"
+        },
+        {
+          "label": "C",
+          "reviewText": "一碗湯"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：圖片裡有什麼？\n(A) 一碗麵　(B) 一碗飯　(C) 一碗湯",
+      "explanation": "Trong tranh là một bát cơm (一碗飯) → (B)."
+    },
+    {
+      "id": 5,
+      "num": 5,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q05.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q05.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "打籃球"
+        },
+        {
+          "label": "B",
+          "reviewText": "打網球"
+        },
+        {
+          "label": "C",
+          "reviewText": "打棒球"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：這個人在做什麼？\n(A) 打籃球　(B) 打網球　(C) 打棒球",
+      "explanation": "Người này đang chơi bóng rổ (打籃球) → (A)."
+    },
+    {
+      "id": 6,
+      "num": 6,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q06.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q06.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "她在哭"
+        },
+        {
+          "label": "B",
+          "reviewText": "她在笑"
+        },
+        {
+          "label": "C",
+          "reviewText": "她在說話"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：這位學生怎麼了？\n(A) 她在哭　(B) 她在笑　(C) 她在說話",
+      "explanation": "Cô học sinh đang khóc (她在哭) → (A)."
+    },
+    {
+      "id": 7,
+      "num": 7,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q07.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q07.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "牆上有花"
+        },
+        {
+          "label": "B",
+          "reviewText": "牆上有窗"
+        },
+        {
+          "label": "C",
+          "reviewText": "牆上有畫"
+        }
+      ],
+      "answer": 2,
+      "transcript": "提問：牆上有什麼？\n(A) 牆上有花　(B) 牆上有窗　(C) 牆上有畫",
+      "explanation": "Trên tường có treo tranh (牆上有畫) → (C)."
+    },
+    {
+      "id": 8,
+      "num": 8,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q08.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q08.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他在餐廳"
+        },
+        {
+          "label": "B",
+          "reviewText": "他在書店"
+        },
+        {
+          "label": "C",
+          "reviewText": "他在辦公室"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：小張在哪裡？\n(A) 他在餐廳　(B) 他在書店　(C) 他在辦公室",
+      "explanation": "Tiểu Trương đang ở trong nhà hàng (在餐廳) → (A)."
+    },
+    {
+      "id": 9,
+      "num": 9,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q09.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q09.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他正在買菜"
+        },
+        {
+          "label": "B",
+          "reviewText": "他正在煮飯"
+        },
+        {
+          "label": "C",
+          "reviewText": "他正在洗衣服"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：這位先生正在做什麼？\n(A) 他正在買菜　(B) 他正在煮飯　(C) 他正在洗衣服",
+      "explanation": "Người đàn ông đang nấu cơm (正在煮飯) → (B)."
+    },
+    {
+      "id": 10,
+      "num": 10,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q10.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q10.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "下雨"
+        },
+        {
+          "label": "B",
+          "reviewText": "下雪"
+        },
+        {
+          "label": "C",
+          "reviewText": "晴天"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：圖片裡的天氣怎麼樣？\n(A) 下雨　(B) 下雪　(C) 晴天",
+      "explanation": "Trời trong tranh đang có tuyết rơi (下雪) → (B)."
+    },
+    {
+      "id": 11,
+      "num": 11,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q11.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q11.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他們正在看電影"
+        },
+        {
+          "label": "B",
+          "reviewText": "他們正在看報紙"
+        },
+        {
+          "label": "C",
+          "reviewText": "他們正在唱歌兒"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：他們正在做什麼？\n(A) 他們正在看電影　(B) 他們正在看報紙　(C) 他們正在唱歌兒",
+      "explanation": "Họ đang xem phim (正在看電影) → (A)."
+    },
+    {
+      "id": 12,
+      "num": 12,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q12.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q12.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他開車"
+        },
+        {
+          "label": "B",
+          "reviewText": "他走路"
+        },
+        {
+          "label": "C",
+          "reviewText": "他騎腳踏車"
+        }
+      ],
+      "answer": 2,
+      "transcript": "提問：王小明怎麼去學校？\n(A) 他開車　(B) 他走路　(C) 他騎腳踏車",
+      "explanation": "Vương Tiểu Minh đi xe đạp đến trường (騎腳踏車) → (C)."
+    },
+    {
+      "id": 13,
+      "num": 13,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q13.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q13.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "幾雙鞋子"
+        },
+        {
+          "label": "B",
+          "reviewText": "幾件衣服"
+        },
+        {
+          "label": "C",
+          "reviewText": "幾雙襪子"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：媽媽買了什麼？\n(A) 幾雙鞋子　(B) 幾件衣服　(C) 幾雙襪子",
+      "explanation": "Mẹ mua mấy đôi giày (幾雙鞋子) → (A)."
+    },
+    {
+      "id": 14,
+      "num": 14,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q14.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q14.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "一本書"
+        },
+        {
+          "label": "B",
+          "reviewText": "一枝筆"
+        },
+        {
+          "label": "C",
+          "reviewText": "一張紙"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：書包旁邊有什麼？\n(A) 一本書　(B) 一枝筆　(C) 一張紙",
+      "explanation": "Bên cạnh cặp sách có một cây bút (一枝筆) → (B)."
+    },
+    {
+      "id": 15,
+      "num": 15,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q15.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q15.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他們用電話上課"
+        },
+        {
+          "label": "B",
+          "reviewText": "他們用電視上課"
+        },
+        {
+          "label": "C",
+          "reviewText": "他們用電腦上課"
+        }
+      ],
+      "answer": 2,
+      "transcript": "提問：學生們怎麼上課？\n(A) 他們用電話上課　(B) 他們用電視上課　(C) 他們用電腦上課",
+      "explanation": "Học sinh dùng máy tính để học (用電腦上課) → (C)."
+    },
+    {
+      "id": 16,
+      "num": 16,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q16.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q16.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "她是警察"
+        },
+        {
+          "label": "B",
+          "reviewText": "她是醫生"
+        },
+        {
+          "label": "C",
+          "reviewText": "她是老師"
+        }
+      ],
+      "answer": 2,
+      "transcript": "提問：月華的工作是什麼？\n(A) 她是警察　(B) 她是醫生　(C) 她是老師",
+      "explanation": "Nguyệt Hoa là giáo viên đứng lớp (她是老師) → (C)."
+    },
+    {
+      "id": 17,
+      "num": 17,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q17.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q17.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他在喝酒"
+        },
+        {
+          "label": "B",
+          "reviewText": "他在喝茶"
+        },
+        {
+          "label": "C",
+          "reviewText": "他在喝咖啡"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：老李在喝什麼？\n(A) 他在喝酒　(B) 他在喝茶　(C) 他在喝咖啡",
+      "explanation": "Ông Lý đang uống rượu (在喝酒) → (A)."
+    },
+    {
+      "id": 18,
+      "num": 18,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q18.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q18.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他正在讀書"
+        },
+        {
+          "label": "B",
+          "reviewText": "他正在寫字"
+        },
+        {
+          "label": "C",
+          "reviewText": "他正在聽音樂"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：大華正在做什麼？\n(A) 他正在讀書　(B) 他正在寫字　(C) 他正在聽音樂",
+      "explanation": "Đại Hoa đang đọc sách/học bài (正在讀書) → (A)."
+    },
+    {
+      "id": 19,
+      "num": 19,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q19.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q19.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他們一樣高"
+        },
+        {
+          "label": "B",
+          "reviewText": "穿短褲的女孩最高"
+        },
+        {
+          "label": "C",
+          "reviewText": "穿長褲的男孩最高"
+        }
+      ],
+      "answer": 2,
+      "transcript": "提問：這三個小孩哪個最高？\n(A) 他們一樣高　(B) 穿短褲的女孩最高　(C) 穿長褲的男孩最高",
+      "explanation": "Cậu bé mặc quần dài cao nhất trong 3 đứa trẻ (穿長褲的男孩最高) → (C)."
+    },
+    {
+      "id": 20,
+      "num": 20,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q20.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q20.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他家裡有爺爺和爸爸"
+        },
+        {
+          "label": "B",
+          "reviewText": "他家裡有奶奶和媽媽"
+        },
+        {
+          "label": "C",
+          "reviewText": "他家裡有媽媽和爸爸"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：小天家裡還有哪些人？\n(A) 他家裡有爺爺和爸爸　(B) 他家裡有奶奶和媽媽　(C) 他家裡有媽媽和爸爸",
+      "explanation": "Trong ảnh gia đình có bà nội và mẹ (奶奶和媽媽) → (B)."
+    },
+    {
+      "id": 21,
+      "num": 21,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q21.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q21.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "西瓜和蘋果"
+        },
+        {
+          "label": "B",
+          "reviewText": "香蕉和西瓜"
+        },
+        {
+          "label": "C",
+          "reviewText": "蘋果和香蕉"
+        }
+      ],
+      "answer": 2,
+      "transcript": "提問：這裡有什麼水果？\n(A) 西瓜和蘋果　(B) 香蕉和西瓜　(C) 蘋果和香蕉",
+      "explanation": "Trong tranh có táo và chuối (蘋果和香蕉) → (C)."
+    },
+    {
+      "id": 22,
+      "num": 22,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q22.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q22.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "筆在電腦前面"
+        },
+        {
+          "label": "B",
+          "reviewText": "筆在紙的下面"
+        },
+        {
+          "label": "C",
+          "reviewText": "筆在桌子上面"
+        }
+      ],
+      "answer": 2,
+      "transcript": "提問：請問，筆在哪兒？\n(A) 筆在電腦前面　(B) 筆在紙的下面　(C) 筆在桌子上面",
+      "explanation": "Cây bút đặt ở trên mặt bàn (筆在桌子上面) → (C)."
+    },
+    {
+      "id": 23,
+      "num": 23,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q23.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q23.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "今天雨很大，風也很大"
+        },
+        {
+          "label": "B",
+          "reviewText": "今天風很大，太陽也很大"
+        },
+        {
+          "label": "C",
+          "reviewText": "今天太陽很大，雨也很大"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：今天天氣怎麼樣？\n(A) 今天雨很大，風也很大　(B) 今天風很大，太陽也很大　(C) 今天太陽很大，雨也很大",
+      "explanation": "Trời vừa mưa to vừa gió lớn (雨很大，風也很大) → (A)."
+    },
+    {
+      "id": 24,
+      "num": 24,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q24.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q24.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "美美買了皮包和包子"
+        },
+        {
+          "label": "B",
+          "reviewText": "美美買了鞋子和皮包"
+        },
+        {
+          "label": "C",
+          "reviewText": "美美買了包子和鞋子"
+        }
+      ],
+      "answer": 1,
+      "transcript": "提問：美美買了什麼？\n(A) 美美買了皮包和包子　(B) 美美買了鞋子和皮包　(C) 美美買了包子和鞋子",
+      "explanation": "Mỹ Mỹ mua giày và túi xách (鞋子和皮包) → (B)."
+    },
+    {
+      "id": 25,
+      "num": 25,
+      "section": "listening",
+      "part": 1,
+      "partTitle": "第一部分：看圖回答（Phần 1: Nhìn 1 tranh nghe 3 đáp án）",
+      "type": "single_image_audio",
+      "audio": "./content/exams/real01/audio/q25.mp3",
+      "maxPlays": 2,
+      "image": "./content/exams/real01/img/ls_q25.jpg",
+      "prompt": "Nghe câu hỏi và 3 đáp án (A)(B)(C) trong băng (phát 2 lần) rồi chọn đáp án đúng với bức tranh:",
+      "options": [
+        {
+          "label": "A",
+          "reviewText": "他正在醫院看病"
+        },
+        {
+          "label": "B",
+          "reviewText": "他正在網路掛號"
+        },
+        {
+          "label": "C",
+          "reviewText": "他正在藥房拿藥"
+        }
+      ],
+      "answer": 0,
+      "transcript": "提問：小明正在做什麼？\n(A) 他正在醫院看病　(B) 他正在網路掛號　(C) 他正在藥房拿藥",
+      "explanation": "Tiểu Minh đang khám bệnh ở bệnh viện (在醫院看病) → (A)."
+    },
+    {
+      "id": 26,
+      "num": 26,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q26.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q26_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q26_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q26_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：老師，我們這次旅行要帶什麼？\n女：那裡很冷，帶件外套吧！",
+      "explanation": "Ở đó rất lạnh, nên mang theo một chiếc áo khoác (帶件外套) → hình (C)."
+    },
+    {
+      "id": 27,
+      "num": 27,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q27.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q27_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q27_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q27_c.jpg"
+        }
+      ],
+      "answer": 0,
+      "transcript": "男：我們去唱歌，好嗎？\n女：我牙齒好痛，我不想去。",
+      "explanation": "Cô ấy bị đau răng (牙齒好痛) nên không muốn đi → hình (A)."
+    },
+    {
+      "id": 28,
+      "num": 28,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q28.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q28_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q28_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q28_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "transcript": "男：你覺得桌子放在哪兒比較好呢？\n女：放在窗戶前面吧！那兒比較亮。",
+      "explanation": "Đặt bàn ở trước cửa sổ cho sáng (放在窗戶前面) → hình (B)."
+    },
+    {
+      "id": 29,
+      "num": 29,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q29.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q29_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q29_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q29_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：這個週末，你想去哪兒玩？\n女：天氣那麼熱，我想去海邊走走。",
+      "explanation": "Trời nóng nên muốn ra bờ biển đi dạo (去海邊走走) → hình (C)."
+    },
+    {
+      "id": 30,
+      "num": 30,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q30.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q30_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q30_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q30_c.jpg"
+        }
+      ],
+      "answer": 0,
+      "transcript": "女：昨天阿姨拿來的那件衣服怎麼樣？\n男：太小了。",
+      "explanation": "Chiếc áo dì mang tới quá nhỏ/chật (太小了) → hình (A)."
+    },
+    {
+      "id": 31,
+      "num": 31,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q31.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q31_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q31_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q31_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：王小美長得怎麼樣？\n女：她的頭髮長長的，戴眼鏡。",
+      "explanation": "Vương Tiểu Mỹ tóc dài và đeo kính (頭髮長長的，戴眼鏡) → hình (C)."
+    },
+    {
+      "id": 32,
+      "num": 32,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q32.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q32_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q32_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q32_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "transcript": "男：請問火車站怎麼走？\n女：你一直往前走，車站在你的右邊。",
+      "explanation": "Đi thẳng về phía trước, nhà ga nằm bên tay phải (一直往前走，在右邊) → hình (B)."
+    },
+    {
+      "id": 33,
+      "num": 33,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q33.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q33_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q33_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q33_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：您好，現在買兩個漢堡，就送牛奶，請問您要點什麼呢？\n女：我要兩個漢堡，還有，我要冰牛奶喔，謝謝！",
+      "explanation": "Gọi 2 chiếc hamburger và sữa tươi đá (兩個漢堡 + 冰牛奶) → hình (C)."
+    },
+    {
+      "id": 34,
+      "num": 34,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q34.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q34_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q34_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q34_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "transcript": "男：新年快到了，你打算做什麼？\n女：我要去公園聽音樂會，一起來吧！",
+      "explanation": "Định ra công viên nghe hòa nhạc (去公園聽音樂會) → hình (B)."
+    },
+    {
+      "id": 35,
+      "num": 35,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q35.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q35_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q35_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q35_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：小姐，這件衣服是九百元，請問您還要買別的東西嗎？\n女：嗯，還有我手上這一件。",
+      "explanation": "Mua thêm chiếc áo đang cầm trên tay (共 2 件衣服) → hình (C)."
+    },
+    {
+      "id": 36,
+      "num": 36,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q36.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q36_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q36_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q36_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：咦？你怎麼在醫院呢？\n女：我妹妹生了一個兒子，我來看他們。",
+      "explanation": "Em gái mới sinh con trai nên vào bệnh viện thăm (妹妹生了一個兒子) → hình (C)."
+    },
+    {
+      "id": 37,
+      "num": 37,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q37.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q37_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q37_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q37_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "transcript": "男：聽說上個月你跟你的家人一起去旅行？\n女：不，我是自己一個人去的。",
+      "explanation": "Không phải đi cùng gia đình mà đi du lịch một mình (自己一個人去的) → hình (B)."
+    },
+    {
+      "id": 38,
+      "num": 38,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q38.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q38_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q38_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q38_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：我的朋友這個週末要來找我，我可以帶他們去哪裡玩呢？\n女：你可以帶他們到棒球場，坐 240 號公車很快就到了。",
+      "explanation": "Đi xe buýt số 240 tới sân bóng chày (棒球場 / 240 號公車) → hình (C)."
+    },
+    {
+      "id": 39,
+      "num": 39,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q39.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q39_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q39_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q39_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "transcript": "男：我要去機場，請問應該怎麼去？\n女：你可以坐地鐵，前面就有地鐵站。",
+      "explanation": "Đi tàu điện ngầm ra sân bay, phía trước có trạm tàu điện ngầm (坐地鐵) → hình (B)."
+    },
+    {
+      "id": 40,
+      "num": 40,
+      "section": "listening",
+      "part": 2,
+      "partTitle": "第二部分：問答理解（Phần 2: Hỏi đáp ngắn · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q40.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q40_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q40_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q40_c.jpg"
+        }
+      ],
+      "answer": 0,
+      "transcript": "男：這件外套要五百元嗎？\n女：沒那麼貴。",
+      "explanation": "Không đắt đến 500 tệ (giá thấp hơn 500 tệ) → hình (A)."
+    },
+    {
+      "id": 41,
+      "num": 41,
+      "section": "listening",
+      "part": 3,
+      "partTitle": "第三部分：對話理解（Phần 3: Hội thoại dài · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q41.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q41_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q41_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q41_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：這件褲子有大一點兒的嗎？\n女：黑色 40 號，好嗎？\n男：好，我可以試試嗎？\n女：可以，請到這裡來。\n提問：請問他們現在在哪裡？",
+      "explanation": "Hỏi cỡ quần lớn hơn và xin thử đồ → họ đang ở cửa hàng quần áo (服裝店) → hình (C)."
+    },
+    {
+      "id": 42,
+      "num": 42,
+      "section": "listening",
+      "part": 3,
+      "partTitle": "第三部分：對話理解（Phần 3: Hội thoại dài · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q42.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q42_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q42_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q42_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "transcript": "男：你好，我想找王老師上課用的書，請問這本書圖書館有嗎？\n女：等一下，我上網看看。這本書兩個禮拜以前已經被借走了。\n男：那怎麼辦？我還可以去哪裡借這本書？\n女：我想你現在只能去學校的書店買了。\n提問：請問這位小姐認為男同學應該去哪裡找書？",
+      "explanation": "Sách ở thư viện đã bị mượn hết nên nhân viên khuyên sang hiệu sách trường mua (去學校的書店買) → hình (B)."
+    },
+    {
+      "id": 43,
+      "num": 43,
+      "section": "listening",
+      "part": 3,
+      "partTitle": "第三部分：對話理解（Phần 3: Hội thoại dài · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q43.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q43_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q43_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q43_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：您好，請問有什麼事嗎？\n女：你好，這張紙上寫著現在學游泳，比較便宜。\n男：是的，星期一到星期五的早上比較便宜。但是晚上來學，就和平常一樣了。\n女：我知道了，我可以白天來上課。\n提問：請問什麼時候學游泳比較便宜？",
+      "explanation": "Học bơi buổi sáng từ thứ Hai đến thứ Sáu sẽ rẻ hơn (星期一到星期五的早上) → hình (C)."
+    },
+    {
+      "id": 44,
+      "num": 44,
+      "section": "listening",
+      "part": 3,
+      "partTitle": "第三部分：對話理解（Phần 3: Hội thoại dài · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q44.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q44_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q44_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q44_c.jpg"
+        }
+      ],
+      "answer": 0,
+      "transcript": "男：老師，明天我們在哪裡上課？\n女：明天我們要上網，所以要去電腦教室上課。\n男：電腦教室怎麼走？\n女：電腦教室就在圖書館樓上。\n提問：請問電腦教室在哪裡？",
+      "explanation": "Phòng máy tính nằm ở tầng trên của thư viện (在圖書館樓上) → hình (A)."
+    },
+    {
+      "id": 45,
+      "num": 45,
+      "section": "listening",
+      "part": 3,
+      "partTitle": "第三部分：對話理解（Phần 3: Hội thoại dài · 3 hình）",
+      "type": "triple_image",
+      "audio": "./content/exams/real01/audio/q45.mp3",
+      "maxPlays": 2,
+      "prompt": "Nghe đoạn hội thoại (phát 2 lần) và chọn bức tranh phù hợp nhất:",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/ls_q45_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/ls_q45_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/ls_q45_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：請問十點二十分的火車開了嗎？\n女：現在都二十五分了，早就開了。\n男：幾點還有車？\n女：二十分鐘以後就有車了。\n提問：請問這位先生可以坐什麼時候的火車？",
+      "explanation": "Hiện tại là 10:25, 20 phút nữa mới có chuyến tiếp theo → 10:45 → hình (C)."
+    },
+    {
+      "id": 46,
+      "num": 46,
+      "section": "listening",
+      "part": 4,
+      "partTitle": "第四部分：對話（Phần 4: Hội thoại · 4 đáp án chữ · CHỈ NGHE 1 LẦN）",
+      "type": "text_options_once",
+      "audio": "./content/exams/real01/audio/q46.mp3",
+      "maxPlays": 1,
+      "prompt": "Nghe đoạn hội thoại và câu hỏi (chuẩn thi thật chỉ phát 1 lần) rồi chọn đáp án đúng:",
+      "options": [
+        {
+          "label": "A",
+          "text": "她要兒子再找找"
+        },
+        {
+          "label": "B",
+          "text": "課本不在書桌上"
+        },
+        {
+          "label": "C",
+          "text": "她把課本收起來了"
+        },
+        {
+          "label": "D",
+          "text": "書桌上放了本字典"
+        }
+      ],
+      "answer": 0,
+      "transcript": "男：媽，你看見我的課本嗎？\n女：書桌那裡沒有嗎？\n男：找過了，都沒有。等一下就要上課了，真糟糕。\n女：不是放在書桌上，就是跟字典放在一起，你去看看。\n提問：這位太太的意思是什麼？",
+      "explanation": "Người mẹ bảo nếu không trên bàn thì để cùng từ điển, bảo con ra tìm lại xem (你去看看) → (A)."
+    },
+    {
+      "id": 47,
+      "num": 47,
+      "section": "listening",
+      "part": 4,
+      "partTitle": "第四部分：對話（Phần 4: Hội thoại · 4 đáp án chữ · CHỈ NGHE 1 LẦN）",
+      "type": "text_options_once",
+      "audio": "./content/exams/real01/audio/q47.mp3",
+      "maxPlays": 1,
+      "prompt": "Nghe đoạn hội thoại và câu hỏi (chuẩn thi thật chỉ phát 1 lần) rồi chọn đáp án đúng:",
+      "options": [
+        {
+          "label": "A",
+          "text": "這裡很吵"
+        },
+        {
+          "label": "B",
+          "text": "這裡人不多"
+        },
+        {
+          "label": "C",
+          "text": "這裡的環境很好"
+        },
+        {
+          "label": "D",
+          "text": "這裡的風景很美"
+        }
+      ],
+      "answer": 0,
+      "transcript": "男：好久沒來這裡了，變了好多喔。\n女：以前這裡是漂亮的風景，現在這裡到處都是人。\n男：人多不好嗎？\n女：我喜歡安靜的環境。\n提問：這位小姐最後的意思是什麼？",
+      "explanation": "Cô nói giờ khắp nơi toàn người còn cô thích yên tĩnh → ngụ ý nơi này rất ồn ào → (A) 這裡很吵."
+    },
+    {
+      "id": 48,
+      "num": 48,
+      "section": "listening",
+      "part": 4,
+      "partTitle": "第四部分：對話（Phần 4: Hội thoại · 4 đáp án chữ · CHỈ NGHE 1 LẦN）",
+      "type": "text_options_once",
+      "audio": "./content/exams/real01/audio/q48.mp3",
+      "maxPlays": 1,
+      "prompt": "Nghe đoạn hội thoại và câu hỏi (chuẩn thi thật chỉ phát 1 lần) rồi chọn đáp án đúng:",
+      "options": [
+        {
+          "label": "A",
+          "text": "穿褲子比較好看"
+        },
+        {
+          "label": "B",
+          "text": "這些裙子太小了"
+        },
+        {
+          "label": "C",
+          "text": "她不喜歡穿裙子了"
+        },
+        {
+          "label": "D",
+          "text": "穿裙子時不方便照顧小孩"
+        }
+      ],
+      "answer": 3,
+      "transcript": "男：為什麼我買給妳的裙子，妳一件都沒穿過？\n女：如果是在生小孩以前，我應該都會穿。\n男：妳又沒變胖，現在穿也一樣好看啊！\n女：穿褲子比較方便照顧小孩。\n提問：這位小姐的意思是什麼？",
+      "explanation": "Cô giải thích mặc quần tiện chăm con hơn → mặc váy bất tiện khi chăm con → (D)."
+    },
+    {
+      "id": 49,
+      "num": 49,
+      "section": "listening",
+      "part": 4,
+      "partTitle": "第四部分：對話（Phần 4: Hội thoại · 4 đáp án chữ · CHỈ NGHE 1 LẦN）",
+      "type": "text_options_once",
+      "audio": "./content/exams/real01/audio/q49.mp3",
+      "maxPlays": 1,
+      "prompt": "Nghe đoạn hội thoại và câu hỏi (chuẩn thi thật chỉ phát 1 lần) rồi chọn đáp án đúng:",
+      "options": [
+        {
+          "label": "A",
+          "text": "讓她休息一個月"
+        },
+        {
+          "label": "B",
+          "text": "讓她的工作少一點"
+        },
+        {
+          "label": "C",
+          "text": "兩星期後，可以休息幾天"
+        },
+        {
+          "label": "D",
+          "text": "一個月後，讓她離開公司"
+        }
+      ],
+      "answer": 0,
+      "transcript": "男：請進，有什麼事嗎？\n女：老闆，我最近總是覺得很累、很不舒服。我想請假。\n男：妳想請多久呢？\n女：如果可以的話，我想請一個月；但是如果不行，兩個星期也可以。\n提問：這位小姐希望老闆答應她什麼事？",
+      "explanation": "Cô mong muốn được xin nghỉ phép 1 tháng nếu được (如果可以的話，我想請一個月) → (A)."
+    },
+    {
+      "id": 50,
+      "num": 50,
+      "section": "listening",
+      "part": 4,
+      "partTitle": "第四部分：對話（Phần 4: Hội thoại · 4 đáp án chữ · CHỈ NGHE 1 LẦN）",
+      "type": "text_options_once",
+      "audio": "./content/exams/real01/audio/q50.mp3",
+      "maxPlays": 1,
+      "prompt": "Nghe đoạn hội thoại và câu hỏi (chuẩn thi thật chỉ phát 1 lần) rồi chọn đáp án đúng:",
+      "options": [
+        {
+          "label": "A",
+          "text": "沒收到衣服"
+        },
+        {
+          "label": "B",
+          "text": "沒錢吃東西"
+        },
+        {
+          "label": "C",
+          "text": "沒錢買衣服"
+        },
+        {
+          "label": "D",
+          "text": "請母親寄衣服"
+        }
+      ],
+      "answer": 2,
+      "transcript": "男：喂，媽，請寄一些錢給我，我要買衣服。\n女：衣服不是都帶去了嗎？為什麼還要買？\n男：我變胖了，那些衣服都穿不下了。\n女：你才去念了半年的書就變胖了，我想那裡的東西一定很好吃。\n提問：這個兒子打電話跟母親說什麼？",
+      "explanation": "Con trai gọi điện xin mẹ gửi tiền để mua quần áo mới vì bị tăng cân → (C) 沒錢買衣服."
+    },
+    {
+      "id": 51,
+      "num": 1,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "桌子上放著三種水果。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q01_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q01_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q01_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Trên bàn đặt 3 loại trái cây (三種水果) → hình (B)."
+    },
+    {
+      "id": 52,
+      "num": 2,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "老王正畫著小天的臉。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q02_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q02_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q02_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Ông Vương đang vẽ khuôn mặt Tiểu Thiên (畫著小天的臉) → hình (B)."
+    },
+    {
+      "id": 53,
+      "num": 3,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "他的房間很乾淨。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q03_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q03_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q03_c.jpg"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Phòng của anh ấy rất sạch sẽ gọn gàng (房間很乾淨) → hình (A)."
+    },
+    {
+      "id": 54,
+      "num": 4,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "王小明把李天華三個字寫在紙上。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q04_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q04_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q04_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Vương Tiểu Minh viết 3 chữ 「李天華」 lên giấy → hình (C)."
+    },
+    {
+      "id": 55,
+      "num": 5,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "志明什麼球都玩，但是最喜歡玩足球。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q05_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q05_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q05_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Chí Minh chơi mọi môn bóng nhưng thích bóng đá nhất (最喜歡玩足球) → hình (B)."
+    },
+    {
+      "id": 56,
+      "num": 6,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "小心！你杯子裡的水快要滿了！",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q06_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q06_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q06_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Cẩn thận! Nước trong cốc sắp đầy rồi (水快要滿了) → hình (C)."
+    },
+    {
+      "id": 57,
+      "num": 7,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "過了前面的路口，再往前走一會兒就到醫院了。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q07_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q07_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q07_c.jpg"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Qua ngã tư phía trước, đi thẳng thêm một lúc là tới bệnh viện → hình (A)."
+    },
+    {
+      "id": 58,
+      "num": 8,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "我平常都六點起床，可是今天晚了半小時。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q08_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q08_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q08_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Bình thường dậy lúc 6:00, hôm nay muộn nửa tiếng → 6:30 → hình (C)."
+    },
+    {
+      "id": 59,
+      "num": 9,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "張先生開車的時候喜歡聽音樂。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q09_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q09_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q09_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Ông Trương thích nghe nhạc khi lái xe (開車的時候喜歡聽音樂) → hình (C)."
+    },
+    {
+      "id": 60,
+      "num": 10,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "這幾天晚上的風好大。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q10_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q10_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q10_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Mấy tối nay gió thổi rất mạnh (晚上的風好大) → hình (B)."
+    },
+    {
+      "id": 61,
+      "num": 11,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "妹妹看完信以後，心情很愉快。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q11_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q11_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q11_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Em gái đọc xong thư tâm trạng rất vui vẻ (看完信心情很愉快) → hình (B)."
+    },
+    {
+      "id": 62,
+      "num": 12,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "我們全家下個月就要搬到院子裡有大樹的房子住了。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q12_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q12_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q12_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Cả nhà sắp chuyển tới ngôi nhà có cây to trong sân (院子裡有大樹) → hình (B)."
+    },
+    {
+      "id": 63,
+      "num": 13,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "因為媽媽怕高，所以沒和爸爸一起爬過山。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q13_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q13_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q13_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Mẹ sợ độ cao nên chưa từng leo núi cùng bố → hình (C)."
+    },
+    {
+      "id": 64,
+      "num": 14,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "他們約好下課以後，先在學校門口見面，再一起去打球。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q14_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q14_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q14_c.jpg"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Hẹn sau giờ học gặp ở cổng trường rồi cùng đi chơi bóng → hình (C)."
+    },
+    {
+      "id": 65,
+      "num": 15,
+      "section": "reading",
+      "part": 1,
+      "partTitle": "第一部分：單句理解（Phần 1: Đọc câu chọn tranh）",
+      "type": "sentence_triple_image",
+      "prompt": "小美和朋友想到百貨公司買帽子，可是最後只買了點心就離開了。",
+      "options": [
+        {
+          "label": "A",
+          "image": "./content/exams/real01/img/rd_q15_a.jpg"
+        },
+        {
+          "label": "B",
+          "image": "./content/exams/real01/img/rd_q15_b.jpg"
+        },
+        {
+          "label": "C",
+          "image": "./content/exams/real01/img/rd_q15_c.jpg"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Định đi trung tâm thương mại mua mũ nhưng cuối cùng chỉ mua đồ ăn vặt/bánh ngọt → hình (B)."
+    },
+    {
+      "id": 66,
+      "num": 16,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q16.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "小狗正追著小貓。"
+        },
+        {
+          "label": "B",
+          "text": "屋子裡面什麼都沒有。"
+        },
+        {
+          "label": "C",
+          "text": "幾隻小鳥停在屋子上面。"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Có mấy chú chim đậu trên nóc nhà (幾隻小鳥停在屋子上面) → (C)."
+    },
+    {
+      "id": 67,
+      "num": 17,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q17.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "這裡有樹和一間房子。"
+        },
+        {
+          "label": "B",
+          "text": "房子的前面停了幾輛車。"
+        },
+        {
+          "label": "C",
+          "text": "有一些人站在房子旁邊。"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Trong tranh có cây cối và một ngôi nhà (有樹和一間房子) → (A)."
+    },
+    {
+      "id": 68,
+      "num": 18,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q18.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "她正在休息。"
+        },
+        {
+          "label": "B",
+          "text": "她在床上睡覺。"
+        },
+        {
+          "label": "C",
+          "text": "她正寫著作業。"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Cô ấy đang ngồi nghỉ ngơi (她正在休息) → (A)."
+    },
+    {
+      "id": 69,
+      "num": 19,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q19.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "短頭髮的小姐在喝酒。"
+        },
+        {
+          "label": "B",
+          "text": "長頭髮的小姐穿裙子。"
+        },
+        {
+          "label": "C",
+          "text": "穿裙子的小姐拿著皮包。"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Cô gái tóc dài đang mặc váy (長頭髮的小姐穿裙子) → (B)."
+    },
+    {
+      "id": 70,
+      "num": 20,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q20.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "小吃店九點以前休息。"
+        },
+        {
+          "label": "B",
+          "text": "小吃店十二點開始休息。"
+        },
+        {
+          "label": "C",
+          "text": "十二點以後可以去小吃店吃飯。"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Quán ăn mở cửa từ 12 giờ trở đi → sau 12 giờ có thể đến ăn → (C)."
+    },
+    {
+      "id": 71,
+      "num": 21,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q21.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "一天吃三粒。"
+        },
+        {
+          "label": "B",
+          "text": "三天吃一次。"
+        },
+        {
+          "label": "C",
+          "text": "先吃飯再吃藥。"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Hướng dẫn túi thuốc ghi uống sau khi ăn cơm (飯後 = 先吃飯再吃藥) → (C)."
+    },
+    {
+      "id": 72,
+      "num": 22,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q22.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "中午以後買票比較貴。"
+        },
+        {
+          "label": "B",
+          "text": "上午買兩張票要 500 元。"
+        },
+        {
+          "label": "C",
+          "text": "想看電影要中午以後才行。"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Bảng giá vé chiếu phim cho thấy vé sau buổi trưa đắt hơn buổi sáng → (A)."
+    },
+    {
+      "id": 73,
+      "num": 23,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q23.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "教室的門是關著的。"
+        },
+        {
+          "label": "B",
+          "text": "這位老師今天穿裙子。"
+        },
+        {
+          "label": "C",
+          "text": "這位老師的頭髮短短的。"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Cô giáo trong tranh hôm nay mặc váy (這位老師今天穿裙子) → (B)."
+    },
+    {
+      "id": 74,
+      "num": 24,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q24.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "他們現在正在上課。"
+        },
+        {
+          "label": "B",
+          "text": "他們從學校走出來。"
+        },
+        {
+          "label": "C",
+          "text": "男孩走在女孩的前面。"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Trong tranh cậu bé đi phía trước cô bé (男孩走在女孩的前面) → (C)."
+    },
+    {
+      "id": 75,
+      "num": 25,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q25.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "這家餐廳不賣飲料。"
+        },
+        {
+          "label": "B",
+          "text": "餐廳裡一個人都沒有。"
+        },
+        {
+          "label": "C",
+          "text": "這位女客人買了兩杯果汁。"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Vị khách nữ mua hai cốc nước ép (買了兩杯果汁) → (C)."
+    },
+    {
+      "id": 76,
+      "num": 26,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q26.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "小美下午三點多才到旅館。"
+        },
+        {
+          "label": "B",
+          "text": "在這兒住一晚要兩百多塊。"
+        },
+        {
+          "label": "C",
+          "text": "小美帶了好幾件大的行李。"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Biển giá phòng ghi hơn 200 tệ một đêm (住一晚要兩百多塊) → (B)."
+    },
+    {
+      "id": 77,
+      "num": 27,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q27.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "那位男生正在賣麵包。"
+        },
+        {
+          "label": "B",
+          "text": "等車的小姐拿著一袋水果。"
+        },
+        {
+          "label": "C",
+          "text": "有一位小姐在等七十六號公車。"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Cô gái đang đứng đợi xe cầm một túi trái cây (拿著一袋水果) → (B)."
+    },
+    {
+      "id": 78,
+      "num": 28,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q28.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "王小姐買了三雙鞋子。"
+        },
+        {
+          "label": "B",
+          "text": "這家店只賣鞋子和襪子。"
+        },
+        {
+          "label": "C",
+          "text": "這家店也賣褲子和皮包。"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Trong cửa hàng có bày bán cả quần và túi xách (也賣褲子和皮包) → (C)."
+    },
+    {
+      "id": 79,
+      "num": 29,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q29.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "李天明教台北人英文。"
+        },
+        {
+          "label": "B",
+          "text": "李天明要找外國人學英文。"
+        },
+        {
+          "label": "C",
+          "text": "李天明覺得學中文很便宜。"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Thông báo trao đổi ngôn ngữ: Lý Thiên Minh muốn tìm người nước ngoài để học tiếng Anh → (B)."
+    },
+    {
+      "id": 80,
+      "num": 30,
+      "section": "reading",
+      "part": 2,
+      "partTitle": "第二部分：看圖釋義（Phần 2: Xem tranh / thông báo chọn câu đúng）",
+      "type": "single_image_text",
+      "image": "./content/exams/real01/img/rd_q30.jpg",
+      "prompt": "Căn cứ vào bức tranh / thông báo bên trên, chọn câu miêu tả đúng nhất:",
+      "options": [
+        {
+          "label": "A",
+          "text": "兩個人一起去，就有紅茶可以喝。"
+        },
+        {
+          "label": "B",
+          "text": "一個人不到兩萬就可以去韓國旅行。"
+        },
+        {
+          "label": "C",
+          "text": "三個人一起去的話，一共可以少給 1000 元。"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Tờ rơi tour Hàn Quốc ghi giá 1 người dưới 20.000 Đài tệ → (B)."
+    },
+    {
+      "id": 81,
+      "num": 31,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g1.jpg",
+      "groupNote": "題組一（第 31–35 題）：請看上方小女孩看書吃麵情境圖作答",
+      "prompt": "______著眼鏡的小女孩在看書。",
+      "options": [
+        {
+          "label": "A",
+          "text": "穿"
+        },
+        {
+          "label": "B",
+          "text": "帶"
+        },
+        {
+          "label": "C",
+          "text": "戴"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Đeo kính dùng động từ 戴 (dài): 戴著眼鏡 → (C)."
+    },
+    {
+      "id": 82,
+      "num": 32,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g1.jpg",
+      "groupNote": "題組一（第 31–35 題）：請看上方小女孩看書吃麵情境圖作答",
+      "prompt": "她一邊看書，一邊______筷子吃麵。",
+      "options": [
+        {
+          "label": "A",
+          "text": "帶"
+        },
+        {
+          "label": "B",
+          "text": "用"
+        },
+        {
+          "label": "C",
+          "text": "找"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Dùng đũa ăn mì (用筷子吃麵) → (B) 用."
+    },
+    {
+      "id": 83,
+      "num": 33,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g1.jpg",
+      "groupNote": "題組一（第 31–35 題）：請看上方小女孩看書吃麵情境圖作答",
+      "prompt": "那個小女孩______有一隻狗。",
+      "options": [
+        {
+          "label": "A",
+          "text": "旁邊"
+        },
+        {
+          "label": "B",
+          "text": "前邊"
+        },
+        {
+          "label": "C",
+          "text": "後邊"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Chú chó nằm ở bên cạnh cô bé (旁邊) → (A)."
+    },
+    {
+      "id": 84,
+      "num": 34,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g1.jpg",
+      "groupNote": "題組一（第 31–35 題）：請看上方小女孩看書吃麵情境圖作答",
+      "prompt": "那隻狗______睡覺。",
+      "options": [
+        {
+          "label": "A",
+          "text": "在"
+        },
+        {
+          "label": "B",
+          "text": "要"
+        },
+        {
+          "label": "C",
+          "text": "是"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Đang ngủ dùng phó từ tiếp diễn 在 (在睡覺) → (A)."
+    },
+    {
+      "id": 85,
+      "num": 35,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g1.jpg",
+      "groupNote": "題組一（第 31–35 題）：請看上方小女孩看書吃麵情境圖作答",
+      "prompt": "小女孩______小狗是好朋友。",
+      "options": [
+        {
+          "label": "A",
+          "text": "有"
+        },
+        {
+          "label": "B",
+          "text": "跟"
+        },
+        {
+          "label": "C",
+          "text": "一起"
+        }
+      ],
+      "answer": 1,
+      "explanation": "A 跟 B 是好朋友 (Cô bé và chú chó là bạn tốt) → (B) 跟."
+    },
+    {
+      "id": 86,
+      "num": 36,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g2.jpg",
+      "groupNote": "題組二（第 36–40 題）：請看上方小女孩慶生情境圖作答",
+      "prompt": "九月五日是小女孩的______。",
+      "options": [
+        {
+          "label": "A",
+          "text": "生活"
+        },
+        {
+          "label": "B",
+          "text": "生日"
+        },
+        {
+          "label": "C",
+          "text": "星期日"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Ngày 5/9 là sinh nhật của cô bé (生日) → (B)."
+    },
+    {
+      "id": 87,
+      "num": 37,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g2.jpg",
+      "groupNote": "題組二（第 36–40 題）：請看上方小女孩慶生情境圖作答",
+      "prompt": "大家都______她慶祝。",
+      "options": [
+        {
+          "label": "A",
+          "text": "幫"
+        },
+        {
+          "label": "B",
+          "text": "讓"
+        },
+        {
+          "label": "C",
+          "text": "對"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Cấu trúc 幫 + ai + 慶祝 (tổ chức chúc mừng cho ai) → (A) 幫."
+    },
+    {
+      "id": 88,
+      "num": 38,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g2.jpg",
+      "groupNote": "題組二（第 36–40 題）：請看上方小女孩慶生情境圖作答",
+      "prompt": "她______到很多禮物。",
+      "options": [
+        {
+          "label": "A",
+          "text": "收"
+        },
+        {
+          "label": "B",
+          "text": "寄"
+        },
+        {
+          "label": "C",
+          "text": "借"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Nhận được rất nhiều quà (收到很多禮物) → (A) 收."
+    },
+    {
+      "id": 89,
+      "num": 39,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g2.jpg",
+      "groupNote": "題組二（第 36–40 題）：請看上方小女孩慶生情境圖作答",
+      "prompt": "所以，她今天非常______。",
+      "options": [
+        {
+          "label": "A",
+          "text": "熱鬧"
+        },
+        {
+          "label": "B",
+          "text": "舒服"
+        },
+        {
+          "label": "C",
+          "text": "高興"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Cô bé hôm nay vô cùng vui mừng (非常高興) → (C)."
+    },
+    {
+      "id": 90,
+      "num": 40,
+      "section": "reading",
+      "part": 3,
+      "partTitle": "第三部分：選詞填空（Phần 3: Xem tranh tình huống điền từ）",
+      "type": "scene_cloze",
+      "image": "./content/exams/real01/img/rd_p3_g2.jpg",
+      "groupNote": "題組二（第 36–40 題）：請看上方小女孩慶生情境圖作答",
+      "prompt": "她希望明年能______德國去玩。",
+      "options": [
+        {
+          "label": "A",
+          "text": "到"
+        },
+        {
+          "label": "B",
+          "text": "去"
+        },
+        {
+          "label": "C",
+          "text": "來"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Cấu trúc 到 + địa điểm + 去玩 (đến Đức chơi) → (A) 到."
+    },
+    {
+      "id": 91,
+      "num": 41,
+      "section": "reading",
+      "part": 4,
+      "partTitle": "第四部分：完成段落（Phần 4: 配合題 — Điền đoạn văn từ bảng A–F）",
+      "type": "paragraph_matching",
+      "passage": "昨天晚上我覺得很不舒服， （41） ，所以很早就睡覺了。今天早上起來， （42） 。我去看病，醫生說我感冒了，給了我一些藥， （43） 要多休息，多喝水，才會快點好。這幾天的天氣一會兒熱，一會兒冷， （44） 。我要 （45） ，不要再感冒了。",
+      "blankNum": 41,
+      "matchGroup": "rd1_p4_41_45",
+      "prompt": "Chọn cụm từ thích hợp từ bảng (A)–(F) cho chỗ trống （41） (mỗi đáp án chỉ dùng 1 lần):",
+      "options": [
+        {
+          "label": "A",
+          "text": "還告訴我"
+        },
+        {
+          "label": "B",
+          "text": "頭有點兒痛"
+        },
+        {
+          "label": "C",
+          "text": "很容易生病"
+        },
+        {
+          "label": "D",
+          "text": "覺得很舒服"
+        },
+        {
+          "label": "E",
+          "text": "更不舒服了"
+        },
+        {
+          "label": "F",
+          "text": "多注意自己的身體"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Tối qua thấy không khỏe, đầu hơi đau nên đi ngủ sớm → (B) 頭有點兒痛."
+    },
+    {
+      "id": 92,
+      "num": 42,
+      "section": "reading",
+      "part": 4,
+      "partTitle": "第四部分：完成段落（Phần 4: 配合題 — Điền đoạn văn từ bảng A–F）",
+      "type": "paragraph_matching",
+      "passage": "昨天晚上我覺得很不舒服， （41） ，所以很早就睡覺了。今天早上起來， （42） 。我去看病，醫生說我感冒了，給了我一些藥， （43） 要多休息，多喝水，才會快點好。這幾天的天氣一會兒熱，一會兒冷， （44） 。我要 （45） ，不要再感冒了。",
+      "blankNum": 42,
+      "matchGroup": "rd1_p4_41_45",
+      "prompt": "Chọn cụm từ thích hợp từ bảng (A)–(F) cho chỗ trống （42） (mỗi đáp án chỉ dùng 1 lần):",
+      "options": [
+        {
+          "label": "A",
+          "text": "還告訴我"
+        },
+        {
+          "label": "B",
+          "text": "頭有點兒痛"
+        },
+        {
+          "label": "C",
+          "text": "很容易生病"
+        },
+        {
+          "label": "D",
+          "text": "覺得很舒服"
+        },
+        {
+          "label": "E",
+          "text": "更不舒服了"
+        },
+        {
+          "label": "F",
+          "text": "多注意自己的身體"
+        }
+      ],
+      "answer": 4,
+      "explanation": "Sáng nay thức dậy thấy khó chịu hơn nữa nên đi khám → (E) 更不舒服了."
+    },
+    {
+      "id": 93,
+      "num": 43,
+      "section": "reading",
+      "part": 4,
+      "partTitle": "第四部分：完成段落（Phần 4: 配合題 — Điền đoạn văn từ bảng A–F）",
+      "type": "paragraph_matching",
+      "passage": "昨天晚上我覺得很不舒服， （41） ，所以很早就睡覺了。今天早上起來， （42） 。我去看病，醫生說我感冒了，給了我一些藥， （43） 要多休息，多喝水，才會快點好。這幾天的天氣一會兒熱，一會兒冷， （44） 。我要 （45） ，不要再感冒了。",
+      "blankNum": 43,
+      "matchGroup": "rd1_p4_41_45",
+      "prompt": "Chọn cụm từ thích hợp từ bảng (A)–(F) cho chỗ trống （43） (mỗi đáp án chỉ dùng 1 lần):",
+      "options": [
+        {
+          "label": "A",
+          "text": "還告訴我"
+        },
+        {
+          "label": "B",
+          "text": "頭有點兒痛"
+        },
+        {
+          "label": "C",
+          "text": "很容易生病"
+        },
+        {
+          "label": "D",
+          "text": "覺得很舒服"
+        },
+        {
+          "label": "E",
+          "text": "更不舒服了"
+        },
+        {
+          "label": "F",
+          "text": "多注意自己的身體"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Bác sĩ kê thuốc và còn dặn tôi phải nghỉ ngơi nhiều, uống nhiều nước → (A) 還告訴我."
+    },
+    {
+      "id": 94,
+      "num": 44,
+      "section": "reading",
+      "part": 4,
+      "partTitle": "第四部分：完成段落（Phần 4: 配合題 — Điền đoạn văn từ bảng A–F）",
+      "type": "paragraph_matching",
+      "passage": "昨天晚上我覺得很不舒服， （41） ，所以很早就睡覺了。今天早上起來， （42） 。我去看病，醫生說我感冒了，給了我一些藥， （43） 要多休息，多喝水，才會快點好。這幾天的天氣一會兒熱，一會兒冷， （44） 。我要 （45） ，不要再感冒了。",
+      "blankNum": 44,
+      "matchGroup": "rd1_p4_41_45",
+      "prompt": "Chọn cụm từ thích hợp từ bảng (A)–(F) cho chỗ trống （44） (mỗi đáp án chỉ dùng 1 lần):",
+      "options": [
+        {
+          "label": "A",
+          "text": "還告訴我"
+        },
+        {
+          "label": "B",
+          "text": "頭有點兒痛"
+        },
+        {
+          "label": "C",
+          "text": "很容易生病"
+        },
+        {
+          "label": "D",
+          "text": "覺得很舒服"
+        },
+        {
+          "label": "E",
+          "text": "更不舒服了"
+        },
+        {
+          "label": "F",
+          "text": "多注意自己的身體"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Thời tiết mấy hôm nay lúc nóng lúc lạnh rất dễ bị ốm → (C) 很容易生病."
+    },
+    {
+      "id": 95,
+      "num": 45,
+      "section": "reading",
+      "part": 4,
+      "partTitle": "第四部分：完成段落（Phần 4: 配合題 — Điền đoạn văn từ bảng A–F）",
+      "type": "paragraph_matching",
+      "passage": "昨天晚上我覺得很不舒服， （41） ，所以很早就睡覺了。今天早上起來， （42） 。我去看病，醫生說我感冒了，給了我一些藥， （43） 要多休息，多喝水，才會快點好。這幾天的天氣一會兒熱，一會兒冷， （44） 。我要 （45） ，不要再感冒了。",
+      "blankNum": 45,
+      "matchGroup": "rd1_p4_41_45",
+      "prompt": "Chọn cụm từ thích hợp từ bảng (A)–(F) cho chỗ trống （45） (mỗi đáp án chỉ dùng 1 lần):",
+      "options": [
+        {
+          "label": "A",
+          "text": "還告訴我"
+        },
+        {
+          "label": "B",
+          "text": "頭有點兒痛"
+        },
+        {
+          "label": "C",
+          "text": "很容易生病"
+        },
+        {
+          "label": "D",
+          "text": "覺得很舒服"
+        },
+        {
+          "label": "E",
+          "text": "更不舒服了"
+        },
+        {
+          "label": "F",
+          "text": "多注意自己的身體"
+        }
+      ],
+      "answer": 5,
+      "explanation": "Tôi phải chú ý sức khỏe bản thân hơn để không bị cảm nữa → (F) 多注意自己的身體."
+    },
+    {
+      "id": 96,
+      "num": 46,
+      "section": "reading",
+      "part": 5,
+      "partTitle": "第五部分：閱讀理解（Phần 5: Đọc hiểu đoạn văn · 4 lựa chọn）",
+      "type": "passage_mcq",
+      "passageTitle": "短文 （一）",
+      "passage": "曾有一項調查發現，很多員工生病的時候不敢請假，因為他們擔心老闆會不高興，覺得他們沒有責任感。有人認為，員工會這麼想是公司的責任。一個好的公司應該能照顧員工，而不是讓他們拿健康去換錢。因此，讓員工有幸福感，應該是未來企業努力的方向。",
+      "prompt": "這篇文章說了什麼內容？",
+      "options": [
+        {
+          "label": "A",
+          "text": "老闆應該給員工多一點兒假"
+        },
+        {
+          "label": "B",
+          "text": "常關心別人的人更有責任感"
+        },
+        {
+          "label": "C",
+          "text": "對公司有意見要勇敢說出來"
+        },
+        {
+          "label": "D",
+          "text": "照顧身體比認真工作更重要"
+        }
+      ],
+      "answer": 3,
+      "explanation": "Đoạn văn nhấn mạnh công ty tốt phải chăm lo cho nhân viên, không để họ đánh đổi sức khỏe lấy tiền → (D) 照顧身體比認真工作更重要."
+    },
+    {
+      "id": 97,
+      "num": 47,
+      "section": "reading",
+      "part": 5,
+      "partTitle": "第五部分：閱讀理解（Phần 5: Đọc hiểu đoạn văn · 4 lựa chọn）",
+      "type": "passage_mcq",
+      "passageTitle": "短文 （二）",
+      "passage": "如果你每天都覺得身體很累，有一份報告或許可以告訴你原因。這份報告提到了下面幾種可能：不愛運動、水喝得不夠多、總是把事情想得太壞、不吃早餐、吃太多沒營養的食物等。以上幾點，只要簡單思考一下自己符合了幾項，再試著做出一些改變，想讓自己更健康一點也不難。",
+      "prompt": "在改善健康方面，下面哪一個是作者的建議？",
+      "options": [
+        {
+          "label": "A",
+          "text": "要培養運動的好習慣"
+        },
+        {
+          "label": "B",
+          "text": "想要吃什麼就吃什麼"
+        },
+        {
+          "label": "C",
+          "text": "平常應該多做點好事"
+        },
+        {
+          "label": "D",
+          "text": "吃早餐以後不要喝水"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Báo cáo liệt kê nguyên nhân gây mệt mỏi gồm lười vận động (不愛運動) → lời khuyên cải thiện sức khỏe là tạo thói quen vận động → (A)."
+    },
+    {
+      "id": 98,
+      "num": 48,
+      "section": "reading",
+      "part": 5,
+      "partTitle": "第五部分：閱讀理解（Phần 5: Đọc hiểu đoạn văn · 4 lựa chọn）",
+      "type": "passage_mcq",
+      "passageTitle": "短文 （三）",
+      "passage": "從前有一個地方很久都不下雨，人們不管怎麼求雨都沒有用。有一次，他們從很遠的地方，請來一位有智慧的老人，希望他可以幫幫忙。老人在附近走了走、看了看，然後告訴他們，請蓋一間小屋，讓他住進去三天，三天當中，他任何人都不見。結果，三天後真的下雨了。大家都問他是怎麼做到的，他只回答，只要自己的心安靜了，外面就安靜了，所以下雨了。",
+      "prompt": "這個故事告訴了我們什麼事？",
+      "options": [
+        {
+          "label": "A",
+          "text": "先照顧自己，才能幫助別人"
+        },
+        {
+          "label": "B",
+          "text": "想改變環境，就先改變心情"
+        },
+        {
+          "label": "C",
+          "text": "年輕人應該要學會尊敬老人"
+        },
+        {
+          "label": "D",
+          "text": "聰明的人知道什麼時候下雨"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Cụ già nói 「只要自己的心安靜了，外面就安靜了」 → muốn thay đổi hoàn cảnh bên ngoài thì trước tiên hãy thay đổi tâm trạng của mình → (B)."
+    },
+    {
+      "id": 99,
+      "num": 49,
+      "section": "reading",
+      "part": 5,
+      "partTitle": "第五部分：閱讀理解（Phần 5: Đọc hiểu đoạn văn · 4 lựa chọn）",
+      "type": "passage_mcq",
+      "passageTitle": "短文 （四）",
+      "passage": "說到錢，每個人對它的想法、使用方式和重視程度都不一樣。有人說：「錢是沒有性格的，它在誰的手上就像誰」。這句話說得很有道理，人們因為對錢的看法不同，而選擇不同的生活方式。比方說，有的人喜歡看到銀行裡的數字不斷增加，所以每天努力工作，很少花錢；有的人覺得錢只要夠用就好，不必太在意工作，因為「自己的時間」，也是一種看不到的「錢」。",
+      "prompt": "這段話說了下面哪件事？",
+      "options": [
+        {
+          "label": "A",
+          "text": "錢比什麼都重要"
+        },
+        {
+          "label": "B",
+          "text": "錢可以解決所有事情"
+        },
+        {
+          "label": "C",
+          "text": "人人有自己對錢的看法"
+        },
+        {
+          "label": "D",
+          "text": "錢得放在銀行裡才有價值"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Ngay câu mở đầu và toàn đoạn phân tích mỗi người đều có quan điểm và cách sử dụng tiền bạc khác nhau → (C) 人人有自己對錢的看法."
+    },
+    {
+      "id": 100,
+      "num": 50,
+      "section": "reading",
+      "part": 5,
+      "partTitle": "第五部分：閱讀理解（Phần 5: Đọc hiểu đoạn văn · 4 lựa chọn）",
+      "type": "passage_mcq",
+      "passageTitle": "短文 （五）",
+      "passage": "以前，電影院的門口常常出現一個牌子，要觀眾別帶外面買的食物進去，如果想吃東西，只能買電影院裡賣的食物。後來，新聞說，觀眾其實可以拒絕配合這些電影院的規矩。說到這個問題，我認為，電影院的要求不是沒有道理，因為電影結束以後，他們還得打掃那些垃圾。其次，如果有人帶了一些有奇怪味道的食物進電影院，也很容易影響其他看電影的人。",
+      "prompt": "作者對在電影院裡吃東西的行為怎麼看？",
+      "options": [
+        {
+          "label": "A",
+          "text": "應該要避免吃有特別味道的東西"
+        },
+        {
+          "label": "B",
+          "text": "覺得吃什麼東西都是個人的自由"
+        },
+        {
+          "label": "C",
+          "text": "認為電影院的要求沒有任何道理"
+        },
+        {
+          "label": "D",
+          "text": "看電影的人都有責任要打掃垃圾"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Tác giả cho rằng quy định rạp phim có lý do và nếu mang đồ ăn có mùi lạ (奇怪味道的食物) sẽ ảnh hưởng người khác → nên tránh ăn đồ có mùi đặc biệt → (A)."
+    }
+  ]
+}

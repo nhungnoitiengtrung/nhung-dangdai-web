@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nhung nói tiếng trung · Đương Đại 2 — Ôn tập Bài 9–12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --pink: #E11D48;
+      --pink-btn: #F43F5E;
+      --pink-soft: #FFF1F5;
+      --pink-border: #FBCFE8;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --mint: #0D9488;
+      --mint-soft: #E6FBF6;
+      --mint-border: #99F6E4;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --sky-border: #7DD3FC;
+      --ink: #3B272B;
+      --muted: #7B6368;
+      --paper: #FFFBFD;
+      --shadow: 0 18px 46px rgba(225, 29, 72, 0.11), 0 4px 14px rgba(59, 39, 43, 0.05);
+      --shadow-sm: 0 5px 14px rgba(225, 29, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 212, 224, 0.72) 0, transparent 36%),
+        radial-gradient(circle at 92% 16%, rgba(204, 244, 238, 0.65) 0, transparent 32%),
+        radial-gradient(circle at 85% 88%, rgba(254, 240, 199, 0.72) 0, transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(253, 226, 236, 0.7) 0, transparent 35%),
+        #FFF7FA;
+    }
+
+    .zh { font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif; }
+
+    /* === FULL-VIEWPORT WIDE SHELL === */
+    .deck-shell {
+      height: 100dvh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 8px 14px 8px;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* === BOOK 1 STYLE CUTE TOOLBAR === */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 12px 5px 8px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-name { font-size: 12.5px; font-weight: 800; color: var(--pink); white-space: nowrap; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .tools-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Cute Book 1 jelly pill buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 2px 0 rgba(244, 63, 94, 0.12);
+      transition: transform 0.12s, background 0.15s;
+    }
+    .pill-btn:hover { transform: translateY(-1px); background: var(--pink-soft); }
+    .pill-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .pill-btn.soft-amber { background: #FFFBEB; border-color: var(--amber-border); color: #92400E; }
+    .pill-btn.soft-amber.active { background: #F59E0B; color: #fff; border-color: #D97706; }
+    .pill-btn.soft-mint { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .pill-btn.soft-mint.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .pill-btn.soft-sky { background: var(--sky-soft); border-color: var(--sky-border); color: #0369A1; }
+    .pill-btn.clock-pill {
+      background: var(--pink-soft);
+      border-color: var(--pink-border);
+      color: var(--pink);
+      font-variant-numeric: tabular-nums;
+      cursor: default;
+    }
+
+    .swatch-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 999px;
+      padding: 3px 6px;
+      background: #fff;
+    }
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    .swatch.active { box-shadow: 0 0 0 2px #3B272B; transform: scale(1.1); }
+
+    /* === WIDE SLIDE STAGE (fills almost entire viewport!) === */
+    .stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 1680px;
+      height: 100%;
+      /* Signature Book 1 cute pink graph-paper grid! */
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(244, 114, 152, 0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 114, 152, 0.085) 1px, transparent 1px);
+      background-size: 28px 28px;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px 26px 22px;
+      display: none;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      animation: slideFade 0.24s ease;
+    }
+    .slide.active { display: flex; }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-watermark {
+      position: absolute;
+      right: 18px;
+      bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.6;
+      pointer-events: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .slide-watermark img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-border);
+      object-fit: cover;
+    }
+
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .slide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      white-space: nowrap;
+    }
+    .badge.mint { background: var(--mint-soft); color: #0F766E; border-color: var(--mint-border); }
+    .badge.amber { background: var(--amber-soft); color: #92400E; border-color: var(--amber-border); }
+    .slide-title {
+      font-size: clamp(17px, 1.55vw, 23px);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* === BOOK 1 AUDIO BAR (Seek + Time + Speed!) === */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF6F9;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .audio-bar .ab-play {
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-play:hover { background: #BE123C; }
+    .audio-bar .ab-sec {
+      border: 1.5px solid var(--pink-border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-bar .ab-sec:hover { background: var(--pink-soft); }
+    .audio-seek-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 130px;
+    }
+    .audio-seek {
+      width: 110px;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+    .audio-time {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* === BOTTOM NAV BAR === */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(190, 18, 60, 0.25);
+    }
+    .nav-btn.secondary {
+      background: var(--pink-soft);
+      color: var(--pink);
+      border: 1.5px solid var(--pink-border);
+      box-shadow: none;
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .progress-area { flex: 1; display: flex; align-items: center; gap: 12px; max-width: 680px; }
+    .progress-track { flex: 1; height: 9px; background: #FCE7F3; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #F43F5E, #FBBF24, #2DD4BF); border-radius: 999px; transition: width .22s ease; }
+    .slide-counter { font-size: 12.5px; font-weight: 800; color: var(--pink); min-width: 62px; text-align: center; }
+
+    /* === COVER SLIDE (WIDE, CUTE, BOOK 1 VIBES) === */
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      height: 100%;
+      align-items: center;
+      padding: 0 12px;
+    }
+    .cover-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .cover-brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 16px 5px 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cover-brand-badge img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--amber-border); object-fit: cover; }
+    .cover-brand-badge span { font-size: 15px; font-weight: 800; color: var(--pink); }
+    .cover-zh { font-size: clamp(38px, 4.4vw, 60px); font-weight: 900; line-height: 1.15; color: var(--ink); }
+    .cover-zh span { color: var(--pink); }
+    .cover-py { font-size: clamp(16px, 1.4vw, 21px); font-weight: 700; color: var(--pink); }
+    .cover-vi { font-size: clamp(15px, 1.3vw, 19px); font-weight: 700; color: var(--muted); }
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .goal-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      color: var(--ink);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+    .cover-art-card {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 5px solid #fff;
+      box-shadow: 0 18px 40px rgba(225, 29, 72, 0.16);
+      width: 100%;
+      aspect-ratio: 16/10;
+    }
+    .cover-art-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .art-sticker {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255,255,255,0.93);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    /* === ROADMAP === */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      align-content: center;
+    }
+    .rm-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .rm-card:hover { transform: translateY(-3px); border-color: var(--pink); background: var(--pink-soft); }
+    .rm-top { display: flex; align-items: center; justify-content: space-between; }
+    .rm-icon { font-size: 32px; }
+    .rm-title { font-size: 17px; font-weight: 800; color: var(--ink); }
+    .rm-desc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+    /* === SPLIT 2 COLUMNS === */
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+      align-items: stretch;
+    }
+    .split-2.art-left { grid-template-columns: 0.92fr 1.08fr; }
+
+    .dlg-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      justify-content: center;
+      min-height: 0;
+    }
+    .dlg-row {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 13px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .dlg-row:hover { background: var(--pink-soft); border-color: var(--pink); transform: translateX(3px); }
+    .sp-badge { font-size: 11.5px; font-weight: 800; text-align: center; padding: 5px 6px; border-radius: 11px; }
+    .sp-luren { background: var(--mint-soft); color: #0F766E; border: 1.5px solid var(--mint-border); }
+    .sp-antong { background: var(--amber-soft); color: #92400E; border: 1.5px solid var(--amber-border); }
+    .dlg-zh { font-size: clamp(15px, 1.3vw, 19px); font-weight: 800; color: var(--ink); }
+    .dlg-py { font-size: 12px; color: var(--pink); font-weight: 700; }
+    .dlg-vi { font-size: 12px; color: var(--muted); }
+    .mini-play { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--pink-border); background: var(--pink-soft); color: var(--pink); font-size: 12px; cursor: pointer; }
+
+    .map-card, .art-frame {
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .map-card { border-color: var(--mint-border); }
+    .art-frame img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; border-radius: 16px; display: block; }
+    .art-caption { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--pink-soft); border-radius: 13px; padding: 8px 12px; line-height: 1.4; }
+
+    /* === BOOK 1 STYLE VOCAB CARDS (🔊 Nghe + ✍️ Nét động!) === */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+    .v-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 5px 14px rgba(244, 114, 152, 0.08);
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .v-card:hover { transform: translateY(-2px); border-color: var(--pink); }
+    .v-card.special { background: #FFFDF2; border-color: var(--amber-border); }
+    .v-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .v-zh { font-size: clamp(28px, 2.5vw, 38px); font-weight: 900; color: var(--ink); line-height: 1.15; }
+    .v-pos {
+      background: var(--amber-soft);
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .v-py { font-size: 14px; font-weight: 800; color: var(--pink); }
+    .v-meaning { font-size: 13.5px; font-weight: 600; color: #544045; line-height: 1.35; }
+    .v-btns { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+    .v-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--pink-border);
+      background: var(--pink-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.13s;
+    }
+    .v-action:hover { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .v-action.stroke { background: #FFF8E1; border-color: var(--amber-border); color: #92400E; }
+    .v-action.stroke:hover { background: #F59E0B; color: #fff; border-color: #D97706; }
+
+    /* === READING === */
+    .read-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 20px 24px;
+    }
+    .read-zh { font-size: clamp(19px, 1.7vw, 25px); line-height: 1.85; font-weight: 700; color: var(--ink); }
+    .read-zh kw { background: var(--amber-soft); border-bottom: 3px solid #F59E0B; border-radius: 7px; padding: 0 4px; cursor: pointer; }
+    .read-zh kw:hover { background: var(--pink-soft); border-bottom-color: var(--pink); }
+    .read-vi { font-size: 14.5px; line-height: 1.55; color: #544045; background: var(--pink-soft); border-radius: 15px; padding: 12px 16px; }
+
+    /* === GRAMMAR & TRANSLATION DRILLS === */
+    .g-formula {
+      background: linear-gradient(90deg, var(--pink-soft), var(--amber-soft));
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 18px;
+      font-size: clamp(15px, 1.35vw, 19px);
+      font-weight: 800;
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .g-tip {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint-border);
+      border-radius: 15px;
+      padding: 10px 15px;
+      font-size: 13px;
+      color: #0F766E;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .g-ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; flex: 1; align-content: center; }
+    .g-ex-card {
+      background: #fff;
+      border: 2px solid #FDE2EC;
+      border-radius: 18px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .g-ex-card:hover { border-color: var(--mint); background: var(--mint-soft); }
+    .g-ex-zh { font-size: clamp(17px, 1.5vw, 22px); font-weight: 800; color: var(--ink); }
+    .g-ex-py { font-size: 12.5px; color: var(--pink); font-weight: 700; }
+    .g-ex-vi { font-size: 13px; color: var(--muted); }
+
+    .drill-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+    .drill-card {
+      background: #fff;
+      border: 2px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+    .drill-card.done { border-color: var(--mint); background: var(--mint-soft); }
+    .drill-q { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .drill-input {
+      width: 100%;
+      border: 2px solid #F5D0DF;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: 'Noto Serif TC', 'Be Vietnam Pro', serif;
+      font-size: 16px;
+      outline: none;
+    }
+    .drill-input:focus { border-color: var(--pink); }
+    .drill-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .d-btn { border: 1.5px solid var(--pink-border); background: #fff; color: var(--ink); font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .d-btn.ans { background: var(--mint-soft); border-color: var(--mint-border); color: #0F766E; }
+    .d-btn.hint { background: var(--amber-soft); border-color: var(--amber-border); color: #92400E; }
+    .d-box { font-size: 12px; border-radius: 10px; padding: 6px 10px; background: #fff; border: 1.5px dashed var(--mint-border); display: none; }
+    .d-box.show { display: block; }
+    .d-box .zh { font-size: 15.5px; font-weight: 800; color: var(--mint); }
+
+    /* === ACTIVITIES, QUIZ, CULTURE === */
+    .act-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; flex: 1; }
+    .act-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+    .act-card h4 { font-size: 16px; font-weight: 800; color: var(--pink); }
+    .act-card p { font-size: 13.5px; color: #544045; line-height: 1.5; }
+
+    .quiz-stack { display: grid; grid-template-rows: repeat(3, 1fr); gap: 11px; flex: 1; min-height: 0; }
+    .q-card { background: #fff; border: 2px solid var(--pink-border); border-radius: 18px; padding: 11px 16px; display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+    .q-text { font-size: 14.5px; font-weight: 800; }
+    .q-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .q-opt { text-align: left; border: 1.5px solid #F3CFD9; background: #FFFBFD; border-radius: 11px; padding: 7px 12px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .q-opt.correct { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+    .q-opt.wrong { background: #FFE4E6; border-color: var(--pink); color: #9F1239; }
+    .q-exp { font-size: 11.5px; color: #0F766E; font-weight: 700; display: none; }
+    .q-exp.show { display: block; }
+
+    .addr-stack { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+    .addr-step { display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--mint-border); border-radius: 16px; padding: 10px 14px; }
+    .addr-chip { font-family: 'Noto Serif TC', serif; font-size: 19px; font-weight: 900; background: var(--mint); color: #fff; border-radius: 11px; padding: 5px 12px; min-width: 90px; text-align: center; }
+    .addr-info { font-size: 13.5px; color: var(--ink); }
+
+    .end-wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+    .end-logo { width: 124px; height: 124px; border-radius: 50%; border: 4px solid var(--pink-border); box-shadow: var(--shadow); object-fit: cover; background: #fff; }
+    .stat-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .stat-pill { background: var(--amber-soft); border: 2px solid var(--amber-border); border-radius: 16px; padding: 10px 20px; font-size: 14.5px; font-weight: 800; color: #92400E; }
+
+    /* === VISIBILITY TOGGLES === */
+    body.hide-py .py-txt { display: none !important; }
+    body.hide-vi .vi-txt { display: none !important; }
+    body:not(.show-simp) .simp-txt { display: none !important; }
+
+    /* === DRAWING CANVAS OVERLAY (✏️ Bút vẽ) === */
+    #drawCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #drawCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+
+    /* === FLOATING TIMER (⏱️) === */
+    #timerWidget {
+      position: fixed;
+      right: 22px;
+      top: 72px;
+      z-index: 55;
+      background: #fff;
+      border: 2.5px solid var(--amber-border);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 215px;
+    }
+    #timerWidget.show { display: flex; }
+    #timerDisp { font-size: 32px; font-weight: 900; color: var(--pink); font-variant-numeric: tabular-nums; }
+
+    /* === MODALS (Quick Stroke, Overview, Board, Picker) === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 39, 43, 0.42);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 85vh;
+      background: #fff;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+      overflow: hidden;
+    }
+    .modal-card.compact { max-width: 460px; align-items: center; text-align: center; }
+
+    .tianzige {
+      width: 236px;
+      height: 236px;
+      border: 3px solid var(--pink-border);
+      border-radius: 18px;
+      background:
+        linear-gradient(to right, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, rgba(244,114,152,0.35) 49.5%, rgba(244,114,152,0.35) 50.5%, transparent 50.5%),
+        #FFFBFD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .char-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .char-tab {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--pink-border);
+      background: #fff;
+      cursor: pointer;
+    }
+    .char-tab.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+
+    .overview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; overflow-y: auto; }
+    .ov-item { border: 1.5px solid var(--pink-border); background: #fff; border-radius: 13px; padding: 9px 11px; cursor: pointer; text-align: left; font-family: inherit; }
+    .ov-item:hover, .ov-item.current { background: var(--pink-soft); border-color: var(--pink); }
+    .ov-num { font-size: 10.5px; font-weight: 800; color: var(--pink); }
+    .ov-title { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+
+    #kw-pop {
+      position: fixed;
+      z-index: 90;
+      background: #fff;
+      border: 2px solid var(--pink);
+      border-radius: 14px;
+      padding: 9px 13px;
+      box-shadow: 0 12px 26px rgba(225,29,72,.2);
+      display: none;
+      max-width: 240px;
+    }
+    #kw-pop .kw-t { font-family: 'Noto Serif TC', serif; font-size: 20px; font-weight: 900; }
+    #kw-pop .kw-p { color: var(--pink); font-weight: 800; font-size: 12.5px; }
+    #kw-pop .kw-m { color: var(--muted); font-size: 12px; }
+
+    #nhung-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%);
+      background: #3B272B;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    #nhung-toast.show { opacity: 1; }
+
+
+    .read-py {
+      font-size: clamp(13.5px, 1.15vw, 16px);
+      line-height: 1.65;
+      color: var(--pink);
+      font-weight: 600;
+      background: #FFF6F9;
+      border-left: 4px solid var(--pink);
+      border-radius: 0 12px 12px 0;
+      padding: 9px 14px;
+    }
+    .v-en {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 1px;
+    }
+    .v-ex-box {
+      margin-top: 8px;
+      background: #FFF6F9;
+      border: 1.5px dashed var(--pink-border);
+      border-radius: 13px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .v-ex-box:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+    }
+    .v-ex-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .v-ex-zh {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .v-note-pill {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F766E;
+      background: var(--mint-soft);
+      border: 1px solid var(--mint-border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      line-height: 1.35;
+    }
+    /* === RESPONSIVE ADAPTIVE (TABLET & PHONE!) === */
+    @media (max-width: 1024px) {
+      .vocab-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; overflow-y: auto; padding-right: 2px; }
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); overflow-y: auto; }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 780px) {
+      .deck-shell { padding: 6px; gap: 6px; }
+      .slide { padding: 14px 14px 20px; border-radius: 20px; overflow-y: auto; }
+      .cover-grid, .split-2, .split-2.art-left, .g-ex-grid, .drill-grid, .act-grid, .roadmap-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .audio-bar { width: 100%; flex-wrap: wrap; border-radius: 16px; justify-content: space-between; }
+      .audio-seek-wrap { flex: 1; min-width: 110px; }
+      .audio-seek { width: 100%; }
+      .cover-zh { font-size: 32px; }
+      .pill-btn { font-size: 11px; padding: 4px 9px; }
+      .brand-sub { display: none; }
+      .q-opts { grid-template-columns: 1fr; }
+    }
+  
+    /* === REVIEW DECK COMPLETE STYLES (v7.97) === */
+    :root {
+      --primary: var(--pink);
+      --primary-dark: #BE123C;
+      --card: #FFFFFF;
+      --border: var(--pink-border);
+      --font-zh: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+    body.hide-py .py-el { display: none !important; }
+    body.hide-vi .vi-el { display: none !important; }
+
+    .slide { overflow-y: auto; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: linear-gradient(135deg, #FFE4EE, #FEF3C7);
+      border: 1.5px solid #FBCFE8; color: var(--primary-dark);
+      font-size: 12px; font-weight: 800; width: fit-content;
+    }
+    .s-head { margin-bottom: 8px; flex-shrink: 0; }
+    .s-title { font-size: clamp(18px, 1.6vw, 24px); font-weight: 900; color: var(--ink); margin: 4px 0 2px; line-height: 1.25; }
+    .s-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    /* Cover */
+    .cover-slide { justify-content: center; }
+    .cover-zh { font-family: var(--font-zh); font-size: clamp(28px, 3vw, 44px); font-weight: 900; color: var(--ink); margin: 8px 0 4px; line-height: 1.2; }
+    .cover-py { font-size: clamp(14px, 1.2vw, 18px); font-weight: 800; color: var(--pink); margin-bottom: 6px; }
+    .cover-vi { font-size: clamp(14px, 1.15vw, 17px); font-weight: 700; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
+    .cover-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .ctag {
+      background: #FFF1F5; border: 1.5px solid #FBCFE8; color: var(--primary-dark);
+      padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
+    .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .cover-right { display: flex; align-items: center; justify-content: center; min-width: 0; }
+    .btn-primary {
+      background: linear-gradient(135deg, #F43F5E, #E11D48); color: #fff;
+      border: none; border-radius: 999px; padding: 10px 20px;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.25); transition: transform .15s, box-shadow .15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(225, 29, 72, 0.32); }
+    .btn-soft {
+      background: #FFF; color: var(--ink); border: 1.8px solid var(--pink-border);
+      border-radius: 999px; padding: 9px 16px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; transition: all .15s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-soft:hover { background: var(--pink-soft); border-color: var(--pink); color: var(--pink); }
+
+    /* Roadmap */
+    .roadmap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; flex: 1; align-content: center; }
+    .rm-card {
+      background: #fff; border: 2px solid var(--pink-border); border-radius: 18px;
+      padding: 18px 16px; cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform .16s, border-color .16s, box-shadow .16s;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .rm-card:hover { transform: translateY(-3px); border-color: var(--pink); box-shadow: 0 10px 24px rgba(225, 29, 72, 0.14); }
+    .rm-icon { font-size: 28px; }
+    .rm-t { font-size: 16px; font-weight: 900; color: var(--ink); }
+    .rm-d { font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+
+    /* Vocab */
+    .rev-vocab-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+
+    /* Grammar */
+    .rev-gram-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+    .rev-gram-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 16px;
+      padding: 11px 14px; box-shadow: 0 4px 12px rgba(255, 107, 157, .07);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .rev-gram-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .rev-gram-tag {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #FFE4EE, #FFF1C9); color: var(--primary-dark);
+      font-weight: 900; font-size: 13px; border: 1.5px solid #FBCFE8;
+    }
+    .rev-gram-formula {
+      font-family: var(--font-zh); font-size: 13px; font-weight: 800; color: #0F766E;
+      background: #ECFEFF; border: 1px dashed #67E8F9; border-radius: 10px; padding: 4px 9px;
+    }
+    .rev-gram-ex { font-family: var(--font-zh); font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .rev-gram-ex:hover { color: var(--primary-dark); }
+    .rev-gram-py { font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .rev-gram-vi { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .rev-trap {
+      font-size: 12px; font-weight: 700; color: #9A3412; background: #FFF7ED;
+      border-left: 3.5px solid #FB923C; border-radius: 8px; padding: 4px 8px; margin-top: 2px;
+    }
+
+    /* Drills */
+    .drill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 8px; }
+    .drill-card {
+      background: #fff; border: 2px solid var(--pink-border); border-radius: 16px;
+      padding: 12px 14px; cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: border-color .15s, background .15s; display: flex; flex-direction: column; gap: 6px;
+    }
+    .drill-card:hover { border-color: var(--pink); }
+    .drill-card.done { border-color: var(--mint-border); background: #F6FFFD; }
+    .drill-q { font-size: 14.5px; font-weight: 800; color: var(--ink); display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+    .drill-num {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      min-width: 24px; height: 24px; border-radius: 999px;
+      background: var(--pink-soft); color: var(--pink); font-size: 12px; font-weight: 900; border: 1.5px solid var(--pink-border);
+    }
+    .drill-hint { font-size: 12.5px; font-weight: 600; color: var(--amber); background: var(--amber-soft); border-radius: 8px; padding: 4px 9px; width: fit-content; }
+    .drill-ans { display: none; margin-top: 4px; padding-top: 7px; border-top: 1.5px dashed var(--mint-border); }
+    .drill-ans.show { display: block; }
+    .da-zh { font-family: var(--font-zh); font-size: 16px; font-weight: 800; color: #047857; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .da-py { font-size: 12.5px; font-weight: 700; color: var(--pink); margin-top: 2px; }
+
+    /* Mini speak button */
+    .mini-speak {
+      background: var(--pink-soft); color: var(--pink); border: 1.5px solid var(--pink-border);
+      border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; flex-shrink: 0; transition: all .15s;
+    }
+    .mini-speak:hover { background: var(--pink); color: #fff; }
+
+    /* Reading */
+    .reading-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 15px 18px; box-shadow: 0 6px 18px rgba(255, 107, 157, .07);
+    }
+    .rev-qa-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+    .rev-qa-item { background: #FFFDF7; border: 1.5px solid #FDE68A; border-radius: 12px; padding: 9px 12px; }
+    .rev-qa-q { font-family: var(--font-zh); font-size: 14.5px; font-weight: 800; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .rev-qa-a { display: none; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #FCD34D; font-family: var(--font-zh); font-size: 14px; font-weight: 700; color: #047857; }
+    .rev-qa-a.show { display: block; }
+
+    /* Mini Test Quiz */
+    .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 8px; }
+    .quiz-card {
+      background: #fff; border: 2px solid var(--pink-border); border-radius: 16px;
+      padding: 11px 13px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 7px;
+    }
+    .q-head { display: flex; align-items: flex-start; gap: 7px; font-family: var(--font-zh); font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+    .q-num {
+      background: var(--pink-soft); color: var(--pink); border: 1.5px solid var(--pink-border);
+      border-radius: 999px; padding: 2px 8px; font-size: 11.5px; font-weight: 900; flex-shrink: 0;
+    }
+    .q-zh { flex: 1; }
+    .q-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .q-opt {
+      text-align: left; background: #FFFBFD; border: 1.5px solid #F3E1E8; border-radius: 10px;
+      padding: 6px 10px; font-family: var(--font-zh); font-size: 13.5px; font-weight: 700; color: var(--ink);
+      cursor: pointer; transition: all .14s;
+    }
+    .q-opt:hover { border-color: var(--pink); background: var(--pink-soft); }
+    .q-opt.correct { background: #DCFCE7; border-color: #16A34A; color: #166534; }
+    .q-opt.wrong { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+    .q-exp {
+      display: none; font-size: 12.5px; font-weight: 700; color: #0F766E;
+      background: #ECFEFF; border: 1px dashed #67E8F9; border-radius: 9px; padding: 6px 9px; line-height: 1.45;
+    }
+    .q-exp.show { display: block; }
+
+    /* Activities */
+    .rev-act-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+    .rev-act-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 18px;
+      padding: 16px 18px; box-shadow: 0 6px 16px rgba(255, 107, 157, .08);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* Ending */
+    .end-slide { justify-content: center; align-items: center; text-align: center; }
+    .end-box {
+      max-width: 680px; background: #fff; border: 2.5px solid var(--pink-border);
+      border-radius: 26px; padding: 28px 32px; box-shadow: var(--shadow);
+    }
+    .end-emoji { font-size: 52px; margin-bottom: 6px; }
+    .end-zh { font-family: var(--font-zh); font-size: clamp(24px, 2.4vw, 34px); font-weight: 900; color: var(--ink); margin: 0 0 6px; }
+    .end-vi { font-size: 15.5px; font-weight: 700; color: var(--muted); margin-bottom: 16px; }
+    .end-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .stat-pill {
+      background: var(--pink-soft); border: 1.5px solid var(--pink-border); color: var(--primary-dark);
+      padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 800;
+    }
+
+    @media (max-width: 1100px) {
+      .rev-vocab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .rev-gram-grid, .rev-act-grid, .drill-grid, .quiz-grid, .roadmap-grid { grid-template-columns: 1fr; }
+    }
+
+    /* === HARDENED VISIBILITY (v8.05) === */
+    .stage-wrap { height: 100%; min-height: 0; }
+    .slide.active { display: flex !important; opacity: 1 !important; visibility: visible !important; }
+    
+  </style>
+</head>
+<body>
+  <canvas id="drawCanvas"></canvas>
+
+  <div class="deck-shell">
+    <!-- TOP BAR (Book 1 Cute Toolbar!) -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="pill-btn" href="../index.html" title="Về trang chủ">← Trang chủ</a>
+        <div class="brand-pill" onclick="goSlide(0)">
+          <img class="brand-logo" src="./assets_rev/logo.png" alt="Nhung nói tiếng trung" />
+          <div class="brand-text">
+            <span class="brand-name">Nhung nói tiếng trung</span>
+            <span class="brand-sub">當代中文課程 2 · Ôn tập Bài 9–12</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <button class="pill-btn active" id="btn-py" onclick="toggleOpt('py')" title="Phím tắt: P">🔤 Pinyin: Hiện</button>
+        <button class="pill-btn active" id="btn-vi" onclick="toggleOpt('vi')" title="Phím tắt: V">🇻🇳 Việt: Hiện</button>
+        <button class="pill-btn" id="btn-simp" onclick="toggleOpt('simp')" title="Phím tắt: S">簡 Giản thể</button>
+        <button class="pill-btn" id="btn-pen" onclick="togglePen()" title="Phím tắt: D">✏️ Bút vẽ</button>
+        <div class="swatch-box" id="swatchBox" style="display:none;">
+          <button class="swatch active" style="background:#E11D48" onclick="setPenColor('#E11D48', this)" title="Đỏ hồng"></button>
+          <button class="swatch" style="background:#0284C7" onclick="setPenColor('#0284C7', this)" title="Xanh dương"></button>
+          <button class="swatch" style="background:#D97706" onclick="setPenColor('#D97706', this)" title="Cam vàng"></button>
+          <button class="swatch" style="background:#059669" onclick="setPenColor('#059669', this)" title="Xanh lá"></button>
+          <button class="pill-btn" id="btn-eraser" style="padding:2px 8px;font-size:10.5px;" onclick="toggleEraser()" title="Tẩy nét (phím E)">🧽 Tẩy</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;" onclick="undoStroke()" title="Hoàn tác (phím Z)">↩</button>
+          <button class="pill-btn" style="padding:2px 8px;font-size:10.5px;background:#FFE4E6;color:#9F1239;border-color:#FDA4AF;" onclick="clearCanvas()" title="Xóa toàn bộ (phím C)">🗑️ Xóa hết</button>
+        </div>
+        <button class="pill-btn soft-amber" id="btn-timer" onclick="toggleTimer()" title="Phím tắt: T">⏱️ Timer</button>
+        <button class="pill-btn soft-mint" onclick="toggleBoard()" title="Phím tắt: B">📝 Bảng nháp GV</button>
+        <button class="pill-btn soft-sky" onclick="openModal('pickerModal')">🐬 Gọi tên</button>
+        <button class="pill-btn soft-amber" id="btn-gv" onclick="toggleGV()" title="Phím tắt: G">👑 GV</button>
+        <span class="pill-btn clock-pill" id="liveClock">00:00:00</span>
+        <button class="pill-btn" onclick="openModal('ovModal')" title="Mục lục 28 slide">☰</button>
+      </div>
+    </header>
+
+    <!-- WIDE SLIDE STAGE -->
+    <main class="stage-wrap" id="stage"></main>
+
+    <!-- BOTTOM NAV -->
+    <footer class="navbar">
+      <button class="nav-btn secondary" id="btn-prev" onclick="prevSlide()">← Trước</button>
+      <div class="progress-area">
+        <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="slide-counter" id="slide-counter">01 / 20</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="nav-btn secondary" onclick="toggleFull()" title="Toàn màn hình">⛶</button>
+        <button class="nav-btn" id="btn-next" onclick="nextSlide()">Sau →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING TIMER -->
+  <div id="timerWidget">
+    <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+      <b style="font-size:12px;color:#92400E;">⏱️ Đồng hồ lớp học</b>
+      <button class="pill-btn" style="padding:2px 7px;font-size:10px;" onclick="toggleTimer()">✕</button>
+    </div>
+    <div id="timerDisp">02:00</div>
+    <div style="display:flex;gap:5px;">
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(30)">30s</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(60)">1p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(120)">2p</button>
+      <button class="pill-btn" style="padding:3px 7px;font-size:10.5px;" onclick="setTimerSec(300)">5p</button>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="pill-btn active" id="timerStartBtn" onclick="toggleTimerRun()">▶ Chạy</button>
+      <button class="pill-btn" onclick="resetTimer()">↺ Đặt lại</button>
+    </div>
+  </div>
+
+  <!-- QUICK STROKE MODAL (✍️ Nét động Hanzi Writer!) -->
+  <div class="modal-backdrop" id="quickStrokeModal" onclick="if(event.target===this) closeModal('quickStrokeModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:var(--pink);">✍️ Nét động chữ Hán Phồn thể</b>
+        <button class="pill-btn" onclick="closeModal('quickStrokeModal')">✕</button>
+      </div>
+      <div class="char-tabs" id="quickStrokeTabs"></div>
+      <div class="tianzige" id="quickTianzige"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button class="pill-btn active" onclick="quickReplay()">▶ Viết mẫu</button>
+        <button class="pill-btn soft-mint" onclick="quickQuiz()">✍️ Tập tô</button>
+        <button class="pill-btn soft-amber" onclick="speakZh(quickCurrentChar)">🔊 Nghe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER SCRATCHPAD MODAL (📝 Bảng nháp GV) -->
+  <div class="modal-backdrop" id="boardModal" onclick="if(event.target===this) closeModal('boardModal')">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:#0F766E;">📝 Bảng nháp Giáo viên (tự lưu trên máy)</b>
+        <button class="pill-btn" onclick="closeModal('boardModal')">✕ Đóng</button>
+      </div>
+      <textarea id="boardText" style="width:100%;height:260px;border:2px solid var(--mint-border);border-radius:16px;padding:12px;font-family:'Be Vietnam Pro',sans-serif;font-size:15px;outline:none;" placeholder="Ghi nhanh từ vựng, lỗi sai học viên, bài tập về nhà..."></textarea>
+    </div>
+  </div>
+
+  <!-- RANDOM STUDENT PICKER MODAL (🐬 Gọi tên) -->
+  <div class="modal-backdrop" id="pickerModal" onclick="if(event.target===this) closeModal('pickerModal')">
+    <div class="modal-card compact">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:15px;color:#0369A1;">🐬 Gọi tên học viên ngẫu nhiên</b>
+        <button class="pill-btn" onclick="closeModal('pickerModal')">✕</button>
+      </div>
+      <div id="pickedName" style="font-size:34px;font-weight:900;color:var(--pink);padding:14px 20px;background:var(--pink-soft);border-radius:20px;width:100%;">Sẵn sàng!</div>
+      <textarea id="studentListInput" style="width:100%;height:70px;border:1.5px solid var(--sky-border);border-radius:12px;padding:8px;font-family:inherit;font-size:13px;" placeholder="Nhập tên cách nhau bởi dấu phẩy...">Chi, Trân, Thảo, Linh, Phương, Minh, An</textarea>
+      <button class="pill-btn active" onclick="spinStudent()">🎲 Quay tên ngay!</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW MODAL (☰) -->
+  <div class="modal-backdrop" id="ovModal" onclick="if(event.target===this) closeModal('ovModal')">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b style="font-size:16px;color:var(--pink);">☰ Mục lục Slide — Ôn tập Bài 9–12 (當代中文課程 2)</b>
+        <button class="pill-btn" onclick="closeModal('ovModal')">✕ Đóng</button>
+      </div>
+      <div class="overview-grid" id="ov-grid"></div>
+    </div>
+  </div>
+
+  <!-- KEYWORD POPOVER -->
+  <div id="kw-pop">
+    <div class="kw-t" id="kwp-zh"></div>
+    <div class="kw-p" id="kwp-py"></div>
+    <div class="kw-m" id="kwp-vi"></div>
+  </div>
+
+  <div id="nhung-toast"></div>
+  <audio id="globalAudio" preload="metadata"></audio>
+
+  <script>
+const ASSETS = {"logo": "./assets_rev/logo.png", "cover": "./assets_rev/on9-12-cover.jpg"};
+const REV = {"code": "on9-12", "badge": "當代中文課程 2 · 總複習三（第 9–12 課）", "header_sub": "當代中文課程 2 · Ôn tập Bài 9–12", "page_title": "Nhung nói tiếng trung · Đương Đại 2 — Ôn tập Bài 9–12", "cover_title": "Ôn tập Bài 9–12", "cover_zh": "第九～十二課 總複習", "cover_py": "Dì jiǔ dào shíèr kè · Zǒng fùxí", "cover_sub": "Du lịch & So sánh Bắc–Nam · Tiệc gói sủi cảo · Danh thắng Đài Loan · Ăn chay & Sức khỏe", "cover_tags": ["📚 40 Từ vựng vàng", "🧩 20 Ngữ pháp trọng tâm", "✍️ 20 Câu dịch & Đặt câu", "📖 2 Bài đọc tổng hợp", "🎯 12 Câu Mini Test"], "cover_caption": "🌸 Hành trình & Ẩm thực Đài Loan", "vocab_groups": [{"badge": "Từ vựng Vàng · Bài 9 (1/4)", "title": "Bài 9: Du lịch, Cảnh đẹp & So sánh Bắc–Nam (10 từ)", "sub": "Bấm 🔊 nghe giọng Đài Loan, bấm ✍️ xem nét động, bấm vào thẻ xem ghi chú & ví dụ", "words": [{"no": 1, "zh": "特色", "py": "tèsè", "pos": "N", "vi": "nét đặc sắc, đặc trưng"}, {"no": 2, "zh": "比起來", "py": "bǐ qǐlái", "pos": "Phrase", "vi": "so với, đem ra so sánh"}, {"no": 3, "zh": "潛水", "py": "qiánshuǐ", "pos": "V-sep", "vi": "lặn biển"}, {"no": 4, "zh": "味道", "py": "wèidào", "pos": "N", "vi": "mùi vị, hương vị"}, {"no": 5, "zh": "極了", "py": "jí le", "pos": "Phrase", "vi": "vô cùng, cực kỳ"}, {"no": 6, "zh": "忘不了", "py": "wàng bu liǎo", "pos": "Phrase", "vi": "không thể quên được"}, {"no": 7, "zh": "鄉下", "py": "xiāngxià", "pos": "N", "vi": "nông thôn, vùng quê"}, {"no": 8, "zh": "建築", "py": "jiànzhú", "pos": "N", "vi": "kiến trúc, công trình"}, {"no": 9, "zh": "熱情", "py": "rèqíng", "pos": "Vs", "vi": "nhiệt tình, nồng hậu"}, {"no": 10, "zh": "擠", "py": "jǐ", "pos": "Vs", "vi": "đông đúc, chật chội"}]}, {"badge": "Từ vựng Vàng · Bài 10 (2/4)", "title": "Bài 10: Tiệc gói sủi cảo & Ẩm thực các nước (10 từ)", "sub": "Từ vựng bếp núc, món ăn đặc sản và các bổ ngữ hành động quan trọng", "words": [{"no": 11, "zh": "包", "py": "bāo", "pos": "V", "vi": "gói, bọc"}, {"no": 12, "zh": "餃子", "py": "jiǎozi", "pos": "N", "vi": "sủi cảo, bánh chẻo"}, {"no": 13, "zh": "春捲", "py": "chūnjuǎn", "pos": "N", "vi": "gỏi cuốn, nem rán"}, {"no": 14, "zh": "泡菜", "py": "pàocài", "pos": "N", "vi": "kim chi, dưa muối"}, {"no": 15, "zh": "飯廳", "py": "fàntīng", "pos": "N", "vi": "phòng ăn"}, {"no": 16, "zh": "煮", "py": "zhǔ", "pos": "V", "vi": "luộc, nấu (bằng nước)"}, {"no": 17, "zh": "餡兒", "py": "xiànr", "pos": "N", "vi": "nhân bánh"}, {"no": 18, "zh": "材料", "py": "cáiliào", "pos": "N", "vi": "nguyên liệu, vật liệu"}, {"no": 19, "zh": "看不出來", "py": "kàn bu chūlái", "pos": "Phrase", "vi": "nhìn không ra, không ngờ"}, {"no": 20, "zh": "趁", "py": "chèn", "pos": "Prep", "vi": "nhân lúc, tranh thủ"}]}, {"badge": "Từ vựng Vàng · Bài 11 (3/4)", "title": "Bài 11: Kế hoạch du lịch & Danh thắng Đài Loan (10 từ)", "sub": "Từ vựng đặt vé, tắm suối nóng, trải nghiệm địa phương và câu bị động 被", "words": [{"no": 21, "zh": "溫泉", "py": "wēnquán", "pos": "N", "vi": "suối nước nóng"}, {"no": 22, "zh": "建議", "py": "jiànyì", "pos": "V/N", "vi": "gợi ý, khuyên, đề nghị"}, {"no": 23, "zh": "考慮", "py": "kǎolǜ", "pos": "V", "vi": "cân nhắc, suy nghĩ kỹ"}, {"no": 24, "zh": "順便", "py": "shùnbiàn", "pos": "Adv", "vi": "tiện thể, tiện đường"}, {"no": 25, "zh": "原住民", "py": "yuánzhùmín", "pos": "N", "vi": "người dân tộc bản địa"}, {"no": 26, "zh": "趟", "py": "tàng", "pos": "M", "vi": "chuyến, lượt (đi-về)"}, {"no": 27, "zh": "後來", "py": "hòulái", "pos": "Adv", "vi": "sau đó (trong quá khứ)"}, {"no": 28, "zh": "錢包", "py": "qiánbāo", "pos": "N", "vi": "ví tiền"}, {"no": 29, "zh": "值得", "py": "zhídé", "pos": "Vs", "vi": "đáng, xứng đáng"}, {"no": 30, "zh": "民宿", "py": "mínsù", "pos": "N", "vi": "homestay, nhà nghỉ dân dã"}]}, {"badge": "Từ vựng Vàng · Bài 12 (4/4)", "title": "Bài 12: Ăn chay, Khẩu vị & Sống khỏe (10 từ)", "sub": "Phân biệt 素食/速食, cách chế biến món ăn và lối sống lành mạnh", "words": [{"no": 31, "zh": "素食", "py": "sùshí", "pos": "N", "vi": "đồ chay, ẩm thực chay"}, {"no": 32, "zh": "速食", "py": "sùshí", "pos": "N", "vi": "đồ ăn nhanh (đồng âm!)"}, {"no": 33, "zh": "讓", "py": "ràng", "pos": "V", "vi": "để cho, khiến cho, cho phép"}, {"no": 34, "zh": "吃素", "py": "chīsù", "pos": "V-sep", "vi": "ăn chay"}, {"no": 35, "zh": "油膩", "py": "yóunì", "pos": "Vs", "vi": "nhiều dầu mỡ, ngấy"}, {"no": 36, "zh": "好奇", "py": "hàoqí", "pos": "Vs", "vi": "tò mò, hiếu kỳ"}, {"no": 37, "zh": "青菜", "py": "qīngcài", "pos": "N", "vi": "rau xanh"}, {"no": 38, "zh": "完全", "py": "wánquán", "pos": "Adv", "vi": "hoàn toàn"}, {"no": 39, "zh": "鹹", "py": "xián", "pos": "Vs", "vi": "mặn"}, {"no": 40, "zh": "只要", "py": "zhǐyào", "pos": "Conj", "vi": "chỉ cần (… thì …)"}]}], "vocab_notes": {"特色": {"note": "很有特色 = rất có nét đặc sắc / độc đáo.", "ex": "沒想到泰國這麼有特色，玩一個星期也不夠。", "exPy": "Méi xiǎngdào Tàiguó zhème yǒu tèsè, wán yí ge xīngqī yě búgòu.", "exVi": "Không ngờ Thái Lan lại đặc sắc thế, chơi 1 tuần cũng không đủ."}, "比起來": {"note": "Cấu trúc: 跟 / 和 B 比起來，A 比較… (So với B thì A hơn...).", "ex": "跟北部比起來，台灣南部的天氣暖和多了。", "exPy": "Gēn běibù bǐ qǐlái, Táiwān nánbù de tiānqì nuǎnhuo duō le.", "exVi": "So với miền Bắc, thời tiết miền Nam Đài Loan ấm hơn nhiều."}, "潛水": {"note": "Động từ ly hợp: 潛一次水 / 去墾丁潛水.", "ex": "我最喜歡到南部去潛水，看各種漂亮的魚。", "exPy": "Wǒ zuì xǐhuan dào nánbù qù qiánshuǐ, kàn gèzhǒng piàoliang de yú.", "exVi": "Mình thích nhất xuống miền Nam lặn biển, ngắm đủ loại cá đẹp."}, "味道": {"note": "Chỉ hương vị món ăn (酸甜苦辣鹹) hoặc mùi hương.", "ex": "越南春捲的味道酸酸甜甜的，好吃極了。", "exPy": "Yuènán chūnjuǎn de wèidào suānsuān tiántián de, hǎochī jí le.", "exVi": "Hương vị gỏi cuốn Việt Nam chua chua ngọt ngọt, ngon vô cùng."}, "極了": {"note": "Bổ ngữ trình độ cực đại: Vs + 極了 (cực kỳ / vô cùng).", "ex": "這個小鎮的氣氛安靜極了，我很喜歡。", "exPy": "Zhège xiǎozhèn de qìfēn ānjìng jí le, wǒ hěn xǐhuan.", "exVi": "Bầu không khí thị trấn nhỏ này yên tĩnh vô cùng, mình rất thích."}, "忘不了": {"note": "Bổ ngữ khả năng phủ định của 忘: không tài nào quên nổi.", "ex": "那次旅行的美麗風景，我一輩子都忘不了。", "exPy": "Nà cì lǚxíng de měilì fēngjǐng, wǒ yíbèizi dōu wàng bu liǎo.", "exVi": "Cảnh đẹp của chuyến đi đó, cả đời mình cũng không quên nổi."}, "鄉下": {"note": "Đối lập với 城市 (thành phố). 住在鄉下 = sống ở vùng quê.", "ex": "鄉下的馬路雖然不大，但是空氣很新鮮。", "exPy": "Xiāngxià de mǎlù suīrán bú dà, dànshì kōngqì hěn xīnxiān.", "exVi": "Đường ở vùng quê tuy không lớn nhưng không khí rất trong lành."}, "建築": {"note": "Vừa chỉ kiến trúc nói chung, vừa chỉ công trình kiến trúc (老建築).", "ex": "台南有很多歷史悠久的老建築和廟宇。", "exPy": "Táinán yǒu hěn duō lìshǐ yōujiǔ de lǎo jiànzhú hé miàoyǔ.", "exVi": "Đài Nam có rất nhiều công trình kiến trúc cổ và đền chùa lâu đời."}, "熱情": {"note": "Dùng cho con người (miền Nam Đài Loan rất hiếu khách).", "ex": "台灣南部的人都非常熱情，常主動幫忙外國人。", "exPy": "Táiwān nánbù de rén dōu fēicháng rèqíng, cháng zhǔdòng bāngmáng wàiguórén.", "exVi": "Người miền Nam Đài Loan rất nhiệt tình, hay chủ động giúp người nước ngoài."}, "擠": {"note": "Vừa là tính từ (đông chật: 很擠) vừa là động từ (chen chúc).", "ex": "台北的捷運上下班時間擠得不得了。", "exPy": "Táiběi de jiéyùn shàngxiàbān shíjiān jǐ de bùdéliǎo.", "exVi": "Tàu điện ngầm Đài Bắc giờ cao điểm đông chật kinh khủng."}, "包": {"note": "包餃子 (gói sủi cảo), 包春捲 (cuốn gỏi cuốn), 包紅包 (bỏ phong bì đỏ).", "ex": "週末我們一起到張老師家包餃子吧！", "exPy": "Zhōumò wǒmen yìqǐ dào Zhāng lǎoshī jiā bāo jiǎozi ba!", "exVi": "Cuối tuần tụi mình cùng đến nhà cô Trương gói sủi cảo nhé!"}, "餃子": {"note": "Sủi cảo nói chung; khi luộc chín gọi là 水餃 (shuǐjiǎo).", "ex": "剛煮好的熱餃子沾一點醬油，香極了。", "exPy": "Gāng zhǔ hǎo de rè jiǎozi zhān yìdiǎn jiàngyóu, xiāng jí le.", "exVi": "Sủi cảo nóng vừa luộc xong chấm chút nước tương, thơm vô cùng."}, "春捲": {"note": "Món đặc trưng Việt Nam (越南春捲) & Đài Loan (潤餅).", "ex": "月美帶了自己做的越南春捲請大家吃。", "exPy": "Yuèměi dàile zìjǐ zuò de Yuènán chūnjuǎn qǐng dàjiā chī.", "exVi": "Nguyệt Mỹ mang gỏi cuốn Việt Nam tự làm đến mời mọi người ăn."}, "泡菜": {"note": "韓國泡菜 (kim chi Hàn Quốc), 台灣泡菜 (dưa bắp cải chua ngọt ăn cùng đậu hũ thối).", "ex": "看不出來東健還會自己做韓國泡菜！", "exPy": "Kàn bu chūlái Dōngjiàn hái huì zìjǐ zuò Hánguó pàocài!", "exVi": "Nhìn không ra Đông Kiện còn biết tự làm kim chi Hàn Quốc nữa!"}, "飯廳": {"note": "Phân biệt: 飯廳 (phòng ăn trong nhà) ≠ 餐廳 (nhà hàng bên ngoài).", "ex": "老師家的飯廳很大，坐得下十個人。", "exPy": "Lǎoshī jiā de fàntīng hěn dà, zuò de xià shí ge rén.", "exVi": "Phòng ăn nhà cô rất rộng, ngồi đủ 10 người."}, "煮": {"note": "Luộc/nấu bằng nước: 煮水餃, 煮麵, 煮湯, 煮咖啡.", "ex": "水開了以後，就可以把餃子放進去煮。", "exPy": "Shuǐ kāi le yǐhòu, jiù kěyǐ bǎ jiǎozi fàng jìnqù zhǔ.", "exVi": "Sau khi nước sôi thì có thể thả sủi cảo vào luộc."}, "餡兒": {"note": "Âm uốn lưỡi Bắc Kinh, ở Đài Loan cũng hay đọc là xiàn (餡).", "ex": "包餃子的時候，餡兒不要放太多，不然皮會破。", "exPy": "Bāo jiǎozi de shíhou, xiànr búyào fàng tài duō, bùrán pí huì pò.", "exVi": "Khi gói sủi cảo đừng cho quá nhiều nhân, kẻo vỏ sẽ rách."}, "材料": {"note": "Nguyên liệu nấu ăn (做菜的材料) hoặc vật liệu làm việc.", "ex": "做泡菜需要大白菜、辣椒跟蒜頭這些材料。", "exPy": "Zuò pàocài xūyào dàbáicài, làjiāo gēn suàntóu zhèxiē cáiliào.", "exVi": "Làm kim chi cần những nguyên liệu như cải thảo, ớt và tỏi."}, "看不出來": {"note": "V + 得出來 / 不出來: nhận ra hay không nhận ra qua giác quan.", "ex": "真看不出來他已經四十歲了，長得好年輕！", "exPy": "Zhēn kàn bu chūlái tā yǐjīng sìshí suì le, zhǎng de hǎo niánqīng!", "exVi": "Thật nhìn không ra anh ấy đã 40 tuổi rồi, trông trẻ quá!"}, "趁": {"note": "趁 + thời điểm / cơ hội，VP (nhân lúc... làm gì). VD: 趁熱吃!", "ex": "大家趁學期結束前，一起去環島旅行吧！", "exPy": "Dàjiā chèn xuéqī jiéshù qián, yìqǐ qù huándǎo lǚxíng ba!", "exVi": "Mọi người nhân lúc học kỳ chưa kết thúc, cùng đi du lịch vòng quanh đảo nhé!"}, "溫泉": {"note": "泡溫泉 (pào wēnquán) = tắm/ngâm suối nước nóng.", "ex": "冬天到北投或烏來泡溫泉，舒服極了。", "exPy": "Dōngtiān dào Běitóu huò Wūlái pào wēnquán, shūfu jí le.", "exVi": "Mùa đông đến Bắc Đầu hay Ô Lai ngâm suối nước nóng, thoải mái vô cùng."}, "建議": {"note": "Vừa là động từ (khuyên, gợi ý) vừa là danh từ (lời khuyên).", "ex": "你對我五天的台灣行程有什麼建議嗎？", "exPy": "Nǐ duì wǒ wǔ tiān de Táiwān xíngchéng yǒu shénme jiànyì ma?", "exVi": "Bạn có gợi ý gì cho lịch trình Đài Loan 5 ngày của mình không?"}, "考慮": {"note": "考慮一下 = cân nhắc một chút; 考慮清楚 = suy nghĩ kỹ.", "ex": "這個民宿風景很美，我們可以考慮住兩晚。", "exPy": "Zhège mínsù fēngjǐng hěn měi, wǒmen kěyǐ kǎolǜ zhù liǎng wǎn.", "exVi": "Homestay này cảnh đẹp lắm, tụi mình có thể cân nhắc ở 2 đêm."}, "順便": {"note": "Đặt trước động từ thứ hai: đi đâu / làm gì rồi tiện thể làm thêm việc khác.", "ex": "去台中的時候，你可以順便到日月潭玩一趟。", "exPy": "Qù Táizhōng de shíhou, nǐ kěyǐ shùnbiàn dào Rìyuè Tán wán yí tàng.", "exVi": "Khi đi Đài Trung, bạn có thể tiện thể ghé Hồ Nhật Nguyệt chơi một chuyến."}, "原住民": {"note": "Các dân tộc bản địa Đài Loan (16 bộ tộc chính thức).", "ex": "在日月潭跟花蓮，都可以認識台灣的原住民文化。", "exPy": "Zài Rìyuè Tán gēn Huālián, dōu kěyǐ rènshi Táiwān de yuánzhùmín wénhuà.", "exVi": "Ở Hồ Nhật Nguyệt và Hoa Liên đều có thể tìm hiểu văn hóa dân tộc bản địa Đài Loan."}, "趟": {"note": "Động lượng từ cho 1 chuyến đi-về trọn vẹn (去一趟 / 走一趟).", "ex": "墾丁那麼美，真值得專程去一趟！", "exPy": "Kěndīng nàme měi, zhēn zhídé zhuānchéng qù yí tàng!", "exVi": "Khẩn Đinh đẹp thế, thật đáng đi riêng một chuyến!"}, "後來": {"note": "Chỉ dùng kể chuyện trong QUÁ KHỨ (sau đó...). Không dùng cho tương lai (dùng 以後).", "ex": "他原本要去花蓮，後來因為下雨就改去台南了。", "exPy": "Tā yuánběn yào qù Huālián, hòulái yīnwèi xiàyǔ jiù gǎi qù Táinán le.", "exVi": "Anh ấy vốn định đi Hoa Liên, sau đó vì trời mưa nên đổi sang Đài Nam."}, "錢包": {"note": "錢包不見了 (mất ví) / 錢包被偷了 (ví bị trộm).", "ex": "在人多的夜市玩，一定要小心保管好錢包。", "exPy": "Zài rén duō de yèshì wán, yídìng yào xiǎoxīn bǎoguǎn hǎo qiánbāo.", "exVi": "Đi chơi ở chợ đêm đông người nhất định phải giữ ví tiền cẩn thận."}, "值得": {"note": "值得 + VP: đáng để làm gì (值得一看, 值得一去).", "ex": "故宮博物院有很多珍貴的文物，非常值得參觀。", "exPy": "Gùgōng Bówùyuàn yǒu hěn duō zhēnguì de wénwù, fēicháng zhídé cānguān.", "exVi": "Bảo tàng Cố Cung có nhiều cổ vật quý giá, rất đáng tham quan."}, "民宿": {"note": "Hình thức lưu trú cực phổ biến ở Khẩn Đinh, Cửu Phần, Hoa Liên.", "ex": "我們在墾丁訂了一家看得到海的可愛民宿。", "exPy": "Wǒmen zài Kěndīng dìngle yì jiā kàn de dào hǎi de kě'ài mínsù.", "exVi": "Tụi mình đặt một homestay dễ thương nhìn thấy biển ở Khẩn Đinh."}, "素食": {"note": "Đồ chay (素 = thanh đạm). Đồng âm hoàn toàn với 速食 (đồ ăn nhanh)!", "ex": "台灣是素食者的天堂，到處都有素食餐廳。", "exPy": "Táiwān shì sùshízhě de tiāntáng, dàochù dōu yǒu sùshí cāntīng.", "exVi": "Đài Loan là thiên đường người ăn chay, đâu đâu cũng có nhà hàng chay."}, "速食": {"note": "Đồ ăn nhanh (速 = tốc độ). Đừng nhầm với 素食 khi nghe nói!", "ex": "速食雖然方便又快，可是常吃容易變胖。", "exPy": "Sùshí suīrán fāngbiàn yòu kuài, kěshì cháng chī róngyì biàn pàng.", "exVi": "Đồ ăn nhanh tuy tiện và nhanh nhưng ăn thường xuyên dễ bị béo."}, "讓": {"note": "Động từ sai khiến: A 讓 B + VP (khiến cho / để cho / cho phép).", "ex": "每天運動半小時，會讓你的身體越來越健康。", "exPy": "Měitiān yùndòng bàn xiǎoshí, huì ràng nǐ de shēntǐ yuèláiyuè jiànkāng.", "exVi": "Mỗi ngày tập thể dục nửa tiếng sẽ khiến cơ thể bạn ngày càng khỏe."}, "吃素": {"note": "Động từ ly hợp: 吃了一年素 / 吃早素 (ăn chay buổi sáng).", "ex": "我媽媽每個初一、十五都會吃素。", "exPy": "Wǒ māma měi ge chūyī, shíwǔ dōu huì chīsù.", "exVi": "Mẹ mình cứ mùng 1 và ngày rằm hằng tháng đều ăn chay."}, "油膩": {"note": "Dùng cho đồ ăn nhiều dầu mỡ, gây ngán.", "ex": "清蒸的青菜一點也不油膩，吃起來很清爽。", "exPy": "Qīngzhēng de qīngcài yìdiǎn yě bù yóunì, chī qǐlái hěn qīngshuǎng.", "exVi": "Rau xanh hấp không hề ngấy dầu chút nào, ăn rất thanh mát."}, "好奇": {"note": "對 + A + 很好奇 = rất tò mò về A.", "ex": "我很好奇為什麼那麼多台灣女孩都很瘦。", "exPy": "Wǒ hěn hàoqí wèishénme nàme duō Táiwān nǚhái dōu hěn shòu.", "exVi": "Mình rất tò mò sao nhiều cô gái Đài Loan đều gầy thế."}, "青菜": {"note": "Rau xanh nói chung; 燙青菜 (tàng qīngcài) = rau luộc/trụng (món quốc dân Đài Loan).", "ex": "點餐的時候，別忘了多點一盤燙青菜！", "exPy": "Diǎncān de shíhou, bié wàngle duō diǎn yì pán tàng qīngcài!", "exVi": "Khi gọi món đừng quên gọi thêm một đĩa rau trụng nhé!"}, "完全": {"note": "Đứng trước phủ định hoặc tính từ: 完全不吃肉 / 完全一樣.", "ex": "我跟室友的飲食習慣完全不一樣。", "exPy": "Wǒ gēn shìyǒu de yǐnshí xíguàn wánquán bù yíyàng.", "exVi": "Thói quen ăn uống của mình và bạn cùng phòng hoàn toàn khác nhau."}, "鹹": {"note": "Ngũ vị: 酸 (chua) · 甜 (ngọt) · 苦 (đắng) · 辣 (cay) · 鹹 (mặn).", "ex": "這道湯太鹹了，請幫我加一點開水。", "exPy": "Zhè dào tāng tài xián le, qǐng bāng wǒ jiā yìdiǎn kāishuǐ.", "exVi": "Món canh này mặn quá rồi, làm ơn cho thêm chút nước sôi giúp mình."}, "只要": {"note": "Luôn đi cặp với 就: 只要 A，就 B (Chỉ cần A là B — điều kiện đủ).", "ex": "只要少吃炸的、多吃青菜，就會越來越健康。", "exPy": "Zhǐyào shǎo chī zhá de, duō chī qīngcài, jiù huì yuèláiyuè jiànkāng.", "exVi": "Chỉ cần ít ăn đồ chiên, ăn nhiều rau xanh là sẽ ngày càng khỏe mạnh."}}, "grammar_clusters": [{"badge": "Tổng hợp Ngữ pháp · Bài 9 (1/4)", "title": "Cụm 1 (Bài 9): Bổ ngữ kết quả 好/到, So sánh & Trình độ cực đại", "sub": "5 cấu trúc cốt lõi Bài 9 — Miêu tả cảnh đẹp, so sánh vùng miền và bày tỏ cảm xúc", "items": [{"tag": "1. Bổ ngữ kết quả V + 好 / V + 到", "formula": "V + 好 (hoàn tất chu đáo)  |  V + 到 (đạt được mục tiêu / thành công)", "ex": "家都搬好了，我也買到去墾丁的高鐵票了。", "py": "Jiā dōu bān hǎo le, wǒ yě mǎi dào qù Kěndīng de gāotiě piào le.", "vi": "Nhà đã chuyển xong xuôi rồi, mình cũng mua được vé tàu cao tốc đi Khẩn Đinh rồi.", "trap": "Phủ định của quá khứ dùng 沒 V 好 / 沒 V 到 (KHÔNG dùng 不 trong chuyện đã xảy ra)."}, {"tag": "2. So sánh: 跟 / 和 B 比起來", "formula": "(A) 跟 / 和 B 比起來，A + 比較 / 多了 / 一點", "ex": "跟法國的房子比起來，泰國的房子顏色比較多。", "py": "Gēn Fǎguó de fángzi bǐ qǐlái, Tàiguó de fángzi yánsè bǐjiào duō.", "vi": "So với nhà ở Pháp, nhà ở Thái Lan có nhiều màu sắc hơn.", "trap": "Mệnh đề sau 比起來 thường đi kèm 比較, 更, 多了, 一點 để nêu rõ điểm khác biệt."}, {"tag": "3. Ví von: A (就) 像 B 一樣", "formula": "A + (就) 像 + B + 一樣 (+ Vs / VP)", "ex": "泰國的廟就像歐洲的教堂一樣漂亮。", "py": "Tàiguó de miào jiù xiàng Ōuzhōu de jiàotáng yíyàng piàoliang.", "vi": "Chùa ở Thái Lan đẹp giống hệt như nhà thờ ở châu Âu vậy.", "trap": "Phủ định đặt 不 trước 像: A 不像 B 那麼 + Vs (A không ... như B)."}, {"tag": "4. Bổ ngữ cực đại: Vs + 極了 / 得不得了", "formula": "Vs + 極了  |  Vs + 得不得了  |  Vs + 得很", "ex": "南部的芒果甜極了，觀光客多得不得了！", "py": "Nánbù de mángguǒ tián jí le, guānguāngkè duō de bùdéliǎo!", "vi": "Xoài miền Nam ngọt vô cùng, khách du lịch đông kinh khủng!", "trap": "Đã dùng 極了 / 得不得了 thì KHÔNG thêm 很 hay 非常 đứng trước tính từ nữa."}, {"tag": "5. Khả năng tài chính: V + 得起 / 不起", "formula": "S + V + 得起 / 不起 + O (đủ / không đủ tiền mua, chi trả)", "ex": "台北市中心的房子太貴了，年輕人買不起。", "py": "Táiběi shìzhōngxīn de fángzi tài guì le, niánqīngrén mǎi bu qǐ.", "vi": "Nhà ở trung tâm Đài Bắc đắt quá, người trẻ mua không nổi.", "trap": "Hay dùng với 買、吃、住、付 (買得起 / 住不起)."}]}, {"badge": "Tổng hợp Ngữ pháp · Bài 10 (2/4)", "title": "Cụm 2 (Bài 10): Bổ ngữ 出來/得下, Câu chữ 把 mở rộng & Giới từ 趁", "sub": "5 cấu trúc cốt lõi Bài 10 — Hướng dẫn nấu ăn, bày tỏ ngạc nhiên & nắm bắt cơ hội", "items": [{"tag": "6. Bổ ngữ nhận thức V + 出來", "formula": "V + 出來 / V + 得出來 / V + 不出來 (nhận ra, phân biệt, nghĩ ra)", "ex": "看不出來你這麼年輕，竟然這麼會做菜！", "py": "Kàn bu chūlái nǐ zhème niánqīng, jìngrán zhème huì zuò cài!", "vi": "Nhìn không ra cậu trẻ thế mà lại biết nấu ăn giỏi vậy!", "trap": "Thường đi với động từ giác quan & tư duy: 看、聽、吃、喝、想 + 出來."}, {"tag": "7. Sức chứa không gian: V + 得下 / 不下", "formula": "Chỗ / Đồ chứa + V + 得下 / 不下 + Số lượng", "ex": "老師家的飯廳很大，坐得下十個人。", "py": "Lǎoshī jiā de fàntīng hěn dà, zuò de xià shí ge rén.", "vi": "Phòng ăn nhà cô rất rộng, ngồi đủ 10 người.", "trap": "Hay đi với 坐 (ngồi), 放 (để), 裝 (chứa), 吃 (ăn nổi: 吃不下 = no không ăn thêm nổi)."}, {"tag": "8. Câu chữ 把 + Động từ lặp", "formula": "S + 把 + O + V (一) V / V 一下", "ex": "請先把高麗菜洗一洗，再切一切。", "py": "Qǐng xiān bǎ gāolìcài xǐ yi xǐ, zài qiē yi qiē.", "vi": "Làm ơn rửa sơ bắp cải trước rồi thái nhỏ ra nhé.", "trap": "Câu chữ 把 KHÔNG được kết thúc bằng động từ đơn trần trụi (❌ 把菜洗 → ✅ 把菜洗一洗)."}, {"tag": "9. Câu chữ 把 + Bổ ngữ kết quả", "formula": "S + 把 + O + V + C (光 / 破 / 壞 / 熟 / 乾淨)", "ex": "大家肚子太餓了，一下子就把餃子吃光了。", "py": "Dàjiā dùzi tài è le, yíxiàzi jiù bǎ jiǎozi chī guāng le.", "vi": "Mọi người đói quá nên thoáng cái đã ăn sạch sủi cảo rồi.", "trap": "Động từ có thể thêm 得 + miêu tả trạng thái: 把餃子包得又大又漂亮."}, {"tag": "10. Giới từ cơ hội: 趁 (chèn)", "formula": "趁 + (Thời điểm / Cơ hội)，S + VP", "ex": "餃子剛煮好，大家趁熱快吃吧！", "py": "Jiǎozi gāng zhǔ hǎo, dàjiā chèn rè kuài chī ba!", "vi": "Sủi cảo vừa luộc xong, mọi người nhân lúc còn nóng ăn mau đi!", "trap": "Phía sau 趁 là điều kiện thuận lợi tạm thời (趁年輕、趁放假、趁特價)."}]}, {"badge": "Tổng hợp Ngữ pháp · Bài 11 (3/4)", "title": "Cụm 3 (Bài 11): Động lượng từ, Chuỗi thời gian & Câu bị động 被", "sub": "5 cấu trúc cốt lõi Bài 11 — Lập kế hoạch hành trình & kể lại trải nghiệm du lịch", "items": [{"tag": "11. Phân biệt 其他的 · 別的 · 另外的", "formula": "其他的 (phần còn lại trong tập hợp) | 別的 (khác hẳn) | 另外 (cái kia / ngoài ra)", "ex": "除了台北以外，我們還想去台灣其他的城市看看。", "py": "Chúle Táiběi yǐwài, wǒmen hái xiǎng qù Táiwān qítā de chéngshì kànkan.", "vi": "Ngoài Đài Bắc ra, tụi mình còn muốn đi thăm các thành phố khác của Đài Loan.", "trap": "另外 có thể đứng trước số từ + lượng từ (另外一張票), còn 別的 và 其他的 thì không."}, {"tag": "12. Động lượng từ: 下 · 趟 · 遍 · 次", "formula": "下 (chốc lát) | 趟 (chuyến đi-về) | 遍 (1 lượt từ đầu tới cuối) | 次 (lần chung)", "ex": "這個展覽太精采了，我前後看了兩遍。", "py": "Zhège zhǎnlǎn tài jīngcǎi le, wǒ qiánhòu kànle liǎng biàn.", "vi": "Triển lãm này đặc sắc quá, trước sau mình xem trọn 2 lượt liền.", "trap": "Đi đâu 1 chuyến dùng 趟 (去一趟花蓮); đọc/nghe/viết từ đầu tới cuối dùng 遍."}, {"tag": "13. 然後 · 後來 · 以後", "formula": "然後 (rồi sau đó: mọi thì) | 後來 (sau đó: CHỈ quá khứ) | 以後 (sau khi / tương lai)", "ex": "我們先去日月潭，然後去墾丁；後來因為颱風才提早回台北。", "py": "Wǒmen xiān qù Rìyuè Tán, ránhòu qù Kěndīng; hòulái yīnwèi táifēng cái tízǎo huí Táiběi.", "vi": "Tụi mình đi Hồ Nhật Nguyệt trước rồi đi Khẩn Đinh; sau đó vì bão nên mới về Đài Bắc sớm.", "trap": "KHÔNG nói '畢業後來' — phải nói '畢業以後' (以後 gắn sau danh từ/mệnh đề thời gian)."}, {"tag": "14. Câu bị động với 被 (bèi)", "formula": "Chủ thể bị tác động + 被 + (Tác nhân) + V + Thành phần khác", "ex": "他太不小心了，錢包在沙灘上被人偷走了。", "py": "Tā tài bù xiǎoxīn le, qiánbāo zài shātān shàng bèi rén tōu zǒu le.", "vi": "Anh ấy bất cẩn quá, ví tiền bị người ta trộm mất trên bãi biển rồi.", "trap": "Động từ sau 被 phải có bổ ngữ hoặc 了 (偷走了 / 吃光了); phủ định 沒 đặt TRƯỚC 被 (沒被偷)."}, {"tag": "15. V 了 V & Bổ ngữ gắn kết V + 上", "formula": "V 了 V (làm thử 1 chút trong quá khứ)  |  V + 上 (đóng kín / đạt tới / bắt đầu yêu thích)", "ex": "他看了看風景照片，馬上就愛上台灣了。", "py": "Tā kànle kàn fēngjǐng zhàopiàn, mǎshàng jiù ài shàng Táiwān le.", "vi": "Anh ấy ngắm qua ảnh phong cảnh, lập tức phải lòng Đài Loan ngay.", "trap": "V + 上 hay gặp: 關上門 (đóng cửa), 穿上鞋 (xỏ giày), 愛上 (phải lòng), 考上 (thi đỗ)."}]}, {"badge": "Tổng hợp Ngữ pháp · Bài 12 (4/4)", "title": "Cụm 4 (Bài 12): Sai khiến 讓, V+起, Điều kiện 只要…就 & 越…越…", "sub": "5 cấu trúc cốt lõi Bài 12 — Thảo luận dinh dưỡng, thói quen ăn uống & thuyết phục", "items": [{"tag": "16. Động từ sai khiến 讓 (ràng)", "formula": "A + 讓 + B + VP / Vs (khiến cho / để cho / cho phép)", "ex": "常吃油炸的速食容易讓人變胖。", "py": "Cháng chī yóuzhá de sùshí róngyì ràng rén biàn pàng.", "vi": "Hay ăn đồ ăn nhanh chiên rán dễ khiến người ta béo lên.", "trap": "Không nhầm với 叫 (ra lệnh/bảo) hay 請 (mời lịch sự). 讓 nhẹ nhàng và dùng được cho cả sự vật."}, {"tag": "17. Hối thúc 快一點 & Phủ định điều kiện", "formula": "快一點 + V! (nhanh lên!)  |  不一定 + V (không nhất thiết)", "ex": "快一點點菜吧！吃素的人不一定每天都只吃青菜。", "py": "Kuài yìdiǎn diǎncài ba! Chīsù de rén bù yídìng měitiān dōu zhǐ chī qīngcài.", "vi": "Gọi món nhanh lên nào! Người ăn chay không nhất thiết ngày nào cũng chỉ ăn rau xanh.", "trap": "Phủ định của 一定 (nhất định) là 不一定 (chưa chắc), còn 一定不 là 'nhất định không'."}, {"tag": "18. Tiểu từ động từ V + 起 (qǐ)", "formula": "說起 / 談起 / 想起 + Chủ đề (nhắc tới / bàn tới / nhớ lại)", "ex": "說起台灣的素食，種類多得讓人驚訝！", "py": "Shuō qǐ Táiwān de sùshí, zhǒnglèi duō de ràng rén jīngyà!", "vi": "Nhắc tới đồ chay Đài Loan, chủng loại phong phú đến mức khiến người ta kinh ngạc!", "trap": "Thường đặt ở đầu câu để mở chủ đề mới: 說起台灣夜市，我最愛蚵仔煎。"}, {"tag": "19. Điều kiện đủ: 只要… 就…", "formula": "只要 + Điều kiện đủ，(S) + 就 + Kết quả", "ex": "只要少油少鹽、多運動，身體就會很健康。", "py": "Zhǐyào shǎo yóu shǎo yán, duō yùndòng, shēntǐ jiù huì hěn jiànkāng.", "vi": "Chỉ cần ít dầu ít muối, chăm vận động thì cơ thể sẽ rất khỏe mạnh.", "trap": "Phân biệt với 只有…才… (chỉ có... mới... = điều kiện duy nhất/cần thiết)."}, {"tag": "20. Cấu trúc đồng biến: 越 A 越 B", "formula": "S + 越 + V1/Vs1 + 越 + V2/Vs2  |  越來越 + Vs", "ex": "台灣的素菜越吃越香，而且吃素的人越來越多了。", "py": "Táiwān de sùcài yuè chī yuè xiāng, érqiě chīsù de rén yuèláiyuè duō le.", "vi": "Món chay Đài Loan càng ăn càng thơm, hơn nữa người ăn chay ngày càng đông.", "trap": "TUYỆT ĐỐI không thêm 很 vào giữa: ❌ 越吃越很好吃 → ✅ 越吃越好吃."}]}], "drill_groups": [{"badge": "Luyện tập · Cụm 1 (Bài 9)", "title": "Luyện dịch & Đặt câu: Du lịch & So sánh vùng miền (1–5)", "sub": "Vận dụng V+好/到, 跟…比起來, 像…一樣, 極了, V不起", "items": [{"q": "1. So với miền Bắc, người miền Nam Đài Loan nhiệt tình hơn nhiều.", "hint": "跟…比起來 · 熱情多了", "a": "跟北部比起來，台灣南部的人熱情多了。", "py": "Gēn běibù bǐ qǐlái, Táiwān nánbù de rén rèqíng duō le."}, {"q": "2. Chùa cổ ở đây đẹp giống như một bức tranh vậy.", "hint": "老廟 · 就像…一樣", "a": "這裡的老廟就像一幅畫一樣漂亮。", "py": "Zhèlǐ de lǎo miào jiù xiàng yì fú huà yíyàng piàoliang."}, {"q": "3. Vị canh chua cay này ngon vô cùng, mình không quên nổi!", "hint": "味道 · 極了 · 忘不了", "a": "這道酸辣湯的味道好喝極了，我忘不了！", "py": "Zhè dào suānlà tāng de wèidào hǎohē jí le, wǒ wàng bu liǎo!"}, {"q": "4. Căn hộ ở trung tâm thành phố đắt quá, sinh viên thuê không nổi.", "hint": "公寓 · 租不起", "a": "市中心的公寓太貴了，學生租不起。", "py": "Shìzhōngxīn de gōngyù tài guì le, xuéshēng zū bu qǐ."}, {"q": "5. Hành lý đã sắp xếp xong xuôi rồi, vé máy bay cũng mua được rồi.", "hint": "準備好 · 買到", "a": "行李都準備好了，機票也買到了。", "py": "Xíngli dōu zhǔnbèi hǎo le, jīpiào yě mǎi dào le."}]}, {"badge": "Luyện tập · Cụm 2 (Bài 10)", "title": "Luyện dịch & Đặt câu: Gói sủi cảo & Ẩm thực (6–10)", "sub": "Vận dụng V+出來, V+得下/不下, 把…V(一)V, 把+KQ, 趁", "items": [{"q": "6. Nhìn không ra cậu lại biết làm cả gỏi cuốn Việt Nam lẫn kim chi Hàn Quốc!", "hint": "看不出來 · 春捲 · 泡菜", "a": "看不出來你還會做越南春捲跟韓國泡菜！", "py": "Kàn bu chūlái nǐ hái huì zuò Yuènán chūnjuǎn gēn Hánguó pàocài!"}, {"q": "7. Phòng ăn nhà mình không lớn lắm, chắc không ngồi đủ 12 người đâu.", "hint": "飯廳 · 坐不下", "a": "我家的飯廳不大，應該坐不下十二個人。", "py": "Wǒ jiā de fàntīng bú dà, yīnggāi zuò bu xià shíèr ge rén."}, {"q": "8. Làm ơn rửa sơ rau cải trước, rồi để lên bàn giúp mình nhé.", "hint": "把…洗一洗 · 放在桌上", "a": "麻煩你先把青菜洗一洗，再放在桌上。", "py": "Máfán nǐ xiān bǎ qīngcài xǐ yi xǐ, zài fàng zài zhuōshàng."}, {"q": "9. Mình lỡ nấu nát hết sủi cảo rồi, nhân đều chảy ra ngoài cả!", "hint": "把…煮破了 · 餡兒", "a": "我把餃子煮破了，餡兒都流出來了！", "py": "Wǒ bǎ jiǎozi zhǔ pò le, xiànr dōu liú chūlái le!"}, {"q": "10. Nhân lúc sủi cảo còn nóng, mọi người mau ăn đi, nguội sẽ không ngon đâu.", "hint": "趁熱 · 不好吃", "a": "趁餃子還熱，大家快吃吧，冷了就不好吃了。", "py": "Chèn jiǎozi hái rè, dàjiā kuài chī ba, lěng le jiù bù hǎochī le."}]}, {"badge": "Luyện tập · Cụm 3 (Bài 11)", "title": "Luyện dịch & Đặt câu: Hành trình Đài Loan & Bị động 被 (11–15)", "sub": "Vận dụng 其他的, 趟/遍, 然後/後來, 被, V了V / V+上", "items": [{"q": "11. Khi đi Đài Trung chơi, tiện thể đi Hồ Nhật Nguyệt một chuyến đi, rất đáng đấy!", "hint": "順便 · 一趟 · 值得", "a": "去台中玩的時候，順便去日月潭一趟吧，很值得！", "py": "Qù Táizhōng wán de shíhou, shùnbiàn qù Rìyuè Tán yí tàng ba, hěn zhídé!"}, {"q": "12. Bộ phim giới thiệu văn hóa dân tộc bản địa này hay quá, mình xem 2 lượt rồi.", "hint": "原住民 · 看了兩遍", "a": "這部介紹原住民文化的電影太好看了，我看了兩遍。", "py": "Zhè bù jièshào yuánzhùmín wénhuà de diànyǐng tài hǎokàn le, wǒ kànle liǎng biàn."}, {"q": "13. Bọn mình vốn định đi tắm suối nóng, sau đó vì trời quá nóng nên đổi đi biển.", "hint": "原本 · 後來 · 改去", "a": "我們原本要去泡溫泉，後來因為天氣太熱就改去海邊了。", "py": "Wǒmen yuánběn yào qù pào wēnquán, hòulái yīnwèi tiānqì tài rè jiù gǎi qù hǎibiān le."}, {"q": "14. Xui quá! Ví tiền của bạn cùng phòng mình bị trộm mất ở chợ đêm rồi.", "hint": "錢包 · 被…偷走了", "a": "真倒楣！我室友的錢包在夜市被人偷走了。", "py": "Zhēn dǎoméi! Wǒ shìyǒu de qiánbāo zài yèshì bèi rén tōu zǒu le."}, {"q": "15. Mình mới ở homestay Khẩn Đinh một đêm thôi mà đã phải lòng nơi đó rồi.", "hint": "民宿 · 愛上", "a": "我才在墾丁的民宿住了一晚，就愛上那裡了。", "py": "Wǒ cái zài Kěndīng de mínsù zhùle yì wǎn, jiù ài shàng nàlǐ le."}]}, {"badge": "Luyện tập · Cụm 4 (Bài 12)", "title": "Luyện dịch & Đặt câu: Ăn chay & Sức khỏe (16–20)", "sub": "Vận dụng 讓, 說起, 只要…就…, 越A越B, 不一定", "items": [{"q": "16. Quán ăn chay mới mở đối diện trường khiến mình rất tò mò.", "hint": "新開的素食餐廳 · 讓 · 好奇", "a": "學校對面新開的素食餐廳讓我很好奇。", "py": "Xuéxiào duìmiàn xīn kāi de sùshí cāntīng ràng wǒ hěn hàoqí."}, {"q": "17. Nhắc tới đồ ăn nhanh, ăn nhiều đồ chiên rán rất dễ khiến bạn tăng cân.", "hint": "說起 · 速食 · 變胖", "a": "說起速食，常吃油炸的東西很容易讓你變胖。", "py": "Shuō qǐ sùshí, cháng chī yóuzhá de dōngxi hěn róngyì ràng nǐ biàn pàng."}, {"q": "18. Chỉ cần ít dầu, không quá mặn và ăn nhiều rau xanh, bạn sẽ rất khỏe.", "hint": "只要…就 · 油膩 · 鹹", "a": "只要不油膩、不太鹹，多吃青菜，你就會很健康。", "py": "Zhǐyào bù yóunì, bú tài xián, duō chī qīngcài, nǐ jiù huì hěn jiànkāng."}, {"q": "19. Món chay Đài Loan càng ăn càng ngon, lại hoàn toàn không bị ngấy.", "hint": "越吃越好吃 · 完全", "a": "台灣的素菜越吃越好吃，而且完全不油膩。", "py": "Táiwān de sùcài yuè chī yuè hǎochī, érqiě wánquán bù yóunì."}, {"q": "20. Người ăn chay không nhất thiết đều gầy; ngược lại người ăn thịt cũng chưa chắc béo.", "hint": "不一定 · 瘦 · 胖", "a": "吃素的人不一定都很瘦，吃肉的人也不一定會胖。", "py": "Chīsù de rén bù yídìng dōu hěn shòu, chī ròu de rén yě bù yídìng huì pàng."}]}], "readings": [{"badge": "Đọc hiểu tổng hợp 1/2 (Bài 9–10)", "title": "📖 Đọc hiểu 1: Chuyến đi miền Nam & Tiệc gói sủi cảo cuối tuần", "sub": "Kết nối tình huống Bài 9 và Bài 10 — Bấm từ màu vàng để nghe giọng Đài Loan", "zh_html": "放<kw onclick=\"speakZh('春假')\">春假</kw>的時候，美玲到台灣<kw onclick=\"speakZh('南部')\">南部</kw>玩了一個星期。跟台北<kw onclick=\"speakZh('比起來')\">比起來</kw>，南部的馬路更寬，老<kw onclick=\"speakZh('建築')\">建築</kw>和廟都很有<kw onclick=\"speakZh('特色')\">特色</kw>，當地人也<kw onclick=\"speakZh('熱情')\">熱情</kw><kw onclick=\"speakZh('極了')\">極了</kw>！她還去海邊<kw onclick=\"speakZh('潛水')\">潛水</kw>，看到了各種漂亮的魚，到現在都<kw onclick=\"speakZh('忘不了')\">忘不了</kw>。<br><br>回台北以後，張老師<kw onclick=\"speakZh('趁')\">趁</kw>週末請大家到家裡<kw onclick=\"speakZh('包')\">包</kw><kw onclick=\"speakZh('餃子')\">餃子</kw>。老師家的<kw onclick=\"speakZh('飯廳')\">飯廳</kw>很大，坐得下十個人。月美帶了酸酸甜甜的越南<kw onclick=\"speakZh('春捲')\">春捲</kw>，東健帶了自己做的韓國<kw onclick=\"speakZh('泡菜')\">泡菜</kw>，大家真<kw onclick=\"speakZh('看不出來')\">看不出來</kw>他這麼會做菜！雖然有人把餃子<kw onclick=\"speakZh('煮')\">煮</kw>破了一兩個，可是<kw onclick=\"speakZh('味道')\">味道</kw>好極了，大家一下子就把整桌菜吃光了。", "py": "Fàng chūnjià de shíhou, Měilíng dào Táiwān nánbù wánle yí ge xīngqī. Gēn Táiběi bǐ qǐlái, nánbù de mǎlù gèng kuān, lǎo jiànzhú hé miào dōu hěn yǒu tèsè, dāngdì rén yě rèqíng jí le! Tā hái qù hǎibiān qiánshuǐ, kàndàole gèzhǒng piàoliang de yú, dào xiànzài dōu wàng bu liǎo. Huí Táiběi yǐhòu, Zhāng lǎoshī chèn zhōumò qǐng dàjiā dào jiālǐ bāo jiǎozi. Lǎoshī jiā de fàntīng hěn dà, zuò de xià shí ge rén. Yuèměi dàile suānsuān tiántián de Yuènán chūnjuǎn, Dōngjiàn dàile zìjǐ zuò de Hánguó pàocài, dàjiā zhēn kàn bu chūlái tā zhème huì zuò cài! Suīrán yǒurén bǎ jiǎozi zhǔ pò le yì liǎng ge, kěshì wèidào hǎo jí le, dàjiā yíxiàzi jiù bǎ zhěng zhuō cài chī guāng le.", "vi": "Dịp nghỉ xuân, Mỹ Linh xuống miền Nam Đài Loan chơi một tuần. So với Đài Bắc, đường phố miền Nam rộng hơn, các công trình cổ và đền chùa đều rất có nét đặc sắc, người dân địa phương cũng nhiệt tình vô cùng! Cô còn ra biển lặn ngắm đủ loại cá đẹp, đến giờ vẫn không quên nổi. Sau khi về Đài Bắc, cô Trương nhân dịp cuối tuần mời cả lớp đến nhà gói sủi cảo. Phòng ăn nhà cô rất rộng, ngồi đủ 10 người. Nguyệt Mỹ mang gỏi cuốn Việt Nam chua chua ngọt ngọt, Đông Kiện mang kim chi Hàn Quốc tự làm, mọi người thật nhìn không ra anh ấy nấu ăn giỏi thế! Tuy có người luộc làm rách mất một hai cái sủi cảo, nhưng hương vị ngon tuyệt, cả nhóm thoáng cái đã ăn sạch cả bàn.", "questions": [{"q": "1. 跟台北比起來，台灣南部有哪些特色？", "a": "南部的馬路更寬，老建築和廟很有特色，當地人也熱情極了。"}, {"q": "2. 到張老師家包餃子的時候，月美和東健各帶了什麼？", "a": "月美帶了越南春捲，東健帶了自己做的韓國泡菜。"}, {"q": "3. 大家為什麼覺得很驚訝？", "a": "因為大家看不出來東健竟然這麼會做菜。"}]}, {"badge": "Đọc hiểu tổng hợp 2/2 (Bài 11–12)", "title": "📖 Đọc hiểu 2: Hành trình Hồ Nhật Nguyệt – Khẩn Đinh & Thiên đường đồ chay", "sub": "Kết nối tình huống Bài 11 và Bài 12 — Bấm từ màu vàng để nghe giọng Đài Loan", "zh_html": "學期快結束了，馬丁打算趁假期去台灣南部玩一<kw onclick=\"speakZh('趟')\">趟</kw>。朋友<kw onclick=\"speakZh('建議')\">建議</kw>他先去台中，再<kw onclick=\"speakZh('順便')\">順便</kw>去日月潭看湖、體驗<kw onclick=\"speakZh('原住民')\">原住民</kw>文化，然後去墾丁住海邊<kw onclick=\"speakZh('民宿')\">民宿</kw>、泡<kw onclick=\"speakZh('溫泉')\">溫泉</kw>。朋友還提醒他，人多的地方要小心，別讓<kw onclick=\"speakZh('錢包')\">錢包</kw>被人偷走。<br><br>旅行中，馬丁發現台灣到處都有<kw onclick=\"speakZh('素食')\">素食</kw>餐廳，一開始他還把「素食」聽成了賣漢堡的「<kw onclick=\"speakZh('速食')\">速食</kw>」！<kw onclick=\"speakZh('後來')\">後來</kw>吃過一次才發現，台灣的素菜不但<kw onclick=\"speakZh('完全')\">完全</kw>不<kw onclick=\"speakZh('油膩')\">油膩</kw>，也不會太<kw onclick=\"speakZh('鹹')\">鹹</kw>，多吃<kw onclick=\"speakZh('青菜')\">青菜</kw>還<kw onclick=\"speakZh('讓')\">讓</kw>人覺得特別清爽。現在他越吃越喜歡，覺得<kw onclick=\"speakZh('只要')\">只要</kw>來台灣旅行，這趟美食與風景之旅就非常<kw onclick=\"speakZh('值得')\">值得</kw>！", "py": "Xuéqī kuài jiéshù le, Mǎdīng dǎsuàn chèn jiàqī qù Táiwān nánbù wán yí tàng. Péngyou jiànyì tā xiān qù Táizhōng, zài shùnbiàn qù Rìyuè Tán kàn hú, tǐyàn yuánzhùmín wénhuà, ránhòu qù Kěndīng zhù hǎibiān mínsù, pào wēnquán. Péngyou hái tíxǐng tā, rén duō de dìfang yào xiǎoxīn, bié ràng qiánbāo bèi rén tōu zǒu. Lǚxíng zhōng, Mǎdīng fāxiàn Táiwān dàochù dōu yǒu sùshí cāntīng, yì kāishǐ tā hái bǎ 'sùshí' tīng chéng le mài hànbǎo de 'sùshí'! Hòulái chī guò yí cì cái fāxiàn, Táiwān de sùcài búdàn wánquán bù yóunì, yě búhuì tài xián, duō chī qīngcài hái ràng rén juéde tèbié qīngshuǎng. Xiànzài tā yuè chī yuè xǐhuan, juéde zhǐyào lái Táiwān lǚxíng, zhè tàng měishí yǔ fēngjǐng zhī lǚ jiù fēicháng zhídé!", "vi": "Học kỳ sắp kết thúc, Martin định nhân kỳ nghỉ đi chơi miền Nam Đài Loan một chuyến. Bạn bè gợi ý anh đi Đài Trung trước, tiện thể ghé Hồ Nhật Nguyệt ngắm hồ, trải nghiệm văn hóa dân tộc bản địa, rồi xuống Khẩn Đinh ở homestay ven biển và ngâm suối nước nóng. Bạn còn nhắc anh ở chỗ đông người phải cẩn thận, đừng để ví tiền bị trộm mất. Trong chuyến đi, Martin phát hiện Đài Loan đâu đâu cũng có nhà hàng chay (素食), lúc đầu anh còn nghe nhầm thành đồ ăn nhanh (速食) bán hamburger! Sau đó ăn thử một lần mới thấy đồ chay Đài Loan chẳng những hoàn toàn không ngấy dầu, cũng không quá mặn, ăn nhiều rau xanh còn khiến người ta thấy rất thanh mát. Giờ anh càng ăn càng mê, thấy chỉ cần đến Đài Loan du lịch thì hành trình ẩm thực và phong cảnh này thật sự rất đáng đi!", "questions": [{"q": "1. 朋友建議馬丁去哪些地方玩？還提醒他注意什麼？", "a": "建議他去台中、日月潭和墾丁；提醒他在人多的地方小心別讓錢包被偷走。"}, {"q": "2. 馬丁一開始把什麼詞聽錯了？", "a": "他把不吃肉的「素食」聽成了賣漢堡的「速食」。"}, {"q": "3. 為什麼馬丁對台灣素菜越吃越喜歡？", "a": "因為台灣素菜完全不油膩、不會太鹹，多吃青菜讓人覺得很清爽。"}]}], "quiz": [{"q": "1. 跟台北的冬天＿＿＿，高雄的天氣暖和多了。", "opts": ["看起來", "比起來", "吃起來", "說起來"], "ans": 1, "exp": "Cấu trúc so sánh: 跟 B 比起來，A + 比較 / 多了 (Bài 9)."}, {"q": "2. 這家海邊餐廳的風景美＿＿＿，真讓人忘不了！", "opts": ["很", "非常", "極了", "多了"], "ans": 2, "exp": "Bổ ngữ trình độ cực đại: Vs + 極了 = vô cùng, cực kỳ (Bài 9)."}, {"q": "3. 台北市中心的房子太貴了，剛畢業的年輕人根本＿＿＿。", "opts": ["買不起", "買不下", "買不到", "買不完"], "ans": 0, "exp": "V + 得起 / 不起 diễn tả khả năng tài chính (Bài 9)."}, {"q": "4. 真＿＿＿你還會自己包餃子、做韓國泡菜！", "opts": ["看不起", "看不出來", "看不下去", "看不見"], "ans": 1, "exp": "看不出來 = nhìn không ra, bày tỏ sự bất ngờ (Bài 10)."}, {"q": "5. 這張桌子太小了，應該＿＿＿十二個人。", "opts": ["坐不起", "坐不完", "坐不下", "坐不到"], "ans": 2, "exp": "V + 得下 / 不下 diễn tả sức chứa không gian (Bài 10)."}, {"q": "6. 餃子剛煮好，大家＿＿＿快吃吧！", "opts": ["被", "讓", "趁熱", "只要"], "ans": 2, "exp": "趁 + thời điểm/cơ hội: 趁熱吃 = ăn nhân lúc còn nóng (Bài 10)."}, {"q": "7. 這本書太有趣了，我從頭到尾讀了兩＿＿＿。", "opts": ["趟", "下", "遍", "位"], "ans": 2, "exp": "遍 (biàn) là động lượng từ cho 1 lượt trọn vẹn từ đầu tới cuối (Bài 11)."}, {"q": "8. 他原本要去花蓮，＿＿＿因為下大雨就改去台南了。", "opts": ["以後", "後來", "只要", "順便"], "ans": 1, "exp": "後來 chỉ dùng kể diễn biến sau đó trong QUÁ KHỨ (Bài 11)."}, {"q": "9. 真倒楣！我的腳踏車昨天在捷運站外面＿＿＿偷走了。", "opts": ["把", "趁", "被", "跟"], "ans": 2, "exp": "Câu bị động với 被 diễn tả sự việc bất lợi xảy ra với chủ thể (Bài 11)."}, {"q": "10. ＿＿＿台灣的美食，我最想念的就是牛肉麵和珍珠奶茶。", "opts": ["說起", "說完", "說好", "說到起"], "ans": 0, "exp": "說起 / 談起 + chủ đề = nhắc tới, mở ra chủ đề trò chuyện (Bài 12)."}, {"q": "11. ＿＿＿少吃油炸的食物、多吃青菜，身體就會越來越健康。", "opts": ["雖然", "因為", "只要", "可是"], "ans": 2, "exp": "Cặp điều kiện đủ: 只要… 就… = Chỉ cần… thì… (Bài 12)."}, {"q": "12. 這家素食餐廳的菜＿＿＿，完全不油膩。", "opts": ["越吃越很好吃", "越吃越好吃", "越來越吃好吃", "吃越好吃越"], "ans": 1, "exp": "Cấu trúc đồng biến 越 A 越 B không được chèn 很 vào giữa (Bài 12)."}], "activities": [{"no": "Tình huống 1 · Bài 9", "icon": "🗺️", "title": "So sánh 2 thành phố bạn yêu thích", "prompt": "Chọn 2 thành phố (VD: Hà Nội vs Nha Trang, Đài Bắc vs Đài Nam). Dùng 跟…比起來, 就像…一樣, 極了, 特色, 熱情 để thuyết trình 1 phút."}, {"no": "Tình huống 2 · Bài 10", "icon": "🥟", "title": "Đầu bếp 60 giây: Hướng dẫn 1 món ăn Việt", "prompt": "Hướng dẫn bạn Đài Loan cách làm gỏi cuốn (越南春捲) hoặc phở. Bắt buộc dùng 把…洗一洗, 把…放進去, 趁熱吃, 味道, 看不出來."}, {"no": "Tình huống 3 · Bài 11", "icon": "🚂", "title": "Tư vấn lịch trình Đài Loan 4 ngày + Kể 1 sự cố", "prompt": "Đóng vai hướng dẫn viên gợi ý đi Đài Trung – Hồ Nhật Nguyệt – Khẩn Đinh (dùng 建議, 順便, 一趟, 值得) và nhắc tránh bị mất ví (被偷走)."}, {"no": "Tình huống 4 · Bài 12", "icon": "🥗", "title": "Tranh luận vui: Ăn chay vs Ăn nhanh", "prompt": "2 nhóm tranh luận về 素食 và 速食. Bắt buộc dùng 說起, 讓, 不一定, 只要…就…, 越…越… và phân biệt phát âm 素食 / 速食!"}]};
+const VOCAB_NOTES = REV.vocab_notes;
+const QUIZ = REV.quiz;
+const GRAMMAR = [];
+const SLIDE_META = ["🌸 Trang bìa · Ôn tập Bài 9–12", "🗺️ Lộ trình Ôn tập Bài 9–12", "📚 Từ vựng Vàng · Bài 9 (1/4)", "📚 Từ vựng Vàng · Bài 10 (2/4)", "📚 Từ vựng Vàng · Bài 11 (3/4)", "📚 Từ vựng Vàng · Bài 12 (4/4)", "🧩 Tổng hợp Ngữ pháp · Bài 9 (1/4)", "🧩 Tổng hợp Ngữ pháp · Bài 10 (2/4)", "🧩 Tổng hợp Ngữ pháp · Bài 11 (3/4)", "🧩 Tổng hợp Ngữ pháp · Bài 12 (4/4)", "✍️ Luyện tập · Cụm 1 (Bài 9)", "✍️ Luyện tập · Cụm 2 (Bài 10)", "✍️ Luyện tập · Cụm 3 (Bài 11)", "✍️ Luyện tập · Cụm 4 (Bài 12)", "📖 Đọc hiểu 1: Chuyến đi miền Nam & Tiệc gói sủi cảo cuối tuần", "📖 Đọc hiểu 2: Hành trình Hồ Nhật Nguyệt – Khẩn Đinh & Thiên đường đồ chay", "🎯 Mini Test Trắc nghiệm (Câu 1–6)", "🎯 Mini Test Trắc nghiệm (Câu 7–12)", "🗣️ Phản xạ Giao tiếp & Đóng vai", "🎉 Tổng kết Ôn tập Bài 9–12"];
+
+let totalSlides = SLIDE_META.length;
+let curSlide = 0;
+let showPy = true, showVi = true, showSimp = false, showGV = false;
+let bestZhVoice = null, audioSpeed = 1;
+const revealedDrills = new Set();
+const quizAnswers = {};
+function syncAudioUI(){}
+
+function pickBestZhVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      return voices.find(v => /zh[-_]TW/i.test(v.lang) && /HsiaoChen|HsiaoYu|YunJhe|Natural|Neural|Google/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang) && /Mei/i.test(v.name)) ||
+             voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+             voices.find(v => /zh/i.test(v.lang)) || null;
+    }
+    if ('speechSynthesis' in window) {
+      bestZhVoice = pickBestZhVoice();
+      window.speechSynthesis.onvoiceschanged = () => { bestZhVoice = pickBestZhVoice(); };
+    }
+    function speakZh(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = Math.min(1.25, Math.max(0.7, 0.88 * audioSpeed));
+      const v = bestZhVoice || pickBestZhVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('nhung-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // === QUICK HANZI WRITER STROKE MODAL ===
+    let quickWriter = null, quickCurrentChar = '';
+    function openQuickStroke(word) {
+      const chars = Array.from(word || '').filter(c => /[\u4e00-\u9fff]/.test(c));
+      if (!chars.length) { showToast('Không tìm thấy chữ Hán'); return; }
+      openModal('quickStrokeModal');
+      document.getElementById('quickStrokeTabs').innerHTML = chars.map((c,i) =>
+        `<button class="char-tab ${i===0?'active':''}" onclick="loadQuickChar('${c}', this)">${c}</button>`
+      ).join('');
+      loadQuickChar(chars[0]);
+    }
+    function loadQuickChar(ch, btn) {
+      quickCurrentChar = ch;
+      if (btn) {
+        document.querySelectorAll('#quickStrokeTabs .char-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const box = document.getElementById('quickTianzige');
+      box.innerHTML = '';
+      if (typeof HanziWriter !== 'undefined') {
+        quickWriter = HanziWriter.create('quickTianzige', ch, {
+          width: 224, height: 224, padding: 12,
+          strokeColor: '#E11D48', outlineColor: '#E2E8F0', drawingColor: '#0284C7',
+          strokeAnimationSpeed: 1.0, delayBetweenStrokes: 220
+        });
+        quickWriter.animateCharacter();
+      } else {
+        box.innerHTML = `<span class="zh" style="font-size:110px;color:#E11D48;">${ch}</span>`;
+      }
+    }
+    function quickReplay() { quickWriter?.animateCharacter(); }
+    function quickQuiz() { quickWriter?.quiz(); showToast('✍️ Kéo tay tô theo nét chữ nhé!'); }
+
+    // === SVG MAP ===
+    
+function vocabCardsHTML(list) {
+      return list.map(v => {
+        const w = v.zh || v.word || '';
+        const safeW = w.replace(/'/g, "\\'");
+        const rawNote = VOCAB_NOTES[w];
+        const noteTxt = typeof rawNote === 'string' ? rawNote : (rawNote && rawNote.note ? rawNote.note : '');
+        const ex = v.ex || (rawNote && rawNote.ex ? rawNote.ex : '');
+        const exVi = v.exVi || (rawNote && rawNote.exVi ? rawNote.exVi : '');
+        const safeEx = ex.replace(/'/g, "\\'");
+        return `
+          <div class="v-card">
+            <div>
+              <div class="v-head">
+                <div class="v-zh zh">${w}</div>
+                <span class="v-pos">${v.pos || ''}</span>
+              </div>
+              <div class="v-py py-txt py-el">${v.py || ''}</div>
+              <div class="v-meaning vi-txt vi-el">${v.vi || ''}</div>
+              ${noteTxt ? `<div class="v-note-pill vi-txt vi-el">💡 ${noteTxt}</div>` : ''}
+              ${ex ? `<div class="v-ex-box" onclick="speakZh('${safeEx}')" title="Bấm để nghe câu ví dụ">
+                <div class="v-ex-label"><span>Ví dụ</span><span>🔊</span></div>
+                <div class="v-ex-zh zh">${ex}</div>
+                ${exVi ? `<div class="vi-txt vi-el" style="font-size:11px;color:var(--muted);margin-top:2px;">${exVi}</div>` : ''}
+              </div>` : ''}
+            </div>
+            <div class="v-btns">
+              <button class="v-action" onclick="speakZh('${safeW}')">🔊 Nghe</button>
+              <button class="v-action stroke" onclick="openQuickStroke('${safeW}')">✍️ Nét động</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // === BUILD 28 SLIDES ===
+    
+    function wm() { return `<div class="slide-watermark"><img src="${ASSETS.logo}" alt=""/>Nhung nói tiếng trung</div>`; }
+
+    
+
+function revealAllOnSlide(btn) {
+  const slide = btn.closest('.slide');
+  if (!slide) return;
+  slide.querySelectorAll('.drill-card').forEach(c => {
+    const k = c.getAttribute('data-dkey');
+    if (k) {
+      const box = document.getElementById(`an-${k}`);
+      if (box && !box.classList.contains('show')) revealDrill(k);
+    }
+  });
+}
+
+function toggleQA(id) {
+  document.getElementById(id)?.classList.toggle('show');
+}
+
+function buildSlides() {
+  const root = document.getElementById('stage');
+  const html = [];
+
+  // 1. COVER
+  html.push(`<section class="slide cover-slide active">
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="pill-badge">${REV.badge}</div>
+        <h1 class="cover-zh">${REV.cover_zh}</h1>
+        <div class="cover-py py-el">${REV.cover_py}</div>
+        <div class="cover-vi vi-el">${REV.cover_title} — ${REV.cover_sub}</div>
+        <div class="cover-tags">
+          ${REV.cover_tags.map(t => `<span class="ctag">${t}</span>`).join('')}
+        </div>
+        <div class="cover-actions">
+          <button class="btn-primary" onclick="nextSlide()">🚀 Bắt đầu ôn tập</button>
+          <button class="btn-soft" onclick="goSlide(1)">🗺️ Xem lộ trình</button>
+          <button class="btn-soft" onclick="goSlide(16)">🎯 Làm Mini Test ngay</button>
+        </div>
+      </div>
+      <div class="cover-right">
+        <div class="art-frame">
+          <img src="${ASSETS.cover}" alt="${REV.cover_title}"/>
+          <div class="art-cap">${REV.cover_caption}</div>
+        </div>
+      </div>
+    </div>
+  </section>`);
+
+  // 2. ROADMAP
+  html.push(`<section class="slide">
+    <div class="s-head">
+      <div class="pill-badge">🗺️ Lộ trình ôn tập · 20 Slide</div>
+      <h2 class="s-title">${REV.cover_title} — Bản đồ hệ thống hóa kiến thức</h2>
+      <div class="s-sub">Bấm vào từng chặng để nhảy nhanh tới phần cần ôn trên lớp</div>
+    </div>
+    <div class="roadmap-grid">
+      <div class="rm-card" onclick="goSlide(2)"><div class="rm-icon">📚</div><div class="rm-t">1. Từ vựng Vàng (40 từ)</div><div class="rm-d">4 slide · 10 từ cốt lõi/bài · 🔊 Nghe & ✍️ Nét động</div></div>
+      <div class="rm-card" onclick="goSlide(6)"><div class="rm-icon">🧩</div><div class="rm-t">2. Tổng hợp Ngữ pháp</div><div class="rm-d">4 cụm đối chiếu công thức + ví dụ + bẫy lỗi sai</div></div>
+      <div class="rm-card" onclick="goSlide(10)"><div class="rm-icon">✍️</div><div class="rm-t">3. Luyện dịch & Đặt câu</div><div class="rm-d">20 câu Drills thực chiến · Ẩn/hiện đáp án nhanh</div></div>
+      <div class="rm-card" onclick="goSlide(14)"><div class="rm-icon">📖</div><div class="rm-t">4. Đọc hiểu tổng hợp</div><div class="rm-d">2 bài đọc kết nối 4 bài · Bật/tắt Pinyin & Q&A</div></div>
+      <div class="rm-card" onclick="goSlide(16)"><div class="rm-icon">🎯</div><div class="rm-t">5. Mini Test (12 câu)</div><div class="rm-d">Trắc nghiệm chấm điểm ngay + giải thích chi tiết</div></div>
+      <div class="rm-card" onclick="goSlide(18)"><div class="rm-icon">🗣️</div><div class="rm-t">6. Phản xạ & Tổng kết</div><div class="rm-d">4 tình huống đóng vai + bảng điểm tổng kết</div></div>
+    </div>
+    ${wm()}
+  </section>`);
+
+  // 3..6. VOCAB GROUPS (4 slides x 10 words = 40 words)
+  REV.vocab_groups.forEach(vg => {
+    html.push(`<section class="slide">
+      <div class="s-head">
+        <div class="pill-badge">${vg.badge}</div>
+        <h2 class="s-title">${vg.title}</h2>
+        <div class="s-sub">${vg.sub}</div>
+      </div>
+      <div class="rev-vocab-grid">${vocabCardsHTML(vg.words)}</div>
+      ${wm()}
+    </section>`);
+  });
+
+  // 7..10. GRAMMAR CLUSTERS (4 slides)
+  REV.grammar_clusters.forEach(gc => {
+    const cards = gc.items.map(it => `
+      <div class="rev-gram-card">
+        <div class="rev-gram-head">
+          <span class="rev-gram-tag">${it.tag}</span>
+          <button class="mini-speak" onclick="speakZh('${it.ex.replace(/'/g, "\\'")}')" title="Nghe ví dụ">🔊 Nghe</button>
+        </div>
+        <div class="rev-gram-formula">${it.formula}</div>
+        <div class="rev-gram-ex" onclick="speakZh('${it.ex.replace(/'/g, "\\'")}')">${it.ex}</div>
+        <div class="rev-gram-py py-el">${it.py}</div>
+        <div class="rev-gram-vi vi-el">${it.vi}</div>
+        <div class="rev-trap">⚠️ Lưu ý: ${it.trap}</div>
+      </div>
+    `).join('');
+    html.push(`<section class="slide">
+      <div class="s-head">
+        <div class="pill-badge">${gc.badge}</div>
+        <h2 class="s-title">${gc.title}</h2>
+        <div class="s-sub">${gc.sub}</div>
+      </div>
+      <div class="rev-gram-grid">${cards}</div>
+      ${wm()}
+    </section>`);
+  });
+
+  // 11..14. DRILL GROUPS (4 slides x 5 drills = 20 drills)
+  let dGlobal = 0;
+  REV.drill_groups.forEach((dg, gIdx) => {
+    const cards = dg.items.map((it, i) => {
+      dGlobal++;
+      const dKey = `d_${gIdx}_${i}`;
+      return `
+        <div class="drill-card" id="dc-${dKey}" data-dkey="${dKey}" onclick="revealDrill('${dKey}')">
+          <div class="drill-q"><span class="drill-num">${dGlobal}</span> <span>${it.q}</span></div>
+          <div class="drill-hint">💡 Gợi ý: <strong>${it.hint}</strong></div>
+          <div class="drill-ans gv-ans" id="an-${dKey}">
+            <div class="da-zh">${it.a} <button class="mini-speak" onclick="event.stopPropagation();speakZh('${it.a.replace(/'/g, "\\'")}')">🔊</button></div>
+            <div class="da-py py-el">${it.py}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    html.push(`<section class="slide">
+      <div class="s-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div class="pill-badge">${dg.badge}</div>
+          <h2 class="s-title">${dg.title}</h2>
+          <div class="s-sub">${dg.sub}</div>
+        </div>
+        <button class="btn-soft" onclick="revealAllOnSlide(this)">👀 Hiện cả 5 đáp án</button>
+      </div>
+      <div class="drill-grid">${cards}</div>
+      ${wm()}
+    </section>`);
+  });
+
+  // 15..16. READINGS (2 slides)
+  REV.readings.forEach((rd, rIdx) => {
+    const plainZh = rd.zh_html.replace(/<[^>]+>/g, '');
+    const qas = rd.questions.map((qa, qi) => {
+      const qid = `rqa_${rIdx}_${qi}`;
+      return `
+        <div class="rev-qa-item">
+          <div class="rev-qa-q">
+            <span>${qa.q}</span>
+            <button class="mini-speak" onclick="toggleQA('${qid}')">👁️ Đáp án</button>
+          </div>
+          <div class="rev-qa-a gv-ans" id="${qid}">✅ ${qa.a} <button class="mini-speak" onclick="speakZh('${qa.a.replace(/'/g, "\\'")}')">🔊</button></div>
+        </div>
+      `;
+    }).join('');
+    html.push(`<section class="slide">
+      <div class="s-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div class="pill-badge">${rd.badge}</div>
+          <h2 class="s-title">${rd.title}</h2>
+          <div class="s-sub">${rd.sub}</div>
+        </div>
+        <button class="btn-soft" onclick="speakZh('${plainZh.replace(/'/g, "\\'")}')">🔊 Nghe toàn đoạn</button>
+      </div>
+      <div class="reading-card">
+        <div class="read-zh" style="font-family:var(--font-zh);font-size:20px;line-height:1.95;font-weight:700;color:var(--ink);">${rd.zh_html}</div>
+        <div class="read-py py-el" style="margin-top:8px;font-size:13.5px;line-height:1.65;color:var(--primary);font-weight:700;">${rd.py}</div>
+        <div class="read-vi vi-el" style="margin-top:8px;padding-top:8px;border-top:1.5px dashed var(--border);font-size:13.5px;line-height:1.6;color:var(--muted);font-weight:600;">🇻🇳 ${rd.vi}</div>
+      </div>
+      <div class="rev-qa-list">${qas}</div>
+      ${wm()}
+    </section>`);
+  });
+
+  // 17..18. MINI TEST (2 slides x 6 = 12 MCQ)
+  [[0, 6, '1/2', 'Câu 1–6'], [6, 12, '2/2', 'Câu 7–12']].forEach(([s, e, part, lbl]) => {
+    const qcards = QUIZ.slice(s, e).map((q, localIdx) => {
+      const gi = s + localIdx;
+      const opts = q.opts.map((o, oi) => `<button class="q-opt" id="qo-${gi}-${oi}" onclick="pickQuiz(${gi},${oi},${q.ans})">${String.fromCharCode(65 + oi)}. ${o}</button>`).join('');
+      return `
+        <div class="quiz-card">
+          <div class="q-head"><span class="q-num">Câu ${gi + 1}</span> <span class="q-zh">${q.q}</span></div>
+          <div class="q-opts">${opts}</div>
+          <div class="q-exp" id="qe-${gi}">💡 ${q.exp}</div>
+        </div>
+      `;
+    }).join('');
+    html.push(`<section class="slide">
+      <div class="s-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div class="pill-badge">🎯 Mini Test Trắc nghiệm (${part})</div>
+          <h2 class="s-title">Kiểm tra nhanh tổng hợp — ${lbl}</h2>
+          <div class="s-sub">Bấm chọn đáp án đúng để chấm điểm tức thì và xem giải thích ngữ pháp</div>
+        </div>
+        <div class="stat-pill" id="quiz-score-${part}">Điểm: 0 / 12</div>
+      </div>
+      <div class="quiz-grid">${qcards}</div>
+      ${wm()}
+    </section>`);
+  });
+
+  // 19. SPEAKING ACTIVITIES
+  html.push(`<section class="slide">
+    <div class="s-head">
+      <div class="pill-badge">🗣️ Phản xạ Giao tiếp</div>
+      <h2 class="s-title">4 Tình huống Đóng vai tổng hợp trên lớp</h2>
+      <div class="s-sub">Kết hợp nút ⏱️ Timer (60 giây) và 🎲 Gọi tên học viên trên thanh công cụ</div>
+    </div>
+    <div class="rev-act-grid">
+      ${REV.activities.map(a => `
+        <div class="rev-act-card">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:26px;">${a.icon}</span>
+            <div>
+              <div style="font-size:12px;font-weight:900;color:var(--primary);text-transform:uppercase;">${a.no}</div>
+              <div style="font-size:17px;font-weight:900;color:var(--ink);">${a.title}</div>
+            </div>
+          </div>
+          <div style="font-size:14.5px;line-height:1.65;font-weight:600;color:var(--muted);">${a.prompt}</div>
+        </div>
+      `).join('')}
+    </div>
+    ${wm()}
+  </section>`);
+
+  // 20. ENDING
+  html.push(`<section class="slide end-slide">
+    <div class="end-box">
+      <div class="end-emoji">🎉</div>
+      <h2 class="end-zh">恭喜完成 ${REV.cover_zh}！</h2>
+      <div class="end-vi">Chúc mừng bạn đã hoàn thành trọn vẹn ${REV.cover_title}!</div>
+      <div class="end-stats">
+        <div class="stat-pill" id="end-drill-stat">✍️ Luyện dịch đã mở: 0 / 20</div>
+        <div class="stat-pill" id="end-quiz-stat">🧩 Mini Quiz đúng: 0 / 12</div>
+      </div>
+      <div class="cover-actions" style="justify-content:center;margin-top:16px;">
+        <button class="btn-primary" onclick="goSlide(0)">🔄 Ôn lại từ đầu</button>
+        <button class="btn-soft" onclick="goSlide(16)">🎯 Làm lại Mini Test</button>
+        <a class="btn-soft" href="../index.html" style="text-decoration:none;">🏠 Về trang chủ</a>
+      </div>
+    </div>
+  </section>`);
+
+  root.innerHTML = html.join('');
+  totalSlides = html.length;
+  const ov = document.getElementById('ov-grid');
+  if (ov) {
+    ov.innerHTML = SLIDE_META.map((t, i) => `
+      <button class="ov-item" onclick="goSlide(${i}); closeModal('ovModal');">
+        <div class="ov-num">Slide ${String(i + 1).padStart(2, '0')}</div>
+        <div class="ov-title">${t}</div>
+      </button>`).join('');
+  }
+}
+
+function goSlide(idx) {
+      if (idx < 0 || idx >= totalSlides) return;
+      const all = document.querySelectorAll('.slide');
+      all[curSlide]?.classList.remove('active');
+      curSlide = idx;
+      all[curSlide]?.classList.add('active');
+      document.getElementById('slide-counter').textContent = `${String(curSlide+1).padStart(2,'0')} / ${totalSlides}`;
+      document.getElementById('prog-fill').style.width = `${((curSlide+1)/totalSlides)*100}%`;
+      document.getElementById('btn-prev').disabled = (curSlide === 0);
+      document.getElementById('btn-next').disabled = (curSlide === totalSlides - 1);
+      document.getElementById('kw-pop').style.display = 'none';
+      document.querySelectorAll('.ov-item').forEach((el,i) => el.classList.toggle('current', i===curSlide));
+      updateEndStats();
+      syncAudioUI();
+    }
+    function nextSlide() { goSlide(curSlide + 1); }
+    function prevSlide() { goSlide(curSlide - 1); }
+
+    function toggleOpt(type) {
+      if (type === 'py') {
+        showPy = !showPy;
+        document.body.classList.toggle('hide-py', !showPy);
+        const b = document.getElementById('btn-py');
+        b.classList.toggle('active', showPy);
+        b.textContent = `🔤 Pinyin: ${showPy ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'vi') {
+        showVi = !showVi;
+        document.body.classList.toggle('hide-vi', !showVi);
+        const b = document.getElementById('btn-vi');
+        b.classList.toggle('active', showVi);
+        b.textContent = `🇻🇳 Việt: ${showVi ? 'Hiện' : 'Ẩn'}`;
+      } else if (type === 'simp') {
+        showSimp = !showSimp;
+        document.body.classList.toggle('show-simp', showSimp);
+        document.getElementById('btn-simp').classList.toggle('active', showSimp);
+      }
+    }
+
+    function toggleGV() {
+      showGV = !showGV;
+      document.getElementById('btn-gv').classList.toggle('active', showGV);
+      document.querySelectorAll('.gv-ans').forEach(el => {
+        el.classList.toggle('show', showGV);
+        if (showGV) {
+          const key = el.id.replace('an-','');
+          revealedDrills.add(key);
+          document.getElementById(`dc-${key}`)?.classList.add('done');
+        }
+      });
+      updateDrillCounts();
+    }
+
+    function toggleBox(id) { document.getElementById(id)?.classList.toggle('show'); }
+    function revealDrill(key) {
+      const box = document.getElementById(`an-${key}`);
+      if (!box) return;
+      box.classList.toggle('show');
+      if (box.classList.contains('show')) {
+        revealedDrills.add(key);
+        document.getElementById(`dc-${key}`)?.classList.add('done');
+      }
+      updateDrillCounts();
+    }
+    function updateDrillCounts() {
+      GRAMMAR.forEach(g => {
+        let c = 0; for (let i=0;i<g.drills.length;i++) if (revealedDrills.has(`${g.id}_${i}`)) c++;
+        const el = document.getElementById(`prog-${g.id}`);
+        if (el) el.textContent = `Đã mở: ${c}/${g.drills.length}`;
+      });
+      updateEndStats();
+    }
+    function pickQuiz(gi, oi, ans) {
+      quizAnswers[gi] = (oi === ans);
+      QUIZ[gi].opts.forEach((_, idx) => {
+        const b = document.getElementById(`qo-${gi}-${idx}`);
+        b.classList.remove('correct','wrong');
+        if (idx === ans) b.classList.add('correct');
+        else if (idx === oi) b.classList.add('wrong');
+      });
+      document.getElementById(`qe-${gi}`)?.classList.add('show');
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      ['1/2','2/2'].forEach(lbl => {
+        const el = document.getElementById(`quiz-score-${lbl}`);
+        if (el) el.textContent = `Điểm: ${right} / ${QUIZ.length}`;
+      });
+      updateEndStats();
+    }
+    function updateEndStats() {
+      const right = Object.values(quizAnswers).filter(Boolean).length;
+      const d = document.getElementById('end-drill-stat');
+      const q = document.getElementById('end-quiz-stat');
+      if (d) d.textContent = `✍️ Luyện dịch đã mở: ${revealedDrills.size} / 20`;
+      if (q) q.textContent = `🧩 Mini Quiz đúng: ${right} / ${QUIZ.length}`;
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    // === DRAWING PEN (DPR-sharp + Eraser + Undo + Clear All!) ===
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let penOn = false, drawing = false, eraserOn = false, penColor = '#E11D48';
+    let strokes = [], currentStroke = null;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawAll();
+    }
+    function redrawAll() {
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      strokes.forEach(s => {
+        if (!s.pts.length) return;
+        ctx.save();
+        ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = s.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0].x + 0.1, s.pts[0].y + 0.1);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function togglePen() {
+      penOn = !penOn;
+      canvas.classList.toggle('drawing', penOn);
+      document.getElementById('btn-pen').classList.toggle('active', penOn);
+      document.getElementById('swatchBox').style.display = penOn ? 'inline-flex' : 'none';
+      if (penOn) {
+        eraserOn = false;
+        document.getElementById('btn-eraser')?.classList.remove('active');
+        canvas.style.cursor = 'crosshair';
+        showToast('✏️ Đã bật bút vẽ (E: Tẩy · Z: Hoàn tác · C: Xóa hết)');
+      } else {
+        showToast('Đã tắt bút vẽ');
+      }
+    }
+    function setPenColor(c, btn) {
+      penColor = c;
+      eraserOn = false;
+      document.getElementById('btn-eraser')?.classList.remove('active');
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn?.classList.add('active');
+      canvas.style.cursor = 'crosshair';
+    }
+    function toggleEraser() {
+      eraserOn = !eraserOn;
+      document.getElementById('btn-eraser')?.classList.toggle('active', eraserOn);
+      canvas.style.cursor = eraserOn ? 'cell' : 'crosshair';
+      showToast(eraserOn ? '🧽 Chế độ Tẩy (kéo qua nét để xóa)' : '✏️ Chế độ Bút vẽ');
+    }
+    function undoStroke() {
+      if (!strokes.length) { showToast('Không còn nét nào để hoàn tác'); return; }
+      strokes.pop();
+      redrawAll();
+    }
+    function clearCanvas() {
+      strokes = [];
+      redrawAll();
+      showToast('🗑️ Đã xóa sạch nét vẽ');
+    }
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!penOn) return;
+      e.preventDefault();
+      drawing = true;
+      canvas.setPointerCapture?.(e.pointerId);
+      const p = getPt(e);
+      currentStroke = { color: penColor, erase: eraserOn, width: eraserOn ? 24 : 4, pts: [p] };
+      strokes.push(currentStroke);
+      redrawAll();
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!penOn || !drawing || !currentStroke) return;
+      e.preventDefault();
+      const p = getPt(e);
+      currentStroke.pts.push(p);
+      ctx.save();
+      ctx.globalCompositeOperation = currentStroke.erase ? 'destination-out' : 'source-over';
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const n = currentStroke.pts.length;
+      ctx.beginPath();
+      ctx.moveTo(currentStroke.pts[n - 2].x, currentStroke.pts[n - 2].y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      ctx.restore();
+    });
+    const endDraw = () => { drawing = false; currentStroke = null; };
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+
+    // === CLASSROOM TIMER ===
+    let timerTotal = 120, timerLeft = 120, timerIv = null;
+    function toggleTimer() {
+      const w = document.getElementById('timerWidget');
+      w.classList.toggle('show');
+      document.getElementById('btn-timer').classList.toggle('active', w.classList.contains('show'));
+    }
+    function updateTimerDisp() {
+      document.getElementById('timerDisp').textContent = fmtTime(timerLeft);
+    }
+    function setTimerSec(sec) {
+      timerTotal = sec; timerLeft = sec;
+      clearInterval(timerIv); timerIv = null;
+      document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      updateTimerDisp();
+    }
+    function resetTimer() { setTimerSec(timerTotal); }
+    function toggleTimerRun() {
+      if (timerIv) {
+        clearInterval(timerIv); timerIv = null;
+        document.getElementById('timerStartBtn').textContent = '▶ Chạy';
+      } else {
+        document.getElementById('timerStartBtn').textContent = '⏸ Dừng';
+        timerIv = setInterval(() => {
+          if (timerLeft > 0) { timerLeft--; updateTimerDisp(); }
+          else { clearInterval(timerIv); timerIv = null; document.getElementById('timerStartBtn').textContent = '▶ Chạy'; showToast('⏰ Hết giờ rồi!'); }
+        }, 1000);
+      }
+    }
+
+    // === LIVE CLOCK ===
+    function tickClock() {
+      const d = new Date();
+      document.getElementById('liveClock').textContent =
+        `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    }
+    tickClock(); setInterval(tickClock, 1000);
+
+    // === SCRATCHPAD & RANDOM PICKER ===
+    const boardEl = document.getElementById('boardText');
+    try { boardEl.value = localStorage.getItem('nhung_b2u10_board') || ''; } catch(e) {}
+    boardEl.addEventListener('input', () => { try { localStorage.setItem('nhung_b2u10_board', boardEl.value); } catch(e) {} });
+
+    function spinStudent() {
+      const names = document.getElementById('studentListInput').value.split(',').map(s=>s.trim()).filter(Boolean);
+      if (!names.length) return;
+      const box = document.getElementById('pickedName');
+      let ticks = 0;
+      const iv = setInterval(() => {
+        box.textContent = names[Math.floor(Math.random()*names.length)];
+        ticks++;
+        if (ticks > 12) { clearInterval(iv); box.textContent = '🎉 ' + names[Math.floor(Math.random()*names.length)]; }
+      }, 70);
+    }
+
+    // === KEYWORD POPOVER ===
+    document.addEventListener('click', (e) => {
+      const kw = e.target.closest('kw');
+      const pop = document.getElementById('kw-pop');
+      if (kw) {
+        document.getElementById('kwp-zh').textContent = kw.textContent;
+        document.getElementById('kwp-py').textContent = kw.dataset.py || '';
+        document.getElementById('kwp-vi').textContent = kw.dataset.vi || '';
+        pop.style.display = 'block';
+        const r = kw.getBoundingClientRect();
+        pop.style.left = Math.min(window.innerWidth - 250, Math.max(10, r.left)) + 'px';
+        pop.style.top = Math.min(window.innerHeight - 110, r.bottom + 8) + 'px';
+        speakZh(kw.textContent);
+        e.stopPropagation();
+      } else if (!e.target.closest('#kw-pop')) {
+        pop.style.display = 'none';
+      }
+    });
+
+    function toggleBoard() {
+      const m = document.getElementById('boardModal');
+      if (m.classList.contains('open')) closeModal('boardModal');
+      else openModal('boardModal');
+    }
+
+    // === KEYBOARD SHORTCUTS (Matching Book 1: P / V / D / B / T / S / G / ← / → / Esc) ===
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT','TEXTAREA'].includes(e.target.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (k === 'p') { toggleOpt('py'); showToast(showPy ? '🔤 Đã hiện Pinyin (phím P)' : '🙈 Đã ẩn Pinyin (phím P)'); }
+      else if (k === 'v') { toggleOpt('vi'); showToast(showVi ? '🇻🇳 Đã hiện tiếng Việt (phím V)' : '🙈 Đã ẩn tiếng Việt (phím V)'); }
+      else if (k === 's') { toggleOpt('simp'); showToast(showSimp ? '簡 Đã hiện Giản thể (phím S)' : 'Đã ẩn Giản thể (phím S)'); }
+      else if (k === 'd') togglePen();
+      else if (k === 'e' && penOn) toggleEraser();
+      else if (k === 'c' && penOn) clearCanvas();
+      else if (k === 'z' && penOn) undoStroke();
+      else if (k === 't') toggleTimer();
+      else if (k === 'b') toggleBoard();
+      else if (k === 'g') { toggleGV(); showToast(showGV ? '👑 Đã mở đáp án GV (phím G)' : 'Đã ẩn đáp án GV (phím G)'); }
+      else if (e.key === 'Escape') ['ovModal','quickStrokeModal','boardModal','pickerModal'].forEach(closeModal);
+    });
+
+    let tx = 0;
+    document.addEventListener('touchstart', e => { if (!penOn) tx = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (penOn) return;
+      const dx = e.changedTouches[0].screenX - tx;
+      if (Math.abs(dx) > 70) { dx < 0 ? nextSlide() : prevSlide(); }
+    }, { passive: true });
+
+    try {
+      buildSlides();
+      goSlide(0);
+    } catch (err) {
+      const st = document.getElementById('stage');
+      if (st) st.innerHTML = '<div style="background:#fff;border:2px solid #E11D48;border-radius:16px;padding:20px;color:#BE123C;font-weight:700;">Lỗi tải slide: ' + String(err) + '</div>';
+      console.error('Init slide error:', err);
+    }
+  
+</script>
+<script src="../protect-l1.js?v=8.17" defer></script>
+</body>
+</html>

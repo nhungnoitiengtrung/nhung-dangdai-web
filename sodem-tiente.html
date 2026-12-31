@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nhung nói tiếng trung · 數字與貨幣 — Số Đếm &amp; Tiền Tệ Phồn Thể (Đài Loan)</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <style>
+    :root {
+      --pink: #E11D48;
+      --pink-btn: #F43F5E;
+      --pink-soft: #FFF1F5;
+      --pink-border: #FBCFE8;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --mint: #0D9488;
+      --mint-soft: #E6FBF6;
+      --mint-border: #99F6E4;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --sky-border: #7DD3FC;
+      --lavender: #7C3AED;
+      --lavender-soft: #F3E8FF;
+      --lavender-border: #DDD6FE;
+      --ink: #3B272B;
+      --muted: #7B6368;
+      --paper: #FFFBFD;
+      --shadow: 0 18px 46px rgba(225, 29, 72, 0.11), 0 4px 14px rgba(59, 39, 43, 0.05);
+      --shadow-sm: 0 5px 14px rgba(225, 29, 72, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255, 212, 224, 0.72) 0, transparent 36%),
+        radial-gradient(circle at 92% 16%, rgba(204, 244, 238, 0.65) 0, transparent 32%),
+        radial-gradient(circle at 85% 88%, rgba(254, 240, 199, 0.72) 0, transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(253, 226, 236, 0.7) 0, transparent 35%),
+        #FFF7FA;
+    }
+
+    .zh { font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+
+    body.hide-py .py { display: none !important; }
+    body.hide-vi .vi-txt { display: none !important; }
+
+    /* === FULL-VIEWPORT SHELL === */
+    .deck-shell {
+      height: 100dvh;
+      width: 100vw;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 8px 14px 8px;
+      gap: 8px;
+      position: relative;
+    }
+
+    /* === CUTE TOPBAR === */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 2px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 12px 5px 8px;
+      box-shadow: var(--shadow-sm);
+      z-index: 52;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topbar::-webkit-scrollbar { display: none; }
+
+    .brand-group { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .brand-pill { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--pink-border); background: #fff;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-name { font-size: 12.5px; font-weight: 800; color: var(--pink); white-space: nowrap; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+
+    .tools-row { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .tbtn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px;
+      border: 1.8px solid var(--pink-border); background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .tbtn:hover { transform: translateY(-1px); border-color: var(--pink-btn); background: var(--pink-soft); }
+    .tbtn.active { background: var(--pink-btn); color: #fff; border-color: var(--pink-btn); box-shadow: 0 4px 10px rgba(244,63,94,.25); }
+    .tbtn.amber { background: var(--amber-soft); border-color: var(--amber-border); color: #92400E; }
+    .tbtn.amber.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+    .tbtn.mint { background: var(--mint-soft); border-color: var(--mint-border); color: #115E59; }
+    .tbtn.mint.active { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .tbtn.sky { background: var(--sky-soft); border-color: var(--sky-border); color: #075985; }
+    .tbtn.sky.active { background: var(--sky); color: #fff; border-color: var(--sky); }
+
+    .speed-group {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: var(--pink-soft); border: 1.5px solid var(--pink-border);
+      border-radius: 999px; padding: 2px;
+    }
+    .spd-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 10.5px; font-weight: 800;
+      padding: 4px 7px; border-radius: 999px; cursor: pointer; transition: all .14s;
+    }
+    .spd-btn.active { background: #fff; color: var(--pink); box-shadow: 0 2px 5px rgba(225,29,72,.15); }
+
+    .clock-pill {
+      padding: 5px 10px; border-radius: 999px; background: var(--pink-soft);
+      border: 1.5px solid var(--pink-border); color: var(--pink);
+      font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+
+    .voice-pill {
+      display: none; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      background: #FFF1F2; border: 1.5px solid #FDA4AF; color: var(--pink);
+      font-size: 11px; font-weight: 800; max-width: 150px;
+    }
+    .voice-pill.on { display: inline-flex; }
+    .wave-bars { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
+    .wave-bar { width: 2.5px; background: var(--pink); border-radius: 99px; animation: wave 0.55s ease-in-out infinite; }
+    .wave-bar:nth-child(2) { animation-delay: .12s; }
+    .wave-bar:nth-child(3) { animation-delay: .24s; }
+    @keyframes wave { 0%,100% { height: 4px; } 50% { height: 12px; } }
+
+    /* === GRAPH-PAPER SLIDE STAGE === */
+    .stage-wrap {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 0; width: 100%;
+    }
+    .slide-card {
+      position: relative;
+      width: 100%; max-width: 1680px; height: 100%;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(244, 114, 182, 0.085) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 114, 182, 0.085) 1px, transparent 1px);
+      background-size: 26px 26px;
+      border: 2.5px solid var(--pink-border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .slide-body {
+      flex: 1; min-height: 0; overflow-y: auto;
+      padding: 18px 24px 20px;
+      scrollbar-width: thin; scrollbar-color: #F9A8D4 transparent;
+    }
+    .slide-body::-webkit-scrollbar { width: 7px; }
+    .slide-body::-webkit-scrollbar-thumb { background: #F9A8D4; border-radius: 99px; }
+
+    /* === PEN CANVAS & DOCK === */
+    #drawCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 30; pointer-events: none;
+    }
+    #drawCanvas.drawing { pointer-events: auto; cursor: crosshair; }
+    .pen-dock {
+      position: absolute; top: 12px; right: 14px; z-index: 40;
+      display: none; align-items: center; gap: 6px;
+      background: rgba(255,255,255,.96); border: 2px solid var(--pink-border);
+      border-radius: 999px; padding: 5px 10px; box-shadow: var(--shadow-sm);
+    }
+    .pen-dock.open { display: flex; }
+    .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #E5E7EB; cursor: pointer; }
+    .swatch.active { box-shadow: 0 0 0 2.5px var(--pink); transform: scale(1.12); }
+
+    /* === CUTE BOTTOMBAR === */
+    .bottombar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(10px);
+      border: 2px solid var(--pink-border); border-radius: 999px;
+      padding: 6px 12px; box-shadow: var(--shadow-sm); z-index: 50;
+    }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 15px; border-radius: 999px;
+      border: 1.8px solid var(--pink-border); background: #fff; color: var(--pink);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+      transition: all .15s;
+    }
+    .nav-btn:hover:not(:disabled) { background: var(--pink-soft); transform: translateY(-1px); }
+    .nav-btn.primary { background: var(--pink-btn); color: #fff; border-color: var(--pink-btn); }
+    .nav-btn.primary:hover:not(:disabled) { background: var(--pink); }
+    .nav-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    .prog-wrap { flex: 1; display: flex; align-items: center; gap: 10px; max-width: 780px; }
+    .prog-track { flex: 1; height: 9px; border-radius: 99px; background: #FCE7F3; overflow: hidden; }
+    .prog-fill {
+      height: 100%; border-radius: 99px; width: 8.33%;
+      background: linear-gradient(90deg, #F43F5E, #FB923C, #FACC15, #14B8A6);
+      transition: width .25s ease;
+    }
+    .slide-counter { font-size: 12px; font-weight: 800; color: var(--pink); white-space: nowrap; }
+
+    /* === COMMON SLIDE COMPONENTS === */
+    .s-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 2px dashed var(--pink-border);
+    }
+    .s-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 11px; font-weight: 800;
+      background: var(--pink-soft); color: var(--pink); border: 1.5px solid var(--pink-border);
+    }
+    .s-badge.mint { background: var(--mint-soft); color: #0F766E; border-color: var(--mint-border); }
+    .s-badge.amber { background: var(--amber-soft); color: #92400E; border-color: var(--amber-border); }
+    .s-badge.sky { background: var(--sky-soft); color: #0369A1; border-color: var(--sky-border); }
+    .s-badge.lavender { background: var(--lavender-soft); color: #6D28D9; border-color: var(--lavender-border); }
+    .s-title { font-size: clamp(19px, 2.2vw, 27px); font-weight: 800; color: var(--ink); line-height: 1.2; margin-top: 4px; }
+    .s-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .speak-btn, .stroke-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      border-radius: 999px; border: 1.5px solid var(--pink-border);
+      background: #fff; color: var(--pink); font-family: inherit;
+      font-size: 11.5px; font-weight: 800; padding: 5px 10px; cursor: pointer;
+      transition: all .15s;
+    }
+    .speak-btn:hover { background: var(--pink-btn); color: #fff; border-color: var(--pink-btn); transform: translateY(-1px); }
+    .speak-btn.speaking { background: var(--pink); color: #fff; box-shadow: 0 0 0 4px rgba(225,29,72,.22); }
+    .stroke-btn { border-color: var(--mint-border); background: var(--mint-soft); color: #0F766E; }
+    .stroke-btn:hover { background: var(--mint); color: #fff; border-color: var(--mint); }
+
+    .card {
+      background: rgba(255,255,255,.93);
+      border: 2px solid var(--pink-border);
+      border-radius: 20px; padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(225,29,72,.05);
+    }
+    .card.mint { border-color: var(--mint-border); background: #F5FFFD; }
+    .card.amber { border-color: var(--amber-border); background: #FFFDF2; }
+    .card.sky { border-color: var(--sky-border); background: #F4FAFF; }
+    .card.lavender { border-color: var(--lavender-border); background: #FAF7FF; }
+
+    /* Cover Layout */
+    .cover-grid {
+      display: grid; grid-template-columns: 1.08fr 1fr; gap: 20px;
+      align-items: center; min-height: calc(100% - 8px);
+    }
+    .art-frame {
+      position: relative; border-radius: 24px; overflow: hidden;
+      border: 3px solid #fff; box-shadow: 0 14px 32px rgba(225,29,72,.14);
+      background: #FFF1F5;
+    }
+    .art-frame img { width: 100%; height: auto; display: block; object-fit: cover; }
+    .art-cap {
+      position: absolute; bottom: 10px; right: 12px;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(6px);
+      border: 1.5px solid var(--pink-border); color: var(--pink);
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .hero-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .hero-chip {
+      background: #fff; border: 2px solid var(--pink-border); border-radius: 16px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; transition: all .15s;
+    }
+    .hero-chip:hover { border-color: var(--pink-btn); transform: translateY(-2px); background: var(--pink-soft); }
+
+    /* Roadmap Grid */
+    .road-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .road-card {
+      background: #fff; border: 2px solid var(--pink-border); border-radius: 20px;
+      padding: 14px; text-align: left; cursor: pointer; transition: all .16s;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .road-card:hover { transform: translateY(-3px); border-color: var(--pink-btn); box-shadow: var(--shadow-sm); background: var(--pink-soft); }
+    .road-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 10px;
+      background: var(--pink-soft); color: var(--pink); font-weight: 800; font-size: 12px;
+    }
+
+    /* Basic Numbers Grid */
+    .num-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .num-card {
+      background: #fff; border: 2px solid var(--pink-border); border-radius: 18px;
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: all .15s;
+    }
+    .num-card:hover { border-color: var(--pink-btn); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .num-big { font-size: 34px; font-weight: 900; color: var(--ink); line-height: 1.05; text-align: center; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .grid-9 { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; }
+
+    /* Place Value Animator */
+    .anim-box {
+      background: linear-gradient(135deg, #3B272B 0%, #592634 100%);
+      color: #fff; border-radius: 22px; padding: 16px 20px; margin-top: 12px;
+      border: 2px solid #F9A8D4;
+    }
+    .digit-pill {
+      display: inline-block; padding: 4px 12px; border-radius: 12px;
+      font-weight: 900; font-size: clamp(22px, 3vw, 34px);
+    }
+
+    /* SBT Cards */
+    .sbt-card {
+      background: #fff; border: 2px solid var(--pink-border); border-radius: 20px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .sbt-ans-box {
+      background: var(--pink-soft); border: 1.5px dashed #F472B6;
+      border-radius: 14px; padding: 10px; text-align: center; min-height: 78px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    /* Coin Pills */
+    .coin-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #FFFBEB; border: 2px solid #FCD34D; border-radius: 999px;
+      padding: 7px 14px; cursor: pointer; transition: all .15s;
+    }
+    .coin-chip:hover { background: #FEF3C7; transform: translateY(-1px); }
+    .coin-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #FDE68A, #F59E0B);
+      border: 2px solid #B45309; color: #78350F;
+      font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Lab Inputs */
+    .lab-input, .lab-select {
+      width: 100%; padding: 10px 14px; border-radius: 14px;
+      border: 2px solid var(--pink-border); background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 15px; font-weight: 800; outline: none;
+    }
+    .lab-input:focus, .lab-select:focus { border-color: var(--pink-btn); box-shadow: 0 0 0 3px rgba(244,63,94,.14); }
+    .preset-chip {
+      padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--pink-border);
+      background: #fff; color: var(--ink); font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .preset-chip:hover { background: var(--pink-soft); border-color: var(--pink-btn); color: var(--pink); }
+
+    /* Quiz */
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 12px;
+      border: 1.8px solid #F3D1DF; background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      transition: all .14s;
+    }
+    .quiz-opt:hover { border-color: var(--pink-btn); background: var(--pink-soft); }
+    .quiz-opt.correct { background: #DCFCE7; border-color: #16A34A; color: #14532D; }
+    .quiz-opt.wrong { background: #FFE4E6; border-color: #E11D48; color: #881337; text-decoration: line-through; }
+
+    /* Modals & Drawers */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(59,39,43,.42); backdrop-filter: blur(4px);
+      z-index: 90; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFBFD; border: 2.5px solid var(--pink-border); border-radius: 24px;
+      box-shadow: var(--shadow); width: 100%; max-width: 460px; padding: 18px 20px;
+      max-height: 88dvh; overflow-y: auto;
+    }
+    .drawer {
+      position: fixed; top: 10px; right: 10px; bottom: 10px; width: 320px; max-width: 90vw;
+      background: #FFFBFD; border: 2.5px solid var(--pink-border); border-radius: 24px;
+      box-shadow: var(--shadow); z-index: 95; display: none; flex-direction: column;
+      padding: 16px; overflow: hidden;
+    }
+    .drawer.open { display: flex; }
+    .drawer-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    .drawer-item {
+      text-align: left; padding: 9px 12px; border-radius: 14px;
+      border: 1.5px solid var(--pink-border); background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .drawer-item.active { background: var(--pink-btn); color: #fff; border-color: var(--pink-btn); }
+
+    @media (max-width: 1120px) {
+      .cover-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .road-grid, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .num-grid { grid-template-columns: repeat(3, 1fr); }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .grid-9 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .deck-shell { padding: 6px; gap: 6px; }
+      .slide-body { padding: 12px; }
+      .num-grid { grid-template-columns: repeat(2, 1fr); }
+      .road-grid, .grid-4, .hero-chips { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="tbtn" href="./index.html" title="Về trang chủ">← Trang chủ</a>
+        <div class="brand-pill" onclick="goSlide(0)" title="Về Trang bìa">
+          <img class="brand-logo" src="./assets/logo.png" alt="Nhung nói tiếng trung" />
+          <div class="brand-text">
+            <span class="brand-name">Nhung nói tiếng trung</span>
+            <span class="brand-sub">數字與貨幣專題 · Số Đếm &amp; Tiền Tệ Đài Loan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <div id="voicePill" class="voice-pill">
+          <span class="wave-bars"><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span></span>
+          <span id="voiceLabel" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Đang đọc...</span>
+        </div>
+
+        <div class="speed-group" title="Tốc độ giọng Đài Loan">
+          <button type="button" class="spd-btn" data-spd="0.75">0.75x</button>
+          <button type="button" class="spd-btn active" data-spd="0.9">Chuẩn</button>
+          <button type="button" class="spd-btn" data-spd="1.05">1.05x</button>
+        </div>
+
+        <button type="button" id="btnPy" class="tbtn active" onclick="togglePy()">🔤 Pinyin: Hiện</button>
+        <button type="button" id="btnVi" class="tbtn active" onclick="toggleVi()">🇻🇳 Việt: Hiện</button>
+        <button type="button" id="btnPen" class="tbtn" onclick="togglePen()">✏️ Bút vẽ</button>
+        <button type="button" class="tbtn amber" onclick="openModal('timerModal')">⏱️ Timer</button>
+        <button type="button" class="tbtn mint" onclick="openModal('boardModal')">📝 Nháp GV</button>
+        <button type="button" class="tbtn sky" onclick="openModal('pickerModal')">🎲 Gọi tên</button>
+        <button type="button" class="tbtn amber" onclick="openModal('teacherModal')">👩‍🏫 GV</button>
+        <span id="clockPill" class="clock-pill">08:00</span>
+        <button type="button" class="tbtn" onclick="toggleDrawer()" title="Mục lục 12 slide">≡</button>
+      </div>
+    </header>
+
+    <!-- STAGE -->
+    <main class="stage-wrap">
+      <section class="slide-card">
+        <canvas id="drawCanvas"></canvas>
+        <div id="penDock" class="pen-dock">
+          <span class="swatch active" style="background:#E11D48" onclick="setPenColor('#E11D48',this)"></span>
+          <span class="swatch" style="background:#0284C7" onclick="setPenColor('#0284C7',this)"></span>
+          <span class="swatch" style="background:#0D9488" onclick="setPenColor('#0D9488',this)"></span>
+          <span class="swatch" style="background:#D97706" onclick="setPenColor('#D97706',this)"></span>
+          <span class="swatch" style="background:#1E293B" onclick="setPenColor('#1E293B',this)"></span>
+          <button type="button" id="btnEraser" class="tbtn" style="padding:4px 8px;font-size:11px" onclick="toggleEraser()">🧽 Tẩy (E)</button>
+          <button type="button" class="tbtn" style="padding:4px 8px;font-size:11px" onclick="undoStroke()">↩️ Undo (Z)</button>
+          <button type="button" class="tbtn" style="padding:4px 8px;font-size:11px" onclick="clearCanvas()">🗑️ Xóa (C)</button>
+        </div>
+
+        <div id="slideBody" class="slide-body"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOMBAR -->
+    <footer class="bottombar">
+      <button type="button" id="btnPrev" class="nav-btn" onclick="prevSlide()">← Trước</button>
+      <div class="prog-wrap">
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+        <span id="slideCounter" class="slide-counter">01 / 12</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="nav-btn" onclick="readCurrentSlide()" title="Nghe đọc mẫu Slide này">🔊 Đọc Slide</button>
+        <button type="button" class="nav-btn" onclick="toggleFullscreen()" title="Toàn màn hình">⛶</button>
+        <button type="button" id="btnNext" class="nav-btn primary" onclick="nextSlide()">Sau →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SLIDE DRAWER -->
+  <aside id="slideDrawer" class="drawer">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong style="font-size:14px;color:var(--pink);">🗺️ Mục lục 12 Slide</strong>
+      <button type="button" class="tbtn" onclick="toggleDrawer()">✕</button>
+    </div>
+    <div id="drawerList" class="drawer-list"></div>
+    <div style="margin-top:10px;padding-top:8px;border-top:1.5px dashed var(--pink-border);font-size:11px;color:var(--muted);">
+      ⌨️ Phím tắt: <b>←/→</b> Chuyển slide · <b>P</b> Pinyin · <b>V</b> Việt · <b>D</b> Bút vẽ · <b>E/Z/C</b> Tẩy/Undo/Xóa · <b>T</b> Timer · <b>B</b> Bảng nháp · <b>G</b> Gọi tên
+    </div>
+  </aside>
+
+  <!-- HANZI WRITER MODAL -->
+  <div id="strokeModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('strokeModal')">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong style="color:var(--mint);font-size:15px;">✍️ Thứ tự nét chữ Phồn thể Đài Loan</strong>
+        <button type="button" class="tbtn" onclick="closeModal('strokeModal')">✕</button>
+      </div>
+      <div id="strokeCharTabs" style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
+      <div id="hanziTarget" style="width:220px;height:220px;margin:0 auto;border:2px dashed var(--pink-border);border-radius:18px;background:#fff;"></div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
+        <button type="button" class="tbtn active" onclick="animateCurrentChar()">▶️ Xem nét động</button>
+        <button type="button" class="tbtn mint" onclick="quizCurrentChar()">✏️ Tập tô thử</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER MODAL -->
+  <div id="timerModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('timerModal')">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong style="color:var(--amber);font-size:15px;">⏱️ Đồng hồ bấm giờ lớp học</strong>
+        <button type="button" class="tbtn" onclick="closeModal('timerModal')">✕</button>
+      </div>
+      <div id="timerDisp" class="mono" style="font-size:48px;font-weight:900;color:var(--pink);margin:10px 0;">01:00</div>
+      <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" class="tbtn" onclick="setTimerSec(30)">30s</button>
+        <button type="button" class="tbtn" onclick="setTimerSec(60)">1 phút</button>
+        <button type="button" class="tbtn" onclick="setTimerSec(180)">3 phút</button>
+        <button type="button" class="tbtn" onclick="setTimerSec(300)">5 phút</button>
+      </div>
+      <div style="display:flex;justify-content:center;gap:8px;">
+        <button type="button" class="tbtn active" onclick="startTimer()">▶️ Chạy</button>
+        <button type="button" class="tbtn amber" onclick="pauseTimer()">⏸️ Dừng</button>
+        <button type="button" class="tbtn" onclick="resetTimer()">🔄 Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRATCHPAD MODAL -->
+  <div id="boardModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('boardModal')">
+    <div class="modal-box" style="max-width:560px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong style="color:var(--mint);font-size:15px;">📝 Bảng nháp giáo viên (Lưu tự động)</strong>
+        <button type="button" class="tbtn" onclick="closeModal('boardModal')">✕</button>
+      </div>
+      <textarea id="boardText" rows="8" placeholder="Ghi chú nhanh ví dụ, điểm cộng, số điện thoại mẫu..." style="width:100%;border:2px solid var(--mint-border);border-radius:14px;padding:12px;font-family:inherit;font-size:14px;outline:none;"></textarea>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;">
+        <button type="button" class="tbtn" onclick="document.getElementById('boardText').value='';localStorage.removeItem('nhung_sodem_board');">🗑️ Xóa nháp</button>
+        <button type="button" class="tbtn mint active" onclick="closeModal('boardModal')">✓ Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANDOM PICKER MODAL -->
+  <div id="pickerModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('pickerModal')">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong style="color:var(--sky);font-size:15px;">🎲 Gọi tên học viên ngẫu nhiên</strong>
+        <button type="button" class="tbtn" onclick="closeModal('pickerModal')">✕</button>
+      </div>
+      <textarea id="pickerNames" rows="4" placeholder="Mỗi dòng 1 tên học viên..." style="width:100%;border:2px solid var(--sky-border);border-radius:14px;padding:10px;font-family:inherit;font-size:13px;">Minh Anh
+Gia Bảo
+Khánh Linh
+Tuấn Kiệt
+Thảo Vy</textarea>
+      <div id="pickerResult" style="margin:12px 0;padding:14px;border-radius:16px;background:var(--sky-soft);border:2px dashed var(--sky-border);text-align:center;font-size:20px;font-weight:900;color:#0369A1;">✨ Bấm nút để quay số!</div>
+      <button type="button" class="tbtn sky active" style="width:100%;justify-content:center;padding:10px;" onclick="pickRandomStudent()">🎲 Chọn ngẫu nhiên ngay</button>
+    </div>
+  </div>
+
+  <!-- TEACHER TIPS MODAL -->
+  <div id="teacherModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('teacherModal')">
+    <div class="modal-box" style="max-width:520px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong style="color:var(--amber);font-size:15px;">👩‍🏫 Gợi ý giảng dạy (Slide hiện tại)</strong>
+        <button type="button" class="tbtn" onclick="closeModal('teacherModal')">✕</button>
+      </div>
+      <div id="teacherNoteBody" style="font-size:13.5px;line-height:1.6;color:var(--ink);"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== ASSETS & METADATA ====================
+    const IMG_DESK = "./assets/home/card_numbers.jpg";
+    const IMG_MARKET = "./assets/sodem/night_market.jpg";
+
+    const SLIDES = [
+      { id: 0, icon: '🌸', title: '1. Trang bìa · Số Đếm & Tiền Tệ', desc: 'Tổng quan chuyên đề Phồn thể Đài Loan', tip: 'Cho lớp nghe câu chào mẫu giọng Đài Loan, điểm nhanh 4 trụ cột: SBT số đếm, tiền Đài NTD, tiền Việt VND & 12 tiền tệ thế giới.' },
+      { id: 1, icon: '🗺️', title: '2. Lộ trình 12 Slide', desc: 'Nhảy nhanh tới từng mục học & thực hành', tip: 'Dùng Slide này để chọn nhanh phần cần ôn tập (VD: chỉ ôn 6 câu SBT hoặc mở ngay Máy đọc số).' },
+      { id: 2, icon: '1️⃣', title: '3. Số 0–10, 二/兩 & Biến điệu 一', desc: 'Số cơ bản, ký hiệu tay Đài Loan, chữ hoa & biến điệu', tip: 'Nhấn mạnh 2 lỗi học viên hay mắc nhất: dùng 二 thay vì 兩 trước 百/千/萬/塊 và đọc 一 luôn là thanh 1 (quên biến điệu yí wàn, yí kuài).' },
+      { id: 3, icon: '📊', title: '4. Hàng số 個→億 & Tách 4 số', desc: 'Bảng vị trí SBT & hoạt họa tách cụm 萬進位', tip: 'Bấm qua lại giữa nút "🇻🇳 Tách 3 số" và "🇹🇼 Tách 4 số" để học viên tự thấy 1.000.000 = 100 | 0000 = 一百萬 trong 5 giây.' },
+      { id: 4, icon: '📌', title: '5. 3 Quy tắc SBT & Số đặc biệt', desc: '一十, 零 ở giữa, số 0 cuối + SĐT, thập phân, %', tip: 'Nhắc thêm thực tế Đài Loan: số 1 trong SĐT người Đài hay đọc yī (khác Đại Lục hay đọc yāo); 50% đọc 百分之五十.' },
+      { id: 5, icon: '✍️', title: '6. Giải & Dò 6 Câu Bắt Buộc SBT', desc: '13 · 420 · 514 · 4660 · 9006 · 10010', tip: 'Bật nút "🙈 Che đáp án" rồi dùng nút "🎲 Gọi tên" để gọi từng bạn đọc 1 câu, sau đó bấm mở đáp án từng thẻ.' },
+      { id: 6, icon: '🇹🇼', title: '7. Tiền Đài Loan (NTD) & Tiền Xu', desc: '新台幣/台幣, 元 vs 塊, tiền giấy & 4 đồng xu', tip: 'Cho học viên phân biệt 4 đồng xu 1/5/10/50元 hay dùng ở máy bán hàng/tiệm tiện lợi, và nhấn mạnh Đài Loan không dùng 毛/角.' },
+      { id: 7, icon: '🧋', title: '8. Chợ Đêm Đài Loan & Giảm Giá 打折', desc: 'Bẫy 打九折/打八折, mặc cả, LINE Pay & 載具', tip: 'Đây là phần học viên cực thích: kiểm tra phản xạ "打七折 là giảm bao nhiêu %?" (giảm 30%, trả 70%) và giới thiệu hóa đơn điện tử 載具.' },
+      { id: 8, icon: '🇻🇳', title: '9. Tiền Việt Nam (VND) & Quy Đổi', desc: 'Mẹo che 4 số 0 = 萬 & máy quy đổi TWD ⇄ VND', tip: 'Bật hiệu ứng gạch 4 số 0, sau đó gõ giá 1 tô phở (50.000₫) hay học phí vào ô quy đổi để lớp đọc song song cả VND và NTD.' },
+      { id: 9, icon: '🌍', title: '10. 12 Đồng Tiền Thế Giới & Đổi Tiền', desc: 'Tên gọi chuẩn Đài Loan & hội thoại đổi ngoại tệ', tip: 'Lưu ý người Đài hay nói 美金 (Měijīn), 日幣 (Rìbì), 韓幣 (Hánbì) hơn là 美元/日元 trong đời thường.' },
+      { id: 10, icon: '🧮', title: '11. Phòng Lab Máy Đọc Số & Tiền', desc: 'Nhập số nguyên/thập phân bất kỳ ➔ Tách hàng & Đọc', tip: 'Để học viên tự đọc số ngẫu nhiên (SĐT, giá nhà, lương tháng, số thập phân 3.14) rồi bấm "🔊 Đọc ngay" đối chiếu.' },
+      { id: 11, icon: '🏆', title: '12. Thử Thách Phản Xạ (Quiz + Nghe Số)', desc: '10 câu trắc nghiệm + Mini-game Nghe số đoán nhanh', tip: 'Chơi 3–5 lượt Mini-game "🎧 Nghe số đoán nhanh" trước khi làm 10 câu Quiz để không khí lớp học thật sôi nổi!' }
+    ];
+
+    const BASIC_NUMS = [
+      { n: 0, tc: '零', cap: '零', py: 'líng', vi: 'Không', hand: '✊ Chụm tròn hình chữ O' },
+      { n: 1, tc: '一', cap: '壹', py: 'yī', vi: 'Một', hand: '☝️ Giơ 1 ngón trỏ' },
+      { n: 2, tc: '二', cap: '貳 / 兩', py: 'èr (liǎng)', vi: 'Hai', hand: '✌️ Ngón trỏ & ngón giữa' },
+      { n: 3, tc: '三', cap: '參', py: 'sān', vi: 'Ba', hand: '👌 3 ngón (giữa, áp út, út)' },
+      { n: 4, tc: '四', cap: '肆', py: 'sì', vi: 'Bốn', hand: '🖖 4 ngón (gập ngón cái)' },
+      { n: 5, tc: '五', cap: '伍', py: 'wǔ', vi: 'Năm', hand: '🖐️ Xòe cả 5 ngón tay' },
+      { n: 6, tc: '六', cap: '陸', py: 'liù', vi: 'Sáu', hand: '🤙 Ngón cái & ngón út (666)' },
+      { n: 7, tc: '七', cap: '柒', py: 'qī', vi: 'Bảy', hand: '🔫 Ngón cái + trỏ (kiểu Đài)' },
+      { n: 8, tc: '八', cap: '捌', py: 'bā', vi: 'Tám', hand: '👉 Ngón cái + trỏ + giữa' },
+      { n: 9, tc: '九', cap: '玖', py: 'jiǔ', vi: 'Chín', hand: '🪝 Móc cong ngón trỏ' },
+      { n: 10, tc: '十', cap: '拾', py: 'shí', vi: 'Mười', hand: '🤞 Chéo 2 ngón trỏ / nắm đấm' },
+      { n: '2*', tc: '兩', cap: '兩', py: 'liǎng', vi: 'Hai (lượng từ)', hand: '✌️ Dùng trước 百/千/萬/塊' }
+    ];
+
+    const PLACE_VALUES = [
+      { tc: '個', sbt: '个', py: 'gè', vi: 'Đơn vị', num: '1', z: '10⁰', cls: '' },
+      { tc: '十', sbt: '十', py: 'shí', vi: 'Chục', num: '10', z: '1 số 0', cls: '' },
+      { tc: '百', sbt: '百', py: 'bǎi', vi: 'Trăm', num: '100', z: '2 số 0', cls: 'amber' },
+      { tc: '千', sbt: '千', py: 'qiān', vi: 'Nghìn', num: '1.000', z: '3 số 0', cls: 'mint' },
+      { tc: '萬', sbt: '万', py: 'wàn', vi: 'Vạn (10 nghìn)', num: '10.000', z: '4 số 0 ⭐', cls: 'hot' },
+      { tc: '十萬', sbt: '十万', py: 'shí wàn', vi: 'Trăm nghìn', num: '100.000', z: '5 số 0', cls: 'sky' },
+      { tc: '百萬', sbt: '百万', py: 'bǎi wàn', vi: 'Triệu (100 vạn)', num: '1.000.000', z: '6 số 0', cls: 'lavender' },
+      { tc: '千萬', sbt: '千万', py: 'qiān wàn', vi: 'Chục triệu', num: '10.000.000', z: '7 số 0', cls: 'sky' },
+      { tc: '億', sbt: '亿', py: 'yì', vi: 'Ức (Trăm triệu)', num: '100.000.000', z: '8 số 0 ⭐', cls: 'hot' }
+    ];
+
+    const SBT_EXAMPLES = [
+      { id: 1, digits: '13', tc: '十三', py: 'shí sān', vi: 'Mười ba', parts: ['Chục: 1 → 十', 'Đơn vị: 3 → 三'], note: 'Số 10–19 đứng độc lập đọc thẳng 「十」, không thêm 「一」 ở đầu.' },
+      { id: 2, digits: '420', tc: '四百二十', py: 'sì bǎi èr shí', vi: 'Bốn trăm hai mươi', parts: ['Trăm: 4 → 四百', 'Chục: 2 → 二十', 'Cuối: 0 → Bỏ'], note: 'Số 0 tận cùng không đọc 「零」. Văn nói có thể nói tắt 四百二.' },
+      { id: 3, digits: '514', tc: '五百一十四', py: 'wǔ bǎi yī shí sì', vi: 'Năm trăm mười bốn', parts: ['Trăm: 5 → 五百', 'Chục: 1 → 一十 ⭐', 'Đơn vị: 4 → 四'], note: 'BẮT BUỘC có 「一」 trước 「十」 vì hàng chục nằm trong số ≥ 3 chữ số!' },
+      { id: 4, digits: '4660', tc: '四千六百六十', py: 'sì qiān liù bǎi liù shí', vi: 'Bốn nghìn sáu trăm sáu mươi', parts: ['Nghìn: 四千', 'Trăm: 六百', 'Chục: 六十', 'Cuối: 0 → Bỏ'], note: 'Đọc lần lượt từng hàng từ trái sang phải; số 0 ở tận cùng bỏ qua.' },
+      { id: 5, digits: '9006', tc: '九千零六', py: 'jiǔ qiān líng liù', vi: 'Chín nghìn không trăm linh sáu', parts: ['Nghìn: 九千', 'Giữa: 00 → 零 ⭐', 'Đơn vị: 六'], note: 'Hai chữ số 0 liên tiếp ở giữa gộp lại CHỈ ĐỌC 1 chữ 「零」!' },
+      { id: 6, digits: '10010', tc: '一萬零一十', py: 'yī wàn líng yī shí', vi: 'Mười nghìn không trăm mười', parts: ['Vạn: 1 → 一萬', 'Giữa: 00 → 零 ⭐', 'Chục: 1 → 一十 ⭐', 'Cuối: 0 → Bỏ'], note: 'Hội tụ đủ 3 quy tắc SBT: tách 4 số (1|0010) + 1 chữ 零 + 一十 + bỏ 0 cuối!' }
+    ];
+
+    const TWD_BILLS = [
+      { val: '100 NT$', color: 'Tiền giấy Đỏ', tc: '一百塊', formal: '一百元', py: 'yì bǎi kuài', bg: '#FFF1F5', bd: '#FDA4AF' },
+      { val: '200 NT$', color: 'Tiền giấy Xanh lá', tc: '兩百塊', formal: '二百元', py: 'liǎng bǎi kuài', bg: '#ECFDF5', bd: '#6EE7B7' },
+      { val: '500 NT$', color: 'Tiền giấy Nâu', tc: '五百塊', formal: '五百元', py: 'wǔ bǎi kuài', bg: '#FFFBEB', bd: '#FCD34D' },
+      { val: '1,000 NT$', color: 'Tiền giấy Xanh dương', tc: '一千塊', formal: '一千元', py: 'yì qiān kuài', bg: '#EFF6FF', bd: '#93C5FD' },
+      { val: '2,000 NT$', color: 'Tiền giấy Tím', tc: '兩千塊', formal: '二千元', py: 'liǎng qiān kuài', bg: '#F5F3FF', bd: '#C4B5FD' }
+    ];
+
+    const TWD_COINS = [
+      { val: '1', tc: '一塊錢', py: 'yí kuài qián', desc: 'Xu đồng nhỏ nhất' },
+      { val: '5', tc: '五塊錢', py: 'wǔ kuài qián', desc: 'Xu bạc nhỏ' },
+      { val: '10', tc: '十塊錢', py: 'shí kuài qián', desc: 'Xu phổ biến nhất' },
+      { val: '50', tc: '五十塊錢', py: 'wǔ shí kuài qián', desc: 'Xu vàng lớn nhất' }
+    ];
+
+    const TWD_SHORTCUTS = [
+      { item: '🧋 Trà sữa (65 NT$)', tc: '六十五塊', py: 'liù shí wǔ kuài', note: 'Đọc thẳng số + 塊' },
+      { item: '🍱 Cơm hộp (110 NT$)', tc: '一百一十塊 / 一百一', py: 'yì bǎi yī shí kuài / yì bǎi yī', note: 'Nói tắt bỏ 十 & 塊 ở cuối' },
+      { item: '🚄 Vé HSR (1,490 NT$)', tc: '一千四百九十塊 / 一千四百九', py: 'yì qiān sì bǎi jiǔ shí kuài', note: 'Người Đài hay rút gọn hàng chục' },
+      { item: '🏠 Thuê phòng (12,000 NT$)', tc: '一萬兩千塊 / 一萬二', py: 'yí wàn liǎng qiān kuài / yí wàn èr', note: '12 nghìn = 1 vạn 2 nghìn' }
+    ];
+
+    const DISCOUNTS = [
+      { tc: '打九折', py: 'dǎ jiǔ zhé', pay: 'Trả 90%', off: 'Giảm 10%', ex: '100 NT$ → 90 NT$' },
+      { tc: '打八折', py: 'dǎ bā zhé', pay: 'Trả 80%', off: 'Giảm 20%', ex: '100 NT$ → 80 NT$' },
+      { tc: '打七五折', py: 'dǎ qī wǔ zhé', pay: 'Trả 75%', off: 'Giảm 25%', ex: '100 NT$ → 75 NT$' },
+      { tc: '打五折 / 半價', py: 'dǎ wǔ zhé / bànjià', pay: 'Trả 50%', off: 'Giảm 50%', ex: '100 NT$ → 50 NT$' },
+      { tc: '買一送一', py: 'mǎi yī sòng yī', pay: 'Mua 1 tặng 1', off: 'Bằng 50% khi mua 2', ex: 'Rất hay gặp ở 7-11!' }
+    ];
+
+    const MARKET_PHRASES = [
+      { tc: '老闆，這個多少錢？', py: 'Lǎobǎn, zhège duōshǎo qián?', vi: 'Ông/bà chủ ơi, cái này bao nhiêu tiền?' },
+      { tc: '總共一百八十塊。', py: 'Zǒnggòng yì bǎi bā shí kuài.', vi: 'Tổng cộng 180 Đài tệ.' },
+      { tc: '可以便宜一點嗎？', py: 'Kěyǐ piányi yìdiǎn ma?', vi: 'Có thể bớt chút được không?' },
+      { tc: '可以刷卡，還是用 LINE Pay？', py: 'Kěyǐ shuākǎ, háishì yòng LINE Pay?', vi: 'Quẹt thẻ hay dùng LINE Pay được không?' },
+      { tc: '收你五百，找你三百二。', py: 'Shōu nǐ wǔ bǎi, zhǎo nǐ sān bǎi èr.', vi: 'Nhận 500, thối lại bạn 320.' },
+      { tc: '請問需要載具或統編嗎？', py: 'Qǐngwèn xūyào zàijù huò tǒngbiān ma?', vi: 'Bạn có cần lưu hóa đơn điện tử (載具) hay mã số thuế không?' }
+    ];
+
+    const VND_DENOMS = [
+      { vnd: '1.000 ₫', main: '1.000', z: '', tc: '一千越南盾', py: 'yì qiān Yuènán dùn', rule: 'Chưa tới 1 vạn → 一千' },
+      { vnd: '10.000 ₫', main: '1', z: '0000', tc: '一萬越南盾', py: 'yí wàn Yuènán dùn', rule: 'Che 4 số 0 còn 1 → 一萬' },
+      { vnd: '20.000 ₫', main: '2', z: '0000', tc: '兩萬越南盾', py: 'liǎng wàn Yuènán dùn', rule: 'Che 4 số 0 còn 2 → 兩萬' },
+      { vnd: '50.000 ₫', main: '5', z: '0000', tc: '五萬越南盾', py: 'wǔ wàn Yuènán dùn', rule: 'Che 4 số 0 còn 5 → 五萬' },
+      { vnd: '100.000 ₫', main: '10', z: '0000', tc: '十萬越南盾', py: 'shí wàn Yuènán dùn', rule: 'Che 4 số 0 còn 10 → 十萬' },
+      { vnd: '200.000 ₫', main: '20', z: '0000', tc: '二十萬越南盾', py: 'èr shí wàn Yuènán dùn', rule: 'Che 4 số 0 còn 20 → 二十萬' },
+      { vnd: '500.000 ₫', main: '50', z: '0000', tc: '五十萬越南盾', py: 'wǔ shí wàn Yuènán dùn', rule: 'Che 4 số 0 còn 50 → 五十萬' },
+      { vnd: '1.000.000 ₫', main: '100', z: '0000', tc: '一百萬越南盾', py: 'yì bǎi wàn Yuènán dùn', rule: 'Che 4 số 0 còn 100 → 一百萬' },
+      { vnd: '100.000.000 ₫', main: '1', z: '00000000', tc: '一億越南盾', py: 'yí yì Yuènán dùn', rule: 'Che 8 số 0 còn 1 → 一億 (1 Ức)' }
+    ];
+
+    const WORLD_CURR = [
+      { code: 'TWD / NT$', flag: '🇹🇼', reg: 'asia', vi: 'Tân Đài Tệ', tc: '台幣 / 新台幣', py: 'Táibì / Xīntáibì', exN: '500 NT$', exTc: '五百塊台幣', exPy: 'wǔ bǎi kuài táibì' },
+      { code: 'VND / ₫', flag: '🇻🇳', reg: 'asia', vi: 'Việt Nam Đồng', tc: '越南盾 / 越盾', py: 'Yuènán dùn', exN: '50.000 ₫', exTc: '五萬越南盾', exPy: 'wǔ wàn yuènán dùn' },
+      { code: 'USD / $', flag: '🇺🇸', reg: 'west', vi: 'Đô la Mỹ', tc: '美金 / 美元', py: 'Měijīn / Měiyuán', exN: '100 USD', exTc: '一百塊美金', exPy: 'yì bǎi kuài měijīn' },
+      { code: 'JPY / ¥', flag: '🇯🇵', reg: 'asia', vi: 'Yên Nhật', tc: '日幣 / 日圓', py: 'Rìbì / Rìyuán', exN: '10,000 JPY', exTc: '一萬日幣', exPy: 'yí wàn rìbì' },
+      { code: 'KRW / ₩', flag: '🇰🇷', reg: 'asia', vi: 'Won Hàn Quốc', tc: '韓幣 / 韓元', py: 'Hánbì / Hányuán', exN: '50,000 KRW', exTc: '五萬韓幣', exPy: 'wǔ wàn hánbì' },
+      { code: 'CNY / RMB', flag: '🇨🇳', reg: 'asia', vi: 'Nhân Dân Tệ', tc: '人民幣', py: 'Rénmínbì', exN: '200 RMB', exTc: '兩百塊人民幣', exPy: 'liǎng bǎi kuài rénmínbì' },
+      { code: 'EUR / €', flag: '🇪🇺', reg: 'west', vi: 'Đồng Euro', tc: '歐元', py: 'Ōuyuán', exN: '50 EUR', exTc: '五十歐元', exPy: 'wǔ shí ōuyuán' },
+      { code: 'GBP / £', flag: '🇬🇧', reg: 'west', vi: 'Bảng Anh', tc: '英鎊', py: 'Yīngbàng', exN: '20 GBP', exTc: '二十英鎊', exPy: 'èr shí yīngbàng' },
+      { code: 'HKD / HK$', flag: '🇭🇰', reg: 'asia', vi: 'Đô la Hồng Kông', tc: '港幣 / 港元', py: 'Gǎngbì / Gǎngyuán', exN: '500 HKD', exTc: '五百港幣', exPy: 'wǔ bǎi gǎngbì' },
+      { code: 'SGD / S$', flag: '🇸🇬', reg: 'asia', vi: 'Đô la Singapore', tc: '新幣 / 新加坡幣', py: 'Xīnbì', exN: '100 SGD', exTc: '一百新幣', exPy: 'yì bǎi xīnbì' },
+      { code: 'THB / ฿', flag: '🇹🇭', reg: 'asia', vi: 'Baht Thái Lan', tc: '泰銖 / 泰幣', py: 'Tàizhū / Tàibì', exN: '1,000 THB', exTc: '一千泰銖', exPy: 'yì qiān tàizhū' },
+      { code: 'AUD / A$', flag: '🇦🇺', reg: 'west', vi: 'Đô la Úc', tc: '澳幣 / 澳元', py: 'Àobì / Àoyuán', exN: '200 AUD', exTc: '兩百澳幣', exPy: 'liǎng bǎi àobì' }
+    ];
+
+    const QUIZ_DATA = [
+      { id: 'q1', q: 'Câu 1 (SBT): Số 514 đọc chuẩn trong tiếng Trung là gì?', hint: '五百一十四', opts: [
+        { t: '五百十四 (wǔ bǎi shí sì)', ok: false },
+        { t: '五百一十四 (wǔ bǎi yī shí sì)', ok: true },
+        { t: '五百零十四 (wǔ bǎi líng shí sì)', ok: false }
+      ], exp: 'Hàng chục là số 1 trong số ≥ 3 chữ số bắt buộc có 「一」 trước 「十」 → 五百一十四.' },
+      { id: 'q2', q: 'Câu 2 (SBT): Số 9006 có hai chữ số 0 ở giữa đọc thế nào?', hint: '九千零六', opts: [
+        { t: '九千零零六', ok: false },
+        { t: '九千六', ok: false },
+        { t: '九千零六 (jiǔ qiān líng liù)', ok: true }
+      ], exp: 'Nhiều số 0 liên tiếp ở giữa chỉ đọc đúng MỘT chữ 「零」 → 九千零六.' },
+      { id: 'q3', q: 'Câu 3 (SBT): Số 10010 đọc chính xác là gì?', hint: '一萬零一十', opts: [
+        { t: '一萬零一十 (yī wàn líng yī shí)', ok: true },
+        { t: '十萬零一十', ok: false },
+        { t: '一萬零十零', ok: false }
+      ], exp: '1|0010 = 1 vạn (一萬) + 2 số 0 ở giữa đọc 1 lần (零) + hàng chục là 1 (一十) + bỏ 0 cuối.' },
+      { id: 'q4', q: 'Câu 4 (SBT): 1.000.000 (Một triệu) tương ứng đơn vị nào?', hint: '百萬', opts: [
+        { t: '十萬 (Mười vạn)', ok: false },
+        { t: '百萬 (Một trăm vạn)', ok: true },
+        { t: '千萬 (Một nghìn vạn)', ok: false }
+      ], exp: '1.000.000 tách 4 số là 100 | 0000 → 一百萬 (bǎi wàn).' },
+      { id: 'q5', q: 'Câu 5 (Đài Loan): Mua trà sữa hết 200 NT$, người Đài nói thế nào?', hint: '兩百塊台幣', opts: [
+        { t: '二百元', ok: false },
+        { t: '兩百塊台幣 (liǎng bǎi kuài táibì)', ok: true },
+        { t: '二十塊台幣', ok: false }
+      ], exp: 'Trong giao tiếp Đài Loan: 200 dùng 兩百 (liǎng bǎi) và đơn vị nói là 塊 (kuài).' },
+      { id: 'q6', q: 'Câu 6 (Giảm giá): Biển 「打八折」 ở Đài Loan nghĩa là gì?', hint: '打八折', opts: [
+        { t: 'Giảm 80% (chỉ trả 20%)', ok: false },
+        { t: 'Giảm 20% (trả 80% giá gốc)', ok: true },
+        { t: 'Giảm 8 Đài tệ', ok: false }
+      ], exp: 'Trong tiếng Trung, 打八折 = nhân 0.8 (trả 80%, tức giảm 20%). Ngược với cách nói % giảm ở VN!' },
+      { id: 'q7', q: 'Câu 7 (Tiền Việt): Tờ 500.000 VNĐ đọc sang tiếng Trung là gì?', hint: '五十萬越南盾', opts: [
+        { t: '五百萬越南盾', ok: false },
+        { t: '五十萬越南盾 (wǔ shí wàn Yuènán dùn)', ok: true },
+        { t: '五萬越南盾', ok: false }
+      ], exp: 'Che 4 số 0 cuối: 50 | 0000 → 五十萬越南盾.' },
+      { id: 'q8', q: 'Câu 8 (Tiền Việt): 100.000.000 VNĐ (100 triệu) đọc là gì?', hint: '一億越南盾', opts: [
+        { t: '一億越南盾 (yí yì Yuènán dùn)', ok: true },
+        { t: '一千萬越南盾', ok: false },
+        { t: '一百萬越南盾', ok: false }
+      ], exp: '100 triệu có 8 số 0 (1 | 0000 | 0000) → 1 Ức = 一億越南盾.' },
+      { id: 'q9', q: 'Câu 9 (Số đặc biệt): Số thập phân 3.5 và tỷ lệ 50% đọc là gì?', hint: '三點五，百分之五十', opts: [
+        { t: '三點五 · 百分之五十', ok: true },
+        { t: '三零五 · 五十百分', ok: false },
+        { t: '三分五 · 五十之百', ok: false }
+      ], exp: 'Dấu chấm thập phân là 點 (diǎn); phần trăm đọc ngược: 百分之 + số (百分之五十).' },
+      { id: 'q10', q: 'Câu 10 (Quốc tế): 「美金」 và 「日幣」 ở Đài Loan là tiền nước nào?', hint: '美金，日幣', opts: [
+        { t: 'Bảng Anh & Euro', ok: false },
+        { t: 'Đô la Mỹ (USD) & Yên Nhật (JPY)', ok: true },
+        { t: 'Đô la Úc & Won Hàn Quốc', ok: false }
+      ], exp: '美金 (Měijīn) là Đô la Mỹ; 日幣 (Rìbì) là Yên Nhật.' }
+    ];
+
+    // ==================== STATE ====================
+    const state = {
+      idx: 0,
+      showPy: true,
+      showVi: true,
+      rate: 0.9,
+      commaMode: 'tw',
+      sbtHidden: false,
+      sbtRevealed: {},
+      vndMask: true,
+      vndRate: 800,
+      vndInputTwd: 100,
+      regFilter: 'all',
+      labNum: '10010',
+      labCurr: 'none',
+      lab2Mode: 'er',
+      quizAns: {},
+      dictTarget: null,
+      dictFeedback: ''
+    };
+
+    // ==================== VOICE ENGINE (zh-TW) ====================
+    let twVoice = null;
+    function pickTwVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const vs = window.speechSynthesis.getVoices() || [];
+      const tw = vs.filter(v => /zh[-_]?TW/i.test(v.lang) || /Taiwan|臺灣|台灣|Mei-Jia|HsiaoChen|Yating/i.test(v.name));
+      if (tw.length) return tw.find(v => /Natural|Google|Mei-Jia|HsiaoChen/i.test(v.name)) || tw[0];
+      return vs.find(v => /^zh/i.test(v.lang)) || null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => { twVoice = pickTwVoice(); };
+      twVoice = pickTwVoice();
+    }
+
+    function speak(text, label, btnEl) {
+      if (!text) return;
+      const pill = document.getElementById('voicePill');
+      const lbl = document.getElementById('voiceLabel');
+      document.querySelectorAll('.speaking').forEach(e => e.classList.remove('speaking'));
+      if (btnEl) btnEl.classList.add('speaking');
+      if (pill && lbl) { pill.classList.add('on'); lbl.textContent = label || text; }
+      const done = () => {
+        if (btnEl) btnEl.classList.remove('speaking');
+        if (pill) pill.classList.remove('on');
+      };
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          if (!twVoice) twVoice = pickTwVoice();
+          if (twVoice) u.voice = twVoice;
+          u.lang = 'zh-TW';
+          u.rate = state.rate;
+          u.pitch = 1.02;
+          u.onend = done;
+          u.onerror = done;
+          window.speechSynthesis.speak(u);
+        } catch (e) { done(); }
+      } else {
+        setTimeout(done, 800);
+      }
+    }
+
+    // ==================== CONVERTER (SUPPORTS INTEGERS & DECIMALS) ====================
+    const D_TC = ['零','一','二','三','四','五','六','七','八','九'];
+    const D_PY = ['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ'];
+    const U_TC = ['','十','百','千'];
+    const U_PY = ['','shí','bǎi','qiān'];
+    const G_TC = ['','萬','億'];
+    const G_PY = ['','wàn','yì'];
+
+    function convertNum(raw, useLiang) {
+      const str = (raw || '').replace(/,/g, '').replace(/[^0-9.]/g, '');
+      const parts = str.split('.');
+      let intStr = (parts[0] || '').replace(/^0+(?=\d)/, '');
+      const decStr = parts.length > 1 ? parts.slice(1).join('').slice(0, 4) : '';
+
+      if (!intStr) intStr = '0';
+      intStr = intStr.slice(0, 12);
+
+      const rules = [];
+      let tc = '', py = '', groupedStr = '0', cols = [];
+
+      if (intStr === '0') {
+        tc = '零'; py = 'líng';
+        cols = [{ pTc: '個', pVi: 'Đơn vị', d: '0', big: false }];
+        rules.push('📌 Số 0 đứng độc lập đọc là 零 (líng).');
+      } else {
+        const len = intStr.length;
+        const grps = [];
+        for (let i = len; i > 0; i -= 4) grps.unshift(intStr.slice(Math.max(0, i - 4), i));
+        groupedStr = grps.join(' | ');
+        if (len >= 5) rules.push('📌 Tách 4 chữ số từ phải sang trái (萬進位): mỗi 4 chữ số lên 1 bậc 萬 / 億.');
+
+        const tcArr = [], pyArr = [];
+        let zeroPend = false;
+        grps.forEach((g, gi) => {
+          const gp = grps.length - 1 - gi;
+          const gv = parseInt(g, 10);
+          if (gv === 0) { if (gi < grps.length - 1) zeroPend = true; return; }
+          if (gi > 0 && (zeroPend || g.startsWith('0'))) {
+            tcArr.push('零'); pyArr.push('líng');
+            rules.push('📌 Số 0 khuyết hàng ở giữa chỉ đọc đúng 1 chữ 「零」.');
+            zeroPend = false;
+          }
+          const pad = g.padStart(4, '0');
+          let inZ = false;
+          for (let di = 0; di < 4; di++) {
+            const d = parseInt(pad[di], 10);
+            const pos = 3 - di;
+            if (gi === 0 && di < 4 - g.length) continue;
+            if (d === 0) { inZ = true; }
+            else {
+              if (inZ && tcArr[tcArr.length - 1] !== '零') {
+                tcArr.push('零'); pyArr.push('líng');
+                rules.push('📌 Nhiều số 0 liên tiếp ở giữa gộp lại đọc 1 chữ 「零」.');
+              }
+              inZ = false;
+              const standaloneTeen = (gi === 0 && g.length === 2 && pos === 1 && d === 1 && !tcArr.length);
+              if (standaloneTeen) {
+                tcArr.push('十'); pyArr.push('shí');
+                rules.push('📌 Số 10–19 đứng độc lập: đọc thẳng 「十」, không cần 「一」.');
+              } else {
+                if (pos === 1 && d === 1) rules.push('📌 Quy tắc SBT: hàng chục là 1 trong số lớn BẮT BUỘC đọc 「一十」 (yī shí)!');
+                const isSingle2BeforeBig = (gv === 2 && pos === 0 && gp > 0);
+                const liang = useLiang && d === 2 && (pos >= 2 || isSingle2BeforeBig);
+                tcArr.push((liang ? '兩' : D_TC[d]) + U_TC[pos]);
+                pyArr.push((liang ? 'liǎng' : D_PY[d]) + (U_PY[pos] ? ' ' + U_PY[pos] : ''));
+              }
+            }
+          }
+          if (gp > 0) { tcArr.push(G_TC[gp]); pyArr.push(G_PY[gp]); }
+        });
+        if (intStr.endsWith('0')) rules.push('📌 Số 0 ở tận cùng bên phải bỏ qua, không đọc 「零」.');
+        tc = tcArr.join('');
+        py = pyArr.join(' ');
+
+        const pMeta = [
+          ['個','Đơn vị'],['十','Chục'],['百','Trăm'],['千','Nghìn'],
+          ['萬','Vạn'],['十萬','Chục vạn'],['百萬','Triệu'],['千萬','Chục triệu'],
+          ['億','Ức'],['十億','Tỷ'],['百億','Chục tỷ'],['千億','Trăm tỷ']
+        ];
+        for (let i = 0; i < len; i++) {
+          const pw = len - 1 - i;
+          cols.push({ pTc: pMeta[pw][0], pVi: pMeta[pw][1], d: intStr[i], big: pw === 4 || pw === 8 });
+        }
+      }
+
+      if (decStr) {
+        const dTc = [...decStr].map(c => D_TC[+c]).join('');
+        const dPy = [...decStr].map(c => D_PY[+c]).join(' ');
+        tc += '點' + dTc;
+        py += ' diǎn ' + dPy;
+        groupedStr += '.' + decStr;
+        rules.push('📌 Phần thập phân: dấu chấm đọc là 「點」 (diǎn), các chữ số sau dấu chấm đọc từng số rời.');
+      }
+
+      const uniqRules = [...new Set(rules)];
+      if (!uniqRules.length) uniqRules.push('📌 Đọc lần lượt từ hàng lớn đến hàng nhỏ.');
+      return { intStr, decStr, groupedStr, tc, py, cols, rules: uniqRules };
+    }
+
+    // ==================== SLIDE RENDERERS ====================
+    function renderSlide() {
+      const el = document.getElementById('slideBody');
+      if (!el) return;
+      const i = state.idx;
+
+      if (i === 0) el.innerHTML = renderSlide1();
+      else if (i === 1) el.innerHTML = renderSlide2();
+      else if (i === 2) el.innerHTML = renderSlide3();
+      else if (i === 3) el.innerHTML = renderSlide4();
+      else if (i === 4) el.innerHTML = renderSlide5();
+      else if (i === 5) el.innerHTML = renderSlide6();
+      else if (i === 6) el.innerHTML = renderSlide7();
+      else if (i === 7) el.innerHTML = renderSlide8();
+      else if (i === 8) el.innerHTML = renderSlide9();
+      else if (i === 9) el.innerHTML = renderSlide10();
+      else if (i === 10) el.innerHTML = renderSlide11();
+      else el.innerHTML = renderSlide12();
+
+      if (i === 8) updateVndConverter();
+      if (i === 10) updateLab();
+
+      // Update nav chrome
+      const pct = ((i + 1) / SLIDES.length) * 100;
+      document.getElementById('progFill').style.width = pct + '%';
+      document.getElementById('slideCounter').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
+      document.getElementById('btnPrev').disabled = i === 0;
+      document.getElementById('btnNext').disabled = i === SLIDES.length - 1;
+      document.getElementById('teacherNoteBody').innerHTML = `<div class="card amber"><b>${SLIDES[i].icon} ${SLIDES[i].title}</b><p style="margin-top:8px;">${SLIDES[i].tip}</p></div>`;
+      renderDrawer();
+      el.scrollTop = 0;
+    }
+
+    function renderSlide1() {
+      return `
+        <div class="cover-grid">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <span class="s-badge">🧋 Giáo trình tương tác Phồn thể Đài Loan</span>
+              <span class="s-badge amber" style="margin-left:6px;">Chuẩn SBT + Đời sống</span>
+            </div>
+            <h1 class="zh" style="font-size:clamp(30px,3.8vw,48px);font-weight:900;color:var(--pink);line-height:1.12;">數字與貨幣</h1>
+            <h2 style="font-size:clamp(20px,2.3vw,29px);font-weight:800;color:var(--ink);line-height:1.25;">Làm Chủ Số Đếm &amp; Cách Đọc Tiền Tệ Đài – Việt – Quốc Tế</h2>
+            <p class="vi-txt" style="font-size:13.5px;line-height:1.6;color:var(--muted);">
+              Trọn bộ kiến thức bắt buộc trong <b>Sách Bài Tập (SBT)</b> kèm biến điệu chữ <b class="zh">一</b>, phân biệt <b class="zh">二 / 兩</b>, hoạt họa tách cụm 4 số <b class="zh">萬進位</b>, mẹo giảm giá <b class="zh">打折</b> chợ đêm Đài Loan, quy đổi <b>NTD ⇄ VND</b> và <b>Máy đọc số tự động</b>.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+              <button type="button" class="nav-btn primary" onclick="goSlide(1)">🚀 Bắt đầu bài học →</button>
+              <button type="button" class="speak-btn" style="padding:8px 14px;font-size:12.5px;" onclick="speak('歡迎來到 Nhung 說中文的數字與貨幣課程！我們一起開始吧！','Lời chào mẫu',this)">🔊 Nghe lời chào mẫu (Giọng Đài)</button>
+            </div>
+            <div class="hero-chips">
+              <div class="hero-chip" onclick="speak('一萬零一十','10,010',this)">
+                <div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--pink);">SBT Bắt buộc · 10,010</div>
+                  <div class="zh" style="font-size:20px;font-weight:900;">一萬零一十</div>
+                  <div class="py" style="font-size:11px;color:var(--muted);">yí wàn líng yī shí</div>
+                </div>
+                <span style="font-size:18px;">🔊</span>
+              </div>
+              <div class="hero-chip" onclick="speak('兩百塊台幣','200 NT$',this)">
+                <div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--sky);">Đài tệ · 200 NT$</div>
+                  <div class="zh" style="font-size:20px;font-weight:900;">兩百塊台幣</div>
+                  <div class="py" style="font-size:11px;color:var(--muted);">liǎng bǎi kuài táibì</div>
+                </div>
+                <span style="font-size:18px;">🔊</span>
+              </div>
+              <div class="hero-chip" onclick="speak('五十萬越南盾','500.000 ₫',this)">
+                <div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--amber);">Tiền Việt · 500.000 ₫</div>
+                  <div class="zh" style="font-size:20px;font-weight:900;">五十萬越南盾</div>
+                  <div class="py" style="font-size:11px;color:var(--muted);">wǔ shí wàn yuènán dùn</div>
+                </div>
+                <span style="font-size:18px;">🔊</span>
+              </div>
+              <div class="hero-chip" onclick="speak('打八折，買一送一','Giảm giá chợ đêm',this)">
+                <div>
+                  <div style="font-size:10.5px;font-weight:800;color:var(--mint);">Chợ đêm · Giảm 20%</div>
+                  <div class="zh" style="font-size:20px;font-weight:900;">打八折 · 買一送一</div>
+                  <div class="py" style="font-size:11px;color:var(--muted);">dǎ bā zhé · mǎi yī sòng yī</div>
+                </div>
+                <span style="font-size:18px;">🔊</span>
+              </div>
+            </div>
+          </div>
+          <div class="art-frame">
+            <img src="${IMG_DESK}" alt="Số đếm và tiền tệ Đài Loan" />
+            <span class="art-cap">🌸 Đài Bắc · 數字與貨幣</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide2() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge">🗺️ Bản đồ Chuyên đề</span>
+            <h2 class="s-title">Lộ Trình 12 Slide Tương Tác</h2>
+            <p class="s-sub">Bấm vào bất kỳ thẻ nào để nhảy thẳng tới phần kiến thức hoặc phòng thực hành.</p>
+          </div>
+          <button type="button" class="nav-btn primary" onclick="goSlide(2)">Vào Phần 1: Số 0–10 →</button>
+        </div>
+        <div class="road-grid">
+          ${SLIDES.map(s => `
+            <button type="button" class="road-card" onclick="goSlide(${s.id})">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="road-num">${String(s.id + 1).padStart(2, '0')}</span>
+                <span style="font-size:22px;">${s.icon}</span>
+              </div>
+              <div>
+                <div style="font-size:13.5px;font-weight:800;color:var(--ink);">${s.title.replace(/^\d+\.\s*/, '')}</div>
+                <div class="vi-txt" style="font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4;">${s.desc}</div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSlide3() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge">Phần bắt buộc SBT ①</span>
+            <h2 class="s-title">Số Đếm 0–10 (<span class="zh" style="color:var(--pink);">基礎數字</span>), Ký Hiệu Tay &amp; Chữ Hoa Ngân Hàng</h2>
+            <p class="s-sub">Bấm <b>🔊</b> để nghe giọng Đài Loan hoặc <b>✍️</b> để xem thứ tự nét chữ Phồn thể.</p>
+          </div>
+          <button type="button" class="speak-btn" onclick="speak('零，一，二，三，四，五，六，七，八，九，十','Đếm 0 đến 10',this)">🔊 Đọc liền 0 → 10</button>
+        </div>
+        <div class="num-grid">
+          ${BASIC_NUMS.map(x => `
+            <div class="num-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                <span class="mono" style="background:var(--pink-soft);color:var(--pink);font-weight:900;font-size:11.5px;padding:2px 7px;border-radius:8px;">${x.n}</span>
+                <div style="display:flex;gap:3px;">
+                  <button type="button" class="speak-btn" style="padding:3px 6px;font-size:11px;" onclick="speak('${x.tc}','Số ${x.n}',this)">🔊</button>
+                  <button type="button" class="stroke-btn" style="padding:3px 6px;font-size:11px;" onclick="openStroke('${x.tc}')">✍️</button>
+                </div>
+              </div>
+              <div class="num-big zh" style="margin:4px 0 2px;">${x.tc}</div>
+              <div class="py" style="text-align:center;font-size:12px;font-weight:800;color:var(--pink);">${x.py}</div>
+              <div class="vi-txt" style="text-align:center;font-size:11px;font-weight:700;color:var(--muted);">${x.vi}</div>
+              <div style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--pink-border);font-size:10.5px;color:var(--ink);line-height:1.35;">
+                <div>${x.hand}</div>
+                <div style="color:var(--muted);margin-top:2px;">Viết hoa: <b class="zh">${x.cap}</b></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="card amber">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:13.5px;color:#92400E;">💡 Phân biệt <span class="zh" style="color:var(--pink);font-size:16px;">二 (èr)</span> và <span class="zh" style="color:var(--mint);font-size:16px;">兩 (liǎng)</span></strong>
+              <button type="button" class="speak-btn" onclick="speak('十二，二十，兩百，兩千，兩萬，兩塊錢','二 và 兩',this)">🔊 Nghe so sánh</button>
+            </div>
+            <div style="font-size:12px;line-height:1.55;">
+              • <b class="zh" style="color:var(--pink);">二 (èr)</b>: Đếm số thứ tự, số điện thoại, hàng chục/đơn vị (<span class="zh"><b>十二</b>, <b>二十</b>, <b>四百二十</b></span>).<br/>
+              • <b class="zh" style="color:var(--mint);">兩 (liǎng)</b>: Trước lượng từ (<span class="zh"><b>兩塊錢</b>, <b>兩個人</b></span>) và trước <span class="zh"><b>百, 千, 萬, 億</b></span> trong giao tiếp Đài Loan (<span class="zh"><b>兩百</b>, <b>兩千</b>, <b>兩萬</b></span>).
+            </div>
+          </div>
+          <div class="card mint">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:13.5px;color:#115E59;">🎵 Biến điệu của chữ <span class="zh" style="font-size:16px;">一 (yī)</span> khi đọc số &amp; tiền</strong>
+              <button type="button" class="speak-btn" onclick="speak('一千，一百，一萬，一塊錢','Biến điệu chữ 一',this)">🔊 Nghe chuẩn</button>
+            </div>
+            <div style="font-size:12px;line-height:1.55;">
+              • Đọc đếm đơn lẻ / số thứ tự / SĐT → giữ nguyên <b>yī</b> (<span class="zh">第一, 一二三</span>).<br/>
+              • Trước <b>thanh 4</b> → đổi thành <b>thanh 2 (yí)</b>: <span class="zh"><b>一萬</b></span> <span class="py">(yí wàn)</span>, <span class="zh"><b>一塊</b></span> <span class="py">(yí kuài)</span>, <span class="zh"><b>一億</b></span> <span class="py">(yí yì)</span>.<br/>
+              • Trước <b>thanh 1, 2, 3</b> → đổi thành <b>thanh 4 (yì)</b>: <span class="zh"><b>一千</b></span> <span class="py">(yì qiān)</span>, <span class="zh"><b>一百</b></span> <span class="py">(yì bǎi)</span>.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide4() {
+      const isTw = state.commaMode === 'tw';
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge">Phần bắt buộc SBT ②</span>
+            <h2 class="s-title">Hệ Thống Hàng Số Từ <span class="zh" style="color:var(--pink);">個</span> Đến <span class="zh" style="color:var(--pink);">億</span> (位數表)</h2>
+            <p class="s-sub">Đủ 7 mốc trong SBT (<span class="zh">個 十 百 千 萬 十萬 百萬</span>) mở rộng thêm <span class="zh">千萬 · 億</span> để đọc tiền Việt hàng chục/trăm triệu.</p>
+          </div>
+          <button type="button" class="speak-btn" onclick="speak('個，十，百，千，萬，十萬，百萬，千萬，億','Các hàng số',this)">🔊 Đọc toàn bộ hàng số</button>
+        </div>
+
+        <div class="grid-9">
+          ${PLACE_VALUES.map(p => `
+            <div class="card ${p.cls === 'hot' ? '' : p.cls}" style="padding:10px 8px;text-align:center;${p.cls === 'hot' ? 'background:#FFF1F2;border-color:#F43F5E;box-shadow:0 4px 12px rgba(244,63,94,.16);' : ''}">
+              <div style="display:flex;justify-content:center;gap:4px;margin-bottom:4px;">
+                <button type="button" class="speak-btn" style="padding:2px 6px;font-size:10px;" onclick="speak('${p.tc}','${p.vi}',this)">🔊</button>
+                <button type="button" class="stroke-btn" style="padding:2px 6px;font-size:10px;" onclick="openStroke('${p.tc}')">✍️</button>
+              </div>
+              <div class="zh" style="font-size:24px;font-weight:900;color:${p.cls === 'hot' ? 'var(--pink)' : 'var(--ink)'};">${p.tc}</div>
+              <div class="py" style="font-size:11px;font-weight:800;color:var(--pink);margin-top:2px;">${p.py}</div>
+              <div class="vi-txt" style="font-size:11px;font-weight:800;margin-top:4px;color:var(--ink);">${p.vi}</div>
+              <div class="mono" style="font-size:10px;color:var(--muted);margin-top:2px;">${p.num}</div>
+              <div style="font-size:10px;font-weight:800;color:${p.cls === 'hot' ? 'var(--pink)' : 'var(--mint)'};margin-top:2px;">${p.z}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="anim-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#FDE68A;text-transform:uppercase;">✨ Hoạt họa hiểu ngay trong 5 giây</div>
+              <div style="font-size:16px;font-weight:800;margin-top:2px;">Vì sao 1.000.000 (Một triệu) tiếng Trung đọc là <span class="zh" style="color:#FDE68A;">一百萬 (Một trăm vạn)</span>?</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="tbtn ${!isTw ? 'amber active' : ''}" onclick="setCommaMode('vi')">🇻🇳 Tách 3 số (VN)</button>
+              <button type="button" class="tbtn ${isTw ? 'amber active' : ''}" onclick="setCommaMode('tw')">🇹🇼 Tách 4 số (萬進位)</button>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);border-radius:16px;padding:16px;text-align:center;">
+            ${!isTw ? `
+              <div style="font-size:12px;color:#FBCFE8;margin-bottom:8px;">Cách tách 3 số quen thuộc trong tiếng Việt / tiếng Anh:</div>
+              <div class="mono">
+                <span class="digit-pill" style="background:#10B981;color:#fff;">1</span>
+                <span style="font-size:28px;margin:0 4px;">,</span>
+                <span class="digit-pill" style="background:rgba(255,255,255,.15);">000</span>
+                <span style="font-size:28px;margin:0 4px;">,</span>
+                <span class="digit-pill" style="background:rgba(255,255,255,.15);">000</span>
+              </div>
+              <div style="margin-top:10px;font-size:14px;font-weight:700;color:#A7F3D0;">Tiếng Việt: <b>Một triệu</b> (1 theo sau 6 số 0). Bấm nút <b>🇹🇼 Tách 4 số</b> để dịch dấu phẩy!</div>
+            ` : `
+              <div style="font-size:12px;color:#FDE68A;margin-bottom:8px;">Dịch dấu phẩy sang 4 chữ số từ phải qua trái (4 số 0 = 1 萬):</div>
+              <div class="mono">
+                <span class="digit-pill" style="background:#F43F5E;color:#fff;">100</span>
+                <span style="font-size:30px;color:#FDE68A;margin:0 8px;">|</span>
+                <span class="digit-pill" style="background:rgba(253,230,138,.2);border:2px solid #FDE68A;color:#FDE68A;">0000</span>
+              </div>
+              <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;">
+                <span class="zh" style="padding:5px 12px;border-radius:99px;background:rgba(244,63,94,.35);font-weight:800;">100 = 一百</span>
+                <b>+</b>
+                <span class="zh" style="padding:5px 12px;border-radius:99px;background:rgba(253,230,138,.25);color:#FDE68A;font-weight:800;">0000 = 萬 (Vạn)</span>
+                <b>=</b>
+                <button type="button" class="speak-btn" style="background:#10B981;color:#fff;border-color:#10B981;font-size:14px;padding:6px 14px;" onclick="speak('一百萬','1.000.000',this)">🔊 一百萬 (yì bǎi wàn)</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide5() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge">Ghi chú bắt buộc SBT + Mở rộng</span>
+            <h2 class="s-title">3 Quy Tắc "Vàng" Trong SBT &amp; Cách Đọc Số Đặc Biệt</h2>
+            <p class="s-sub">Nắm chắc 3 quy tắc tránh mất điểm SBT kèm số điện thoại, số thập phân, phần trăm &amp; phân số.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="s-badge">Quy tắc 1 · Hàng chục là 1</span>
+              <span class="zh" style="font-size:24px;font-weight:900;color:var(--pink);">一十</span>
+            </div>
+            <div style="font-size:12.5px;line-height:1.55;">
+              • Số 10–19 đứng riêng: đọc thẳng <b class="zh">十三</b>.<br/>
+              • Nằm trong số ≥ 3 chữ số (hoặc sau <b class="zh">零</b>): <b>BẮT BUỘC thêm <span class="zh" style="color:var(--pink);">一</span></b> → <b class="zh">一十</b>!
+            </div>
+            <div style="margin-top:10px;padding:10px;border-radius:14px;background:var(--pink-soft);display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="zh" style="font-size:18px;font-weight:900;">514 → 五百<span style="color:var(--pink);text-decoration:underline;">一十</span>四</div>
+                <div class="py" style="font-size:11px;color:var(--muted);">wǔ bǎi yī shí sì · ❌ <span class="zh" style="text-decoration:line-through;">五百十四</span></div>
+              </div>
+              <button type="button" class="speak-btn" onclick="speak('五百一十四','514',this)">🔊</button>
+            </div>
+          </div>
+
+          <div class="card amber">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="s-badge amber">Quy tắc 2 · Số 0 ở giữa</span>
+              <span class="zh" style="font-size:24px;font-weight:900;color:var(--amber);">零</span>
+            </div>
+            <div style="font-size:12.5px;line-height:1.55;">
+              • Giữa các số khác 0 có <b>1, 2 hay 3 số 0 liên tiếp</b> bị khuyết hàng → gộp lại <b>chỉ đọc ĐÚNG 1 chữ <span class="zh" style="color:var(--amber);">零</span></b>!
+            </div>
+            <div style="margin-top:10px;padding:10px;border-radius:14px;background:#FEF3C7;display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="zh" style="font-size:18px;font-weight:900;">9006 → 九千<span style="color:var(--amber);text-decoration:underline;">零</span>六</div>
+                <div class="py" style="font-size:11px;color:#92400E;">jiǔ qiān líng liù · ❌ <span class="zh" style="text-decoration:line-through;">九千零零六</span></div>
+              </div>
+              <button type="button" class="speak-btn" onclick="speak('九千零六','9006',this)">🔊</button>
+            </div>
+          </div>
+
+          <div class="card mint">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="s-badge mint">Quy tắc 3 · Số 0 tận cùng</span>
+              <span class="mono" style="font-size:22px;font-weight:900;color:var(--mint);">∅</span>
+            </div>
+            <div style="font-size:12.5px;line-height:1.55;">
+              • Số 0 đứng tận cùng bên phải → <b>TUYỆT ĐỐI KHÔNG ĐỌC <span class="zh">零</span></b>! Dừng lại ở tên hàng khác 0 cuối cùng.
+            </div>
+            <div style="margin-top:10px;padding:10px;border-radius:14px;background:var(--mint-soft);display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="zh" style="font-size:18px;font-weight:900;">4660 → 四千六百六十</div>
+                <div class="py" style="font-size:11px;color:#0F766E;">sì qiān liù bǎi liù shí · ❌ <span class="zh" style="text-decoration:line-through;">...六十零</span></div>
+              </div>
+              <button type="button" class="speak-btn" onclick="speak('四千六百六十','4660',this)">🔊</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card sky" style="margin-top:12px;">
+          <strong style="font-size:13.5px;color:#075985;">🌟 Mở rộng cực hữu ích trong đời sống &amp; đề thi TOCFL:</strong>
+          <div class="grid-4" style="margin-top:10px;">
+            <div style="background:#fff;border-radius:14px;padding:10px;border:1.5px solid var(--sky-border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;font-weight:800;color:var(--sky);">📱 Số điện thoại (Đài Loan)</span>
+                <button type="button" class="speak-btn" style="padding:2px 6px;" onclick="speak('零九一二，三四五，六七八','SĐT Đài Loan',this)">🔊</button>
+              </div>
+              <div class="zh" style="font-size:15px;font-weight:900;margin-top:4px;">0912-345-678</div>
+              <div class="vi-txt" style="font-size:11px;color:var(--muted);margin-top:2px;">Đọc từng chữ số rời. Người Đài thường đọc số 1 là <b>yī</b> (ít dùng yāo).</div>
+            </div>
+            <div style="background:#fff;border-radius:14px;padding:10px;border:1.5px solid var(--sky-border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;font-weight:800;color:var(--sky);">🔢 Số thập phân (點 diǎn)</span>
+                <button type="button" class="speak-btn" style="padding:2px 6px;" onclick="speak('三點五，零點二五','Số thập phân',this)">🔊</button>
+              </div>
+              <div class="zh" style="font-size:16px;font-weight:900;margin-top:4px;">3.5 → 三點五</div>
+              <div class="py" style="font-size:11px;color:var(--sky);">sān diǎn wǔ · 0.25 → 零點二五</div>
+            </div>
+            <div style="background:#fff;border-radius:14px;padding:10px;border:1.5px solid var(--sky-border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;font-weight:800;color:var(--sky);">📈 Phần trăm (百分之…)</span>
+                <button type="button" class="speak-btn" style="padding:2px 6px;" onclick="speak('百分之五十','50%',this)">🔊</button>
+              </div>
+              <div class="zh" style="font-size:16px;font-weight:900;margin-top:4px;">50% → 百分之五十</div>
+              <div class="py" style="font-size:11px;color:var(--sky);">bǎi fēn zhī wǔ shí</div>
+            </div>
+            <div style="background:#fff;border-radius:14px;padding:10px;border:1.5px solid var(--sky-border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11px;font-weight:800;color:var(--sky);">🥧 Phân số &amp; Thứ tự</span>
+                <button type="button" class="speak-btn" style="padding:2px 6px;" onclick="speak('二分之一，第一名','Phân số & Thứ tự',this)">🔊</button>
+              </div>
+              <div class="zh" style="font-size:15px;font-weight:900;margin-top:4px;">1/2 → 二分之一 · 第1 → 第一</div>
+              <div class="py" style="font-size:11px;color:var(--sky);">èr fēn zhī yī · dì yī</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide6() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge">Trọng tâm bắt buộc trong SBT</span>
+            <h2 class="s-title">Giải &amp; Dò Bài 6 Câu SBT (<span class="mono" style="color:var(--pink);">13 · 420 · 514 · 4660 · 9006 · 10010</span>)</h2>
+            <p class="s-sub">Bật chế độ che đáp án để gọi học viên đọc từng câu, sau đó bấm mở từng thẻ ngay trên bảng.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="tbtn amber ${state.sbtHidden ? 'active' : ''}" onclick="toggleSbtHide()">
+              ${state.sbtHidden ? '👀 Hiện tất cả đáp án' : '🙈 Che đáp án để dò bài'}
+            </button>
+            <button type="button" class="speak-btn" onclick="speak('十三。四百二十。五百一十四。四千六百六十。九千零六。一萬零一十。','6 câu SBT',this)">🔊 Đọc cả 6 câu</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          ${SBT_EXAMPLES.map(x => {
+            const show = !state.sbtHidden || state.sbtRevealed[x.id];
+            return `
+              <div class="sbt-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="road-num">#${x.id}</span>
+                    <span class="mono" style="font-size:26px;font-weight:900;color:var(--ink);">${x.digits}</span>
+                  </div>
+                  <button type="button" class="speak-btn" onclick="speak('${x.tc}','Câu #${x.id}',this)">🔊 Nghe</button>
+                </div>
+                <div class="sbt-ans-box">
+                  ${show ? `
+                    <div class="zh" style="font-size:24px;font-weight:900;color:var(--pink);">${x.tc}</div>
+                    <div class="py" style="font-size:12.5px;font-weight:700;color:var(--ink);margin-top:2px;">${x.py}</div>
+                    <div class="vi-txt" style="font-size:11px;color:var(--muted);">${x.vi}</div>
+                  ` : `
+                    <button type="button" class="tbtn amber active" onclick="revealSbtOne(${x.id})">👆 Bấm mở đáp án #${x.id}</button>
+                  `}
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;">
+                  ${x.parts.map(pt => `<span class="zh" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;">${pt}</span>`).join('')}
+                </div>
+                <div class="vi-txt" style="font-size:11.5px;background:var(--amber-soft);color:#92400E;padding:8px 10px;border-radius:12px;line-height:1.45;">
+                  💡 ${x.note}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderSlide7() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge sky">Tiền tệ Đài Loan 🇹🇼</span>
+            <h2 class="s-title">Tân Đài Tệ (<span class="zh" style="color:var(--sky);">新台幣 / 台幣 NTD</span>) — Tiền Giấy &amp; 4 Đồng Xu</h2>
+            <p class="s-sub">Phân biệt văn viết (<b class="zh">元 / 圓</b>) và văn nói 99% người Đài dùng (<b class="zh">塊 / 塊錢</b>). Lưu ý: Đài Loan không còn dùng hào/xu lẻ (<b class="zh">角/毛</b>).</p>
+          </div>
+          <button type="button" class="speak-btn" onclick="speak('新台幣，台幣，一百塊，兩百塊，五百塊，一千塊，兩千塊','Tiền Đài Loan',this)">🔊 Nghe mẫu NTD</button>
+        </div>
+
+        <div class="grid-5">
+          ${TWD_BILLS.map(b => `
+            <div class="card" style="background:${b.bg};border-color:${b.bd};padding:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:10.5px;font-weight:800;color:var(--muted);">${b.color}</span>
+                <button type="button" class="speak-btn" style="padding:3px 7px;" onclick="speak('${b.tc}','${b.val}',this)">🔊</button>
+              </div>
+              <div class="mono" style="font-size:17px;font-weight:900;margin-top:6px;">💵 ${b.val}</div>
+              <div class="zh" style="font-size:22px;font-weight:900;color:var(--ink);margin-top:2px;">${b.tc}</div>
+              <div class="py" style="font-size:11.5px;font-weight:700;color:var(--pink);">${b.py}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px;">Văn viết: <b class="zh">${b.formal}</b></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card amber" style="margin-top:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:13px;color:#92400E;">🪙 4 Đồng tiền xu (<span class="zh">硬幣 yìngbì</span>) dùng hàng ngày tại 7-11 &amp; máy bán hàng:</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${TWD_COINS.map(c => `
+                <button type="button" class="coin-chip" onclick="speak('${c.tc}','Xu ${c.val} NT$',this)">
+                  <span class="coin-circle">${c.val}</span>
+                  <span style="text-align:left;">
+                    <div class="zh" style="font-size:14px;font-weight:900;color:var(--ink);">${c.tc}</div>
+                    <div class="py" style="font-size:10.5px;color:#92400E;">${c.py}</div>
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:12px;">
+          ${TWD_SHORTCUTS.map(s => `
+            <div class="card" style="padding:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span style="font-size:12px;font-weight:800;">${s.item}</span>
+                <button type="button" class="speak-btn" style="padding:3px 7px;" onclick="speak('${s.tc.split('/')[0]}','${s.item}',this)">🔊</button>
+              </div>
+              <div class="zh" style="font-size:16px;font-weight:900;color:var(--sky);margin-top:6px;">${s.tc}</div>
+              <div class="py" style="font-size:11px;color:var(--muted);">${s.py}</div>
+              <div class="vi-txt" style="font-size:11px;color:var(--ink);margin-top:5px;padding-top:5px;border-top:1px dashed var(--pink-border);">💡 ${s.note}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSlide8() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge">Mở rộng thực tế Đài Loan 🧋</span>
+            <h2 class="s-title">Mua Sắm Chợ Đêm, Thanh Toán &amp; Bẫy Giảm Giá <span class="zh" style="color:var(--pink);">打折 (dǎzhé)</span></h2>
+            <p class="s-sub">Cực hay nhầm cho người Việt: <b>打八折 = trả 80% (giảm 20%)</b>, không phải giảm 80%!</p>
+          </div>
+          <button type="button" class="speak-btn" onclick="speak('打九折，打八折，打七五折，打五折，買一送一','Giảm giá Đài Loan',this)">🔊 Đọc các mức giảm giá</button>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="art-frame">
+              <img src="${IMG_MARKET}" alt="Chợ đêm Đài Loan" />
+              <span class="art-cap">🏮 Chợ đêm Đài Loan · 夜市買東西</span>
+            </div>
+            <div class="card amber">
+              <strong style="font-size:13px;color:#92400E;">🏷️ Bảng đọc nhanh giảm giá <span class="zh">打折</span> (Bấm để nghe):</strong>
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;">
+                ${DISCOUNTS.map(d => `
+                  <button type="button" onclick="speak('${d.tc}','${d.off}',this)" style="background:#fff;border:1.5px solid var(--amber-border);border-radius:12px;padding:7px 5px;text-align:center;cursor:pointer;">
+                    <div class="zh" style="font-size:14px;font-weight:900;color:var(--pink);">${d.tc}</div>
+                    <div class="py" style="font-size:9.5px;color:var(--muted);">${d.py}</div>
+                    <div style="font-size:10.5px;font-weight:800;color:#0F766E;margin-top:3px;">${d.off}</div>
+                    <div style="font-size:9.5px;color:var(--muted);">${d.pay}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="card mint" style="display:flex;flex-direction:column;gap:8px;">
+            <strong style="font-size:14px;color:#115E59;">🗣️ 6 Câu sinh tồn khi tính tiền ở Đài Loan (Bấm từng câu để nghe):</strong>
+            ${MARKET_PHRASES.map(m => `
+              <div style="background:#fff;border:1.5px solid var(--mint-border);border-radius:14px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div>
+                  <div class="zh" style="font-size:16px;font-weight:900;color:var(--ink);">${m.tc}</div>
+                  <div class="py" style="font-size:11.5px;font-weight:700;color:var(--mint);">${m.py}</div>
+                  <div class="vi-txt" style="font-size:11.5px;color:var(--muted);margin-top:1px;">${m.vi}</div>
+                </div>
+                <button type="button" class="speak-btn" onclick="speak('${m.tc}','Hội thoại chợ đêm',this)">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide9() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge">Tiền tệ Việt Nam 🇻🇳</span>
+            <h2 class="s-title">Cách Đọc Tiền Việt (<span class="zh" style="color:var(--pink);">越南盾 VND</span>) &amp; Quy Đổi Nhanh NTD ⇄ VND</h2>
+            <p class="s-sub">Bí kíp vàng: <b>Bỏ 4 số 0 cuối = 萬 (Vạn)</b> · <b>Bỏ 8 số 0 cuối = 億 (Ức)</b>.</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="tbtn ${state.vndMask ? 'active' : ''}" onclick="toggleVndMask()">
+              ${state.vndMask ? '✨ Đang bật tách 4 số 0 = 萬' : '✨ Bật tách 4 số 0 = 萬'}
+            </button>
+            <button type="button" class="speak-btn" onclick="speak('一萬越南盾，五萬越南盾，十萬越南盾，五十萬越南盾，一百萬越南盾','Tiền Việt',this)">🔊 Nghe mẫu VND</button>
+          </div>
+        </div>
+
+        <div class="card sky" style="margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <strong style="font-size:13px;color:#075985;">💱 Quy đổi nhanh:</strong>
+              <input id="vndTwdInput" type="number" min="1" value="${state.vndInputTwd}" oninput="updateVndConverter()" class="lab-input" style="width:110px;padding:6px 10px;font-size:14px;" />
+              <span style="font-weight:800;font-size:13px;">NT$ ×</span>
+              <input id="vndRateInput" type="number" min="100" value="${state.vndRate}" oninput="updateVndConverter()" class="lab-input" style="width:95px;padding:6px 10px;font-size:14px;" />
+              <span style="font-size:12px;color:var(--muted);">VNĐ/NT$</span>
+            </div>
+            <div id="vndConvOutput" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          ${VND_DENOMS.map(d => `
+            <div class="card" style="padding:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="mono" style="font-size:13px;font-weight:900;color:var(--ink);">${d.vnd}</span>
+                <button type="button" class="speak-btn" style="padding:3px 8px;" onclick="speak('${d.tc}','${d.vnd}',this)">🔊 Nghe</button>
+              </div>
+              ${state.vndMask && d.z ? `
+                <div class="mono" style="margin-top:6px;display:flex;align-items:center;gap:5px;font-weight:900;font-size:14px;">
+                  <span style="background:var(--pink-btn);color:#fff;padding:2px 7px;border-radius:7px;">${d.main}</span>
+                  <span style="background:#FEF3C7;color:#92400E;padding:2px 7px;border-radius:7px;text-decoration:line-through;">${d.z}</span>
+                  <span class="zh" style="font-size:12px;color:var(--pink);">→ ${d.z.length === 8 ? '億' : '萬'}</span>
+                </div>
+              ` : ''}
+              <div class="zh" style="font-size:21px;font-weight:900;color:var(--pink);margin-top:6px;">${d.tc}</div>
+              <div class="py" style="font-size:11.5px;font-weight:700;color:var(--muted);">${d.py}</div>
+              <div class="vi-txt" style="font-size:11px;color:var(--ink);margin-top:5px;">💡 ${d.rule}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSlide10() {
+      const list = state.regFilter === 'all' ? WORLD_CURR : WORLD_CURR.filter(c => c.reg === state.regFilter);
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge mint">Mở rộng Quốc tế 🌍</span>
+            <h2 class="s-title">12 Đồng Tiền Thế Giới (<span class="zh" style="color:var(--mint);">世界主要貨幣</span>) &amp; Đổi Tiền</h2>
+            <p class="s-sub">Tên gọi Phồn thể chuẩn Đài Loan (gồm cách gọi đời thường <b class="zh">美金, 日幣, 韓幣</b>).</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="tbtn ${state.regFilter === 'all' ? 'active' : ''}" onclick="setRegFilter('all')">Tất cả (12)</button>
+            <button type="button" class="tbtn ${state.regFilter === 'asia' ? 'active' : ''}" onclick="setRegFilter('asia')">Châu Á (8)</button>
+            <button type="button" class="tbtn ${state.regFilter === 'west' ? 'active' : ''}" onclick="setRegFilter('west')">Âu–Mỹ–Úc (4)</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          ${list.map(c => `
+            <div class="card" style="padding:11px 12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="font-size:22px;">${c.flag}</span>
+                  <div>
+                    <div style="font-size:12px;font-weight:800;">${c.vi}</div>
+                    <div class="mono" style="font-size:10px;color:var(--muted);">${c.code}</div>
+                  </div>
+                </div>
+                <button type="button" class="speak-btn" style="padding:3px 7px;" onclick="speak('${c.tc}。${c.exTc}','${c.vi}',this)">🔊</button>
+              </div>
+              <div class="zh" style="font-size:18px;font-weight:900;color:var(--mint);margin-top:6px;">${c.tc}</div>
+              <div class="py" style="font-size:11px;font-weight:700;color:var(--muted);">${c.py}</div>
+              <div style="margin-top:6px;padding:6px 8px;border-radius:10px;background:var(--mint-soft);font-size:11px;display:flex;justify-content:space-between;align-items:center;">
+                <div><span style="color:var(--muted);">${c.exN}:</span> <b class="zh">${c.exTc}</b></div>
+                <button type="button" class="speak-btn" style="padding:2px 5px;font-size:10px;" onclick="speak('${c.exTc}','${c.exN}',this)">🔊</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card amber" style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:12.5px;">
+            🏦 <b>Cụm từ đổi tiền ở sân bay / ngân hàng:</b>
+            <button type="button" class="preset-chip zh" style="margin-left:6px;" onclick="speak('換錢','Đổi tiền',this)">🔊 換錢 <span class="py">(huànqián)</span> = Đổi tiền</button>
+            <button type="button" class="preset-chip zh" style="margin-left:4px;" onclick="speak('請問今天美金的匯率是多少？','Hỏi tỷ giá',this)">🔊 匯率 <span class="py">(huìlǜ)</span> = Tỷ giá</button>
+            <button type="button" class="preset-chip zh" style="margin-left:4px;" onclick="speak('需要手續費嗎？','Phí giao dịch',this)">🔊 手續費 <span class="py">(shǒuxùfèi)</span> = Phí dịch vụ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide11() {
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge lavender">Công cụ thực hành trực tiếp ⚡</span>
+            <h2 class="s-title">Phòng Lab: Máy Đọc Số &amp; Tiền Tệ Tự Động (Hỗ Trợ Số Thập Phân)</h2>
+            <p class="s-sub">Nhập số nguyên (tới hàng trăm tỷ) hoặc số thập phân (VD: <b>3.14</b>, <b>12.5</b>) để tách hàng, soi quy tắc và nghe phát âm.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;">
+          <div class="grid-3" style="align-items:end;">
+            <div>
+              <label style="font-size:11px;font-weight:800;color:var(--muted);display:block;margin-bottom:4px;">1. Nhập số cần đọc (VD: 10010, 3.5, 500000):</label>
+              <div style="display:flex;gap:6px;">
+                <input id="labNumIn" type="text" class="lab-input mono" value="${state.labNum}" oninput="state.labNum=this.value;updateLab();" />
+                <button type="button" class="nav-btn primary" style="white-space:nowrap;" onclick="speakLab()">🔊 Đọc</button>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:var(--muted);display:block;margin-bottom:4px;">2. Đơn vị tiền tệ kèm theo:</label>
+              <select id="labCurrSel" class="lab-select" onchange="state.labCurr=this.value;updateLab();">
+                <option value="none" ${state.labCurr==='none'?'selected':''}>🔢 Chỉ đọc số thuần (SBT)</option>
+                <option value="TWD_S" ${state.labCurr==='TWD_S'?'selected':''}>🇹🇼 Đài tệ văn nói (…塊台幣)</option>
+                <option value="TWD_F" ${state.labCurr==='TWD_F'?'selected':''}>🇹🇼 Tân Đài tệ văn viết (新台幣…元)</option>
+                <option value="VND" ${state.labCurr==='VND'?'selected':''}>🇻🇳 Việt Nam Đồng (…越南盾)</option>
+                <option value="USD" ${state.labCurr==='USD'?'selected':''}>🇺🇸 Đô la Mỹ (…塊美金)</option>
+                <option value="JPY" ${state.labCurr==='JPY'?'selected':''}>🇯🇵 Yên Nhật (…日幣)</option>
+                <option value="KRW" ${state.labCurr==='KRW'?'selected':''}>🇰🇷 Won Hàn (…韓幣)</option>
+                <option value="EUR" ${state.labCurr==='EUR'?'selected':''}>🇪🇺 Euro (…歐元)</option>
+                <option value="CNY" ${state.labCurr==='CNY'?'selected':''}>🇨🇳 Nhân dân tệ (…塊人民幣)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11px;font-weight:800;color:var(--muted);display:block;margin-bottom:4px;">3. Cách đọc chữ số 2 (二 / 兩):</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button type="button" class="tbtn ${state.lab2Mode==='er'?'active':''}" style="justify-content:center;" onclick="state.lab2Mode='er';renderSlide();">SBT (二)</button>
+                <button type="button" class="tbtn mint ${state.lab2Mode==='liang'?'active':''}" style="justify-content:center;" onclick="state.lab2Mode='liang';renderSlide();">Đời thường (兩)</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;">
+            <span style="font-size:11px;font-weight:800;color:var(--muted);">Mẫu nhanh:</span>
+            ${[['13','none','13'],['420','none','420'],['514','none','514'],['4660','none','4660'],['9006','none','9006'],['10010','none','10010'],['3.5','none','3.5'],['250','TWD_S','250 NT$'],['500000','VND','500.000 ₫'],['25000000','VND','25 Triệu ₫']].map(p => `
+              <button type="button" class="preset-chip" onclick="setLabPreset('${p[0]}','${p[1]}')">${p[2]}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="anim-box" style="margin-top:0;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:10px;">
+            <div>
+              <div style="font-size:11px;color:#FDE68A;font-weight:800;">Phân tách 4 chữ số (萬進位)</div>
+              <div id="labGrp" class="mono" style="font-size:24px;font-weight:900;margin-top:2px;"></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;color:#FBCFE8;">Giá trị hiển thị</div>
+              <div id="labVi" style="font-size:15px;font-weight:800;color:#A7F3D0;margin-top:2px;"></div>
+            </div>
+          </div>
+          <div style="text-align:center;padding:12px 0;">
+            <div id="labTc" class="zh" style="font-size:clamp(28px,4vw,44px);font-weight:900;color:#FDE68A;"></div>
+            <div id="labPy" class="py" style="font-size:16px;font-weight:700;color:#FBCFE8;margin-top:4px;"></div>
+          </div>
+          <div id="labCols" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px;"></div>
+          <div id="labRules" style="background:rgba(255,255,255,.1);border-radius:14px;padding:10px 14px;font-size:12px;color:#FEF3C7;line-height:1.55;"></div>
+        </div>
+      `;
+    }
+
+    function renderSlide12() {
+      let score = 0;
+      QUIZ_DATA.forEach(q => {
+        const a = state.quizAns[q.id];
+        if (a !== undefined && q.opts[a] && q.opts[a].ok) score++;
+      });
+      return `
+        <div class="s-head">
+          <div>
+            <span class="s-badge mint">Game tương tác cuối bài 🏆</span>
+            <h2 class="s-title">Thử Thách Phản Xạ (10 Câu Quiz + Mini-Game Nghe Số)</h2>
+            <p class="s-sub">Tổng ôn toàn bộ 6 bẫy SBT, tiền Đài, giảm giá 打折, tiền Việt &amp; tiền quốc tế.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="s-badge amber" style="font-size:13px;padding:6px 12px;">Điểm: ${score} / ${QUIZ_DATA.length}</span>
+            <button type="button" class="tbtn" onclick="state.quizAns={};renderSlide();">🔄 Làm lại Quiz</button>
+          </div>
+        </div>
+
+        <div class="card lavender" style="margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <strong style="font-size:13.5px;color:#6D28D9;">🎧 Mini-Game Nghe Số Đoán Nhanh (Dictation):</strong>
+            <div class="vi-txt" style="font-size:11.5px;color:var(--muted);">Bấm "Phát số ngẫu nhiên", nghe giọng Đài Loan rồi gõ con số bạn nghe được!</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="tbtn active" onclick="newDictation()">🎲 Phát số ngẫu nhiên</button>
+            ${state.dictTarget ? `<button type="button" class="speak-btn" onclick="speak(state.dictTarget.tc,'Nghe lại',this)">🔊 Nghe lại</button>` : ''}
+            <input id="dictIn" type="text" placeholder="Gõ số nghe được..." class="lab-input mono" style="width:155px;padding:6px 10px;font-size:13px;" />
+            <button type="button" class="tbtn mint active" onclick="checkDictation()">✓ Kiểm tra</button>
+            <span id="dictFb" style="font-size:12px;font-weight:800;color:var(--pink);">${state.dictFeedback}</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          ${QUIZ_DATA.map(q => {
+            const chosen = state.quizAns[q.id];
+            const answered = chosen !== undefined;
+            return `
+              <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <strong style="font-size:13px;line-height:1.4;">${q.q}</strong>
+                  <button type="button" class="speak-btn" style="padding:3px 8px;flex-shrink:0;" onclick="speak('${q.hint}','Gợi ý',this)">🔊 Gợi ý</button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  ${q.opts.map((o, oi) => {
+                    let cls = '';
+                    if (answered) {
+                      if (o.ok) cls = 'correct';
+                      else if (chosen === oi) cls = 'wrong';
+                    }
+                    return `<button type="button" class="quiz-opt zh ${cls}" onclick="answerQuiz('${q.id}',${oi})">
+                      <span>${o.t}</span>
+                      <span>${answered && o.ok ? '✅' : (answered && chosen === oi && !o.ok ? '❌' : '')}</span>
+                    </button>`;
+                  }).join('')}
+                </div>
+                ${answered ? `<div class="vi-txt" style="font-size:11.5px;background:var(--amber-soft);color:#92400E;padding:7px 10px;border-radius:10px;">💡 ${q.exp}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== INTERACTIVE ACTIONS ====================
+    function goSlide(n) {
+      state.idx = Math.max(0, Math.min(SLIDES.length - 1, n));
+      clearCanvas();
+      renderSlide();
+    }
+    function prevSlide() { if (state.idx > 0) goSlide(state.idx - 1); }
+    function nextSlide() { if (state.idx < SLIDES.length - 1) goSlide(state.idx + 1); }
+
+    function togglePy() {
+      state.showPy = !state.showPy;
+      document.body.classList.toggle('hide-py', !state.showPy);
+      const b = document.getElementById('btnPy');
+      b.classList.toggle('active', state.showPy);
+      b.textContent = state.showPy ? '🔤 Pinyin: Hiện' : '🔤 Pinyin: Ẩn';
+    }
+    function toggleVi() {
+      state.showVi = !state.showVi;
+      document.body.classList.toggle('hide-vi', !state.showVi);
+      const b = document.getElementById('btnVi');
+      b.classList.toggle('active', state.showVi);
+      b.textContent = state.showVi ? '🇻🇳 Việt: Hiện' : '🇻🇳 Việt: Ẩn';
+    }
+    function setCommaMode(m) { state.commaMode = m; renderSlide(); }
+    function toggleSbtHide() { state.sbtHidden = !state.sbtHidden; state.sbtRevealed = {}; renderSlide(); }
+    function revealSbtOne(id) { state.sbtRevealed[id] = true; renderSlide(); }
+    function toggleVndMask() { state.vndMask = !state.vndMask; renderSlide(); }
+    function setRegFilter(r) { state.regFilter = r; renderSlide(); }
+
+    function updateVndConverter() {
+      const twdEl = document.getElementById('vndTwdInput');
+      const rateEl = document.getElementById('vndRateInput');
+      const outEl = document.getElementById('vndConvOutput');
+      if (!twdEl || !rateEl || !outEl) return;
+      const twd = Math.max(1, parseInt(twdEl.value || '100', 10));
+      const rate = Math.max(1, parseInt(rateEl.value || '800', 10));
+      state.vndInputTwd = twd; state.vndRate = rate;
+      const vndVal = twd * rate;
+      const cTwd = convertNum(String(twd), true);
+      const cVnd = convertNum(String(vndVal), true);
+      outEl.innerHTML = `
+        <span class="mono" style="font-weight:900;color:var(--pink);font-size:14px;">= ${vndVal.toLocaleString('vi-VN')} ₫</span>
+        <button type="button" class="speak-btn" onclick="speak('${cTwd.tc}塊台幣等於${cVnd.tc}越南盾','Quy đổi tiền',this)">🔊 ${cVnd.tc}越南盾</button>
+      `;
+    }
+
+    function setLabPreset(num, curr) {
+      state.labNum = num; state.labCurr = curr;
+      renderSlide();
+      speakLab();
+    }
+    function updateLab() {
+      const c = convertNum(state.labNum, state.lab2Mode === 'liang');
+      const map = {
+        none: ['', '', '', '', '(Số thuần)'],
+        TWD_S: ['', '塊台幣', '', ' kuài táibì', 'Đài tệ (văn nói)'],
+        TWD_F: ['新台幣', '元', 'Xīntáibì ', ' yuán', 'Tân Đài tệ (văn viết)'],
+        VND: ['', '越南盾', '', ' Yuènán dùn', 'Việt Nam Đồng'],
+        USD: ['', '塊美金', '', ' kuài Měijīn', 'Đô la Mỹ'],
+        JPY: ['', '日幣', '', ' Rìbì', 'Yên Nhật'],
+        KRW: ['', '韓幣', '', ' Hánbì', 'Won Hàn Quốc'],
+        EUR: ['', '歐元', '', ' Ōuyuán', 'Euro'],
+        CNY: ['', '塊人民幣', '', ' kuài Rénmínbì', 'Nhân dân tệ']
+      };
+      const m = map[state.labCurr] || map.none;
+      const finalTc = m[0] + c.tc + m[1];
+      const finalPy = (m[2] + c.py + m[3]).trim();
+      const elGrp = document.getElementById('labGrp');
+      if (!elGrp) return;
+      elGrp.textContent = c.groupedStr;
+      document.getElementById('labVi').textContent = Number(c.intStr).toLocaleString('vi-VN') + (c.decStr ? ',' + c.decStr : '') + ' ' + m[4];
+      document.getElementById('labTc').textContent = finalTc;
+      document.getElementById('labPy').textContent = finalPy;
+      document.getElementById('labCols').innerHTML = c.cols.map(col => `
+        <div style="min-width:64px;padding:7px 8px;border-radius:12px;text-align:center;border:1.5px solid ${col.big ? '#FDE68A' : 'rgba(255,255,255,.18)'};background:${col.big ? 'rgba(253,230,138,.18)' : 'rgba(255,255,255,.06)'};">
+          <div class="zh" style="font-size:12px;font-weight:800;color:#FDE68A;">${col.pTc}</div>
+          <div style="font-size:9.5px;color:#FBCFE8;">${col.pVi}</div>
+          <div class="mono" style="font-size:18px;font-weight:900;color:#fff;margin-top:2px;">${col.d}</div>
+        </div>
+      `).join('');
+      document.getElementById('labRules').innerHTML = c.rules.map(r => `<div>${r}</div>`).join('');
+    }
+    function speakLab() {
+      const t = document.getElementById('labTc')?.textContent?.trim();
+      if (t) speak(t, 'Phòng Lab');
+    }
+
+    function answerQuiz(qid, oi) {
+      state.quizAns[qid] = oi;
+      const q = QUIZ_DATA.find(x => x.id === qid);
+      if (q && q.opts[oi] && q.opts[oi].ok) speak(q.hint, 'Chính xác!');
+      renderSlide();
+    }
+
+    function newDictation() {
+      const pool = [13, 420, 514, 4660, 9006, 10010, 250, 1200, 3050, 8009, 15000, 50000, 200000, 500000, 1000000];
+      const val = pool[Math.floor(Math.random() * pool.length)];
+      const conv = convertNum(String(val), false);
+      state.dictTarget = { num: String(val), tc: conv.tc };
+      state.dictFeedback = '🎧 Đang phát số...';
+      renderSlide();
+      speak(conv.tc, 'Nghe số đoán nhanh');
+    }
+    function checkDictation() {
+      if (!state.dictTarget) { newDictation(); return; }
+      const raw = (document.getElementById('dictIn')?.value || '').replace(/[^0-9]/g, '');
+      if (raw === state.dictTarget.num) {
+        state.dictFeedback = `✅ Chính xác! (${state.dictTarget.num} = ${state.dictTarget.tc})`;
+        speak('太棒了！答對了！', 'Chính xác!');
+      } else {
+        state.dictFeedback = `❌ Chưa đúng! Đáp án: ${state.dictTarget.num} (${state.dictTarget.tc})`;
+      }
+      const fb = document.getElementById('dictFb');
+      if (fb) fb.textContent = state.dictFeedback;
+    }
+
+    function readCurrentSlide() {
+      const speeches = [
+        '歡迎來到 Nhung 說中文的數字與貨幣課程！',
+        '數字與貨幣十二頁互動課程。',
+        '零，一，二，三，四，五，六，七，八，九，十。兩百，兩千，兩萬。',
+        '個，十，百，千，萬，十萬，百萬，千萬，億。一百萬。',
+        '五百一十四。九千零六。四千六百六十。三點五。百分之五十。',
+        '十三。四百二十。五百一十四。四千六百六十。九千零六。一萬零一十。',
+        '新台幣一百塊，兩百塊，五百塊，一千塊，兩千塊。一塊，五塊，十塊，五十塊。',
+        '老闆，這個多少錢？打八折，買一送一。請問需要載具嗎？',
+        '一萬越南盾，五萬越南盾，十萬越南盾，五十萬越南盾，一百萬越南盾。',
+        '新台幣，越南盾，美金，日幣，韓幣，人民幣，歐元，英鎊。',
+        document.getElementById('labTc')?.textContent?.trim() || '一萬零一十',
+        '五百一十四，九千零六，一萬零一十，打八折，五十萬越南盾。'
+      ];
+      speak(speeches[state.idx] || speeches[0], `Slide ${state.idx + 1}`);
+    }
+
+    // ==================== HANZI WRITER ====================
+    let writer = null, strokeChars = [], strokeIdx = 0;
+    function openStroke(str) {
+      strokeChars = [...str].filter(ch => /[\u4e00-\u9fff]/.test(ch));
+      if (!strokeChars.length) return;
+      strokeIdx = 0;
+      openModal('strokeModal');
+      renderStrokeChar();
+    }
+    function renderStrokeChar() {
+      const tabs = document.getElementById('strokeCharTabs');
+      tabs.innerHTML = strokeChars.map((c, i) => `
+        <button type="button" class="tbtn zh ${i === strokeIdx ? 'active' : ''}" style="font-size:18px;padding:4px 12px;" onclick="strokeIdx=${i};renderStrokeChar();">${c}</button>
+      `).join('');
+      const target = document.getElementById('hanziTarget');
+      target.innerHTML = '';
+      if (window.HanziWriter) {
+        writer = HanziWriter.create('hanziTarget', strokeChars[strokeIdx], {
+          width: 216, height: 216, padding: 12,
+          strokeColor: '#3B272B', radicalColor: '#E11D48', outlineColor: '#FBCFE8',
+          showOutline: true, strokeAnimationSpeed: 1.1, delayBetweenStrokes: 220
+        });
+        writer.animateCharacter();
+      } else {
+        target.innerHTML = `<div class="zh" style="font-size:120px;line-height:216px;color:var(--pink);">${strokeChars[strokeIdx]}</div>`;
+      }
+    }
+    function animateCurrentChar() { if (writer) writer.animateCharacter(); }
+    function quizCurrentChar() { if (writer) writer.quiz(); }
+
+    // ==================== PEN CANVAS (DPR SHARP) ====================
+    let penOn = false, eraserOn = false, penColor = '#E11D48', isDown = false, strokes = [], curStroke = null;
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawCanvas();
+    }
+    function redrawCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      strokes.forEach(s => {
+        if (s.pts.length < 2) return;
+        ctx.save();
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.globalCompositeOperation = s.erase ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = s.color; ctx.lineWidth = s.erase ? 22 : 3.5;
+        ctx.beginPath(); ctx.moveTo(s.pts[0].x, s.pts[0].y);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x, s.pts[i].y);
+        ctx.stroke(); ctx.restore();
+      });
+    }
+    function togglePen() {
+      penOn = !penOn;
+      document.getElementById('btnPen').classList.toggle('active', penOn);
+      document.getElementById('penDock').classList.toggle('open', penOn);
+      canvas.classList.toggle('drawing', penOn);
+      if (penOn) resizeCanvas();
+    }
+    function setPenColor(c, el) {
+      penColor = c; eraserOn = false;
+      document.getElementById('btnEraser').classList.remove('active');
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+    function toggleEraser() {
+      eraserOn = !eraserOn;
+      document.getElementById('btnEraser').classList.toggle('active', eraserOn);
+    }
+    function undoStroke() { strokes.pop(); redrawCanvas(); }
+    function clearCanvas() { strokes = []; redrawCanvas(); }
+
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
+    }
+    canvas.addEventListener('pointerdown', e => {
+      if (!penOn) return;
+      isDown = true;
+      curStroke = { color: penColor, erase: eraserOn, pts: [getPt(e)] };
+      strokes.push(curStroke);
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!isDown || !curStroke) return;
+      curStroke.pts.push(getPt(e));
+      redrawCanvas();
+    });
+    window.addEventListener('pointerup', () => { isDown = false; curStroke = null; });
+    window.addEventListener('resize', resizeCanvas);
+
+    // ==================== MODALS, TIMER, PICKER, DRAWER ====================
+    function openModal(id) { document.getElementById(id)?.classList.add('open'); }
+    function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
+    function toggleDrawer() { document.getElementById('slideDrawer')?.classList.toggle('open'); }
+    function renderDrawer() {
+      const list = document.getElementById('drawerList');
+      if (!list) return;
+      list.innerHTML = SLIDES.map(s => `
+        <button type="button" class="drawer-item ${s.id === state.idx ? 'active' : ''}" onclick="goSlide(${s.id});toggleDrawer();">
+          ${s.icon} ${s.title}
+        </button>
+      `).join('');
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    let timerSec = 60, timerInit = 60, timerInt = null;
+    function updTimer() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+      const s = String(timerSec % 60).padStart(2, '0');
+      const el = document.getElementById('timerDisp');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+    function setTimerSec(sec) { pauseTimer(); timerInit = sec; timerSec = sec; updTimer(); }
+    function startTimer() {
+      if (timerInt) return;
+      timerInt = setInterval(() => {
+        if (timerSec > 0) { timerSec--; updTimer(); }
+        else { pauseTimer(); speak('時間到了！', 'Hết giờ!'); }
+      }, 1000);
+    }
+    function pauseTimer() { clearInterval(timerInt); timerInt = null; }
+    function resetTimer() { pauseTimer(); timerSec = timerInit; updTimer(); }
+
+    function pickRandomStudent() {
+      const names = (document.getElementById('pickerNames')?.value || '').split('\n').map(s => s.trim()).filter(Boolean);
+      if (!names.length) return;
+      const pick = names[Math.floor(Math.random() * names.length)];
+      document.getElementById('pickerResult').textContent = '🎉 ' + pick;
+    }
+
+    // ==================== INIT & SHORTCUTS ====================
+    document.querySelectorAll('.spd-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.rate = parseFloat(b.dataset.spd);
+        document.querySelectorAll('.spd-btn').forEach(x => x.classList.toggle('active', x === b));
+      });
+    });
+
+    const boardEl = document.getElementById('boardText');
+    if (boardEl) {
+      boardEl.value = localStorage.getItem('nhung_sodem_board') || '';
+      boardEl.addEventListener('input', () => localStorage.setItem('nhung_sodem_board', boardEl.value));
+    }
+
+    function tickClock() {
+      const d = new Date();
+      const el = document.getElementById('clockPill');
+      if (el) el.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    tickClock(); setInterval(tickClock, 15000);
+
+    window.addEventListener('keydown', e => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      const k = e.key.toLowerCase();
+      if (e.key === 'ArrowRight') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+      else if (k === 'p') togglePy();
+      else if (k === 'v') toggleVi();
+      else if (k === 'd') togglePen();
+      else if (k === 'e' && penOn) toggleEraser();
+      else if (k === 'z' && penOn) undoStroke();
+      else if (k === 'c' && penOn) clearCanvas();
+      else if (k === 't') openModal('timerModal');
+      else if (k === 'b') openModal('boardModal');
+      else if (k === 'g') openModal('pickerModal');
+      else if (e.key === 'Escape') {
+        ['strokeModal','timerModal','boardModal','pickerModal','teacherModal'].forEach(closeModal);
+        document.getElementById('slideDrawer')?.classList.remove('open');
+      }
+    });
+
+    renderSlide();
+    resizeCanvas();
+  </script>
+<script src="./protect-l1.js?v=8.17" defer></script>
+</body>
+</html>
